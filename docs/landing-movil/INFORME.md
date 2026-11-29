@@ -97,3 +97,8 @@ Clasificación: PRESENTABLE CON RESERVAS.
 - Otra sesión había reescrito la landing (3.200 €, ruta clásica con Hakone, alternativa de los Alpes enlazada) y había quitado la barra de confianza y los valores. Se conservan su precio y su ruta, y se restauran: barra de confianza con los cuatro datos, tarjetas おもてなし / 改善 / 生き甲斐 y la sección de opiniones reales.
 - Retirados el recuadro «Aquí irán dos reseñas», la nota de «pendiente de autorización» de Roberto y los datos duplicados de valoración (ya salen en la barra y en las opiniones).
 - Pruebas: sin desbordes a 320, 375, 390 y 1440 px. `/tmp/jp/lm.py` ya no encaja con el formulario nuevo de la otra sesión y no se ha vuelto a pasar entero.
+
+## Fotos en las opiniones
+- Iris y Hamid (Dotonbori, Osaka) y Cristina y Adrián (luna de miel, yukata en un ryokan) llevan ahora su foto arriba de la tarjeta, con texto alternativo descriptivo, carga diferida y proporción fija (sin saltos de maquetación).
+- Las fotos son recortes de 446 px de las capturas de japonal.com: se ven bien en móvil, pero con los originales saldrían más nítidas. El resto de opiniones (Héctor, Marc, Dani y María, María, Sara) no tienen foto disponible.
+- Sin desbordes a 320, 375, 390, 760 y 1440 px. Captura: `docs/landing-movil/390-opiniones-fotos.png`.
