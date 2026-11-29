@@ -164,7 +164,7 @@ function vistaHome() {
       <p class="ante">Viajes a Japón a medida</p>
       <h1>Tu Japón, a tu manera.</h1>
       <p class="lead">Diseñamos tu ruta contigo. Viajas a tu ritmo, con un equipo en español a tu lado, antes y durante el viaje.</p>
-      <div class="acciones"><a class="btn" href="${href('disenad-vuestro-viaje/')}">Diseña tu viaje</a><a class="btn ghost" href="${href('japon-viajes/')}">Explora las rutas</a></div>
+      <div class="acciones"><a class="btn" href="${href('disenad-vuestro-viaje/')}">Diseña tu viaje</a><a class="btn ghost" href="${href('asi-preparamos-tu-viaje/')}">Así preparamos tu viaje</a></div>
       <p class="peq" style="margin:0;opacity:.85">Desde 3.000 € por persona, con vuelos. Precio orientativo: el importe final depende de las fechas, los alojamientos y los servicios de tu propuesta.</p>
       <p class="credito">Imagen de archivo, no es de Japonal.</p>
     </div>
@@ -172,7 +172,7 @@ function vistaHome() {
   <div class="franja"><div class="w"><ul><li>${icono('ruta')}Ruta a medida</li><li>${icono('kit')}Kit de viaje</li><li>${icono('tokio')}Equipo en Tokio</li></ul></div></div>
   <section class="sec alt" id="video"><div class="w dos vid-dos">
     <div><p class="ante">Así es viajar con Japonal</p><h2>Tu viaje, hecho a tu medida.</h2><p class="lead">Cultura, sabores y sorpresas, con tu ruta diseñada contigo y un equipo a tu lado. Míralo en 45 segundos.</p>
-      <p><a class="btn" href="${href('disenad-vuestro-viaje/')}">Diseña tu viaje</a></p>
+      <p><a class="btn sec2" href="${href('japon-viajes/')}">Explora las rutas</a></p>
       <p class="peq suave">Vídeo de demostración de Casiopea 360 con imágenes de archivo, que no son de Japonal, y música provisional. Pendiente de la voz y del material propio de Japonal.</p></div>
     <div class="vid">
       <video class="v-v" controls playsinline preload="none" poster="${BASE}assets/video/poster-vertical.webp" aria-label="Vídeo de 45 segundos: así es viajar a Japón con Japonal"><source src="${BASE}assets/video/japonal-vertical.mp4" type="video/mp4"></video>
@@ -232,7 +232,7 @@ function vistaHome() {
       <div class="panel"><h3>Todo a mano</h3><p class="suave">Itinerario, documentación y recomendaciones en la guía y en la app.</p></div>
       <div class="panel"><h3>Ya en Japón</h3><p class="suave">Hay un equipo de apoyo durante el viaje.</p><p class="peq suave" style="margin:6px 0 0">Canal, idioma y horario: pendientes de confirmar con Japonal.</p></div>
     </div>
-    <p style="margin-top:20px"><a class="btn" href="${href('como-trabajamos/')}">Así trabajamos contigo</a></p>
+    <p style="margin-top:20px"><a class="btn sec2" href="${href('como-trabajamos/')}">Así trabajamos contigo</a></p>
   </div></section>
   <section class="sec"><div class="w dos">
     <div><h2>Del primer tren a ese lugar que no quieres perderte.</h2><p class="lead">Tu viaje, bien organizado. La guía y la app reúnen la información que necesitas para seguir tu ruta y disfrutarla a tu manera.</p>
