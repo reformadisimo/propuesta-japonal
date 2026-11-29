@@ -286,3 +286,7 @@ Abierto antes de poder hablar de 9,5 (ningún P0 se declara cerrado sin esto):
 - Pendiente de revisión jurídica por Japonal: uso de «Japonal» en el titular de Exoticca (política de marcas de Google).
 - Semrush web (29-nov): 'japonal' ES escritorio, 1,6K/mes, CPC 0,96 USD, competencia 0,32. Anunciantes pujando: sin consultar. Incluido en #marca.
 - Respuesta de IA de Google (29-nov, captura de Ig, 'viajes organizados a japon desde espana'): cita El Corte Ingles, Carrefour, Kerala; menciona Logitravel, WeRoad, Catai; Japonal no aparece en la parte visible (listado cortado). Anadido a #marca como una consulta, con propuesta de medicion mensual.
+
+## Propuesta privada 9,5 (29-nov, noche)
+- Hecho: seis capítulos, Aa de lectura, muestras reales enlazadas, escenario visible; evidencias y cifras en `docs/propuesta-9-5/INFORME.md`.
+- Pendiente: prueba de comprensión con tres personas, repaso manual de contraste y lector de pantalla, comparar el gráfico de 26 meses con el original.

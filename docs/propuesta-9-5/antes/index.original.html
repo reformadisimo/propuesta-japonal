@@ -1,0 +1,988 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><link rel="icon" type="image/png" href="../assets/img/icono-japonal.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<title>Una propuesta preparada para Japonal</title>
+<style>
+@font-face{font-family:Outfit;font-weight:600;font-display:swap;src:url(../assets/fonts/outfit-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Outfit;font-weight:700;font-display:swap;src:url(../assets/fonts/outfit-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Mulish;font-weight:400;font-display:swap;src:url(../assets/fonts/mulish-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Mulish;font-weight:600;font-display:swap;src:url(../assets/fonts/mulish-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Mulish;font-weight:700;font-display:swap;src:url(../assets/fonts/mulish-latin-700-normal.woff2) format("woff2")}
+:root{--paper:#FBF6EE;--beige:#F3EADD;--card:#FFFDF8;--ink:#2A2422;--suave:#5E524C;--linea:#E3D5C3;--nav:#1F2F44;--nav2:#2F3E4E;--naranja:#E2682F;--naranja-t:#B4481A;--rojo:#B3261E;--rojo-bg:#FBE7E4;--ok:#2F6B45;--ok-bg:#E6F1EA;--aviso:#FFF1D6;--aviso-ink:#7A4A00;--f-tit:Outfit,system-ui,sans-serif;--f-txt:Mulish,system-ui,sans-serif;--r:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--f-txt);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--f-tit);line-height:1.12;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,42px);font-weight:700}
+h3{font-size:21px;font-weight:600}
+p{margin:0 0 1em}
+a{color:var(--naranja-t)}
+:focus-visible{outline:3px solid var(--nav);outline-offset:2px;border-radius:4px}
+.w{max-width:1180px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;left:-9999px}
+.aviso-top{background:var(--ink);color:#fff;font-size:14px;text-align:center;padding:9px 16px}
+header.nv{position:sticky;top:0;z-index:50;background:rgba(255,253,248,.96);border-bottom:1px solid var(--linea);backdrop-filter:blur(6px)}
+header.nv .w{display:flex;align-items:center;gap:14px;min-height:60px}
+header.nv img{height:34px;width:auto;display:block}
+header.nv ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto;flex:1;scrollbar-width:thin}
+header.nv li{flex:0 0 auto}
+header.nv a{display:block;text-decoration:none;color:var(--nav);font:600 15px/1 var(--f-txt);padding:14px 12px;min-height:44px;border-radius:999px;white-space:nowrap}
+header.nv a:hover{background:var(--beige)}
+.capa{margin-top:22px;border:1.5px solid var(--linea);border-radius:14px;background:#fff}.capa>summary{padding:16px 18px;font-weight:700;min-height:44px;cursor:pointer}.capa>summary:focus-visible{outline:3px solid var(--nav);outline-offset:2px}.capa-in{padding:0 18px 18px}
+.hero-dato{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin:6px 0 10px}.hero-dato b{font:800 clamp(40px,7vw,64px)/1 var(--f-tit,inherit);color:#FF7A45;letter-spacing:-.02em}.hero-dato>span{font-size:15px;color:#E4EAF0;max-width:30ch}.hero-dato b{white-space:nowrap}.hero-dato b span{font:inherit;color:inherit;max-width:none;display:inline}
+header.nv a.logo-a{padding:0;min-height:44px;display:flex;align-items:center;border-radius:6px;flex:0 0 auto}header.nv a.logo-a:hover{background:none}header.nv a.logo-a:focus-visible{outline:3px solid var(--nav);outline-offset:3px}
+header.nv a[aria-current=true]{background:var(--nav);color:#fff}
+section{padding:72px 0}
+section.alt{background:var(--beige)}
+.eyebrow{font:700 13px/1 var(--f-txt);letter-spacing:.12em;text-transform:uppercase;color:var(--naranja-t);margin-bottom:14px;display:block}
+.lead{font-size:19px;color:var(--suave);max-width:68ch}
+.hero{padding:22px 0 56px}
+.hero-in{display:grid;grid-template-columns:1.1fr .9fr;border-radius:28px;overflow:hidden;background:var(--nav);color:#fff;min-height:520px}
+.hero-t{padding:clamp(22px,3vw,40px) clamp(24px,4vw,52px);display:flex;flex-direction:column;justify-content:center}
+.hero-t .pill{display:inline-block;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:999px;font:700 13px/1 var(--f-txt);margin-bottom:12px;align-self:flex-start}
+.hero h1{font-size:clamp(32px,4vw,50px);font-weight:700;margin-bottom:10px}
+.hero h2.sub{font-size:clamp(22px,2.6vw,31px);color:#FFD9BF;font-weight:600;margin-bottom:14px}
+.hero p{font-size:17px;color:#E6ECF3}
+.dolor{margin-top:18px;border-radius:28px;background:#16212F;color:#fff;padding:clamp(26px,4vw,52px);display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);align-items:center;border:1px solid rgba(255,255,255,.08)}
+.dolor .eyebrow{color:#FFB48A}
+.dolor h2{color:#fff;font-size:clamp(26px,3.3vw,40px);margin-bottom:16px}
+.dolor h2 em{font-style:normal;color:#FF8A57}
+.dolor p{color:#E6ECF3;font-size:18px;max-width:52ch}
+.dolor .dp{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.dolor .btn.sec{border-color:rgba(255,255,255,.55);color:#fff}
+.pts{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(5px,1vw,9px);max-width:440px;margin:0 auto;width:100%}
+.pts i{display:block;aspect-ratio:1;border-radius:50%;background:transparent;border:2px solid rgba(255,138,87,.38);position:relative}
+.pts i.v{background:#FF8A57;border-color:#FF8A57}
+.pts i.p::after{content:"";position:absolute;left:18%;right:18%;top:50%;height:2px;background:rgba(255,138,87,.5);transform:rotate(-45deg)}
+.pts-c{text-align:center;font-size:14.5px;color:#C9D3DE;margin-top:14px;max-width:440px;margin-left:auto;margin-right:auto}
+.pts-c b{color:#fff}
+@media(max-width:860px){.dolor{grid-template-columns:1fr}}
+.cst{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;margin:28px 0 8px}
+.cst .l{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cst .c{background:var(--card);border:1px solid var(--linea);border-radius:var(--r);padding:22px}
+.cst .c b{display:block;font:700 clamp(30px,3.6vw,46px)/1 var(--f-tit);color:var(--rojo);margin-bottom:8px}
+.cst .c span{font-size:15.5px;color:var(--suave)}
+.cst .c.t{background:var(--rojo-bg);border-color:#E9B8B2}
+.cst .c.t span{color:var(--ink)}
+.cst .n2{background:var(--nav);color:#fff;border-radius:var(--r);padding:26px;display:flex;flex-direction:column;justify-content:center}
+.cst .n2 b{display:block;font:700 clamp(30px,3.6vw,46px)/1 var(--f-tit);color:#FFB48A;margin-bottom:10px}
+.cst .n2 span{font-size:16px;color:#E6ECF3}
+.tiempo{margin:14px 0 0;font-size:18px;color:var(--ink);max-width:80ch}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:34px 0 10px}
+.vs>div{border-radius:var(--r);padding:20px 18px 12px}
+.vs .a{background:#EEF0F2}.vs .b{background:#E4F2F8}
+.vs h4{font:700 19px/1.2 var(--f-tit);text-align:center;margin:0 0 6px;color:var(--nav)}
+.vs svg{display:block;width:100%;height:auto}
+.vs text{font-family:var(--f-txt);font-weight:700;fill:var(--nav)}
+@media(max-width:860px){.cst,.vs{grid-template-columns:1fr}.cst .l{grid-template-columns:1fr}}
+.hero h2.sub b{color:#FF8A57}
+.hb{margin:4px 0 14px}
+.hb .hr{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;margin:9px 0;font:700 15px/1 var(--f-txt);color:#C9D3DE}
+.hb .bar{height:26px;background:rgba(255,255,255,.09);border-radius:999px;overflow:hidden}
+.hb .bar i{display:block;height:100%;background:#8FA3B8;border-radius:999px}
+.hb .r{color:#fff}.hb .r .bar i{background:#FF6B3D}.hb .r b{color:#FF8A57;font-size:20px}
+.hb .hr b{font:700 17px/1 var(--f-tit);min-width:62px;text-align:right}
+.hero p.hb-t{font:700 clamp(23px,2.5vw,32px)/1.15 var(--f-tit);color:#fff;margin:14px 0 6px}
+.hero p.hb-t em{font-style:normal;color:#FF8A57}
+.hero-i{background:#14202f url(../assets/img/f/fushimi.webp) center/cover no-repeat;min-height:260px;position:relative}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.chip{padding:7px 13px;border-radius:999px;font:700 14px/1 var(--f-txt);background:#fff;color:var(--nav)}
+.chip.o{background:var(--naranja);color:#1b1109}
+.nota-h{font-size:15px;color:#CBD6E2}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:0;background:var(--naranja);color:#1b1109;font:700 16px/1.1 var(--f-txt);text-decoration:none;cursor:pointer}
+.btn:hover{background:#F07A42}
+.btn.sec{background:transparent;border:2px solid currentColor;color:inherit}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;align-items:start}
+.card{background:var(--card);border:1px solid var(--linea);border-radius:var(--r);padding:24px}
+.card .n{font:700 14px/1 var(--f-txt);color:var(--naranja-t);display:block;margin-bottom:12px}
+.card h3{margin-bottom:8px}
+.card p{font-size:16px;color:var(--suave);margin-bottom:14px}
+.card a.go{display:inline-block;margin:4px 14px 4px 0;font-weight:700;text-decoration:none;color:var(--nav);border-bottom:2px solid var(--naranja)}
+.card a.go:hover{color:var(--naranja-t)}
+.fecha-card{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:var(--card);border:2px solid var(--nav);border-radius:var(--r);padding:26px;margin-top:28px}
+.fecha-card .big{font:700 clamp(26px,3.4vw,40px)/1.05 var(--f-tit);color:var(--nav)}
+.fecha-card small{display:block;font:700 12px/1 var(--f-txt);letter-spacing:.1em;text-transform:uppercase;color:var(--suave);margin-bottom:8px}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:26px 0}
+.cifra{background:var(--card);border:1px solid var(--linea);border-radius:var(--r);padding:22px}
+.cifra b{display:block;font:700 clamp(34px,4vw,48px)/1 var(--f-tit);color:var(--rojo);margin-bottom:8px}
+.cifra .ct{display:block;font:700 12px/1 var(--f-txt);letter-spacing:.1em;text-transform:uppercase;color:var(--suave);margin-bottom:10px}
+.cifra span{font-size:15.5px;color:var(--suave)}
+.panel{background:var(--card);border:1px solid var(--linea);border-radius:var(--r);padding:clamp(18px,3vw,30px);margin-top:22px}
+.panel h3{margin-bottom:6px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0 14px}
+.seg{display:inline-flex;border:2px solid var(--nav);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:#fff;color:var(--nav);font:700 15px/1 var(--f-txt);padding:0 16px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--nav);color:#fff}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.chart svg text{font:600 12px var(--f-txt);fill:var(--suave)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;padding:8px 11px;border-radius:10px;font-size:14px;line-height:1.35;transform:translate(-50%,-110%);white-space:nowrap;display:none;z-index:3}
+.read{min-height:48px;font-size:16px;margin-top:8px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14.5px;color:var(--suave);margin:6px 0}
+.leg i{display:inline-block;width:16px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.fuente{font-size:14px;color:var(--suave)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid2>.panel{margin-top:22px;min-width:0}
+.tw{overflow-x:auto}
+@media(max-width:700px){table.frs,table.frs tbody,table.frs tr,table.frs th,table.frs td{display:block;width:100%}table.frs thead{position:absolute;left:-9999px}table.frs tr{border:1px solid var(--linea);border-radius:10px;margin-bottom:12px;overflow:hidden}table.frs tbody th{background:var(--beige)}table.frs td{border-bottom:0}table.frs td+td::before{content:"Dependencia o límite: ";font-weight:700;display:block;font-size:13px;color:var(--suave)}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-weight:700;background:var(--beige)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.fld{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:12px 0}
+.fld label{display:block;font:700 14.5px/1.3 var(--f-txt);margin-bottom:6px}
+.fld input,.fld select{width:100%;min-height:48px;border:1.5px solid #8b7d72;border-radius:10px;padding:10px 12px;font:600 17px var(--f-txt);background:#fff;color:var(--ink)}
+.fld small{display:block;font-size:13.5px;color:var(--suave);margin-top:4px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:10px}
+.res div{background:var(--beige);border-radius:12px;padding:14px}
+.res b{display:block;font:700 28px/1.1 var(--f-tit);color:var(--nav)}
+.res span{font-size:14px;color:var(--suave)}
+.hip{background:var(--aviso);color:var(--aviso-ink);border-radius:12px;padding:12px 16px;font-size:15px;margin:14px 0}
+.ok-box{background:var(--ok-bg);border-radius:12px;padding:14px 18px;color:#1c4a2e;font-size:16px}
+.fases{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.fases li{display:grid;grid-template-columns:150px 1fr;gap:16px;background:var(--card);border:1px solid var(--linea);border-radius:12px;padding:16px}
+.fases b{font:700 15px/1.3 var(--f-tit);color:var(--nav)}
+.fases span.f{display:block;font-size:14px;color:var(--naranja-t);font-weight:700;margin-top:4px}
+details{background:var(--card);border:1px solid var(--linea);border-radius:12px;margin-top:12px}
+summary{cursor:pointer;padding:16px 20px;font:700 17px/1.3 var(--f-txt);min-height:48px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:700 24px/1 var(--f-tit);color:var(--naranja-t)}
+details[open]>summary::after{content:"\2212"}
+details>div{padding:0 20px 18px;color:var(--suave)}
+.faq-g{font:700 13px/1 var(--f-txt);letter-spacing:.1em;text-transform:uppercase;color:var(--suave);margin:26px 0 4px}
+.firma{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+footer{background:var(--nav);color:#D5DEE9;padding:40px 0;font-size:14.5px}
+footer a{color:#FFD9BF}
+.subir{position:fixed;right:18px;bottom:18px;z-index:60;width:52px;height:52px;border-radius:50%;border:0;background:var(--nav);color:#fff;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 3px 12px rgba(0,0,0,.3)}
+.subir.on{display:flex}
+.subir:hover{background:var(--nav2)}
+.subir svg{width:24px;height:24px}
+.pend{font-size:14px;background:var(--aviso);color:var(--aviso-ink);display:inline-block;border-radius:8px;padding:4px 10px;font-weight:700}
+@media(max-width:860px){.hero-in{grid-template-columns:1fr}.hero-i{order:-1;min-height:220px}.grid2,.firma{grid-template-columns:1fr}.fecha-card{grid-template-columns:1fr}.fases li{grid-template-columns:1fr}section{padding:52px 0}}
+@media(max-width:560px){body{font-size:16.5px}header.nv img{height:28px}}
+.idxb{display:none;border:2px solid var(--nav);background:#fff;color:var(--nav);font:700 15px/1 var(--f-txt);min-height:44px;padding:0 16px;border-radius:999px;cursor:pointer}
+.esc{margin-top:22px;border-top:1px solid var(--linea);padding-top:18px}.esc h4{font:700 20px/1.2 var(--f-tit);margin:0 0 8px;color:var(--nav)}
+.esc input[type=range]{width:100%;margin-top:10px;accent-color:var(--nav)}
+.ecasos tr.on td,#ecasos tr.on th{background:var(--aviso)}
+@media(max-width:860px){.idxb{display:inline-block}header.nv ul{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--linea);flex-direction:column;padding:8px 20px;overflow:visible}header.nv ul.open{display:flex}header.nv li{width:100%}header.nv a{white-space:normal}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*{animation:none!important;transition:none!important}}
+.vm{flex:0 0 auto;font:700 14px/1.2 var(--f-txt);color:var(--nav);text-decoration:none;border:2px solid var(--nav);border-radius:999px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}.vm[hidden]{display:none}.vm:hover{background:var(--beige)}@media(max-width:560px){.vm{padding:8px 10px;font-size:13px}header.nv .w{gap:8px}}
+.mk{margin:18px 0 6px}.mk .r{display:grid;grid-template-columns:minmax(120px,190px) 1fr auto;gap:6px 14px;align-items:center;padding:7px 0}
+.mk .n{font-weight:700;font-size:16px}.mk .n small{display:block;font-weight:400;font-size:14px;color:var(--suave)}
+.mk .b{height:26px;background:#EEF2F6;border-radius:8px;overflow:hidden}.mk .b i{display:block;height:100%;background:var(--nav);border-radius:8px}
+.mk .b i.es{background:var(--naranja)}.mk .b i.mx{background:#8A9BB0}.mk .v{font:700 16px/1 var(--f-txt);font-variant-numeric:tabular-nums;text-align:right}
+.ruta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:20px}.ruta>div{border:1px solid var(--linea);border-radius:14px;padding:16px;background:#fff;position:relative}
+.ruta b{display:block;font:700 14px/1 var(--f-txt);color:var(--naranja-t);margin-bottom:8px;letter-spacing:.08em;text-transform:uppercase}
+.ruta p{font-size:16px;color:var(--suave);margin:0}
+@media(max-width:820px){.ruta{grid-template-columns:1fr}.mk .r{grid-template-columns:1fr auto}.mk .b{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="aviso-top" role="note">Propuesta privada para la dirección de Japonal · Muestra sin envíos ni integraciones activas. No es vuestra web y los textos están pendientes de revisión.</div>
+<header class="nv"><div class="w">
+<a class="logo-a" href="../"><img src="../assets/img/logo.png" alt="Ir a la web de muestra de Japonal" width="152" height="44"></a>
+<nav aria-label="Apartados" style="flex:1;min-width:0"><button type="button" class="idxb" id="idxb" aria-expanded="false" aria-controls="idx">Índice<span id="idxl"> · Japonal</span></button><ul id="idx">
+<li><a href="#resumen" data-g="japonal">Japonal</a></li><li><a href="#preparado" data-g="preparado">Muestras</a></li><li><a href="#evidencias" data-g="oportunidad">Oportunidad</a></li><li><a href="#plan" data-g="trabajo">Cómo trabajaríamos</a></li><li><a href="#quienes" data-g="casiopea">Casiopea 360</a></li><li><a href="#hablemos" data-g="hablemos">Hablemos</a></li>
+</ul></nav><a id="vm" class="vm" href="../" hidden>&larr; Volver a la muestra</a></div></header>
+
+<main id="top">
+<section id="resumen" class="hero" style="padding-top:20px"><div class="w">
+<div class="hero-in">
+<div class="hero-t">
+<span class="pill">Hecho para Japonal</span>
+<h1>Crecer sin dejar de ser Japonal.</h1>
+<h2 class="sub">Que muchas más personas os encuentren, os conozcan y elijan vuestra manera de viajar a Japón.</h2>
+<p class="hero-dato"><b>&minus;<span data-k="perdidoPct">92,1 %</span></b><span>visibilidad orgánica estimada de la web, octubre de 2025 a octubre de 2026</span></p>
+<div class="hb" role="img" aria-label="Visitas orgánicas mensuales estimadas por Semrush: 25.254 en octubre de 2025 y 1.988 en octubre de 2026."><div class="hr"><span>Oct 2025</span><div class="bar"><i style="width:100%"></i></div><b data-k="v1">25.254</b></div><div class="hr r"><span>Oct 2026</span><div class="bar"><i id="hb2"></i></div><b data-k="v2">1.988</b></div></div>
+<p style="font-size:16.5px;color:#E4EAF0;margin:6px 0 10px">La visibilidad orgánica estimada de japonal.com ha pasado de <span data-k="v1">25.254</span> a <span data-k="v2">1.988</span> visitas mensuales en un año. Hemos preparado una muestra de cómo recuperar oportunidades de descubrimiento, convertir el conocimiento de vuestro equipo en contenido útil y conectar la web con el trabajo comercial. El primer paso es contrastar el diagnóstico con vuestros datos.</p>
+<p style="font-size:14.5px;color:#C9D3DE">Fuente: Semrush, visitas orgánicas mensuales estimadas, octubre de 2025 frente a octubre de 2026. No son viajeros ni ventas.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 22px"><a class="btn" href="#preparado">Explorar lo que hemos preparado</a><a class="btn sec" href="#evidencias">Ver el diagnóstico</a></div><p style="font-weight:700;margin-bottom:8px">Vuestro equipo externo de marketing 360</p>
+<div class="chips"><span class="chip">Web</span><span class="chip">Posicionamiento</span><span class="chip">Redes sociales</span><span class="chip o">Anuncios</span><span class="chip o">Correos</span><span class="chip o">Seguimiento de cada solicitud</span></div>
+<p class="nota-h">No garantizamos resultados. El posicionamiento se mueve despacio y antes de seis meses es difícil ver muchos.</p>
+
+</div>
+<div class="hero-i" role="img" aria-label="Pasillo de torii naranjas en Fushimi Inari, Kioto. Foto de archivo, no de Japonal."></div>
+</div>
+<p class="fuente" style="margin-top:14px">Propuesta reservada para la dirección de Japonal. No es vuestra web ni requiere compromiso. Foto de archivo de Casiopea 360, no de Japonal.</p>
+</div></section>
+
+<section id="entendido" class="alt"><div class="w">
+<span class="eyebrow">Lo entendido</span>
+<h2>Lo que creemos haber entendido de Japonal.</h2>
+<p class="lead">Antes de los datos, vuestra manera de acompañar. Es nuestra interpretación desde fuera: decidnos si no os reconocéis.</p>
+<div class="cards" style="margin-top:26px">
+<div class="card"><span class="n">01</span><h3>Viajes a medida, siempre acompañados</h3><p>Solo Japón, sin grupos, con equipo en Tokio. La web debe contarlo antes que el precio.</p><a class="go" href="../como-trabajamos/">Ver cómo trabajamos</a></div>
+<div class="card"><span class="n">02</span><h3>El Kit Japonal ya existe</h3><p>Guía de unas 200 páginas, listas de mapas e itinerario en la app. Podemos hacer más tangible lo que aporta antes de que el viajero contacte.</p><a class="go" href="../guia-de-japon/">Ver Tu Kit Japonal</a></div>
+<div class="card"><span class="n">03</span><h3>Tenéis un archivo de contenidos que merece trabajar mejor</h3><p>159 artículos publicados entre junio de 2023 y julio de 2026: un patrimonio editorial que podemos reactivar para quien aún no os conoce.</p><a class="go" href="../viajar-a-japon/">Ver las guías de Japón</a></div>
+<div class="card"><span class="n">04</span><h3>Vuestros viajeros hablan muy bien</h3><p>Google 4,8 con 525 reseñas. Que se vea sin inventar ni maquillar nada.</p><a class="go" href="../porque/#reputacion">Ver la reputación</a></div>
+<div class="card"><span class="n">05</span><h3>La relación humana no se negocia</h3><p>El configurador solo ordena la primera conversación. Quien responde es una persona.</p><a class="go" href="../disenad-vuestro-viaje/">Probar el configurador</a></div>
+</div>
+<p class="lead" style="margin-top:22px"><strong>No os proponemos una web más grande por tener más páginas.</strong> Os proponemos que cada persona encuentre la respuesta adecuada antes, durante y después de su viaje. Hemos construido ejemplos para que podáis comprobarlo.</p>
+<p style="margin-top:20px"><span class="pend">Material pendiente de Japonal: equipo, canal e idioma del acompañamiento, opiniones con consentimiento</span></p>
+</div></section>
+<section id="recorrido"><div class="w">
+<span class="eyebrow">Antes, durante y después</span>
+<h2>Una web que acompaña al viajero, incluso cuando aún no es cliente de Japonal.</h2>
+<p class="lead">Tres momentos, con herramientas ya construidas como muestra. Son de consulta abierta, no servicios comerciales nuevos.</p>
+<div class="cards" style="margin-top:26px">
+<div class="card"><span class="n">01 · Antes</span><h3>Descubrir y elegir</h3><p>Descubre Japón, japonés y costumbres, el test de preferencias, rutas y experiencias.</p><a class="go" href="../descubre-japon/">Explorar Descubre Japón</a> <a class="go" href="../descubre-tu-viaje/">Probar el test de 60 segundos</a> <a class="go" href="../japones-y-costumbres/">Japonés y costumbres</a></div>
+<div class="card"><span class="n">02 · Durante</span><h3>Resolver y compartir</h3><p>Japón en el bolsillo: quince situaciones del viaje con su solución principal y una alternativa, abiertas a cualquier viajero.</p><a class="go" href="../japon-en-el-bolsillo/">Ver las 15 soluciones</a></div>
+<div class="card"><span class="n">03 · Después</span><h3>Recordar y recomendar</h3><p>Guías compartibles, recomendaciones voluntarias y próximos viajes a Japón, Corea o China. <strong>Concepto pendiente: aún no hay muestra funcional.</strong></p><a class="go" href="#frentes">Ver cómo lo conectaríamos</a></div>
+</div>
+<div class="hip" role="note" style="margin-top:22px"><strong>Una relación que no termina al reservar.</strong> Queremos que cualquier viajero español pueda encontrar en Japonal una respuesta útil, incluso si ha organizado el viaje por su cuenta o con otra agencia. Si la guía le ayuda, podrá guardarla, compartirla y recordarnos cuando él o alguien de su entorno vuelva a planificar Japón. Es una estrategia de confianza y recomendación que mediremos, no una promesa de reservas.</div>
+</div></section>
+
+
+<section id="universo" class="alt"><div class="w">
+<span class="eyebrow">Elemento diferencial · Una web que acompaña al viajero</span>
+<h2>Japonal, un universo que acompaña al viajero.</h2>
+<p class="lead">Queremos que vuestra web sea mucho más que el lugar donde alguien contrata un viaje. Que también sea la web que consulta al elegir un restaurante, descubrir una prefectura, buscar una experiencia o decidir qué hacer en la ciudad en la que se encuentra. Incluso si viaja con otra agencia. Proponemos seis espacios conectados, con datos trazables y conocimiento especializado en español. Una razón para volver, guardar, compartir y recomendar Japonal.</p>
+<div class="cards" style="margin-top:26px">
+<div class="card"><span class="n">Muestra navegable</span><h3>Japón a la carta</h3><p>Elegir dónde comer según gustos, zona, presupuesto y necesidades. Construida con 35 candidatos de ejemplo, sin visitar. <a class="enlace" href="../gastronomia-japon/">Abrir la muestra</a>. Para crecer faltan fuentes con licencia.</p></div>
+<div class="card"><span class="n">Por construir</span><h3>Sin multitudes</h3><p>Cambiar la hora o el lugar con evidencia y alternativas que encajan. Falta contenido editorial y fuente oficial; sin ella no se mostraría ninguna previsión de afluencia.</p></div>
+<div class="card"><span class="n">Por construir</span><h3>Atlas de las 47 prefecturas</h3><p>Descubrir el país y conectar sabores, cultura y rutas. Faltan límites cartográficos con licencia y una ficha editorial real por prefectura.</p></div>
+<div class="card"><span class="n">Por construir</span><h3>Buscador de experiencias</h3><p>Encontrar qué vivir y conocer mejor vuestra oferta. Las 11 fichas de experiencias actuales se conservan; hay que validar con vosotros el estado comercial de cada una.</p></div>
+<div class="card"><span class="n">Por construir</span><h3>Compras en Japón</h3><p>Saber qué buscar y dónde encontrarlo, con criterio. Falta contenido y revisar la normativa fiscal vigente antes de publicar nada sobre tax-free.</p></div>
+<div class="card"><span class="n">Por construir</span><h3>Japón cerca de mí</h3><p>Consultar todo ese conocimiento en el momento exacto del viaje, con ubicación voluntaria. Depende de que el catálogo común tenga datos propios o con licencia.</p></div>
+</div>
+<div class="hip" role="note" style="margin-top:22px"><strong>Estado real.</strong> Hoy solo existe la primera muestra. Las otras cinco son un plan, no un producto. No se ha contratado ni conectado ningún servicio, y las cantidades de fichas, tiendas o alternativas que pueda manejar el plan son metas de trabajo que se acordarían con vosotros, no resultados.</div>
+<details class="capa"><summary>Ver cómo se construiría y qué hay que acordar</summary><div class="capa-in">
+<p>Una sola base de lugares con tres capas: datos propios de Japonal y de operadores, datos abiertos (por ejemplo Overture, con licencia por fuente) y datos con licencia de proveedores. Cada dato guardaría su origen, su fecha y sus derechos de uso, y un lugar tendría una sola ficha aunque aparezca en varias plataformas.</p>
+<p>Antes de activar nada habría que acordar qué fuentes son propias, qué licencias paga cada parte, quién mantiene los datos y qué capacidad de asesoramiento tiene Japonal. Las fuentes de pago y sus costes están en la tabla de Japón a la carta, más abajo. Las cuentas se darían de alta solo con vuestra aprobación por escrito y un límite de gasto.</p>
+</div></details>
+</div></section>
+<section id="a-la-carta"><div class="w">
+<span class="eyebrow">Elemento diferencial · Primera muestra navegable</span>
+<h2>Japón a la carta. Una razón para volver a Japonal incluso durante el viaje.</h2>
+<p class="lead">Queremos ayudar a elegir dónde comer según gustos, zona, presupuesto y necesidades, aunque el viaje se haya contratado con otra agencia: un buscador, un test, especialidades regionales y recomendaciones con fuentes. Empezaríamos con una demostración y acordaríamos con vosotros el alcance de las licencias y la ampliación.</p>
+<div class="cards" style="margin-top:26px">
+<div class="card"><span class="n">Rigor</span><h3>Alergias y datos no confirmados</h3><p>Si un viajero indica una alergia o dieta y el dato no está confirmado en fuente, el local no se recomienda. Se explica el motivo y se le anima a consultarlo.</p></div>
+<div class="card"><span class="n">Rigor</span><h3>Sin reseñas promediadas</h3><p>No se mezclan puntuaciones de plataformas distintas ni se muestran horarios o «abierto ahora» que no se puedan garantizar.</p></div>
+<div class="card"><span class="n">Crecimiento</span><h3>Preparada para conectar fuentes</h3><p>Arquitectura con conectores desactivados por defecto (Gurunavi, Google Places, datos abiertos de Overture), con licencia y procedencia guardadas por registro.</p></div>
+</div>
+<details class="capa"><summary>Ver a qué fuentes se puede conectar y con qué coste</summary><div class="capa-in">
+<p>La muestra funciona con datos propios. Para crecer, se conectaría a una o varias de estas fuentes. Los costes son de cada proveedor, no están contratados y se acordarían con Japonal antes de activar nada.</p>
+<div class="tw"><table><thead><tr><th>Fuente</th><th>Qué aportaría</th><th>Coste</th><th>Condiciones a acordar</th></tr></thead><tbody>
+<tr><td>Overture Maps</td><td>Base abierta de lugares: nombre, categoría y localización</td><td>Sin coste de licencia</td><td>Licencia CDLA o Apache según el origen de cada registro; no incluye alergias, menús ni garantía de que esté abierto</td></tr>
+<tr><td>Hot Pepper Gourmet</td><td>Búsqueda por área, cocina y presupuesto en Japón</td><td>Clave gratuita, según guías de desarrolladores</td><td>Crédito obligatorio y restricciones comerciales y de imágenes; por validar para este uso</td></tr>
+<tr><td>Google Places</td><td>Datos en vivo al abrir una ficha: valoración, horarios y opiniones</td><td>Uso gratuito mensual por modalidad (1.000 consultas en Enterprise, 5.000 en Pro); por encima, tarifa por consulta. Ejemplo del plan: 10.000 consultas de detalle al mes, entre 180 y 225 USD</td><td>Exige cuenta de facturación; no permite crear una base propia con sus datos; límite de gasto y alertas desde el primer día</td></tr>
+<tr><td>Gurunavi (API para empresas)</td><td>Fichas de restaurantes de Japón, en varios idiomas</td><td>Bajo petición. El plan indica una prueba de 3 meses, por confirmar con Gurunavi</td><td>Cobertura, límites, traducción al español, publicación e indexación y permanencia al terminar el contrato</td></tr>
+<tr><td>Listas de Google Maps del Kit de Japonal</td><td>Locales ya seleccionados por Japonal. La portada anuncia «Listas de Google Maps con más de 500 sitios para comer»; no hemos visto las listas ni verificado el número</td><td>Sin coste de licencia; trabajo de depuración y revisión</td><td>Posibilidad futura, si Japonal decide seguir adelante con la web: autorización por escrito para usarlas, y revisión de cada local antes de publicarlo</td></tr>
+<tr><td>Tabelog y Michelin</td><td>Puntuaciones y distinciones</td><td>Sin tarifa pública</td><td>Solo con acuerdo comercial expreso; hoy no se usan</td></tr>
+</tbody></table></div>
+<p style="margin-top:14px">Las fuentes gratuitas permiten montar el piloto sin gasto. Las de pago solo se activarían con un presupuesto aprobado, un límite de gasto y la licencia revisada, y la plataforma seguiría funcionando con el directorio propio si una conexión falla o se corta.</p>
+</div></details>
+<div class="hip" role="note" style="margin-top:22px"><strong>Qué es esta muestra.</strong> Es la idea hecha navegable: treinta y cinco candidatos (veintisiete fichas de restaurante y ocho zonas) tomados de fuentes oficiales de turismo y no visitados, para ver cómo funcionarían los filtros y las reglas de rigor. No pretende cubrir todo Japón: la plataforma se conectaría después con distintas fuentes de datos, previo acuerdo de costes y derechos de uso con cada proveedor. Hoy no hay ninguna conexión de pago activa.</div>
+<p style="margin-top:18px"><a class="go" href="../gastronomia-japon/">Abrir Japón a la carta</a> <a class="go" href="../gastronomia-japon/restaurantes/#test">Probar el test de 6 pasos</a></p>
+</div></section>
+
+<section id="preparado"><div class="w">
+<span class="eyebrow">Muestras</span>
+<h2>Lo que hemos preparado, a un clic.</h2>
+<p class="lead">Cuatro grupos de demostraciones con datos ficticios, sin envío ni conexión con ningún sistema vuestro. Cada enlace abre la muestra real.</p>
+<div class="cards" style="margin-top:26px">
+<div class="card"><span class="n">Demostración</span><h3>La nueva web</h3><p>Portada, ficha de ruta, catálogo de experiencias y comparación con la web actual.</p><a class="go" href="../">Abrir la web de muestra</a> <a class="go" href="../japon-viajes/japon-al-completo/">Ficha de ruta</a> <a class="go" href="../experiencias-japon/">Experiencias</a> <a class="go" href="../revision/">Antes y después</a></div>
+<div class="card"><span class="n">Demostración</span><h3>Contenido que atrae y ayuda</h3><p>Dos artículos, dos landings por intención y las herramientas de consulta abiertas a cualquier viajero.</p><a class="go" href="../articulo/japan-rail-pass/">Japan Rail Pass</a> <a class="go" href="../articulo/kumano-kodo-camino-de-santiago/">Kumano y Compostela</a> <a class="go" href="../landing/japon-15-dias/">Landing 15 días</a> <a class="go" href="../landing/ya-tengo-vuelos/">Landing «Ya tengo vuelos»</a></div>
+<div class="card"><span class="n">Demostración</span><h3>Decidir y diseñar el viaje</h3><p>Del test de preferencias al configurador, con precarga desde la herramienta que se haya usado.</p><a class="go" href="../descubre-tu-viaje/">Test de 60 segundos</a> <a class="go" href="../encuentra-tu-ruta/">Encuentra tu ruta</a> <a class="go" href="../disenad-vuestro-viaje/">Configurador</a> <a class="go" href="../japon-en-el-bolsillo/">Japón en el bolsillo</a></div>
+<div class="card"><span class="n">Demostración · caso ficticio</span><h3>Marketing y seguimiento</h3><p>Redes, CRM, correos y mesa de control, con un caso inventado: no son resultados de Japonal.</p><a class="go" href="../redes/">Redes sociales</a> <a class="go" href="../crm/">CRM</a> <a class="go" href="../crm/correos/">Correos</a> <a class="go" href="../mesa/">Mesa de control</a></div>
+</div>
+<details style="margin-top:22px"><summary>Ver todas las muestras</summary><div>
+<div class="cards" style="margin-top:14px">
+<div class="card"><h3>Descubre Japón</h3><p>Diez experiencias interactivas en una sola URL.</p><a class="go" href="../descubre-japon/">Abrir</a></div>
+<div class="card"><h3>Japonés y costumbres</h3><p>Frases, carteles y costumbres, con voz.</p><a class="go" href="../japones-y-costumbres/">Abrir</a></div>
+<div class="card"><h3>Orientadores de consulta</h3><p>Siete herramientas para decidir: traslado Narita y Haneda, zona de Tokio, época, días por ciudad, comida y excursión.</p><a class="go" href="../orientador-traslado/narita/">Traslado desde Narita</a> <a class="go" href="../orientador-traslado/haneda/">Traslado desde Haneda</a> <a class="go" href="../orientador-zona/tokio/">Zona de Tokio</a> <a class="go" href="../comparador-estacional/">Época</a> <a class="go" href="../planificador-ciudad/">Ciudad</a> <a class="go" href="../explorador-comida/">Comida</a> <a class="go" href="../revisor-excursion/">Excursión</a></div>
+<div class="card"><h3>Ayudas contextuales</h3><p>Catálogo de diseños de aviso en el momento justo.</p><a class="go" href="../popups/">Abrir el catálogo</a></div>
+<div class="card"><h3>La guía privada</h3><p>El estudio completo, con sus fuentes.</p><a class="go" href="../porque/">Leer la guía</a></div>
+</div></div></details>
+</div></section>
+
+<section id="evidencias" class="alt"><div class="w">
+<span class="eyebrow">Evidencias</span>
+<h2>Tenéis una base muy sólida. La visibilidad orgánica ha caído, y el diagnóstico debe identificar por qué.</h2>
+<p class="lead">Tres cosas que hemos visto desde fuera, cada una con su fuente y su fecha. Distinguimos lo que se mide de lo que suponemos.</p>
+<div class="dolor" id="dolor">
+<div>
+<span class="eyebrow">Lo que dicen los datos</span>
+<h2>De cada 100 visitas orgánicas mensuales estimadas en octubre de 2025, el nivel de octubre de 2026 equivale aproximadamente a <em><span data-k="quedan">8</span></em>.</h2>
+<p>La diferencia estimada es de unas <strong><span data-k="dif">23.266</span></strong> visitas orgánicas al mes. Es una estimación de Semrush sobre visitas desde Google, no un recuento de personas, viajeros ni clientes.</p>
+<p>Cuánto se ha notado en solicitudes y ventas lo sabéis vosotros. Lo calculamos juntos con vuestros datos y con el simulador de esta página.</p>
+<div class="dp"><a class="btn" href="#grafico">Ver cómo ha caído</a><a class="btn sec" href="#cuota">Calcular lo que supone</a></div>
+</div>
+<div><div class="pts" id="pts" role="img" aria-label="Cien puntos que representan las visitas orgánicas estimadas de octubre de 2025. Ocho representan el nivel aproximado de octubre de 2026."></div>
+<p class="pts-c"><b>Cada punto equivale a 1 de cada 100 visitas orgánicas estimadas de octubre de 2025.</b> Los llenos representan el nivel aproximado de octubre de 2026. Visitas orgánicas estimadas por Semrush, no viajeros ni ventas.</p></div>
+</div>
+
+<div class="cards" style="margin-top:26px">
+<div class="card"><span class="n">Evidencia 1</span><h3>Recuperar visibilidad en Google</h3><p>El tráfico orgánico mensual estimado ha descendido un <span data-k="perdidoPct">92,1 %</span>: de <span data-k="v1">25.254</span> a <span data-k="v2">1.988</span> visitas, octubre contra octubre.</p><a class="go" href="#grafico">Ver el gráfico</a></div>
+<div class="card"><span class="n">Evidencia 2</span><h3>Japonal cae más que los seis rivales</h3><p>Entre los recursos comparados, desde un -9,1 % de Japan Experience a un -69,1 % de Japanspecialist. Dos suben desde bases pequeñas. Hay sector y hay algo propio.</p><a class="go" href="#competencia">Ver la comparación</a></div>
+<div class="card"><span class="n">Evidencia 3</span><h3>«Viaje a Japón» no os muestra en la primera pantalla</h3><p>Se busca unas 5.400 veces al mes y Japonal no aparece en las 20 primeras filas de la muestra del 29/11. El tráfico estimado se concentra en pocas páginas; separaremos las búsquedas de marca de las que no lo son.</p><a class="go" href="#competencia">Ver las búsquedas</a></div>
+</div>
+<details id="tabla-ev"><summary>Ver las fuentes, el método y los límites de cada dato</summary><div>
+<div class="tw"><table><thead><tr><th>Dato</th><th>Fuente y fecha</th><th>Método</th><th>Limitación</th></tr></thead><tbody>
+<tr><td>Visitas orgánicas de japonal.com, 26 meses</td><td>Semrush, base España, cierres del día 15, leído el 29/11/2026</td><td>Estimación de visitas por posiciones en Google</td><td>No son visitas reales. Un cambio en cómo estima Semrush puede mover la cifra. Search Console lo confirmaría y solo lo tenéis vosotros.</td></tr>
+<tr><td>Comparación con seis rivales</td><td>Semrush, base España, escritorio, 15/10/2025 contra 15/10/2026, extracción del 29/11/2026</td><td>Estimación</td><td>Cada recurso tiene un perímetro distinto (dominio, subdominio o carpeta). Japonismo y Japón Secreto son editoriales y van aparte.</td></tr>
+<tr><td>«Viaje a Japón», 5.400 búsquedas al mes</td><td>Semrush, informe de resultados orgánicos, 20 filas, 29/11/2026</td><td>Volumen estimado nacional. Japonal no aparece en las 20 filas recibidas</td><td>El proveedor no da fecha individual de observación. Una lectura anterior (13/11/2026) la situaba en la posición 19: son instantáneas distintas. No es una comprobación de Google en directo.</td></tr>
+<tr><td>Dependencia de marca</td><td>Semrush, 29/11/2026</td><td>La portada reúne el 54 % del tráfico estimado y la guía de euros a yenes otro 20,7 %</td><td>Más o menos tres cuartas partes del tráfico es de marca o de una consulta práctica, no de gente que busca viaje.</td></tr>
+<tr><td>Reputación: Google 4,8 con 525 reseñas</td><td>Ficha de Google Maps, 29/11/2026</td><td>Lectura de la ficha</td><td>La puntuación no es calidad del servicio. No hemos leído las 17 reseñas de una estrella.</td></tr>
+<tr><td>Velocidad de la web</td><td>PageSpeed móvil, 29/11/2026</td><td>Laboratorio 55; usuarios reales superan las métricas principales (LCP 1,4 s)</td><td>No explica la caída.</td></tr>
+</tbody></table></div></div></details>
+</div></section>
+
+<section id="mercado"><div class="w">
+<span class="eyebrow">Mercado</span>
+<h2>Viajan más españoles a Japón. A vuestra web llegan muchos menos.</h2>
+<p class="lead">Tres piezas que conviene mirar juntas, cada una con su periodo y su fuente. Describen fenómenos distintos: una demanda que se observa, una visibilidad que se estima y un resultado de negocio que todavía no podemos medir.</p>
+<div class="cifras">
+<div class="cifra"><small class="ct">Demanda observada</small><b>+8,8 %</b><span>Entradas españolas en Japón, enero a octubre de 2026 frente al mismo periodo de 2025. Dato provisional de JNTO.</span></div>
+<div class="cifra"><small class="ct">Señal de captación</small><b>-92,1 %</b><span>Tráfico orgánico estimado de Japonal en España, de octubre de 2025 a octubre de 2026. Estimación de Semrush.</span></div>
+<div class="cifra"><small class="ct">Resultado de negocio</small><b>Por medir</b><span>Cuota comercial, reservas perdidas y margen por mercado. La información pública no basta para calcularlos.</span></div>
+</div>
+<p class="hip" role="note" style="margin-top:0">Lectura defendible: la demanda de viajes de españoles a Japón sigue creciendo, y otros operadores aparecen cuando se compara el viaje. No hemos demostrado que las visitas que pierde Japonal se conviertan en reservas de esos operadores.</p>
+<details class="capa"><summary>Ver los datos de JNTO y de la encuesta de la JTA</summary><div class="capa-in">
+
+<div class="grid2">
+<div class="panel" id="flujo">
+<h3>Casi un cuarto de millón de entradas</h3>
+<p class="fuente">JNTO, entradas de nacionalidad española, años completos seleccionados, datos definitivos.</p>
+<div class="chart"><svg id="svgA" viewBox="0 0 560 300" role="img" aria-label="Barras con las entradas españolas en Japón: 130.243 en 2019, 115.873 en 2023, 182.284 en 2024 y 245.576 en 2025"></svg></div>
+<p class="fuente">2025 crece un 34,7 % frente a 2024 y un 88,6 % frente a 2019. De las 245.576 entradas, 233.358 se clasifican como turismo, que también incluye visitas a familiares y amigos. No son personas únicas ni residentes exclusivamente en España.</p>
+<details><summary>Ver la tabla, la fuente y el método</summary><div><div class="tw"><table><thead><tr><th>Año</th><th class="num">Entradas</th><th>Estado</th></tr></thead><tbody>
+<tr><td>2019</td><td class="num">130.243</td><td>Definitivo</td></tr><tr><td>2023</td><td class="num">115.873</td><td>Definitivo</td></tr><tr><td>2024</td><td class="num">182.284</td><td>Definitivo</td></tr><tr><td>2025</td><td class="num">245.576</td><td>Definitivo (233.358 de turismo)</td></tr></tbody></table></div>
+<p class="fuente" style="margin-top:10px">Fuente: JNTO, llegadas de visitantes por nacionalidad y finalidad. JNTO clasifica por nacionalidad, no por país de residencia ni aeropuerto de salida, y una persona puede entrar más de una vez. No mide ventas de paquetes, gasto contratado en agencias españolas ni reservas de Japonal. La serie experimental del INE por residencia da 82.250 viajes en 2024 y 95.348 en 2025 con destino Japón (suma propia de doce meses): mide otra cosa y no se fusiona con JNTO ni se usa como denominador equivalente.</p></div></details>
+</div>
+<div class="panel" id="parcial">
+<h3>2026, solo hasta octubre</h3>
+<p class="fuente">JNTO, enero a octubre, cifras provisionales. Documento fechado el 18/11/2026.</p>
+<div class="cifras" style="grid-template-columns:1fr;margin:14px 0 8px"><div class="cifra"><b style="color:var(--nav)">226.000</b><span>Entradas españolas de enero a octubre de 2026, un 8,8 % más que en los mismos diez meses de 2025.</span></div></div>
+<p class="fuente">No se suma ni se extrapola como cierre anual, y no se mezcla con el año 2025 completo: el +8,8 % compara diez meses iguales. Provisional, puede revisarse.</p>
+<div class="hip" role="note">El crecimiento continúa, pero más moderado que en 2025 (+34,7 %).</div>
+</div>
+</div>
+
+<div class="panel" id="piezas">
+<h3>Cómo organizan el viaje los residentes en España</h3>
+<p class="fuente">Encuesta de la Agencia de Turismo de Japón (JTA), 2025. Visitantes residentes en España, todas las finalidades, excluidos cruceristas. Porcentajes ponderados, 457 respuestas.</p>
+<div class="chart"><svg id="svgB" viewBox="0 0 560 190" role="img" aria-label="Barras horizontales: contratación separada 85,8 por ciento, paquete individual 8,1 por ciento, viaje en grupo 6,1 por ciento"></svg></div>
+<p><strong>Una oportunidad en los viajes por piezas.</strong> El 85,8 % no significa «sin agencia»: contratar por separado puede incluir intermediarios. Tampoco reduce el mercado de Japonal al 14,2 % restante. Sí es una razón para hacer visible una entrada «Ya tengo vuelos», que Japonal ya ofrece.</p>
+<details><summary>Ver la tabla y el método</summary><div><div class="tw"><table><thead><tr><th>Modalidad</th><th class="num">Porcentaje ponderado</th></tr></thead><tbody><tr><td>Contratación separada</td><td class="num">85,8 %</td></tr><tr><td>Paquete individual</td><td class="num">8,1 %</td></tr><tr><td>Viaje en grupo</td><td class="num">6,1 %</td></tr></tbody></table></div><p class="fuente" style="margin-top:10px">Fuente: JTA, tablas definitivas de 2025. Respuestas sin ponderar: 27, 28 y 402; los porcentajes no se obtienen dividiendo respuestas entre 457.</p></div></details>
+</div>
+</div></details>
+</div></section>
+
+<section id="competencia" class="alt"><div class="w">
+<span class="eyebrow">Competencia</span>
+<h2>Japonal cae más que los seis rivales.</h2>
+<p class="lead">Semrush, España, escritorio, 15/10/2025 frente a 15/10/2026, extracción del 29/11/2026. Son estimaciones, no sesiones medidas. Los recursos tienen perímetros distintos y no permiten calcular una cuota comercial.</p>
+<div class="panel" id="comp">
+<h3>Cambio de visitas orgánicas estimadas</h3>
+<div class="chart"><svg id="svgC" viewBox="0 0 640 330" role="img" aria-label="Barras con el cambio porcentual de visitas orgánicas estimadas de siete recursos; Japonal baja un 92,1 por ciento"></svg></div>
+<p class="fuente">Las subidas de Japón a tu Medida y Japón Viajes parten de bases pequeñas. Los recursos incluyen contenidos y servicios distintos: no se dividen sus tráficos para obtener una cuota.</p>
+<details><summary>Ver los valores exactos y el perímetro de cada recurso</summary><div><div class="tw"><table id="tcomp"></table></div></div></details>
+</div>
+<details class="capa"><summary>Ver las tablas de competencia, palabras clave y límites</summary><div class="capa-in">
+<div class="grid2">
+<div class="panel"><h3>Menos consultas y menos posiciones visibles</h3>
+<p class="fuente">Mismo informe y cortes. Posiciones 1 a 10 de Google.</p>
+<div class="tw"><table><thead><tr><th>Recurso</th><th class="num">Palabras clave</th><th class="num">Top 10</th></tr></thead><tbody>
+<tr><td><strong>Japonal</strong></td><td class="num">7.598 a 3.151</td><td class="num">1.555 a 109</td></tr>
+<tr><td>Descubriendo Japón</td><td class="num">3.366 a 3.672</td><td class="num">549 a 561</td></tr>
+<tr><td>Japón a tu Medida</td><td class="num">131 a 145</td><td class="num">30 a 54</td></tr>
+<tr><td>Japón Viajes</td><td class="num">344 a 399</td><td class="num">43 a 98</td></tr>
+<tr><td>Japanspecialist ES</td><td class="num">4.098 a 2.262</td><td class="num">808 a 196</td></tr>
+<tr><td>Japan Experience /es/</td><td class="num">15.327 a 14.692</td><td class="num">3.327 a 3.195</td></tr>
+<tr><td>Destinos Asiáticos</td><td class="num">8.587 a 5.844</td><td class="num">1.470 a 984</td></tr></tbody></table></div>
+<p class="fuente" style="margin-top:10px">Octubre de 2025 a octubre de 2026. En Japonal, las palabras clave caen un 58,5 % y las del top 10 un 93,0 %. Son consultas detectadas, no personas ni búsquedas mensuales; la cobertura y el modelo de Semrush también cuentan.</p></div>
+<div class="panel"><h3>Dos referencias editoriales</h3>
+<p class="fuente">Se muestran aparte de las agencias: captan búsquedas informativas y pueden influir en la elección del viaje.</p>
+<div class="tw"><table><thead><tr><th>Recurso</th><th class="num">Oct. 2025</th><th class="num">Oct. 2026</th><th class="num">Cambio</th></tr></thead><tbody>
+<tr><td>japonismo.com</td><td class="num">230.449</td><td class="num">231.681</td><td class="num">+0,5 %</td></tr>
+<tr><td>japon-secreto.com</td><td class="num">74.619</td><td class="num">47.139</td><td class="num">-36,8 %</td></tr></tbody></table></div>
+<p class="fuente" style="margin-top:10px">Es tráfico de dominio con mezcla de intenciones. No equivale a viajeros disponibles para contratar ni a ventas. Aprendizaje: la respuesta útil debe llevar a una siguiente decisión, no quedarse en una lectura aislada.</p></div>
+</div>
+<div class="panel" id="busquedas">
+<h3>Quién aparece en búsquedas comerciales</h3>
+<p class="fuente">Semrush, resultados orgánicos de España, 20 filas por consulta, recuperados el 29/11/2026.</p>
+<div class="tw"><table><thead><tr><th>Consulta</th><th class="num">Búsquedas al mes</th><th>Posiciones relevantes del informe</th><th>Japonal</th></tr></thead><tbody>
+<tr><td>viaje a japon</td><td class="num">5.400 estimadas</td><td>El Corte Inglés 1, Carrefour 2, Logitravel 3, WeRoad 4, Descubriendo Japón 5, Japón Viajes 6</td><td>No aparece en las 20 filas</td></tr>
+<tr><td>luna de miel japon</td><td class="num">390 estimadas</td><td>Logitravel 1, Honimunn 4, Catai 8, Pangea 10, Japoneo 18</td><td>No aparece en las 20 filas</td></tr>
+<tr><td>viaje a japon 15 dias</td><td class="num">1.000 estimadas</td><td>Pangea 2, Destinos Asiáticos 7, Japan Experience 12, Japonismo 14</td><td>No aparece en las 20 filas</td></tr></tbody></table></div>
+<div class="hip" role="note">Es una muestra de 20 filas, sin fecha individual de observación. No es una comprobación de Google en directo, y no hay que sumar volúmenes como viajeros únicos. La ausencia en veinte filas no es un puesto fijo.</div>
+</div>
+<div class="panel" id="visibles">
+<h3>Qué hacen visible los especialistas al viajero</h3>
+<p class="fuente">Lectura de sus páginas públicas. Las diferencias de oferta no prueban la causa de su evolución en Google ni una mayor calidad real.</p>
+<div class="tw"><table><thead><tr><th>Recurso</th><th>Lo que se observa</th><th>Qué aprender para Japonal</th></tr></thead><tbody>
+<tr><td>Japón a tu Medida</td><td>Viajes por libre con vuelos y ejemplos de precio desde la portada</td><td>Mostrar modalidad, alcance y presupuesto antes de la solicitud</td></tr>
+<tr><td>Japón Viajes</td><td>Viajes a tu aire, circuitos en castellano y combinados, con días, noches y precios iniciales</td><td>Hacer comparables las rutas y explicar qué cambia entre opciones</td></tr>
+<tr><td>Descubriendo Japón</td><td>Personalización y asistencia en destino, con documentación y opciones de guía</td><td>Demostrar el apoyo en Japón: quién responde, para qué y cómo se prepara el viaje</td></tr>
+<tr><td>Japanspecialist ES</td><td>Filtros por mes, precio, duración e intereses, y vías de asesoramiento</td><td>Captar por decisiones concretas, sin crear una página por cada combinación de filtros</td></tr>
+<tr><td>Japan Experience</td><td>Circuitos y servicios; en su oferta a medida los vuelos suelen quedar fuera</td><td>Desarrollar la entrada de viajeros con vuelos, que Japonal ya admite</td></tr>
+<tr><td>Destinos Asiáticos</td><td>Japón por libre, organizado, a medida y combinado, con fichas de duración, ciudades y precios iniciales</td><td>Explicar alternativas de ruta y extensiones con alcance comparable</td></tr></tbody></table></div>
+<p class="fuente" style="margin-top:10px">Japonal ya publica rutas, precios, equipo, Kit y asistencia. El trabajo consiste en hacerlos más claros, coherentes y fáciles de comparar, no en presentarlos como si faltaran. El tráfico de Destinos Asiáticos comprende otros destinos: no es ventas de Japón. Japomundi y Japoneo siguen siendo referencias de oferta; este panel usa seis recursos con series recuperadas de forma homogénea y no es un censo de agencias.</p>
+</div>
+</div></details>
+</div></section>
+
+<section id="recuperar"><div class="w">
+<span class="eyebrow">Recuperar</span>
+<h2>Hoy llegan <span data-k="dif">23.266</span> visitas menos al mes que hace un año.</h2>
+<p class="lead">Todo lo que sigue son visitas estimadas por Semrush, nunca viajeros perdidos. El escenario es un ejercicio matemático sobre ese histórico, sin fecha de llegada.</p>
+<div class="cifras" id="cifras"></div>
+
+<div class="panel" id="grafico">
+<h3>26 meses de visitas</h3>
+<p class="fuente">Visitas orgánicas mensuales estimadas, base España. Semrush, cierres del día 15, leído el 29/11/2026. Pasad el ratón o el dedo, o usad las flechas del teclado.</p>
+<div class="ctl"><div class="seg" role="group" aria-label="Qué se muestra"><button type="button" data-m="v" aria-pressed="true">Visitas</button><button type="button" data-m="k" aria-pressed="false">Palabras clave</button></div>
+<div class="seg" role="group" aria-label="Periodo"><button type="button" data-r="12" aria-pressed="false">12 meses</button><button type="button" data-r="26" aria-pressed="true">Todo</button></div></div>
+<div class="chart" id="ch1"><svg id="svg1" viewBox="0 0 800 340" tabindex="0" role="img" aria-label="Gráfico de líneas de visitas mensuales estimadas de japonal.com. Usad las flechas para recorrer los meses."></svg><div class="tip" id="tip1"></div></div>
+<div class="leg"><span><i style="background:var(--nav)"></i>Hasta octubre de 2025</span><span><i style="background:var(--rojo)"></i>Desde octubre de 2025</span><span><i style="background:var(--ok);height:3px"></i>Máximo</span><span><i style="background:transparent;border-top:3px dashed var(--ok);height:0"></i>Escenario, sin fecha</span></div>
+<div class="read" id="read1" role="status" aria-live="polite"></div>
+<div class="esc" id="escenario">
+<h4>Un escenario matemático sobre el histórico</h4>
+<p>La línea verde discontinua compara niveles: suma al nivel de octubre de 2026 una parte de la diferencia con octubre de 2025. <strong>No es una trayectoria ni dice cuándo ocurriría</strong>: su anchura no representa meses.</p>
+<div class="fld"><div><label for="e-pct">Parte de la diferencia a explorar (%)</label><input id="e-pct" type="number" min="0" max="100" step="1" value="50" inputmode="numeric"><input id="e-rg" type="range" min="0" max="100" step="1" value="50" aria-label="Parte de la diferencia a explorar, de 0 a 100 por ciento"><small>De 0 a 100. Empieza en 50 % como ejemplo editable, no como previsión.</small></div></div>
+<div class="ctl"><button type="button" class="btn sec" id="e-reset" style="min-height:44px;padding:0 18px">Restablecer</button></div>
+<div class="res" id="eres" role="status" aria-live="polite"></div>
+<div class="tw"><table id="ecasos"></table></div>
+<p class="fuente" style="margin-top:10px">Incremento = (25.254 − 1.988) × porcentaje ÷ 100. Nivel = 1.988 + incremento. El nivel mensual no es un incremento. Solo cuenta visitas estimadas desde Google; no incluye anuncios, redes ni correos, ni la estacionalidad.</p>
+<div class="hip" role="note">Escenario matemático sobre el histórico estimado. No conocemos todavía qué parte es recuperable ni en qué plazo. Lo contrastaremos con los datos de Japonal.</div>
+</div>
+
+</div>
+
+<div class="grid2" style="grid-template-columns:1fr">
+<div class="panel" id="cambio">
+<h3>Cambio de un mes a otro</h3>
+<p class="fuente">Porcentaje frente al mes anterior. La bajada fuerte empieza en diciembre de 2025.</p>
+<div class="chart"><svg id="svg2" viewBox="0 0 560 280" role="img" aria-label="Barras con el cambio porcentual mensual de visitas"></svg></div>
+</div>
+</div>
+
+<div class="panel" id="huecos">
+<h3>Qué no sabemos todavía</h3>
+<p>No atribuimos una causa. En las páginas comprobadas hoy no detectamos algunos bloqueos evidentes (robots, noindex) ni un cambio de plataforma reciente (Webnode 2 desde enero de 2025), y no hay evidencia suficiente para atribuir la caída a la velocidad: los tests actuales no descartan problemas pasados y revisaremos el histórico técnico con vuestros datos. La causa y su cronología necesitan análisis con vuestros datos. Quedan sin descartar las actualizaciones de Google, las respuestas de inteligencia artificial que se quedan con las consultas de información y la pérdida de posiciones en las palabras que traían el grueso del tráfico. Cerrar la causa exige Search Console y Analytics de Japonal.</p>
+<p style="margin:0">El hueco comercial sí se ve: «viaje a Japón» (unas 5.400 búsquedas al mes) no muestra a Japonal en las 20 primeras filas de la muestra del 29/11, y las páginas de viaje apenas dan visitas. Una lectura anterior la situaba en la posición 19: son instantáneas distintas.</p>
+</div>
+
+<details><summary>Ver la tabla mes a mes</summary><div><div class="tw"><table id="tabla"></table></div></div></details>
+</div></section>
+
+<section id="cuota" class="alt"><div class="w">
+<span class="eyebrow">Cuota y ambición</span>
+<h2>La cuota real necesita un dato vuestro.</h2>
+<p class="lead">La web de Japonal declara más de 700 viajes a medida en 2025. No dice cuántos viajeros, cuántos españoles ni qué parte corresponde a cada mercado. Con la información pública, la cuota de Japonal en el mercado español de viajes vendidos por agencias no es calculable. No es una cuota del 0 %.</p>
+<div class="grid2">
+<div class="panel"><h3>Cómo la calcularíamos</h3>
+<p><strong>Cuota comercial = viajeros de Japonal realmente viajados / total de viajeros del mismo mercado y modalidad, durante el mismo año.</strong></p>
+<p>Habría que confirmar la residencia, el destino, las fechas de viaje, los viajeros por expediente, las cancelaciones y si se incluye paquete completo o servicios parciales, siempre con datos agregados.</p>
+<p class="fuente">No dividimos una cifra de ingresos del grupo entre un gasto turístico general: cambian la marca, los destinos, el periodo y el concepto económico. Tampoco convertimos viajes en viajeros o expedientes sin saber cuántos hay en cada uno.</p></div>
+<div class="panel"><h3>Cuota observada</h3>
+<div class="cifras" style="grid-template-columns:1fr;margin:8px 0"><div class="cifra"><b style="color:var(--nav)">Pendiente</b><span>Faltan datos internos de Japonal. Hasta tenerlos, ninguna cifra de esta página es una cuota.</span></div></div></div>
+</div>
+
+<details id="cuota-det"><summary>Ver el cálculo de cuota y los escenarios internacionales</summary><div>
+<div class="panel" id="ambicion">
+<h3>Convertir la meta de 50 M€ en una operación</h3>
+<p class="fuente">La oferta de empleo de Japonal plantea acompañar el paso de 10 M€ a 50 M€ o más. Es una ambición autodeclarada: faltan plazo, perímetro y definición económica.</p>
+<div class="tw"><table><thead><tr><th class="num">Venta supuesta por viajero</th><th class="num">Viajeros para 50 M€</th><th>Lectura operativa</th></tr></thead><tbody>
+<tr><td class="num">4.000 €</td><td class="num">12.500 al año</td><td>Más volumen de viajeros. Comprobar horas de asesoría, capacidad y margen.</td></tr>
+<tr><td class="num">5.000 €</td><td class="num">10.000 al año</td><td>Con 2 viajeros por expediente, 5.000 expedientes al año, unos 417 al mes. Todo son supuestos.</td></tr>
+<tr><td class="num">6.000 €</td><td class="num">8.333 aprox.</td><td>Menos volumen, pero un ticket mayor puede exigir otro producto y servicio.</td></tr></tbody></table></div>
+<p class="fuente" style="margin-top:10px">Un plan por mercados y rentabilidad, no una predicción. Habría que aclarar si la meta incluye Japonal, A Corea y Chinalia, y si es de ventas brutas o ingresos netos. A diez años hacen falta escenarios, no un pronóstico.</p>
+</div>
+
+<div class="panel" id="abrir">
+<span class="eyebrow">Acompañar la ambición</span>
+<h3>Para llegar a 50 M€, un segundo mercado puede hacerlo más alcanzable</h3>
+<p>Japonal ha dicho que quiere pasar de 10 M€ a 50 M€ o más. Con un solo mercado, el español, la cuenta es exigente. Abrir otro, en inglés, cambia la escala de personas a las que podéis llegar. No sabemos qué parte de ese público es accesible ni con qué margen, y por eso proponemos averiguarlo con un piloto.</p>
+<div class="mk" role="group" aria-label="Entradas a Japón por nacionalidad en 2025, JNTO">
+<div class="r"><div class="n">Estados Unidos<small>Público hispano y anglófono, por separado</small></div><div class="b" aria-hidden="true"><i class="" style="width:100.0%"></i></div><div class="v">3.306.820</div></div>
+<div class="r"><div class="n">Reino Unido<small>Posible piloto en inglés</small></div><div class="b" aria-hidden="true"><i class="" style="width:16.2%"></i></div><div class="v">535.004</div></div>
+<div class="r"><div class="n">Francia<small>Atención en francés a validar</small></div><div class="b" aria-hidden="true"><i class="" style="width:13.8%"></i></div><div class="v">457.566</div></div>
+<div class="r"><div class="n">España<small>Mercado actual de Japonal</small></div><div class="b" aria-hidden="true"><i class="es" style="width:7.4%"></i></div><div class="v">245.576</div></div>
+<div class="r"><div class="n">México<small>Oferta ya activa</small></div><div class="b" aria-hidden="true"><i class="mx" style="width:6.1%"></i></div><div class="v">200.395</div></div>
+</div>
+<p class="fuente">Entradas en Japón por nacionalidad en 2025, JNTO. Son visitantes totales, no clientes accesibles de Japonal: la barra mide el tamaño del mercado, no lo que Japonal puede vender. La tabla de abajo recoge los mismos datos.</p>
+<h3 style="margin-top:26px">El idioma deja de ser el obstáculo</h3>
+<div class="ruta">
+<div><b>1. La web</b><p>Rutas, precios, documentación y propuestas en inglés, con la misma claridad que la versión española.</p></div>
+<div><b>2. Un asesor</b><p>Una persona que domine el inglés para cerrar ventas y resolver incidencias. Es lo que no se delega.</p></div>
+<div><b>3. La IA</b><p>Traducción al instante en CRM, correo y WhatsApp, con revisión humana. La voz en directo, probada antes de ofrecerla.</p></div>
+</div>
+<p class="fuente" style="margin-top:12px">Empezar por un solo mercado y un solo producto, y medir antes de ampliar. Nada de esto asegura el resultado: lo contrastaremos con los datos de Japonal.</p>
+</div>
+
+<div class="panel" id="otros">
+<h3>Ya venden fuera de España</h3>
+<p class="fuente">Sus preguntas frecuentes describen clientes internacionales y atención en español. México ya tiene una página comercial localizada. Entradas en Japón por nacionalidad, 2025, JNTO: no son clientes accesibles de Japonal.</p>
+<div class="tw"><table><thead><tr><th>Mercado</th><th class="num">Entradas 2025</th><th>Siguiente decisión</th></tr></thead><tbody>
+<tr><td>España, mercado actual</td><td class="num">245.576</td><td>Recuperar captación y conocer reservas, margen y conversión por producto.</td></tr>
+<tr><td>México, oferta ya activa</td><td class="num">200.395</td><td>Optimizar una expansión existente: mensajes, horarios, solicitudes y rentabilidad propios.</td></tr>
+<tr><td>Francia, a estudiar</td><td class="num">457.566</td><td>Validar búsqueda comercial, atención en francés y capacidad antes de una web completa.</td></tr>
+<tr><td>Reino Unido, a estudiar</td><td class="num">535.004</td><td>Un posible piloto en inglés, elegido por economía y servicio, no solo por tamaño.</td></tr>
+<tr><td>Estados Unidos, a estudiar</td><td class="num">3.306.820</td><td>Distinguir público hispanohablante y anglófono; no extrapolar una estrategia única.</td></tr></tbody></table></div>
+<p class="fuente" style="margin-top:10px">Inglés o francés implican venta, propuestas, documentación y asistencia completas. El objetivo japonés de 60 millones de visitantes en 2030 es una meta del gobierno, no una previsión garantizada.</p>
+<div class="card" style="margin-top:18px"><span class="n">Nuestra recomendación</span><h3>Si el objetivo exige salir de España, hacerlo en inglés y empezar por un piloto</h3><p>Una web completa en inglés, con rutas, precios, documentación y atención en ese idioma, abre un mercado mucho mayor que el actual. No sabemos todavía qué parte de esa demanda es accesible para Japonal ni con qué margen; por eso proponemos un piloto con un solo mercado y un solo producto, y medir antes de ampliar.</p><p>La barrera no tiene que ser el idioma del equipo, pero conviene que el piloto tenga un asesor que domine el inglés: es quien cierra una venta de varios miles de euros y resuelve una incidencia en destino. Con esa persona al frente, instalaríamos en CRM, correo y WhatsApp un asistente de IA que traduzca al instante lo que escribe el cliente y la respuesta, con revisión humana antes de enviar. WhatsApp ya traduce mensajes dentro de la propia aplicación, y la traducción de llamadas en vivo ya existe en algunos móviles y en plataformas de atención al cliente. La probaríamos con Japonal antes de ofrecerla: tiene retardo y errores, y no sustituye a una persona en los casos delicados.</p></div>
+</div>
+</div>
+</div></details>
+</section>
+
+<section id="plan"><div class="w">
+<span class="eyebrow">Cómo trabajaríamos</span>
+<h2>Un alcance comprensible y un equipo identificable.</h2>
+<p class="lead">Casiopea 360 puede ser vuestro equipo externo de ejecución y mejora: web, contenidos, posicionamiento, campañas y seguimiento, coordinados con la persona o el equipo que ya lleve el marketing en Japonal. Definiremos prioridades, responsables y medición antes de ampliar cada frente. No se toca nada de vuestra web sin vuestra autorización.</p>
+<details class="capa"><summary>Ver los ocho frentes, el plan de 90 días y el equipo</summary><div class="capa-in">
+<div class="panel" id="frentes"><h3>Ocho frentes, entregables y dependencias</h3>
+<p class="fuente">Casiopea se presenta como apoyo coordinado al equipo de Japonal, no como sustituto del director de Marketing. Nada de esto implica contratación aprobada ni presupuesto cerrado.</p>
+<div class="tw"><table class="frs"><thead><tr><th>Frente</th><th>Qué entregamos y demostramos</th><th>Dependencia o límite</th></tr></thead><tbody>
+<tr><th scope="row">01 · Web y conversión</th><td>Arquitectura, mejoras de recorrido, fichas, landings, comparador antes/después y ayudas contextuales. <a href="../">Web</a> · <a href="../landing/japon-15-dias/">Landings</a> · <a href="../revision/">Antes y después</a></td><td>Oferta, inclusiones y condiciones validadas. Ninguna idea es alcance aprobado.</td></tr>
+<tr><th scope="row">02 · Google y buscadores con IA</th><td>Diagnóstico de pérdidas, SEO técnico, contenidos verificables y estructura accesible. <a href="#evidencias">Ver el diagnóstico</a></td><td>Sin garantizar citas ni posiciones en IA. Search Console y Analytics de Japonal.</td></tr>
+<tr><th scope="row">03 · Contenido y autoridad</th><td>5 piezas por semana durante 12 semanas: 3 actualizaciones y 2 nuevas condicionadas al inventario (36 + 24 = 60 actuaciones). Dos artículos de muestra, enlaces y mantenimiento. <a href="#contenido">Ver el plan editorial</a></td><td>Edición, fuentes y revisor real asignado. Las 24 creaciones, sujetas a validar necesidades sin cubrir.</td></tr>
+<tr><th scope="row">04 · Campañas</th><td>Google Ads y Meta Ads según prioridades: mensajes por intención, landing y medición. <a href="../landing/ya-tengo-vuelos/">Landing de ejemplo</a></td><td>Presupuesto y canales por acordar; sin inventar inversión.</td></tr>
+<tr><th scope="row">05 · Redes sociales</th><td>Ejemplos de formato y plan de trabajo de la demo, distinguiendo lo que se propone. <a href="../redes/">Ver redes</a></td><td>Canales, material y permisos por concretar.</td></tr>
+<tr><th scope="row">06 · CRM y fidelización</th><td>Test, configurador, asesor, propuestas y correos personalizados. <a href="../disenad-vuestro-viaje/">Configurador</a> · <a href="../crm/">CRM</a> · <a href="../crm/correos/">Correos</a></td><td>Validar sistemas y permisos; aprovechar lo que ya usan. Caso ficticio, sin envío.</td></tr>
+<tr><th scope="row">07 · Mesa de control</th><td>Análisis por marca, canal, etapa, coste y margen cuando haya datos. <a href="../mesa/">Abrir la mesa</a></td><td>Cohorte sintética separada; no son resultados de Japonal.</td></tr>
+<tr><th scope="row">08 · Expansión y recomendación</th><td>Utilidad antes, durante y después del viaje; México ya activo; un piloto internacional cuando se valide capacidad, idioma y margen. A Corea y Chinalia, por separado. <a href="#recorrido">Ver el recorrido</a></td><td>Capacidad, idioma y margen por validar.</td></tr></tbody></table></div>
+</div>
+<div class="panel" id="d90" style="margin-top:22px">
+<h3>Un único plan: primeros 90 días y revisión a los 12 meses</h3>
+<p class="fuente">Calendario de trabajo propuesto. Los cambios de posicionamiento pueden tardar más: 90 días no son una promesa de recuperación en Google.</p>
+<div class="tw"><table><thead><tr><th>Etapa</th><th>Trabajo y responsables</th><th>Salida para decidir</th></tr></thead><tbody>
+<tr><td>Días 1 a 15</td><td>Casiopea y Marketing: Search Console, analítica, CRM, URLs y despliegues. Ventas y Finanzas: definiciones y margen.</td><td>Línea base por mercado, producto, canal y cohorte. Lista priorizada de pérdidas y fricciones.</td></tr>
+<tr><td>Días 16 a 30</td><td>Web y posicionamiento: páginas y enlaces prioritarios. Ventas: ejemplos de propuesta y razones de pérdida.</td><td>Primer piloto comercial listo, con medición verificada, contenido revisado y equipo preparado.</td></tr>
+<tr><td>Días 31 a 60</td><td>Captación: «ya tengo vuelos», parejas y contenido conectado. México: diagnóstico de la oferta existente.</td><td>Aprendizaje por segmento. Revisar calidad de consultas, cierre y horas, no solo clics.</td></tr>
+<tr><td>Días 61 a 90</td><td>Marketing y Operaciones: decidir qué ampliar, corregir o parar. Valorar un piloto en otro idioma.</td><td>Inversión condicionada a margen, capacidad y señal comercial suficiente.</td></tr><tr><td>Mes 12</td><td>Casiopea y Japonal: revisar el trabajo, los datos disponibles y el escenario del histórico.</td><td>Confirmar, ajustar o descartar el escenario con datos reales de Japonal.</td></tr></tbody></table></div>
+<p class="fuente" style="margin-top:10px">Antes de lanzar cada piloto, fijar volumen y plazo de evaluación compatibles con el ciclo de venta, coste máximo asumible y definición de éxito. Un resultado temprano con pocas reservas no demuestra rentabilidad estable.</p>
+</div>
+
+</div></details>
+</div></section>
+
+<section id="alternativa"><div class="w">
+<span class="eyebrow">Una alternativa a contratar</span>
+<h2>Comparad dos formas de ampliar vuestro equipo de marketing.</h2>
+<p class="lead">Por los anuncios públicos, Japonal busca una persona que lidere marketing y crecimiento y otra especialista en marketing digital y diseño. No sabemos si siguen abiertos. El anuncio del primer puesto ya contempla buscar partners a los que delegar Google Ads y Meta Ads: es decir, contratar personas para después contratar proveedores.</p>
+<div class="cst">
+<div class="l">
+<div class="c"><b>120.000 €</b><span>Dos puestos al año: 100.000 € brutos más un 20 % de cargas.</span></div>
+<div class="c"><b>+100.000 €</b><span>En proveedores que ese equipo tendrá que contratar: web, posicionamiento, anuncios, diseño, contenidos.</span></div>
+<div class="c t"><b>220.000 €</b><span><strong>Al año, antes de invertir un euro en publicidad.</strong> Y sin contar selección, formación ni herramientas.</span></div>
+</div>
+<div class="n2"><b>A consultar</b><span>Implementación inicial y cuota mensual: a consultar tras un diagnóstico. Hasta tener esos dos valores no mostramos ahorro ni porcentaje. Al comparar, el alcance, los periodos y las exclusiones deben ser los mismos en ambas columnas.</span></div>
+</div>
+<p class="fuente">Escenario editable de Casiopea 360, no un dato de Japonal ni el coste de dos puestos concretos: 100.000 € de salarios brutos de ejemplo, 20 % de cargas ilustrativo (no es un tipo legal) y 100.000 € en proveedores. Sin IVA, sin inversión publicitaria y sin herramientas; se pueden cambiar en la cuenta de más abajo.</p>
+<p class="tiempo"><strong>Y hay que contar el tiempo:</strong> publicar la oferta, seleccionar, incorporar y que cada persona conozca el negocio lleva un plazo que no podemos fijar desde fuera. Cualquier camino, interno o externo, necesita su periodo de puesta en marcha.</p>
+<details class="capa"><summary>Ver el cálculo editable y las hipótesis</summary><div class="capa-in">
+<h3 style="margin-top:44px;text-align:center">Muchas especialidades. Un solo equipo.</h3>
+<p class="lead" style="text-align:center;margin:0 auto">No necesitáis coordinar siete proveedores. Necesitáis que siete disciplinas trabajen juntas.</p>
+<div class="vs">
+<div class="a"><h4>Dos puestos y proveedores independientes</h4><svg viewBox="0 0 480 390" role="img" aria-label="Siete proveedores independientes (SEO, SEM, diseño web, redes y contenido, CRM y correos, desarrollo y soporte, analítica e IA) que la empresa tiene que coordinar por su cuenta."><rect x="8" y="6" width="236" height="44" rx="10" fill="#fff" stroke="#D5D9DD"/><text x="126" y="34" text-anchor="middle" font-size="17">SEO</text><path d="M244 28H266" stroke="#8A949C" stroke-width="2" fill="none"/><rect x="8" y="60" width="236" height="44" rx="10" fill="#fff" stroke="#D5D9DD"/><text x="126" y="88" text-anchor="middle" font-size="17">SEM</text><path d="M244 82H266" stroke="#8A949C" stroke-width="2" fill="none"/><rect x="8" y="114" width="236" height="44" rx="10" fill="#fff" stroke="#D5D9DD"/><text x="126" y="142" text-anchor="middle" font-size="17">Diseño web</text><path d="M244 136H266" stroke="#8A949C" stroke-width="2" fill="none"/><rect x="8" y="168" width="236" height="44" rx="10" fill="#fff" stroke="#D5D9DD"/><text x="126" y="196" text-anchor="middle" font-size="17">Redes y contenido</text><path d="M244 190H266" stroke="#8A949C" stroke-width="2" fill="none"/><rect x="8" y="222" width="236" height="44" rx="10" fill="#fff" stroke="#D5D9DD"/><text x="126" y="250" text-anchor="middle" font-size="17">CRM y correos</text><path d="M244 244H266" stroke="#8A949C" stroke-width="2" fill="none"/><rect x="8" y="276" width="236" height="44" rx="10" fill="#fff" stroke="#D5D9DD"/><text x="126" y="304" text-anchor="middle" font-size="17">Desarrollo y soporte</text><path d="M244 298H266" stroke="#8A949C" stroke-width="2" fill="none"/><rect x="8" y="330" width="236" height="44" rx="10" fill="#fff" stroke="#D5D9DD"/><text x="126" y="358" text-anchor="middle" font-size="17">Analítica e IA</text><path d="M244 352H266" stroke="#8A949C" stroke-width="2" fill="none"/><path d="M266 28V352M266 190H290" stroke="#8A949C" stroke-width="2" fill="none"/><rect x="290" y="148" width="180" height="84" rx="12" fill="#DDE1E5"/><text x="380" y="186" text-anchor="middle" font-size="18" style="fill:#4A545C">Vuestra</text><text x="380" y="210" text-anchor="middle" font-size="18" style="fill:#4A545C">empresa</text></svg></div>
+<div class="b"><h4>Casiopea 360</h4><svg viewBox="0 0 520 400" role="img" aria-label="Casiopea 360 reúne SEO, SEM, web, redes, CRM, soporte, datos e IA en un solo equipo con un solo interlocutor para la empresa."><path d="M260 168L100 50" stroke="#E2682F" stroke-width="2" fill="none"/><path d="M260 168L420 50" stroke="#E2682F" stroke-width="2" fill="none"/><path d="M260 168L60 150" stroke="#E2682F" stroke-width="2" fill="none"/><path d="M260 168L460 150" stroke="#E2682F" stroke-width="2" fill="none"/><path d="M260 168L60 254" stroke="#E2682F" stroke-width="2" fill="none"/><path d="M260 168L460 254" stroke="#E2682F" stroke-width="2" fill="none"/><path d="M260 168L260 322" stroke="#E2682F" stroke-width="2" fill="none"/><rect x="61.0" y="28" width="78" height="44" rx="12" fill="#fff" stroke="#E2682F" stroke-width="2"/><text x="100" y="57" text-anchor="middle" font-size="18">SEO</text><rect x="381.0" y="28" width="78" height="44" rx="12" fill="#fff" stroke="#E2682F" stroke-width="2"/><text x="420" y="57" text-anchor="middle" font-size="18">SEM</text><rect x="21.0" y="128" width="78" height="44" rx="12" fill="#fff" stroke="#E2682F" stroke-width="2"/><text x="60" y="157" text-anchor="middle" font-size="18">Web</text><rect x="410.0" y="128" width="100" height="44" rx="12" fill="#fff" stroke="#E2682F" stroke-width="2"/><text x="460" y="157" text-anchor="middle" font-size="18">Redes</text><rect x="21.0" y="232" width="78" height="44" rx="12" fill="#fff" stroke="#E2682F" stroke-width="2"/><text x="60" y="261" text-anchor="middle" font-size="18">CRM</text><rect x="396.0" y="232" width="128" height="44" rx="12" fill="#fff" stroke="#E2682F" stroke-width="2"/><text x="460" y="261" text-anchor="middle" font-size="18">Soporte</text><rect x="175.0" y="300" width="170" height="44" rx="12" fill="#fff" stroke="#E2682F" stroke-width="2"/><text x="260" y="329" text-anchor="middle" font-size="18">Datos e IA</text><circle cx="260" cy="168" r="64" fill="#1F2F44"/><text x="260" y="162" text-anchor="middle" font-size="16" style="fill:#fff;letter-spacing:.1em">CASIOPEA</text><text x="260" y="198" text-anchor="middle" font-size="36" style="fill:#fff">360</text><path d="M260 344V356" stroke="#E2682F" stroke-width="2"/><rect x="170" y="356" width="180" height="38" rx="10" fill="#E2682F"/><text x="260" y="381" text-anchor="middle" font-size="17" style="fill:#fff">Vuestra empresa</text></svg></div>
+</div>
+<div class="cards" style="margin-top:26px">
+<div class="card"><span class="n">Camino 1</span><h3>Dos puestos internos</h3><p>Salario y cargas de dos personas, selección, incorporación y el periodo hasta conocer el negocio. Da más control interno y exige acertar con la contratación.</p></div>
+<div class="card"><span class="n">Camino 2</span><h3>Más proveedores</h3><p>Quien dirija marketing coordinará web, posicionamiento, anuncios, diseño y contenidos: cada uno con su factura, sus accesos y su calendario.</p></div>
+<div class="card"><span class="n">Camino 3</span><h3>Un solo equipo externo</h3><p>Somos una agencia de marketing digital con cinco personas (SEO, SEM, diseño, desarrollo y dirección) que trabaja como un solo departamento y con un solo interlocutor.</p></div>
+</div>
+<div class="panel" id="cuenta">
+<h3>Hacer la cuenta con vuestros números</h3>
+<p class="fuente">Las cifras de partida son un ejemplo editable, no datos de Japonal: sustituidlas por las vuestras. Sin IVA. No incluyen selección, formación ni herramientas, que añadirían coste a la ruta interna.</p>
+<div class="fld"><div><label for="a-sal">Salarios brutos anuales de los dos puestos (€)</label><input id="a-sal" type="number" min="0" step="1000" value="100000" inputmode="numeric"></div>
+<div><label for="a-car">Cargas de empresa (%)</label><input id="a-car" type="number" min="0" max="100" step="1" value="20" inputmode="numeric"></div>
+<div><label for="a-prov">Proveedores que contrataría ese equipo al año (€)</label><input id="a-prov" type="number" min="0" step="1000" value="100000" inputmode="numeric"></div></div>
+<div class="fld"><div><label for="a-imp">Con Casiopea: implementación inicial (€)</label><input id="a-imp" type="number" min="0" step="500" inputmode="numeric" placeholder="A consultar"></div>
+<div><label for="a-cuo">Con Casiopea: cuota mensual (€)</label><input id="a-cuo" type="number" min="0" step="100" inputmode="numeric" placeholder="A consultar"></div></div>
+<div class="ctl"><button type="button" class="btn sec" id="a-reset" style="min-height:44px;padding:0 18px">Restablecer</button></div>
+<div class="res" id="a-res" role="status" aria-live="polite"></div>
+<div class="hip" role="note">Un puesto interno y un equipo externo no tienen el mismo alcance: el interno conoce el día a día y decide sobre producto, precio y operaciones. Si ya tenéis a alguien al frente, trabajamos con esa persona. La cuenta compara costes, no valía.</div>
+</div>
+<p class="fuente" style="margin-top:12px">Fuente de los puestos: anuncios públicos de Japonal en Talent, Jooble y LinkedIn, consultados el 29/11/2026. Sin fecha de publicación ni de cierre.</p>
+</div></details>
+</div></section>
+
+<section id="captacion" class="alt"><div class="w">
+<span class="eyebrow">Captación</span>
+<h2>Primero recuperar, después escalar.</h2>
+<p class="lead">Ocho propuestas para experimentar. Sus efectos deben medirse; no son previsiones de crecimiento. Japonal ya ofrece la modalidad con vuelos propios y tiene México: se trata de optimizar lo que existe, no de inventarlo.</p>
+<details class="capa"><summary>Ver las ocho propuestas y cómo se medirían</summary><div class="capa-in">
+<div class="cards" style="margin-top:26px">
+<div class="card"><span class="n">Prioridad 1 · Captación con intención</span><h3>«Ya tengo vuelos»</h3><p><strong>Entregable:</strong> landing y rama del configurador que preguntan qué está reservado y qué falta.</p><p><strong>Medir:</strong> solicitudes válidas, reservas, margen por expediente y horas de asesoría.</p><a class="go" href="../landing/ya-tengo-vuelos/">Ver el boceto de la landing</a></div>
+<div class="card"><span class="n">Prioridad 1 · Claridad de oferta</span><h3>Presupuesto que se pueda comparar</h3><p><strong>Entregable:</strong> ejemplos reales con fechas, días y noches, vuelos, hoteles, tasas y extras, y una guía de qué incluye cada opción.</p><p><strong>Medir:</strong> consultas cualificadas y motivos de pérdida por precio o por incomprensión.</p></div>
+<div class="card"><span class="n">Prioridad 1 · Segmento concreto</span><h3>Parejas y luna de miel</h3><p><strong>Entregable:</strong> página con ritmo, experiencias y muestras de itinerario, y alianzas piloto con profesionales afines.</p><p><strong>Medir:</strong> coste de adquisición por reserva y margen, no solo formularios.</p></div>
+<div class="card"><span class="n">Prioridad 1 · Conversión</span><h3>Aprender de propuestas perdidas</h3><p><strong>Entregable:</strong> razones de no reserva, recontacto pertinente y alternativas para viajeros aún interesados.</p><p><strong>Medir:</strong> recuperación incremental. El competidor elegido solo se anota si el cliente lo comunica; no se adivina.</p></div>
+<div class="card"><span class="n">Prioridad 1 · Guía que ayuda a decidir</span><h3>Gastronomía por barrio y ruta</h3><p><strong>Entregable:</strong> mapa filtrable por zona, presupuesto y cocina, para guardar ideas y llevarlas al viaje, con revisión y fuente por ficha.</p><p><strong>Medir:</strong> uso útil, consultas y reservas asistidas. Sin cifras Michelin ni disponibilidad sin verificar.</p></div>
+<div class="card"><span class="n">Prioridad 2 · Ajuste de fechas</span><h3>Alternativas para viajeros flexibles</h3><p><strong>Entregable:</strong> comparación de meses o rutas apoyada en presupuestos y disponibilidad de Japonal.</p><p><strong>Medir:</strong> reservas que antes se perdían por fechas o presupuesto. No inventar ahorro ni plazas.</p></div>
+<div class="card"><span class="n">Prioridad 2 · Valor de cliente</span><h3>El siguiente viaje a Asia</h3><p><strong>Entregable:</strong> rutas para repetidores y conexiones con A Corea o Chinalia según el interés declarado.</p><p><strong>Medir:</strong> repetición y margen incremental. Cada marca por separado, respetando la relación comercial y los permisos existentes.</p></div>
+<div class="card"><span class="n">Prioridad 2 · Distribución</span><h3>Referidos y alianzas medibles</h3><p><strong>Entregable:</strong> un piloto con creador especializado o prescriptor, con página propia y condiciones claras.</p><p><strong>Medir:</strong> reservas y margen tras el coste de colaboración. No pagar por una cifra de seguidores sin trazabilidad.</p></div>
+</div>
+
+<div class="panel" id="medicion">
+<h3>Cómo sabremos si funciona: del buscador a una reserva verificable</h3>
+<p class="fuente">Un expediente y una definición común por etapa. Search Console da datos agregados y no identifica la búsqueda de cada persona. En el panel de la demo, lo que falta aparece como «sin datos»; no se rellena con ejemplos.</p>
+<div class="tw"><table><thead><tr><th>Capa</th><th>Dato mínimo</th><th>Decisión que permite</th></tr></thead><tbody>
+<tr><td>Mercado</td><td>País de residencia, idioma de venta, marca, destino y producto</td><td>Comparar España y otros mercados sin confundir aeropuerto con residencia</td></tr>
+<tr><td>Captación</td><td>Canal y campaña cuando corresponda, página de entrada y cohorte temporal</td><td>Identificar qué genera consultas de calidad, sin atribución determinista desde Search Console</td></tr>
+<tr><td>Propuesta</td><td>Fecha de solicitud, respuesta, propuesta y estado; número de viajeros</td><td>Medir plazos, conversión por cohorte y carga de asesoría</td></tr>
+<tr><td>Reserva</td><td>Fecha de reserva y de viaje, valor vendido, cancelación, viajeros efectivamente viajados</td><td>Separar reservas de este mes de salidas de este año y calcular el numerador de la cuota</td></tr>
+<tr><td>Rentabilidad</td><td>Margen definido con Finanzas; coste comercial y de captación por mercado</td><td>Escalar la oferta que deja contribución y puede atenderse</td></tr>
+<tr><td>Pérdida</td><td>Razón aportada: precio, fecha, ruta, confianza, demora, no viaja o ya reservado</td><td>Comprobar si hubo otro operador; dejar «desconocido» cuando no se sabe</td></tr></tbody></table></div>
+<p class="fuente" style="margin-top:10px">Se mapea a los campos del CRM existente y se conserva el contrato japonal.lead.v1. Que la interfaz esté dibujada no significa que el CRM, la publicidad o las reservas estén conectados: no lo están.</p>
+</div>
+</div></details>
+</div></section>
+
+<section id="contenido"><div class="w">
+<span class="eyebrow">Contenido y enlaces</span>
+<h2>Un patrimonio editorial que podemos reactivar.</h2>
+<p class="lead">Parte de quienes buscan «japan rail pass» o «qué ver en Tokio» pueden estar valorando o preparando su viaje, incluso con otra agencia. Un artículo útil y bien enlazado es el primer contacto con Japonal. Estos son los datos de partida, una muestra terminada y cómo trabajaríamos el contenido y los enlaces.</p>
+
+<div class="cifras" style="margin:22px 0 8px">
+<div class="cifra"><b style="color:var(--nav)">159</b><span>Artículos en el blog de Japonal, publicados entre junio de 2023 y el 9 de julio de 2026.</span></div>
+<div class="cifra"><b style="color:var(--nav)">9 jul 2026</b><span>Fecha del último artículo. Desde entonces no hay publicaciones nuevas.</span></div>
+<div class="cifra"><b style="color:var(--nav)">1 de 159</b><span>Artículos del blog enlazados desde la portada de la web de Japonal, el 29/11/2026.</span></div>
+</div>
+<p class="fuente">Lectura de la web pública de Japonal el 29/11/2026. Que no haya artículos nuevos no explica por sí solo la caída de visitas: es una pieza más del diagnóstico.</p>
+<details class="capa"><summary>Ver el detalle: artículos, enlaces y las dos muestras</summary><div class="capa-in">
+
+<div class="grid2" style="margin-top:26px">
+<div class="panel">
+<h3>Cuánta audiencia mueve el contenido sobre Japón</h3>
+<p>Japonismo es un blog editorial, no una agencia, así que no compite con vosotros por el mismo cliente. Sirve para medir cuánta audiencia mueve el contenido sobre Japón en español.</p>
+<div class="tw"><table><thead><tr><th>Blog</th><th>Octubre 2025</th><th>Octubre 2026</th><th>Variación</th></tr></thead><tbody>
+<tr><th scope="row">Japonismo</th><td>230.449</td><td>231.681</td><td>+0,5 %</td></tr>
+<tr><th scope="row">Japón Secreto</th><td>74.619</td><td>47.139</td><td>-36,8 %</td></tr></tbody></table></div>
+<p class="fuente">Visitas orgánicas mensuales estimadas por Semrush, base España. Son visitas de esos dominios, no de Japonal, y no incluyen otras fuentes de tráfico. Referencias de audiencia editorial, no objetivos.</p>
+</div>
+<div class="panel">
+<h3>Qué buscan antes de elegir agencia</h3>
+<div class="tw"><table><thead><tr><th>Búsqueda (España)</th><th>Al mes</th><th>KD</th></tr></thead><tbody>
+<tr><td>japan rail pass</td><td>4.400</td><td>41</td></tr>
+<tr><td>viajar a japon</td><td>3.600</td><td>32</td></tr>
+<tr><td>mejor epoca para viajar a japon</td><td>1.600</td><td>18</td></tr>
+<tr><td>que ver en tokio</td><td>1.600</td><td>25</td></tr>
+<tr><td>cuanto cuesta viajar a japon</td><td>480</td><td>15</td></tr>
+<tr><td>japon 15 dias</td><td>210</td><td>17</td></tr>
+<tr><td>requisitos para viajar a japon</td><td>110</td><td>19</td></tr></tbody></table></div>
+<p class="fuente">Semrush, base España, 29/11/2026. Volúmenes mensuales estimados por expresión; las variantes no se suman y no son personas únicas ni tráfico garantizado. KD es la dificultad estimada por Semrush. Para «jr pass precio», Japonal figuraba en la posición 7 en una observación del 06/11/2026; no es una posición en tiempo real.</p>
+</div>
+</div>
+
+<div class="panel" id="muestra-articulo" style="margin-top:22px">
+<h3>Muestra terminada: «Japan Rail Pass: cuándo compensa y cuándo es mejor viajar sin él»</h3>
+<p>Elegimos la consulta de mayor volumen de las siete, que mezcla información y compra, y que además cambió de precios el 1 de octubre de 2026. El artículo actual de Japonal sobre el pase conserva la fecha de 2023 y habla de la subida de entonces en futuro. La muestra sería su reescritura: respuesta rápida al principio, cuatro rutas con cuentas que se pueden comprobar, la alternativa del pase regional, el suplemento Nozomi y qué conviene dejar resuelto antes de comprar.</p>
+<ul>
+<li>Tarifas en yenes, que es como se publican, con su equivalente aproximado en euros al cambio oficial del BCE del 18/11/2026.</li>
+<li>Cada dato lleva su fuente clicable. La aritmética es nuestra a partir de las tarifas citadas.</li>
+<li>Termina en el configurador, sin prometer cotización automática ni ahorro garantizado.</li>
+</ul>
+<p class="fuente">Pendiente de validación final por Japonal: tarifas, canales de compra, condiciones de elegibilidad y cambios anunciados para 2027. No se ha asignado autor ni revisor, y no consta como revisado por Japonal. Fotografía del Monte Fuji ya utilizada en la muestra privada; no acredita una visita del autor.</p>
+<a class="go" href="../articulo/japan-rail-pass/">Leer el artículo de muestra</a>
+</div>
+
+<div class="panel" id="muestra-kumano" style="margin-top:22px">
+<h3>Segunda muestra: un tema nuevo, con un público que ya conocéis</h3>
+<p>«Kumano Kodō y Camino de Santiago: dos peregrinaciones, una credencial» complementa vuestra guía y vuestra ficha de Kumano Kodo, que ya existen: no las sustituye. Se centra en un cruce que ellas no tratan, el del peregrino que ha hecho o quiere hacer el Camino y busca una ruta en Japón, y separa con claridad el programa Dual Pilgrim (Tanabe City Kumano Tourism Bureau) de los requisitos de la Compostela (Oficina del Peregrino). Cada dato lleva su fuente, consultada el 29/11/2026.</p>
+<p><b>Proponemos que el blog lo llevemos nosotros desde el primer día.</b> Hoy el último artículo de vuestro blog es del 9 de julio de 2026. Con Analytics podréis ver qué visitas aporta, y si las aporta lo conservamos y lo actualizamos. Pero lo nuevo, como este tema, se publicaría desde la primera semana, con investigación y fuentes, no con texto genérico.</p>
+<p class="fuente">Pendiente de validación con vuestro equipo antes de publicar: requisitos, distancias y alojamientos, que pueden cambiar. Sin autor ni revisor asignados; no consta como revisado por Japonal. Esquema de ruta sin escala, hecho para la muestra.</p>
+<a class="go" href="../articulo/kumano-kodo-camino-de-santiago/">Leer el artículo de muestra</a>
+</div>
+
+<div class="panel" style="margin-top:22px">
+<h3>Cinco piezas por semana, durante doce semanas</h3>
+<p>Cada semana trabajaríamos cinco piezas con este nivel de rigor: tres actualizaciones profundas de contenidos que ya existen y dos artículos nuevos cuando haya un hueco real. En las primeras doce semanas serían <b>60 actuaciones: 36 actualizaciones y 24 creaciones previstas</b>. El artículo del Japan Rail Pass es una de ellas, la semana 8 del plan; no se suma a las 60.</p>
+<div class="tw"><table><thead><tr><th>Capa semanal</th><th>Qué se entrega</th></tr></thead><tbody>
+<tr><th scope="row">3 actualizaciones profundas</th><td>Corregir información, responder mejor, aportar recursos útiles y revisar enlaces. No solo cambiar el año.</td></tr>
+<tr><th scope="row">2 artículos nuevos, condicionados</th><td>Cubrir una intención distinta, confirmada en el inventario y en las búsquedas.</td></tr>
+<tr><th scope="row">Revisión de las 5 piezas</th><td>Edición, contraste de fuentes y validación del experto real que asigne Japonal.</td></tr></tbody></table></div>
+<p class="fuente" style="margin-top:10px">Una guía de presupuesto necesita escenarios y una de barrios, criterios de elección: misma línea no significa misma longitud. Se medirán impresiones y clics en Search Console, uso de las ayudas, paso al configurador, solicitudes cualificadas y reservas atribuibles cuando los sistemas lo permitan. No se prometen posiciones ni reservas por publicar un número de piezas.</p>
+</div>
+
+<div class="panel" id="enlaces" style="margin-top:22px">
+<h3>Enlaces y reputación fuera de la web</h3>
+<p>Un buen artículo necesita que Google y otras webs lo encuentren. Ese trabajo es parte de lo que hacemos en Casiopea 360 y, junto con el contenido, es el camino que proponemos para recuperar posiciones.</p>
+<div class="cards" style="margin-top:14px">
+<div class="card"><h3>Diagnóstico de enlaces</h3><p>Qué webs enlazan hoy a japonal.com, qué enlaces se perdieron con el cambio de plataforma y cuáles apuntan a páginas rotas o redirigidas.</p></div>
+<div class="card"><h3>Enlazado interno</h3><p>Hoy la portada enlaza a 1 de 159 artículos. Conectar guías, rutas y configurador reparte la autoridad y lleva al lector al siguiente paso.</p></div>
+<div class="card"><h3>Enlaces de calidad</h3><p>Altas en directorios fiables del sector, menciones en medios y blogs afines, y colaboraciones con creadores especializados.</p></div>
+<div class="card"><h3>Contenido patrocinado, identificado</h3><p>Solo cuando aporte al lector y con la etiqueta que corresponda. Sin compra masiva de enlaces ni redes de blogs.</p></div>
+</div>
+<p class="fuente" style="margin-top:12px"><span class="pend">Pendiente: perfil de enlaces de japonal.com</span> No tenemos todavía datos de dominios que enlazan ni de autoridad de la web: la consulta de enlaces de Semrush no estaba disponible al preparar esta propuesta. Será una de las primeras salidas del diagnóstico. Los enlaces mejoran las opciones de posicionamiento, pero no garantizan posiciones concretas ni un plazo.</p>
+</div>
+</div></details>
+</div></section>
+
+<section id="movil"><div class="w">
+<span class="eyebrow">Móvil actual frente a móvil propuesto · Comprobado el 29-11-2026</span>
+<h2>En el móvil, el menú y las barras fijas estorban justo cuando el viajero quiere decidir.</h2>
+<p class="lead">Hemos abierto japonal.com con tamaño y comportamiento de móvil (375 × 812) y con un iPhone real, y hemos pasado las mismas mediciones a nuestra demo. Mostramos lo medido y lo que no hemos podido medir.</p>
+<figure class="bloque-img" style="max-width:300px;margin:18px 0"><img src="../assets/propuesta/japonal-menu-iphone-29-nov.jpg" alt="Menú móvil de japonal.com en un iPhone: la barra de Black Friday tapa el final del menú desde la opción Opiniones" width="540" height="1170" loading="lazy" style="width:100%;height:auto;border:1px solid #ddd;border-radius:12px"><figcaption class="peq">Menú de japonal.com en un iPhone con Safari, 29-11-2026, 19:27. La barra de Black Friday queda sobre el menú y tapa las opciones que siguen a «Opiniones».</figcaption></figure>
+<div class="tw"><table><thead><tr><th>Prueba en móvil</th><th>japonal.com hoy</th><th>Demo de Casiopea</th></tr></thead><tbody>
+<tr><td>Primera pantalla con el aviso de cookies</td><td>El aviso mide 307 de 812 px y la barra de Black Friday otros 54 px: unos 44 % de la pantalla antes de ver el titular. El panel de detalles ocupa 796 de 812 px y su botón «Solo las necesarias» queda cortado por abajo.</td><td>No aplicable en la demo, que no usa cookies. En la web real el aviso se medirá igual, con la herramienta de consentimiento que se elija.</td></tr>
+<tr><td>Menú abierto: enlaces tapados por otras capas</td><td>La barra de Black Friday y el botón flotante «Diseñad vuestro viaje» quedan por encima del menú. Con el menú desplazado al final, los enlaces a Facebook, Instagram, TikTok y YouTube no se pueden tocar y el teléfono queda medio tapado.</td><td>Ningún enlace tapado al final del desplazamiento (52 enlaces comprobados).</td></tr>
+<tr><td>Contraste del texto del menú</td><td>Gris sobre blanco, unos 2,7 a 1. La pauta de accesibilidad AA pide 4,5 a 1.</td><td>7,0 a 1 el texto secundario y 14,2 a 1 el principal.</td></tr>
+<tr><td>Zonas táctiles</td><td>Los botones de submenú miden 42 × 42 px; la pauta de referencia pide 44.</td><td>Todos de 44 px o más, tras corregir hoy dos enlaces del pie del menú que medían 18 px.</td></tr>
+<tr><td>Capas fijas en la parte baja de un artículo</td><td>Botón flotante y barra de Black Friday juntos: unos 113 px de 812 (14 %).</td><td>Una barra de 65 px (8 %).</td></tr>
+<tr><td>Buscador en móvil</td><td>No hay buscador visible.</td><td>Botón «Buscar» en la cabecera y en el menú; al escribir «ramen» da resultados.</td></tr>
+<tr><td>Desbordes laterales</td><td>Ninguno (375 de 375).</td><td>Ninguno (375 de 375).</td></tr>
+</tbody></table></div>
+<p class="peq suave">Puntos débiles de nuestra demo: el menú es largo (52 enlaces, casi dos pantallas más de desplazamiento) y lleva arriba un aviso de demo de 96 px que no iría en la web real. Del formulario solo hemos comprobado el primer paso, y sin enviar nada.</p>
+<div class="hip" role="note" style="margin-top:22px"><strong>Qué no sabemos todavía.</strong> No sabemos cuánta gente se va por esto, y no afirmamos que explique la caída de posicionamiento. Con acceso de lectura a Analytics y a Search Console se podrían medir el rebote y el tiempo de permanencia por tipo de dispositivo y fijar la fecha exacta de la caída, para contrastarla con los cambios de algoritmo de Google y con los cambios hechos en la web. Hasta entonces es una hipótesis que se puede comprobar.</div>
+<p class="peq suave">Límites: la prueba de japonal.com se hizo en un navegador Chromium emulando móvil y con una captura real de iPhone; no se probó en Android ni en Firefox, ni se midieron tiempos de carga. La demo se midió en Chromium con la misma emulación, no en un teléfono real.</p>
+</div></section>
+<section id="coherencia"><div class="w">
+<span class="eyebrow">Datos que se contradicen · Detectados al reconstruir las páginas</span>
+<h2>Cuando dos páginas de la misma web dicen cosas distintas, el viajero duda.</h2>
+<p class="lead">Al preparar la muestra hemos encontrado precios, duraciones y mensajes que no coinciden entre el listado y la ficha, o entre una página y otra. No hemos medido cuánto afecta al posicionamiento, pero un dato contradictorio resta confianza al viajero y puede hacer que Google muestre una cifra u otra. Conviene unificarlos antes de migrar.</p>
+<div class="tw"><table><thead><tr><th>Ruta o página</th><th>Qué dice una página</th><th>Qué dice la otra</th><th>Qué habría que decidir</th></tr></thead><tbody>
+<tr><td>Combinado Okinawa</td><td>Listado: 21 días, desde 4.300 €</td><td>Ficha: 20 días, desde 3.500 €</td><td>Duración y precio vigentes</td></tr>
+<tr><td>Combinado Tailandia</td><td>Listado: desde 4.200 €</td><td>Ficha: desde 3.500 €</td><td>Precio vigente</td></tr>
+<tr><td>Combinado Tailandia, seguro</td><td>Figura como incluido</td><td>La parte práctica de la web recomienda contratar uno aparte</td><td>Un solo mensaje sobre el seguro</td></tr>
+<tr><td>Ruta manga y anime</td><td>Esta ficha: 10 días</td><td>Otras referencias: 8 días</td><td>Duración vigente</td></tr>
+<tr><td>Ruta Kumano Kodo</td><td>Una localidad escrita de dos formas</td><td>El torii de Oyunohara con dos afirmaciones de tamaño distintas</td><td>Escritura y dato único</td></tr>
+<tr><td>Ruta Kumano Kodo, precio</td><td>No hay precio publicado</td><td>Se presupuesta a medida</td><td>Si se publica un «desde» o se deja a medida</td></tr>
+<tr><td>Página para México</td><td>Atención telefónica en horario de Madrid</td><td>Enlace de financiación sin detalles para México, y la web dice que no aplica fuera de España</td><td>Canal o franja para México y qué financiación aplica</td></tr>
+</tbody></table></div>
+<div class="hip" role="note" style="margin-top:22px"><strong>Cómo lo trabajaríamos.</strong> Japonal confirma qué cifra vale en cada caso, la fijamos en un solo sitio y las páginas la leen de ahí, para que no vuelvan a diferir. En la muestra hemos dejado cada discrepancia marcada como pendiente de validar, sin elegir por vosotros. La financiación con TIN del 18 % y TAE del 19,56 % es la de Japonal con su entidad financiera, y la mostramos tal como la publicáis.</div>
+</div></section>
+
+<section id="ayudas" class="alt"><div class="w">
+<span class="eyebrow">Ayudas en la web · Propuesta, no desplegado</span>
+<h2>La herramienta adecuada, justo cuando la necesitas.</h2>
+<p class="lead">Una ayuda discreta sugiere la herramienta adecuada cuando aporta valor a lo que estás leyendo. Sin bloquear el texto, pedir datos ni repetir el aviso.</p>
+<details class="capa"><summary>Ver cómo funcionan las ayudas, las reglas y la medición</summary><div class="capa-in">
+
+<div class="grid2" style="margin-top:22px">
+<div class="panel">
+<h3>Qué problema resuelve</h3>
+<p>Las guías atraen búsquedas de personas que pueden estar preparando su viaje. Podemos mejorar la continuidad entre una guía y la siguiente decisión del viajero. La ayuda convierte cada guía en un primer paso hacia el configurador, sin interrumpir.</p>
+<p class="fuente">Planteamiento de la propuesta. Los resultados reales dependen de las visitas y se miden en el piloto.</p>
+</div>
+<div class="panel">
+<h3>Cómo se personaliza por página</h3>
+<ul>
+<li><b>Presupuesto:</b> «¿Qué hace variar el presupuesto?» lleva al configurador, que compara rutas por duración y ritmo.</li>
+<li><b>Dónde alojarse en Tokio:</b> «¿Shinjuku, Ueno o Asakusa?» lleva a la guía de barrios.</li>
+<li><b>Narita y Haneda:</b> cada aeropuerto con su propia pregunta, sin mezclarlos.</li>
+<li><b>Muestra interactiva:</b> solo tras interactuar, ofrece preparar un viaje así.</li>
+</ul>
+</div>
+</div>
+
+<div class="grid2" style="margin-top:22px">
+<div class="panel">
+<h3>Por qué un formato discreto</h3>
+<p>La documentación de Google para quienes crean webs advierte contra los elementos que estorban el contenido principal al llegar desde el buscador, sobre todo en móvil. No sabemos cómo valoraría Google cada caso concreto y no prometemos que no tenga efecto en el posicionamiento: por eso la tarjeta es pequeña, aparece después de leer, se cierra con un toque y deja el texto visible.</p>
+<p class="fuente">Pendiente de vuestro equipo técnico: contrastar la política vigente de Google antes de publicar.</p>
+</div>
+<div class="panel">
+<h3>Qué mediríamos</h3>
+<ul>
+<li>Cuántas visitas ven la ayuda y cuántas la cierran.</li>
+<li>Cuántas pulsan el botón y llegan al configurador.</li>
+<li>Comparación con un grupo que no la ve.</li>
+<li>Sin correo y sin datos personales.</li>
+</ul>
+</div>
+</div>
+
+<div class="panel" style="margin-top:22px">
+<h3>Y la tarjeta es solo el principio</h3>
+<p>Tenemos muchas más ideas. Podemos hacer pequeñas aplicaciones, tests que configuren el viaje con más precisión y herramientas que respondan a lo que la persona de verdad se pregunta. Y desarrollaremos cualquier idea con la que vosotros soñéis. Para que lo veáis con algo concreto, hemos hecho siete herramientas de muestra: un orientador de traslado por aeropuerto, <a href="../orientador-traslado/narita/">Narita</a> y <a href="../orientador-traslado/haneda/">Haneda</a>; un <a href="../orientador-zona/tokio/">selector de zona para dormir en Tokio</a>; un <a href="../comparador-estacional/">comparador estacional</a>; un <a href="../planificador-ciudad/">planificador de cuántos días dedicar a Tokio, Kioto u Osaka</a>; un <a href="../explorador-comida/">explorador de comida por barrio</a> y un <a href="../revisor-excursion/">revisor de excursiones</a>. Cada una son tres preguntas y te dicen qué mirar primero, con la fuente de cada dato y sin publicar tarifas ni precios.</p>
+<p><b>Todo esto es una propuesta.</b> Se puede quitar, añadir, corregir, fusionar o cambiar por lo que os parezca oportuno. Lo importante es que lo decidáis vosotros.</p>
+<p class="fuente">Las siete herramientas son de muestra: los datos están por validar con vuestro equipo y no están enlazadas desde vuestras guías.</p>
+</div>
+
+<div class="panel" style="margin-top:22px" id="bolsillo">
+<h3>Útiles incluso para quien ya está en Japón</h3>
+<p><b>Quince problemas cotidianos; la herramienta adecuada en español; un enlace que se comparte.</b> Es una guía de uso durante el viaje: cómo salir del aeropuerto, orientarse en una estación, pagar el transporte, reservar mesa, dejar la maleta, entrar a un parque o saber a quién llamar en una emergencia. Cada ficha explica el paso a paso, avisa de lo que suele fallar, ofrece una alternativa y cita su fuente, oficial cuando existe.</p>
+<p>Está pensada para ser útil a cualquier viajero, también al que viaja con otra agencia o por su cuenta. Esa utilidad es lo que hace que se guarde y se comparta, y es la mejor forma de que alguien conozca a Japonal antes de pensar en contratar un viaje. Por eso la propuesta de contacto aparece solo al final y la ficha de seguridad no lleva ninguna.</p>
+<p><a class="btn" href="../japon-en-el-bolsillo/">Explorar Japón en el bolsillo</a></p>
+<p><b>Qué no prometemos.</b> No publicamos tarifas ni horarios que cambian sin avisar. No prometemos resultados comerciales. Lo que no hemos podido confirmar queda señalado en la propia ficha (por ejemplo, si la app de reserva de tren bala está disponible con tarjeta española) y es lo primero que necesitamos validar con vuestro equipo. La muestra no usa analítica ni recoge datos; cualquier medición se acordaría con vosotros y respetaría el consentimiento.</p>
+<p class="fuente">Quince fichas de muestra, revisadas el 29/11/2026 contra páginas oficiales de JNTO, la Embajada de España en Tokio, JR East, Seven Bank, Tokyo Disney Resort y Universal Studios Japan, entre otras. Una ficha (conversación) es solo propuesta y aún no existe.</p>
+</div>
+
+<p style="margin-top:22px"><a class="btn" href="../popups/">Ver los diseños en ordenador y móvil</a></p>
+<p class="fuente">Material de propuesta. No está publicado en la web de Japonal. En la demo, los cuatro escenarios se pueden ver añadiendo <code>?nudge=ya</code> a la dirección de la guía. Fase 1: cuatro situaciones. Fase 2, según resultados: el resto de familias.</p>
+</div></details>
+</div></section>
+
+<section id="quienes" class="alt"><div class="w">
+<span class="eyebrow">Quiénes somos</span>
+<h2>Quién está detrás.</h2>
+<div class="firma">
+<div><p><b>Ignacio de la Rubia.</b> Durante 20 años fui administrador único y socio mayoritario de Instituto Médico Español Estética Avanzada y Corporación Capilar Dermatológica. Llegamos a tener siete clínicas en Madrid, Barcelona y Sevilla. Me ocupaba de la gestión y, sobre todo, del marketing. Hoy dirijo el marketing de Reformadísimo, una empresa de reformas integrales que opera desde 2012. Esa trayectoria es de gestión y marketing, no de turismo.</p>
+<p>Casiopea 360 es una agencia de marketing digital con cinco personas: posicionamiento, anuncios, diseño, informática y yo. Casiopea 360 es el nombre comercial de AYR Galic Consultants, S.L., CIF B83340430, calle Santiago Cordero 1A, 28029 Madrid.</p></div>
+<div class="card"><h3>Con qué experiencia contáis</h3><p>Trabajos propios del equipo: Reformadísimo, Mi Estela y AMS Cerramientos. Os los enseñaremos en la primera conversación. Y una prueba de capacidad con datos de vuestro mercado: esta propuesta.</p></div>
+</div></div></section>
+
+<section id="preguntas"><div class="w">
+<span class="eyebrow">Antes de hablar</span>
+<h2>Lo que quizá os estéis preguntando.</h2>
+<p class="faq-g">La propuesta</p>
+<details open><summary>¿Es esta nuestra nueva web?</summary><div>Es una muestra preparada a partir de vuestra web pública y de vuestras guías. No es vuestra web ni una decisión tomada: nada se publicaría ni se tocaría sin vuestra autorización.</div></details>
+<details><summary>¿Perderíamos posiciones al cambiar de web?</summary><div>Planificaremos la migración para reducir riesgos: inventario de direcciones, conservación de las que traen visitas (la guía de euros a yenes reúne hoy un 20 % del tráfico estimado), redirecciones necesarias y seguimiento. No se puede garantizar la ausencia de variaciones. Las direcciones de la demo son de ejemplo.</div></details>
+<details><summary>¿Por qué ha caído el tráfico?</summary><div>Todavía no lo sabemos. En las páginas comprobadas hoy no detectamos algunos bloqueos evidentes, pero la causa y su cronología necesitan análisis con vuestros datos: acceso de solo lectura a Search Console y Analytics.</div></details>
+<p class="faq-g">Cómo trabajaríamos</p>
+<details><summary>¿Garantizáis resultados?</summary><div>No. Nadie puede garantizar posiciones en Google. Medimos cada mes, os contamos qué hemos aprendido y decidimos juntos qué sigue. No damos fecha de recuperación: el escenario del gráfico es un ejercicio matemático.</div></details>
+<details><summary>¿Qué esperáis de nosotros?</summary><div>Acceso de solo lectura a Search Console y Analytics, material propio autorizado (fotos, equipo, opiniones) y una persona que decida. Los servicios, costes y plazos se acuerdan con Japonal.</div></details>
+<details><summary>¿Y A Corea y Chinalia?</summary><div>No están en esta propuesta. Si os interesa, se verían después, con el mismo método.</div></details>
+</div></section>
+
+<section id="hablemos" class="alt"><div class="w">
+<span class="eyebrow">Hablemos</span>
+<h2>Si hay algo que hemos entendido mal, decídnoslo.</h2>
+<p class="lead">Las mejores colaboraciones empiezan compartiendo una manera de entender el trabajo. Vosotros habéis construido una forma propia de acompañar. Nosotros creemos que podemos ayudaros a comunicarla y a que más viajeros os encuentren.</p>
+<p class="lead">Nos gustaría conoceros. Una primera conversación para descubrir qué podemos construir juntos. Nada se publicaría ni se tocaría en vuestra web sin vuestra autorización.</p>
+<div class="hip" role="note" style="margin-top:18px"><strong>Ahora nos gustaría escucharos a vosotros.</strong> Qué parte refleja bien Japonal, qué cambiaríais y qué necesidad merece atención primero. En una primera conversación podemos elegir una prioridad concreta y acordar cómo comprobarla. El alcance, los accesos y las condiciones se concretan después.</div>
+<p style="margin-top:20px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="https://wa.me/34690922934" rel="noopener">Escribirnos por WhatsApp</a><a class="btn sec" href="mailto:hola@casiopea360.es" style="color:var(--nav);border-color:var(--nav)">Escribirnos por correo</a></p>
+<p>WhatsApp de Casiopea: 690 922 934 (solo mensajes, no atendemos llamadas). Correo: <a href="mailto:hola@casiopea360.es">hola@casiopea360.es</a>. Nuestra web: <a href="https://www.casiopea360.es" rel="noopener">casiopea360.es</a>.</p>
+</div></section>
+
+</main>
+
+<footer><div class="w"><p>Página reservada y no indexada. No usa cookies ni guarda datos en vuestro navegador. Los formularios y botones de contacto de Japonal son una demostración: no recogen ni envían datos reales. Fotografías de archivo de Casiopea 360, no de Japonal. Las cifras de visitas son estimaciones de Semrush, no mediciones propias. Propuesta preparada por Casiopea 360.</p></div></footer>
+
+<button type="button" class="subir" id="subir" aria-label="Subir al principio de la página"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+const S=[{"d": "2024-09", "v": 23507, "k": 7803, "p": 0}, {"d": "2024-10", "v": 24147, "k": 8016, "p": 0}, {"d": "2024-11", "v": 27090, "k": 8697, "p": 0}, {"d": "2024-12", "v": 28910, "k": 8383, "p": 0}, {"d": "2025-01", "v": 29663, "k": 9838, "p": 0}, {"d": "2025-02", "v": 31104, "k": 9079, "p": 0}, {"d": "2025-03", "v": 26332, "k": 6284, "p": 0}, {"d": "2025-04", "v": 31115, "k": 6613, "p": 0}, {"d": "2025-05", "v": 31855, "k": 6697, "p": 19}, {"d": "2025-06", "v": 25089, "k": 7331, "p": 47}, {"d": "2025-07", "v": 22437, "k": 7216, "p": 63}, {"d": "2025-08", "v": 24073, "k": 7157, "p": 3}, {"d": "2025-09", "v": 22800, "k": 7520, "p": 21}, {"d": "2025-10", "v": 25254, "k": 7598, "p": 8}, {"d": "2025-11", "v": 28122, "k": 7519, "p": 20}, {"d": "2025-12", "v": 22089, "k": 7084, "p": 82}, {"d": "2026-01", "v": 14839, "k": 6565, "p": 48}, {"d": "2026-02", "v": 15941, "k": 6866, "p": 66}, {"d": "2026-03", "v": 11250, "k": 5895, "p": 57}, {"d": "2026-04", "v": 8272, "k": 4499, "p": 65}, {"d": "2026-05", "v": 4585, "k": 4537, "p": 64}, {"d": "2026-06", "v": 3019, "k": 4231, "p": 38}, {"d": "2026-07", "v": 1649, "k": 4046, "p": 24}, {"d": "2026-08", "v": 2484, "k": 3999, "p": 14}, {"d": "2026-09", "v": 2140, "k": 3773, "p": 5}, {"d": "2026-10", "v": 1988, "k": 3151, "p": 3}];
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const pc=(x,d=1)=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(d).replace('.',',')+' %';
+const pc0=(x,d=1)=>Math.abs(x).toFixed(d).replace('.',',')+' %';
+const lab=i=>{const[y,m]=S[i].d.split('-');return MES[+m-1]+' '+y};
+const labL=i=>{const[y,m]=S[i].d.split('-');return MESL[+m-1]+' de '+y};
+const iOf=d=>S.findIndex(s=>s.d===d);
+const iO25=iOf('2025-10'),iO26=iOf('2026-10'),iS26=iOf('2026-09'),iO24=iOf('2024-10');
+const V1=S[iO25].v,V2=S[iO26].v,DIF=V1-V2,PERD=(V1-V2)/V1*100,MULT=V1/V2;
+const MAXI=S.reduce((a,s,i)=>s.v>S[a].v?i:a,0);
+const K={perdidoPct:pc0(PERD),mult:MULT.toFixed(1).replace('.',','),v1:fmt(V1),v2:fmt(V2),dif:fmt(DIF),quedan:Math.round(V2/V1*100),pierden:100-Math.round(V2/V1*100)};
+$$('[data-k]').forEach(e=>e.textContent=K[e.dataset.k]);
+$('#hb2').style.width=(V2/V1*100).toFixed(2)+'%';
+$('#pts').innerHTML=Array.from({length:100},(_,i)=>'<i class="'+(i<K.quedan?'v':'p')+'"></i>').join('');
+/* cifras */
+{const a=[['Un mes',S[iS26].v,V2,'de '+labL(iS26)+' a '+labL(iO26)],['Un año',V1,V2,'de '+labL(iO25)+' a '+labL(iO26)],['Dos años',S[iO24].v,V2,'de '+labL(iO24)+' a '+labL(iO26)]];
+$('#cifras').innerHTML=a.map(x=>'<div class="cifra"><b>'+pc(((x[2]-x[1])/x[1])*100)+'</b><span><strong>'+x[0]+'.</strong> '+fmt(x[1])+' a '+fmt(x[2])+' visitas estimadas al mes, '+x[3]+'.</span></div>').join('')}
+/* gráfico 1 */
+const st={m:'v',r:26,i:null};
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const nice=m=>{const p=Math.pow(10,Math.floor(Math.log10(m))),f=m/p;return(f<=1?1:f<=2?2:f<=2.5?2.5:f<=3?3:f<=4?4:f<=5?5:f<=6?6:f<=8?8:10)*p};
+function chart1(){const svg=$('#svg1');svg.innerHTML='';const W=800,H=340,L=56,R=16,T=18,B=40;
+ const from=S.length-st.r,D=S.slice(from),key=st.m;const mx=nice(Math.max(...D.map(s=>s[key]),key==='v'?V2+DIF*EP.p/100:0));
+ const EXT=key==='v'?150:0,lvl=V2+DIF*EP.p/100;const x=i=>L+(W-L-R-EXT)*(i/(D.length-1)),y=v=>T+(H-T-B)*(1-v/mx);
+ for(let g=0;g<=4;g++){const v=mx*g/4;el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:'#E3D5C3','stroke-width':1},svg);const t=el('text',{x:L-8,y:y(v)+4,'text-anchor':'end'},svg);t.textContent=fmt(v)}
+ const step=D.length>14?3:1;D.forEach((s,i)=>{if((D.length-1-i)%step===0){const t=el('text',{x:x(i),y:H-14,'text-anchor':'middle'},svg);t.textContent=lab(from+i)}});
+ const split=Math.max(0,iO25-from);
+ const pth=(a,b)=>D.slice(a,b+1).map((s,j)=>(j?'L':'M')+x(a+j).toFixed(1)+' '+y(s[key]).toFixed(1)).join(' ');
+ if(split>0)el('path',{d:pth(0,split),fill:'none',stroke:'#1F2F44','stroke-width':3,'stroke-linejoin':'round'},svg);
+ el('path',{d:pth(split,D.length-1),fill:'none',stroke:'#B3261E','stroke-width':3.5,'stroke-linejoin':'round'},svg);
+ el('path',{d:pth(split,D.length-1)+' L'+x(D.length-1)+' '+y(0)+' L'+x(split)+' '+y(0)+' Z',fill:'#B3261E','fill-opacity':.1},svg);
+ const mi=D.reduce((a,s,i)=>s[key]>D[a][key]?i:a,0);el('circle',{cx:x(mi),cy:y(D[mi][key]),r:6,fill:'#2F6B45',stroke:'#fff','stroke-width':2},svg);
+ const tm=el('text',{x:x(mi),y:y(D[mi][key])-12,'text-anchor':'middle',style:'font-weight:700'},svg);tm.textContent='Máximo: '+fmt(D[mi][key]);
+ if(EXT){const xl=x(D.length-1);el('line',{x1:xl,x2:xl,y1:T,y2:H-B,stroke:'#5E524C','stroke-width':1.5},svg);
+  const tl=el('text',{x:xl+6,y:T+12,style:'font-size:12px;fill:#5E524C'},svg);tl.textContent='Fin del histórico';
+  el('line',{x1:L,x2:W-R,y1:y(V1),y2:y(V1),stroke:'#1F2F44','stroke-width':1.2,'stroke-dasharray':'2 4'},svg);
+  const t1=el('text',{x:xl+6,y:y(V1)-6,style:'font-size:12px;fill:#1F2F44'},svg);t1.textContent='Oct. 2025: '+fmt(V1);
+  el('path',{d:'M'+xl+' '+y(V2)+' L'+(W-R-8)+' '+y(lvl),fill:'none',stroke:'#2F6B45','stroke-width':3.5,'stroke-dasharray':'8 5'},svg);
+  el('circle',{cx:W-R-8,cy:y(lvl),r:6,fill:'#2F6B45',stroke:'#fff','stroke-width':2},svg);
+  const te=el('text',{x:W-R-8,y:y(lvl)-12,'text-anchor':'end',style:'font-weight:700;fill:#2F6B45'},svg);te.textContent='Escenario: '+fmt(lvl)+' al mes';
+  const ts=el('text',{x:W-R-8,y:H-14,'text-anchor':'end',style:'font-size:12px;fill:#5E524C'},svg);ts.textContent='Escenario, sin fecha'}
+ const cur=el('g',{id:'cur',style:'display:none'},svg);el('line',{id:'curl',y1:T,y2:H-B,stroke:'#2A2422','stroke-width':1.5,'stroke-dasharray':'4 3'},cur);el('circle',{id:'curc',r:7,fill:'#fff',stroke:'#2A2422','stroke-width':3},cur);
+ svg._c={D,from,x,y,key,W,H};
+ const idx=st.i!=null&&st.i>=from?st.i:S.length-1;show(idx)}
+function show(i){const svg=$('#svg1'),c=svg._c;if(!c)return;st.i=i;const j=i-c.from,s=S[i];const cx=c.x(j),cy=c.y(s[c.key]);
+ $('#cur').style.display='';$('#curl').setAttribute('x1',cx);$('#curl').setAttribute('x2',cx);$('#curc').setAttribute('cx',cx);$('#curc').setAttribute('cy',cy);
+ const prev=i>0?S[i-1][c.key]:null,ch=prev?((s[c.key]-prev)/prev*100):null;
+ const un=st.m==='v'?'visitas estimadas':'palabras clave';const txt=lab(i)+': '+fmt(s[c.key])+' '+un+(ch!=null?' ('+pc(ch)+' frente al mes anterior)':'');
+ $('#read1').textContent=txt;const tip=$('#tip1'),box=$('#ch1').getBoundingClientRect(),sb=svg.getBoundingClientRect();
+ tip.textContent=lab(i)+' · '+fmt(s[c.key]);tip.style.display='block';const tw=tip.offsetWidth,lx=sb.left-box.left+cx/c.W*sb.width;tip.style.left=Math.min(Math.max(lx,tw/2+2),box.width-tw/2-2)+'px';tip.style.top=(sb.top-box.top+cy/c.H*sb.height)+'px'}
+function pick(e){const svg=$('#svg1'),c=svg._c,r=svg.getBoundingClientRect();const px=(e.clientX-r.left)/r.width*c.W;let b=0,bd=1e9;c.D.forEach((s,j)=>{const d=Math.abs(c.x(j)-px);if(d<bd){bd=d;b=j}});show(c.from+b)}
+$('#svg1').addEventListener('pointermove',pick);$('#svg1').addEventListener('pointerdown',pick);
+$('#svg1').addEventListener('keydown',e=>{const c=$('#svg1')._c;let i=st.i;if(e.key==='ArrowLeft')i=Math.max(c.from,i-1);else if(e.key==='ArrowRight')i=Math.min(S.length-1,i+1);else if(e.key==='Home')i=c.from;else if(e.key==='End')i=S.length-1;else return;e.preventDefault();show(i)});
+$('#svg1').addEventListener('pointerleave',()=>{$('#tip1').style.display='none'});
+$$('[data-m]').forEach(b=>b.addEventListener('click',()=>{st.m=b.dataset.m;$$('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));chart1()}));
+$$('[data-r]').forEach(b=>b.addEventListener('click',()=>{st.r=+b.dataset.r;$$('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b));chart1()}));
+/* gráfico 2 */
+{const svg=$('#svg2'),W=560,H=280,L=42,R=8,T=14,B=34;const ch=S.map((s,i)=>i?((s.v-S[i-1].v)/S[i-1].v*100):null).slice(1);const mx=Math.ceil(Math.max(...ch.map(Math.abs))/10)*10;
+ const y=v=>T+(H-T-B)*(0.5-v/(2*mx)),bw=(W-L-R)/ch.length;
+ [-mx,-mx/2,0,mx/2,mx].forEach(v=>{el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:v===0?'#2A2422':'#E3D5C3'},svg);const t=el('text',{x:L-6,y:y(v)+4,'text-anchor':'end'},svg);t.textContent=v+'%'});
+ ch.forEach((v,j)=>{const r=el('rect',{x:L+j*bw+2,width:Math.max(2,bw-4),y:v>=0?y(v):y(0),height:Math.max(1,Math.abs(y(v)-y(0))),fill:v>=0?'#2F6B45':'#B3261E',rx:2},svg);const t=el('title',{},r);t.textContent=lab(j+1)+': '+pc(v)});
+ [0,6,12,18,24].forEach(j=>{const t=el('text',{x:L+j*bw+bw/2,y:H-10,'text-anchor':'middle'},svg);t.textContent=lab(j+1)})}
+/* tabla */
+$('#tabla').innerHTML='<thead><tr><th>Mes</th><th class="num">Visitas</th><th class="num">Cambio</th><th class="num">Palabras clave</th><th class="num">Palabras de pago</th></tr></thead><tbody>'+S.slice().reverse().map((s,j)=>{const i=S.length-1-j,p=i?S[i-1].v:null;return'<tr><td>'+labL(i)+'</td><td class="num">'+fmt(s.v)+'</td><td class="num">'+(p?pc((s.v-p)/p*100):'—')+'</td><td class="num">'+fmt(s.k)+'</td><td class="num">'+s.p+'</td></tr>'}).join('')+'</tbody>';
+/* alternativa */
+(function(){const g=id=>document.getElementById(id),v=id=>{const x=parseFloat(g(id).value);return isFinite(x)&&x>=0?x:0},has=id=>g(id).value!==''&&isFinite(parseFloat(g(id).value));
+function calc(){const sal=v('a-sal'),car=Math.min(v('a-car'),100),pro=v('a-prov');const interno=sal*(1+car/100)+pro;
+let h='<p><strong>Ruta interna, un año:</strong> '+fmt(sal*(1+car/100))+' € en salarios con cargas, más '+fmt(pro)+' € en proveedores: <strong>'+fmt(interno)+' €</strong>.</p>';
+if(has('a-cuo')&&v('a-cuo')>0){const cas=v('a-imp')+v('a-cuo')*12,d=interno-cas;h+='<p><strong>Con Casiopea, primer año:</strong> '+fmt(v('a-imp'))+' € de implementación y '+fmt(v('a-cuo')*12)+' € en cuotas: <strong>'+fmt(cas)+' €</strong>. '+(d>=0?'La diferencia a favor de esta ruta es de '+fmt(d)+' €.':'Con estas cifras la ruta interna cuesta '+fmt(-d)+' € menos.')+'</p>'}
+else h+='<p><strong>Con Casiopea:</strong> implementación inicial y cuota mensual a consultar tras el diagnóstico. Sin esos dos valores no calculamos ahorro ni porcentaje.</p>';
+g('a-res').innerHTML=h}
+['a-sal','a-car','a-prov','a-imp','a-cuo'].forEach(i=>g(i).addEventListener('input',calc));
+g('a-reset').addEventListener('click',()=>{g('a-sal').value=100000;g('a-car').value=20;g('a-prov').value=100000;g('a-imp').value='';g('a-cuo').value='';calc()});calc()})();
+/* escenario */
+const EP={p:50};
+const fnum=n=>Math.round(n).toLocaleString('es-ES').replace(/\u00a0/g,'.');
+function escRes(){const p=EP.p,inc=DIF*p/100,niv=V2+inc;
+ $('#eres').innerHTML='<div><b>'+fmt(inc)+'</b><span>Visitas adicionales al mes</span></div><div><b>'+fmt(niv)+'</b><span>Nivel mensual del escenario (hoy '+fmt(V2)+'; octubre de 2025: '+fmt(V1)+')</span></div>';
+ $('#ecasos').innerHTML='<thead><tr><th>Parte explorada</th><th class="num">Adicionales al mes</th><th class="num">Nivel mensual</th></tr></thead><tbody>'+[0,50,100].map(q=>'<tr'+(q===p?' class="on"':'')+'><th scope="row">'+q+' %'+(q===50?' · ejemplo':'')+'</th><td class="num">'+fmt(DIF*q/100)+'</td><td class="num">'+fmt(V2+DIF*q/100)+'</td></tr>').join('')+(![0,50,100].includes(p)?'<tr class="on"><th scope="row">'+p+' %</th><td class="num">'+fmt(inc)+'</td><td class="num">'+fmt(niv)+'</td></tr>':'')+'</tbody>'}
+function setP(v){let p=Math.round(+v);if(!isFinite(p))p=0;p=Math.min(100,Math.max(0,p));EP.p=p;$('#e-pct').value=p;$('#e-rg').value=p;escRes();chart1()}
+$('#e-pct').addEventListener('input',e=>{if(e.target.value!=='')setP(e.target.value)});
+$('#e-pct').addEventListener('blur',e=>{if(e.target.value==='')e.target.value=EP.p});
+$('#e-rg').addEventListener('input',e=>setP(e.target.value));
+$('#e-reset').addEventListener('click',()=>setP(50));
+/* volver a la muestra (solo ruta de la propia demo; nunca datos personales) */
+{const q=new URLSearchParams(location.search),v=q.get('volver');if(v&&/^\/p\/[A-Za-z0-9_-]+\//.test(v)&&!v.startsWith('//')&&!/[\\<>"']/.test(v)){const y=parseInt(q.get('y'),10);const a=$('#vm');a.href=v+(isFinite(y)&&y>0?(v.includes('?')?'&':'?')+'_y='+y:'');a.hidden=false}}
+/* navegación */
+const subir=$('#subir');const upd=()=>subir.classList.toggle('on',window.scrollY>400);addEventListener('scroll',upd,{passive:true});upd();
+subir.addEventListener('click',()=>{window.scrollTo({top:0});const m=document.getElementById('top');m.setAttribute('tabindex','-1');m.focus({preventScroll:true})});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;let p=t;while(p){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement}});
+const secs=['resumen','entendido','preparado','evidencias','mercado','competencia','recuperar','cuota','plan','alternativa','captacion','contenido','ayudas','quienes','preguntas','hablemos'];
+const GR={resumen:'japonal',entendido:'japonal',preparado:'preparado',evidencias:'oportunidad',mercado:'oportunidad',competencia:'oportunidad',recuperar:'oportunidad',cuota:'oportunidad',plan:'trabajo',alternativa:'trabajo',captacion:'trabajo',contenido:'trabajo',ayudas:'trabajo',quienes:'casiopea',preguntas:'hablemos',hablemos:'hablemos'};
+function spy(){let cur=secs[0];secs.forEach(id=>{const e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<140)cur=id});const g=GR[cur];let nm='';$$('#idx a').forEach(a=>{const on=a.dataset.g===g;if(on){a.setAttribute('aria-current','true');nm=a.textContent}else a.removeAttribute('aria-current')});$('#idxl').textContent=' · '+nm}
+const ib=$('#idxb'),iu=$('#idx');const cl=(f)=>{iu.classList.remove('open');ib.setAttribute('aria-expanded','false');if(f)ib.focus()};
+ib.addEventListener('click',()=>{const o=iu.classList.toggle('open');ib.setAttribute('aria-expanded',o)});
+iu.addEventListener('click',e=>{if(e.target.closest('a'))cl(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&iu.classList.contains('open'))cl(true)});
+addEventListener('scroll',spy,{passive:true});spy();
+/* Volver a la propuesta recupera la sección de la que se salió (solo sessionStorage con clave propia, sin datos personales) */
+(function(){const K='jp-prop-origen';
+document.addEventListener('click',e=>{const l=e.target.closest('a[href]');if(!l)return;const h=l.getAttribute('href');if(!h||h[0]==='#'||/^(https?:|mailto:|tel:)/.test(h))return;const sc=l.closest('section[id]');if(sc){try{sessionStorage.setItem(K,sc.id)}catch(_){}}},true);
+try{const id=sessionStorage.getItem(K);if(id&&(!location.hash||location.hash==='#contenido')&&document.referrer&&new URL(document.referrer).origin===location.origin&&!/\/propuesta\/?$/.test(new URL(document.referrer).pathname)){const t=document.getElementById(id);sessionStorage.removeItem(K);if(t)setTimeout(()=>{t.scrollIntoView();},250)}}catch(_){}})();
+
+
+/* mercado y competencia */
+const pcs=v=>(v>0?'+':v<0?'-':'')+Math.abs(v).toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1})+' %';
+{const svg=$('#svgA'),W=560,H=300,L=64,R=10,T=34,B=36,D=[['2019',130243,0],['2023',115873,0],['2024',182284,1],['2025',245576,2]],mx=300000;
+ const y=v=>T+(H-T-B)*(1-v/mx),bw=(W-L-R)/D.length;
+ [0,100000,200000,300000].forEach(v=>{el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:'#E3D5C3'},svg);const t=el('text',{x:L-8,y:y(v)+4,'text-anchor':'end'},svg);t.textContent=fmt(v)});
+ D.forEach((d,i)=>{const x=L+i*bw+bw*0.2,w=bw*0.6;const r=el('rect',{x:x,y:y(d[1]),width:w,height:y(0)-y(d[1]),fill:d[2]===2?'#1F2F44':d[2]===1?'#2F6B45':'#9AA79B',rx:3},svg);const tt=el('title',{},r);tt.textContent=d[0]+': '+fmt(d[1])+' entradas';
+  const v=el('text',{x:x+w/2,y:y(d[1])-8,'text-anchor':'middle',style:'font-weight:700;fill:#2A2422;font-size:14px'},svg);v.textContent=fmt(d[1]);
+  const l=el('text',{x:x+w/2,y:H-12,'text-anchor':'middle'},svg);l.textContent=d[0]})}
+{const svg=$('#svgB'),W=560,H=190,L=150,R=70,D=[['Contratación separada',85.8,'#1F2F44'],['Paquete individual',8.1,'#2F6B45'],['Viaje en grupo',6.1,'#9AA79B']];
+ const rh=(H-20)/D.length,sc=(W-L-R)/100;
+ D.forEach((d,i)=>{const yy=10+i*rh;const t=el('text',{x:L-10,y:yy+rh/2+4,'text-anchor':'end'},svg);t.textContent=d[0];const r=el('rect',{x:L,y:yy+10,width:Math.max(2,d[1]*sc),height:rh-20,fill:d[2],rx:3},svg);const tt=el('title',{},r);tt.textContent=d[0]+': '+d[1].toLocaleString('es-ES')+' %';
+  const v=el('text',{x:L+d[1]*sc+8,y:yy+rh/2+4,style:'font-weight:700;fill:#2A2422;font-size:14px'},svg);v.textContent=d[1].toLocaleString('es-ES',{minimumFractionDigits:1})+' %'})}
+const RC=[['japonal.com',25254,1988,'Dominio'],['descubriendojapon.com',11184,5978,'Dominio'],['japonatumedida.com',398,1080,'Dominio'],['japonviajes.net',513,1021,'Dominio'],['es.japanspecialist.com',6205,1919,'Subdominio español'],['japan-experience.com/es/',37828,34374,'Carpeta española'],['destinosasiaticos.com',13682,9214,'Dominio, varios destinos']].map(r=>r.concat([(r[2]/r[1]-1)*100]));
+{const svg=$('#svgC'),W=640,H=330,L=190,R=64,T=8,rh=(H-T-8)/RC.length,mn=-155,mxv=180,sc=(W-L-R)/(mxv-mn),z=L+(0-mn)*sc;
+ el('line',{x1:z,x2:z,y1:T,y2:H-6,stroke:'#2A2422'},svg);
+ RC.forEach((c,i)=>{const yy=T+i*rh,w=Math.abs(c[4])*sc,jp=i===0;const t=el('text',{x:L-10,y:yy+rh/2+4,'text-anchor':'end',style:jp?'font-weight:700;fill:#2A2422':''},svg);t.textContent=c[0];
+  const r=el('rect',{x:c[4]<0?z-w:z,y:yy+8,width:Math.max(2,w),height:rh-16,fill:jp?'#B3261E':c[4]<0?'#C98E86':'#2F6B45',rx:3},svg);const tt=el('title',{},r);tt.textContent=c[0]+': '+fmt(c[1])+' a '+fmt(c[2])+' ('+pcs(c[4])+')';
+  const v=el('text',{x:c[4]<0?z-w-6:z+w+6,y:yy+rh/2+4,'text-anchor':c[4]<0?'end':'start',style:'font-weight:700;fill:#2A2422'},svg);v.textContent=pcs(c[4])})}
+$('#tcomp').innerHTML='<thead><tr><th>Recurso</th><th class="num">Oct. 2025</th><th class="num">Oct. 2026</th><th class="num">Cambio</th><th>Perímetro</th></tr></thead><tbody>'+RC.map(c=>'<tr><td>'+(c===RC[0]?'<strong>'+c[0]+'</strong>':c[0])+'</td><td class="num">'+fmt(c[1])+'</td><td class="num">'+fmt(c[2])+'</td><td class="num">'+pcs(c[4])+'</td><td>'+c[3]+'</td></tr>').join('')+'</tbody>';
+setP(50);
+window.__P__={S,V1,V2,DIF,PERD,MULT,chart1,setP,show};
+</script>
+<script>
+(function(){function ab(){var h=location.hash.slice(1);if(!h)return;var t=document.getElementById(decodeURIComponent(h));if(!t)return;var d=t.closest('details'),c=false;while(d){if(!d.open){d.open=true;c=true}d=d.parentElement&&d.parentElement.closest('details')}if(c)t.scrollIntoView()}
+window.addEventListener('hashchange',ab);window.addEventListener('load',ab);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)setTimeout(ab,0)})})();
+</script>
+</body>
+</html>
