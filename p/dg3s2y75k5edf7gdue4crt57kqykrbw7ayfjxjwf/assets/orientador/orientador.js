@@ -44,7 +44,7 @@ export function iniciar(D, raiz, base) {
     const nose = !D.sinNose && resp.zona === 'nose';
     let lista = calcular();
     const mostrar = nose ? lista.filter((r) => !(D.sinZona || ['taxi']).includes(r.id)).slice(0, 4) : lista.filter((r) => r.total > 0 || r.id === lista[0].id).slice(0, 3);
-    est.textContent = nose ? 'Sin saber la zona, no podemos recomendar una sola opción.' : `Te recomendamos mirar ${mostrar.length === 1 ? ((D.unidad || {}).una || 'esta opción') : 'estas ' + mostrar.length + ' ' + ((D.unidad || {}).varias || 'opciones')}.`;
+    est.textContent = nose ? 'Sin saber la zona, no podemos recomendar una sola opción.' : `Te recomendamos mirar ${mostrar.length === 1 ? ((D.unidad || {}).una || 'esta opción') : ((D.unidad || {}).det || 'estas') + ' ' + mostrar.length + ' ' + ((D.unidad || {}).varias || 'opciones')}.`;
     res.innerHTML = `${nose ? `<aside class="or-aviso"><b>Antes de elegir traslado, elige la zona.</b> Cada tren y autobús llega bien a unos barrios y mal a otros. <a href="${base}${D.zonaGuia.r}">${esc(D.zonaGuia.t)}</a></aside>` : ''}
     <div class="or-cards">${mostrar.map((r, i) => tarjeta(r, i, nose)).join('')}</div>
     <aside class="or-aviso or-nota">${D.nota ? D.nota : '<b>Qué no te decimos aquí:</b> el precio actual y los horarios. Las páginas oficiales consultadas el 29/11/2026 no dan tarifas completas y las cifras de otras webs no coinciden entre sí. Comprueba la tarifa y la hora en la web de la empresa antes de decidir.'}${D.avisoExtra ? ' ' + esc(D.avisoExtra) : ''}</aside>
