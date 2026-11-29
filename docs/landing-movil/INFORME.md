@@ -120,3 +120,7 @@ Clasificación: PRESENTABLE CON RESERVAS.
 
 ## Signos al bajar, más despacio
 - El «pum» de los signos de Japonés y costumbres y de la home dura ahora 1,7 s (antes 0,7 s), con rebote más suave y 180 ms entre un signo y el siguiente.
+
+## Signos más lentos y en toda la web
+- Al bajar: cada signo tarda 3,4 s en aparecer (antes 1,7 s) y 320 ms entre uno y otro. Ahora vale para todo texto en japonés de bloque de la web (`lang="ja"`): frases, carteles, home y Descubre Japón; no toca los de los diálogos, la cabecera ni el hero.
+- Home, ようこそ: empieza 0,7 s después de cargar (para que dé tiempo a verlo la primera vez), cada letra tarda 2,4 s con 0,42 s entre una y otra; «Bienvenido» se queda unos 3 s colocado y el cambio al saludo de la hora llega a los 7,8 s. El saludo nuevo vuela con el mismo ritmo.

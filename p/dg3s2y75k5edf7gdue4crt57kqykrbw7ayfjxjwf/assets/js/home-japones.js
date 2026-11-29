@@ -23,7 +23,7 @@ const HERR = [
 ];
 
 /* Cada letra lleva su punto de salida (arriba y a los lados) y su turno; se juntan al llegar. */
-const letras = (txt) => { const l = [...txt]; const paso = l.length <= 4 ? 0.28 : 0.13; return l.map((c, i) => { const lado = i % 2 ? 1 : -1; const x = lado * (60 + ((i * 47) % 110)); const y = -(150 + ((i * 53) % 90)); const r = lado * (20 + ((i * 17) % 25)); return `<span class="hs-c" style="--x:${x}px;--y:${y}px;--r:${r}deg;--d:${(0.1 + i * paso).toFixed(2)}s">${c}</span>`; }).join(''); };
+const letras = (txt) => { const l = [...txt]; const paso = l.length <= 4 ? 0.42 : 0.2; return l.map((c, i) => { const lado = i % 2 ? 1 : -1; const x = lado * (60 + ((i * 47) % 110)); const y = -(150 + ((i * 53) % 90)); const r = lado * (20 + ((i * 17) % 25)); return `<span class="hs-c" style="--x:${x}px;--y:${y}px;--r:${r}deg;--d:${(0.7 + i * paso).toFixed(2)}s">${c}</span>`; }).join(''); };
 export function signoHero() {
   return `<div class="hs" data-hjc><span class="hs-jp" lang="ja">${letras('ようこそ')}</span><span class="hs-t"><span class="hs-es">Bienvenido</span><span class="hj-ro hs-ro" lang="ja-Latn" aria-label="Se pronuncia: Yōkoso">${sil('Yōkoso')}</span></span>
     <button type="button" class="hs-b" data-hj="yokoso" data-t="ようこそ" data-l="0" aria-label="Escuchar: ようこそ, bienvenido">${'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 9v6h4l5 4V5L9 9H5z" fill="currentColor"/><path d="M17 8.5a5 5 0 010 7M19.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>'}<span>Escuchar</span></button><span class="sr hj-m" role="status" aria-live="polite"></span></div>`;
@@ -67,7 +67,7 @@ const cambiarSigno = () => {
   hs.classList.add('hs-cae'); setTimeout(() => { poner(); hs.classList.remove("hs-cae"); hs.classList.add("hs-sube"); setTimeout(() => hs.classList.remove("hs-sube"), 900); }, 600);
 };
 export function homeJaponesPost() {
-  setTimeout(cambiarSigno, 5200);
+  setTimeout(cambiarSigno, 7800);
   $$('[data-hj]').forEach((b) => b.addEventListener('click', () => {
     const lento = b.dataset.l === '1'; const my = ++tok; const cont = b.closest('[data-hjc]'); const msg = (t) => { const m = (cont && cont.querySelector('.hj-m')) || $('#hj-msg'); if (m) m.textContent = t; };
     try { if (rep) { rep.pause(); rep = null; } speechSynthesis.cancel(); } catch (_) { /* sin audio */ }
