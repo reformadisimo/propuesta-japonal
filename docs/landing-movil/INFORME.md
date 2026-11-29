@@ -36,3 +36,55 @@ Sin scroll horizontal ni dianas menores de 44 px en 320, 360, 375, 390, 414, 430
 - Sello hanko 旅 en el hero (SVG inline).
 - Precio: la landing sigue con «Desde 3.000 € por persona, con vuelos» (decisión de Ig); la ficha de los Alpes publica 3.500 €. Decide Ig si se iguala.
 - Fotos: Kanazawa y Shirakawa-go no tienen foto propia en el repositorio; la etapa usa la imagen de casa tradicional.
+
+---
+
+# REMATE FINAL (29-nov, noche): objetivo 9,5/10
+
+Capturas: `antes/` (estado previo, 390 y 1440) y `despues/` (320, 390, 768, 1440, ruta, itinerario abierto, incluye, confianza, errores de formulario, resumen, lección).
+
+## 1. Registro de cambios (todo en `landing/japon-15-dias-movil/index.html`)
+- Producto y precio unificados: «Japón en 15 días desde 3.200 € por persona, con vuelos». Ruta clásica Osaka 2, Nara (visita, sin dormir), Kioto 4, Hakone 1 (ryokan), Tokio 5 = 12 noches, 15 días. Los Alpes dejan de ser la ruta principal; solo quedan como alternativa aparte «desde 3.500 €», por confirmar con Japonal. `CFG.variant` = `demo-completo-osaka-nara-kioto-hakone-tokio`.
+- Hero: H1 y subtítulo según el encargo, tres beneficios, «Desde 3.200 € / persona, con vuelos.», nota de precio de partida, CTA «Diseñar mi viaje a medida» y secundario «Ver los 15 días de ruta». Sin texto añadido. Compactado: precio y CTA entran en la primera pantalla de 390x844 (los banners de demo restan unos 88 px que no existirán en producción).
+- Confianza: ficha de equipo con foto real y especialista con nombre y función; hueco de opiniones rotulado, sin inventar reseñas; asistencia en Tokio descrita sin horarios no confirmados.
+- Ruta: una tarjeta visual por destino con «Ver qué haremos», días desplegables y resumen compacto.
+- Dos bloques: «Incluido en la propuesta de referencia» y «A personalizar o confirmar». No aparece «todo incluido».
+- Formulario: progreso, volver conservando respuestas, validación de correo y teléfono, errores junto al campo, consentimiento comercial separado y opcional, resumen correcto, dianas de 44 px, sin envío real.
+- Lección de japonés: seis expresiones (Buenos días, Hola/buenas tardes, Entrada, Salida, Derecha, Izquierda), normal, más despacio, repetir, anterior/siguiente, cierre sencillo, nunca se abre sola. Audio mp3 y, si falla, voz del navegador. Nuevos mp3 `s-migi` y `s-hidari` (91 audios en el manifiesto).
+- CTA: un único texto de CTA, barra inferior de un solo botón, sin botones flotantes duplicados; el cierre usa otro mensaje que el hero.
+- Pie con lista de enlaces de 44 px.
+
+## 2. Comparación de oferta con japonal.com
+No se ha podido leer la página oficial: WebFetch fue denegado por procedencia y el shell no sale a esa web. La comparación se hace contra la ficha guardada en el repositorio (`assets/js/data.js`, verificada 29-11-2026) y contra el briefing de Ig.
+| Punto | Landing | Ficha / briefing | Estado |
+|---|---|---|---|
+| Precio | 3.200 € pp con vuelos | 3.200 € (ruta `completo`) | Coincide; vigencia por confirmar |
+| Duración | 15 días, 12 noches | 15 días, 12 noches | Coincide |
+| Ruta | Osaka 2, Nara visita, Kioto 4, Hakone 1, Tokio 5 | Igual | Coincide |
+| Alpes | Alternativa desde 3.500 € | `alpes` 3.500 € | Coincide; por confirmar |
+| Servicios | Vuelos, alojamiento con desayuno, ryokan, traslados, billetes, SIM y seguro, apoyo en Tokio | INCLUIDO / NO_INCLUIDO de la ficha | Coincide con la ficha, no con la web viva |
+Discrepancia a vigilar: la web oficial podía anunciar antes 3.000 €; hay que releerla cuando se pueda.
+
+## 3. Pruebas (Playwright, Chromium emulado)
+65 de 65 correctas en 320, 375, 390, 414, 768 y 1440: sin desbordes, sin errores JS, un H1, dianas de 44 px o más, CTA con foco al formulario, barra inferior solo tras el hero y oculta con formulario, validación bloquea, volver conserva datos, resumen sin red, lección sin sonido hasta pulsar, repetir sin voces superpuestas, Escape y foco. Fallos detectados y corregidos en la ronda: enlace del logo y enlaces del pie bajo 44 px.
+No probado: Safari iOS, Chrome Android real, Firefox, zoom 200 %, lector de pantalla, audio en móvil real, Lighthouse y Core Web Vitals. Estas pruebas son con emulación; no equivalen a probar en un teléfono.
+
+## 4. Pendientes de Japonal
+1. Dos reseñas auténticas con nombre, procedencia, enlace y permiso (el hueco está rotulado).
+2. Autorización de nombre y foto de Roberto Landete y derechos de la foto del equipo.
+3. Releer la ficha oficial y confirmar 3.200 € y 3.500 € y su vigencia.
+4. Horario real del apoyo en Tokio y si es remoto o con guía.
+5. Fotos propias de Nara, Hakone, Kioto, Kanazawa, Shirakawa y Takayama.
+6. Audio grabado por hablante nativo (el actual es voz sintética de demostración) y revisión.
+7. Texto legal y de privacidad definitivo; HubSpot sin conectar.
+
+## 5. Evaluación crítica
+- Diseño: coherente y limpio, hero denso pero legible; Nara es tarjeta de texto sin foto.
+- Mensaje: oferta, precio y ruta alineados en toda la página.
+- Confianza: lo más flojo; falta prueba social nominal real.
+- Conversión: un CTA, formulario corto por pasos, precio visible arriba.
+- Funcionalidad: formulario y lección sólidos en emulación.
+- Móvil: bien en emulación; sin dispositivo real.
+Nota honesta: no se puede afirmar 9,5/10 sin reseñas reales, audio nativo y prueba en teléfono real. Estimación actual: 8,5 a 9.
+
+Clasificación: PRESENTABLE CON RESERVAS.

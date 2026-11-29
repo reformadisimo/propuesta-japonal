@@ -43,18 +43,18 @@ header.h img{height:34px;width:auto}
 header.h a.c{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:var(--acento);font-weight:600;font-size:.9375rem;text-decoration:none}
 /* hero */
 .hero{background:var(--crema)}
-.hero .im{position:relative;aspect-ratio:16/10;background:#22343b;overflow:hidden}
+.hero .im{position:relative;aspect-ratio:2/1;background:#22343b;overflow:hidden}
 .hero .im img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
 .hero .im:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.35))}
 .hanko{position:absolute;left:14px;bottom:14px;width:48px;height:48px;z-index:2;transform:rotate(-6deg);filter:drop-shadow(0 1px 2px rgba(0,0,0,.35));pointer-events:none}
-.hero .cred{font-size:.75rem;color:var(--sec);padding:6px var(--m) 0}
-.hero .cu{padding:22px var(--m) 30px}
-.hero h1{font-size:clamp(1.85rem,8.6vw,2.3rem);line-height:1.1;margin-bottom:14px}
-.hero .sub{font-size:1.0625rem;line-height:1.55;color:var(--sec);margin-bottom:18px}
-.ben{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
-.ben li{display:flex;gap:10px;align-items:flex-start;font-size:1rem}
+.hero .cred{position:absolute;right:8px;bottom:8px;z-index:2;font-size:.6875rem;line-height:1.3;color:#fff;background:rgba(0,0,0,.58);padding:3px 9px;border-radius:99px}
+.hero .cu{padding:18px var(--m) 28px}
+.hero h1{font-size:clamp(1.85rem,8.6vw,2.3rem);line-height:1.1;margin-bottom:12px}
+.hero .sub{font-size:1rem;line-height:1.5;color:var(--sec);margin-bottom:14px}
+.ben{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.ben li{display:flex;gap:10px;align-items:flex-start;font-size:.9375rem;line-height:1.4}
 .ben svg{flex:0 0 22px;width:22px;height:22px;color:var(--acento);margin-top:1px}
-.pr{border:1px solid var(--borde);background:#fff;border-radius:10px;padding:12px 14px;margin-bottom:18px;font-size:.9375rem}
+.pr{border:1px solid var(--borde);background:#fff;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:.9375rem}
 .pr b{font-family:var(--serif);font-weight:400;font-size:1.15rem}
 .pr small{display:block;color:var(--sec);font-size:.8125rem;margin-top:4px}
 .acc{display:grid;gap:8px}
@@ -203,7 +203,6 @@ header.h a.tl{display:none}@media(min-width:760px){header.h a.tl{display:inline-
  .hero .cu{order:-1;padding:56px max(var(--m),calc((100vw - 1160px)/2)) 56px var(--m);display:flex;flex-direction:column;justify-content:center;max-width:620px;margin-left:auto}
  .hero .im{aspect-ratio:auto;min-height:100%}
  .hero .im img{position:absolute;inset:0}
- .hero .cred{display:none}
  .hero h1{font-size:clamp(2.6rem,4.4vw,3.8rem)}
  .acc{grid-template-columns:auto auto;justify-content:start;align-items:center}
  .acc .btn{width:auto;min-width:240px}
@@ -228,53 +227,163 @@ header.h a.tl{display:none}@media(min-width:760px){header.h a.tl{display:inline-
  .faqw{max-width:780px;margin:0 auto}
 }
 @media(min-width:1000px){ .cierre .btn{width:auto;min-width:300px} }
+/* remate final */
+.sub3{font-size:1.3rem;line-height:1.2;margin:32px 0 12px}
+.pers{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px;margin-top:14px}
+.pers img{width:76px;height:76px;border-radius:50%;object-fit:cover;flex:0 0 76px}
+.pers b{display:block;font-size:1.05rem}.pers small{display:block;color:var(--acento);font-weight:600;font-size:.8125rem;margin:2px 0 4px}.pers p{font-size:.9375rem;color:var(--sec);line-height:1.45}
+.pend-n{margin-top:8px}
+.rating li b{color:var(--acento);font-weight:700}
+.rev.pend{border:1.5px dashed #c8a99f;background:#fff9f6;border-radius:12px;padding:14px;font-size:.9375rem;line-height:1.5;margin-top:10px}
+.asis{display:grid;gap:10px}.asis div{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:14px 16px}
+.asis small{display:block;font:700 .6875rem/1.3 var(--sans);letter-spacing:.12em;color:var(--acento);text-transform:uppercase;margin-bottom:4px}.asis b{display:block;margin-bottom:2px}.asis p{font-size:.9375rem;color:var(--sec)}
+.asis .no{background:#fff9f6;border-style:dashed}
+.visita{display:flex;align-items:center;justify-content:center;background:var(--tinta);color:#f1c9c0;font:700 .75rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;min-height:104px}
+.alt{margin-top:18px;font-size:.9375rem;line-height:1.5}
+.pasos{display:flex;gap:6px;list-style:none;padding:0;margin:0 0 8px;font-size:.8125rem;color:var(--sec)}.pasos li{flex:1}.pasos li.on{color:var(--tinta);font-weight:700}
+[aria-invalid=true]{border-color:#8a2a1b!important}
+.cierre .cl{color:#d6e0e4;max-width:560px;margin:0 auto 6px;line-height:1.55}.cierre .lc{color:#fff;display:inline-block;min-height:44px;line-height:44px}
+@media(min-width:760px){.asis{grid-template-columns:repeat(3,1fr)}.pers{max-width:520px}}
+.fl{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:4px}.fl a,header.h .w>a:first-child{display:inline-flex;align-items:center;min-height:44px}
 </style>
 </head>
 <body>
 <a class="vp" href="../../propuesta/#preparado">&larr; Volver a la propuesta</a>
-<div class="demo" role="note"><b>Demostración privada.</b> Landing móvil de Casiopea 360 para Japonal. No envía datos ni contacta con HubSpot. Ruta de referencia: Japón por los Alpes.</div>
+<div class="demo" role="note"><b>Demostración privada</b> de Casiopea 360 para Japonal. No envía datos.</div>
 <header class="h"><div class="w">
  <a href="#inicio" aria-label="Japonal, inicio"><img src="../../assets/img/logo.png" alt="Japonal" width="117" height="34"></a>
- <a class="c tl" href="tel:+34604560992" data-ev="llamar">Llamar 604 56 09 92</a><a class="c" href="#preferencias" data-cta="header">Pedir propuesta</a>
+ <a class="c tl" href="tel:+34604560992" data-ev="llamar">Llamar 604 56 09 92</a><a class="c" href="#preferencias" data-cta="header">Diseñar mi viaje</a>
 </div></header>
 
 <main id="inicio">
 <section class="hero" aria-labelledby="h1">
- <div class="im"><img src="../../assets/img/f/kiyomizu-640.webp" srcset="../../assets/img/f/kiyomizu-640.webp 640w, ../../assets/img/f/kiyomizu.webp 1280w" sizes="(min-width:760px) 50vw, 100vw" width="640" height="360" alt="Pagoda roja de Kiyomizu-dera en Kioto bajo un cielo claro" fetchpriority="high"><svg class="hanko" viewBox="0 0 54 54" aria-hidden="true" focusable="false"><rect x="3" y="3" width="48" height="48" rx="4" fill="#b8392b"/><rect x="7" y="7" width="40" height="40" rx="2" fill="none" stroke="#f6e3dd" stroke-width="1.5" opacity=".75"/><text x="27" y="38" text-anchor="middle" font-size="30" fill="#fbeee9" lang="ja" font-family="'Hiragino Mincho ProN','Noto Serif JP','Yu Mincho',serif">旅</text></svg></div>
- <p class="cred">Foto de archivo de Casiopea 360, no de Japonal · Kiyomizu-dera, Kioto</p>
+ <div class="im"><img src="../../assets/img/f/kiyomizu-640.webp" srcset="../../assets/img/f/kiyomizu-640.webp 640w, ../../assets/img/f/kiyomizu.webp 1280w" sizes="(min-width:760px) 50vw, 100vw" width="640" height="360" alt="Pagoda roja de Kiyomizu-dera en Kioto bajo un cielo claro" fetchpriority="high"><svg class="hanko" viewBox="0 0 54 54" aria-hidden="true" focusable="false"><rect x="3" y="3" width="48" height="48" rx="4" fill="#b8392b"/><rect x="7" y="7" width="40" height="40" rx="2" fill="none" stroke="#f6e3dd" stroke-width="1.5" opacity=".75"/><text x="27" y="38" text-anchor="middle" font-size="30" fill="#fbeee9" lang="ja" font-family="'Hiragino Mincho ProN','Noto Serif JP','Yu Mincho',serif">旅</text></svg><span class="cred">Foto de archivo de Casiopea 360, no de Japonal</span></div>
  <div class="cu">
-  <span class="ey">Viajes a Japón a medida · 15 días</span>
   <h1 id="h1">Japón en 15 días. <em>Todo organizado. A tu ritmo.</em></h1>
-  <p class="sub">Descubre Japón por tu cuenta, sin grupo cerrado. Diseñamos el itinerario contigo y te acompañamos desde el equipo Japonal en Tokio, en español.</p>
+  <p class="sub">Descubre Osaka, Nara, Kioto, Hakone y Tokio sin incorporarte a un grupo cerrado. Diseñamos el itinerario contigo y cuentas con el apoyo de nuestro equipo en Japón, en español.</p>
   <ul class="ben">
-   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15l18-8-5 14-3.5-5.5L3 15z"/></svg>Vuelos y alojamientos incluidos según tu propuesta.</li>
-   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 9h6"/></svg>Trenes, traslados y documentación organizados.</li>
-   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>Ayuda de Japonal en Japón, con el alcance confirmado para tu viaje.</li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15l18-8-5 14-3.5-5.5L3 15z"/></svg> Vuelos, hoteles y transportes organizados.</li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 9h6"/></svg> 12 noches en Japón, incluida una en ryokan.</li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg> Un viaje a medida, con apoyo en destino.</li>
   </ul>
-  <div class="pr" id="precio"><b>Desde 3.000&nbsp;€ por persona, con vuelos</b><small>El importe final depende de fechas, servicios y disponibilidad.</small></div>
+  <div class="pr" id="precio"><b>Desde 3.200&nbsp;€ / persona, con vuelos.</b><small>Precio de partida. La propuesta final depende de fechas, disponibilidad y servicios acordados.</small></div>
   <div class="acc">
-   <a class="btn" href="#preferencias" data-cta="hero">Quiero diseñar mi viaje</a>
-   <a class="lnk" href="#ruta" data-ev="hero_ruta">Ver cómo sería la ruta</a>
+   <a class="btn" href="#preferencias" data-cta="hero">Diseñar mi viaje a medida</a>
+   <a class="lnk" href="#ruta" data-ev="hero_ruta">Ver los 15 días de ruta</a>
   </div>
-  <p class="mc">Una propuesta personalizada, sin reservar ni pagar en este paso.</p><p class="mc">¿Prefieres hablar? <a class="lnk" href="tel:+34604560992" data-ev="llamar">Llama al 604 56 09 92</a> en horario de oficina.</p>
  </div>
 </section>
 
 <section class="s g" id="confianza" aria-labelledby="t-conf"><div class="w">
  <span class="ey">Quién está detrás</span>
- <h2 id="t-conf">Especialistas solo en Japón.</h2>
- <p class="lead">Japonal diseña viajes a Japón a medida, con un equipo que vive el país cada día.</p>
- <ul class="conf">
-  <li class="cf"><b>4,8 <span aria-hidden="true">★</span></b><p>Más de 500 opiniones en Google</p></li>
-  <li class="cf"><b>+5.000</b><p>Viajeros que ya han viajado con Japonal</p></li>
-  <li class="cf"><b>Tokio</b><p>Equipo propio por WhatsApp durante todo el viaje</p></li>
-  <li class="cf"><b>7 años</b><p>Organizando viajes a Japón con expertos que viven allí</p></li>
+ <h2 id="t-conf">Personas que viven Japón, <em>a tu lado.</em></h2>
+ <p class="lead">Japonal solo organiza viajes a Japón. Detrás de tu propuesta hay un equipo, no un formulario.</p>
+ <figure class="eq"><img src="../../assets/img/redes/equipo.webp" width="1200" height="800" loading="lazy" decoding="async" alt="El equipo de Japonal, unas veinte personas con camiseta azul marino, posando en un jardín"><figcaption><b>El equipo de Japonal.</b> Su encuentro anual, en una foto de las redes de la agencia.</figcaption></figure>
+ <div class="pers"><img src="../../assets/img/redes/roberto.webp" width="96" height="96" loading="lazy" decoding="async" alt="Roberto Landete, especialista en viajes a Japón de Japonal, sentado sobre el tatami de una habitación japonesa"><div><b>Roberto Landete</b><small>Especialista en viajes a Japón · Japonal</small><p>Una persona como él diseña contigo la ruta antes de salir.</p></div></div>
+ <p class="nota pend-n">Foto y nombre tomados de las redes públicas de Japonal. Pendiente de su autorización para este uso y de elegir uno o dos especialistas.</p>
+
+ <h3 class="sub3">Lo que dicen los viajeros</h3>
+ <ul class="sumas rating" aria-label="Valoraciones publicadas">
+  <li><b>4,8 ★</b> Google · 525 reseñas</li><li><b>4,8 ★</b> bodas.net · 43 opiniones</li><li><b>+5.000</b> viajeros, según Japonal</li>
  </ul>
- <figure class="eq"><img src="../../assets/img/redes/equipo.webp" width="1200" height="800" loading="lazy" decoding="async" alt="El equipo de Japonal, unas veinte personas con camiseta azul marino, posando en un jardín"><figcaption><b>Un equipo que vive Japón cada día.</b> Nuestro encuentro anual de equipo.</figcaption></figure>
- <div class="vals">
-  <div class="vl"><span lang="ja" aria-hidden="true">おもてなし</span><b>Omotenashi</b><p>Hospitalidad japonesa: atender antes de que lo pidas.</p></div>
-  <div class="vl"><span lang="ja" aria-hidden="true">改善</span><b>Kaizen</b><p>Mejora continua: cada viaje enseña algo al siguiente.</p></div>
-  <div class="vl"><span lang="ja" aria-hidden="true">生き甲斐</span><b>Ikigai</b><p>Una razón para levantarse cada día: hacer que tu viaje salga bien.</p></div>
+ <p class="nota">Datos de Google Maps (29-11-2026) y de la página de opiniones de Japonal. <a class="lnk" href="https://www.japonal.com/opiniones-viajes-japon/" rel="noopener">Ver opiniones en japonal.com<span class="sr"> (se abre en otra pestaña)</span></a></p>
+ <div class="rev pend" role="note"><b>Aquí irán dos reseñas reales.</b> Con nombre, procedencia y enlace a su fuente, cuando Japonal las autorice. No inventamos testimonios ni puntuaciones.</div>
+
+ <h3 class="sub3">Cómo te ayudamos, antes y durante el viaje</h3>
+ <div class="asis">
+  <div><small>Antes</small><b>Un especialista diseña contigo</b><p>Prepara una propuesta que entiendes y te entrega la documentación del viaje.</p></div>
+  <div><small>Durante</small><b>Apoyo del equipo de Tokio, a distancia</b><p>Atiende tus dudas en español. El canal y el horario los confirma Japonal para tu viaje.</p></div>
+  <div class="no"><small>Qué no es</small><b>No es un guía acompañante</b><p>Viajas por tu cuenta. El apoyo en destino no equivale a un guía privado durante todo el recorrido.</p></div>
+ </div>
+</div></section>
+
+<section class="s" id="ruta" aria-labelledby="t-ruta"><div class="w">
+ <span class="ey">La ruta de referencia</span>
+ <h2 id="t-ruta">Cinco paradas. <em>Quince días.</em></h2>
+ <p class="lead">Osaka, Nara, Kioto, Hakone y Tokio. Es el punto de partida: después lo ajustamos contigo.</p>
+ <ul class="sumas" aria-label="Resumen de la ruta">
+  <li>15 días con vuelos</li><li>12 noches en Japón</li><li>Osaka 2 · Kioto 4 · Hakone 1 · Tokio 5</li><li>Nara: visita, sin dormir</li>
+ </ul>
+ <article class="base">
+  <div class="bh"><img src="../../assets/img/f/dotonbori-640.webp" width="640" height="360" loading="lazy" alt="Calle fluvial de Dotonbori en Osaka con carteles luminosos"><div class="bt"><small>Osaka · 2 noches</small><h3>El primer encuentro</h3><p>Llegada, canales iluminados y cocina de calle.</p></div></div>
+  <details data-ev="route_expand" data-etapa="osaka"><summary>Ver qué haremos</summary>
+   <div class="dias">
+    <div class="dia"><b>Día 1 · Vuelo a Japón</b><span>Salida desde España.</span></div>
+    <div class="dia"><b>Día 2 · Osaka · noche 1</b><span>Llegada, traslado privado al hotel y tarde en Dotonbori y Namba: el canal, el cartel de Glico y los puestos de takoyaki y okonomiyaki.</span></div>
+    <div class="dia"><b>Día 3 · Osaka · noche 2</b><span>Castillo de Osaka por la mañana, Shinsekai a mediodía y mirador del Umeda Sky Building al atardecer. Opcional: Universal Studios Japan y Super Nintendo World, con entradas gestionadas por el equipo.</span></div>
+   </div>
+  </details>
+ </article>
+ <article class="base nara">
+  <div class="bh"><span class="visita" aria-hidden="true">Visita</span><div class="bt"><small>Nara · visita</small><h3>De camino a Kioto</h3><p>Una mañana entre ciervos y templos, sin dormir allí.</p></div></div>
+  <details data-ev="route_expand" data-etapa="nara"><summary>Ver qué haremos</summary>
+   <div class="dias">
+    <div class="dia"><b>Día 4 · Nara, de paso</b><span>Parque de los ciervos, Todai-ji con su Gran Buda y santuario Kasuga Taisha. De camino a Kioto, parada en Fushimi Inari.</span></div>
+   </div>
+  </details>
+ </article>
+ <article class="base">
+  <div class="bh"><img src="../../assets/img/f/bambu-640.webp" width="640" height="360" loading="lazy" alt="Camino a través de un bosque de bambú en Arashiyama, Kioto"><div class="bt"><small>Kioto · 4 noches</small><h3>El Japón que imaginabas</h3><p>Templos, barrios y paseos, con tiempo para ti.</p></div></div>
+  <details data-ev="route_expand" data-etapa="kioto"><summary>Ver qué haremos</summary>
+   <div class="dias">
+    <div class="dia"><b>Día 4 · Kioto · noche 1</b><span>Por la tarde, paseo junto al río Kamo y cena en Pontocho.</span></div>
+    <div class="dia"><b>Día 5 · Kioto · noche 2</b><span>Kiyomizu-dera y bajada por Higashiyama, con la pagoda Yasaka. Por la tarde, Gion.</span></div>
+    <div class="dia"><b>Día 6 · Kioto · noche 3</b><span>Mañana en Arashiyama: bosque de bambú, Tenryu-ji y puente Togetsukyo. Tarde en Kinkaku-ji y el jardín zen de Ryoan-ji.</span></div>
+    <div class="dia"><b>Día 7 · Kioto · noche 4</b><span>Día libre. Propuestas: ceremonia del té, paseo en kimono o mercado de Nishiki, como experiencias opcionales.</span></div>
+   </div>
+  </details>
+ </article>
+ <article class="base">
+  <div class="bh"><img src="../../assets/img/f/onsen-640.webp" width="640" height="360" loading="lazy" alt="Baño termal al aire libre en un entorno de montaña"><div class="bt"><small>Hakone · 1 noche</small><h3>Un cambio de ritmo</h3><p>Ryokan y baño termal, según las condiciones de tu propuesta.</p></div></div>
+  <details data-ev="route_expand" data-etapa="hakone"><summary>Ver qué haremos</summary>
+   <div class="dias">
+    <div class="dia"><b>Día 8 · Hakone · noche 1</b><span>Tren bala desde Kioto. Alojamiento en ryokan con yukata, cena kaiseki y baño termal.</span></div>
+    <div class="dia"><b>Día 9 · Hakone, por la mañana</b><span>Valle volcánico de Owakudani y torii rojo del lago Ashi; con el día despejado se ve el Fuji. Por la tarde, tren a Tokio.</span></div><p class="nota" style="padding:0 0 4px">El tipo de habitación, por ejemplo con onsen privado, se confirma al preparar tu presupuesto.</p>
+   </div>
+  </details>
+ </article>
+ <article class="base">
+  <div class="bh"><img src="../../assets/img/f/torre-640.webp" width="640" height="360" loading="lazy" alt="Torre de Tokio iluminada de noche entre edificios"><div class="bt"><small>Tokio · 5 noches</small><h3>Todos los Tokios</h3><p>Barrios, gastronomía, cultura y tiempo libre.</p></div></div>
+  <details data-ev="route_expand" data-etapa="tokio"><summary>Ver qué haremos</summary>
+   <div class="dias">
+    <div class="dia"><b>Día 9 · Tokio · noche 1</b><span>Llegada a Tokio y primera toma de contacto.</span></div>
+    <div class="dia"><b>Día 10 · Tokio · noche 2</b><span>Asakusa y Senso-ji, y parque de Ueno por la mañana. Akihabara por la tarde.</span></div>
+    <div class="dia"><b>Día 11 · Tokio · noche 3</b><span>Harajuku, con la calle Takeshita y el santuario Meiji; cruce de Shibuya y, de noche, izakayas de Shinjuku.</span></div>
+    <div class="dia"><b>Día 12 · Tokio · noche 4</b><span>Día para lo que más te interese. Opcional: museo de arte digital teamLab.</span></div>
+    <div class="dia"><b>Día 13 · Tokio · noche 5</b><span>Día libre o excursión al monte Fuji.</span></div>
+    <div class="dia"><b>Día 14 · Regreso</b><span>Últimas compras y traslado privado al aeropuerto.</span></div>
+    <div class="dia"><b>Día 15 · Llegada a España</b><span>Fin del viaje.</span></div>
+   </div>
+  </details>
+ </article>
+ <p class="nota">Las noches suman 12 (2 + 4 + 1 + 5) y los días, 15 contando los vuelos de ida y vuelta. Nara es una visita, no una base. Itinerario de referencia, redactado con palabras propias a partir de la ficha pública de Japonal (29-11-2026); el detalle de cada día lo ajusta tu especialista.</p>
+ <div class="ruta-btn"><button type="button" class="btn" id="usar-ruta">Quiero esta ruta como punto de partida</button></div>
+ <p class="alt">¿Prefieres conocer los Alpes japoneses? <a class="lnk" href="../../japon-viajes/japon-al-completo/?variante=alpes">Descubre la alternativa desde 3.500&nbsp;€</a>. <span class="nota">Precio de la ficha pública, por confirmar con Japonal.</span></p>
+</div></section>
+
+<section class="s g" id="incluye" aria-labelledby="t-inc"><div class="w">
+ <span class="ey">Claridad desde el principio</span>
+ <h2 id="t-inc">Qué incluye. <em>Y qué decides tú.</em></h2>
+ <div class="inc">
+  <div class="caja"><h3>Incluido en la propuesta de referencia</h3>
+   <ul>
+    <li>Vuelos de ida y regreso</li>
+    <li>Alojamiento con desayuno, con una noche en ryokan en Hakone</li>
+    <li>Traslados de llegada y salida previstos</li>
+    <li>Billetes y pases para el recorrido entre ciudades</li>
+    <li>SIM y seguro con cobertura de cancelación, según póliza</li>
+    <li>Diseño de ruta, materiales del viaje y apoyo del equipo de Tokio</li>
+   </ul>
+   <p class="nota" style="margin-top:12px">Según la ficha pública de Japonal (29-11-2026). Coberturas y condiciones se detallan en tu presupuesto.</p></div>
+  <div class="caja no"><h3>A personalizar o confirmar</h3>
+   <ul>
+    <li>Comidas, salvo las que indique tu propuesta</li>
+    <li>Entradas y actividades opcionales: teamLab, Universal Studios Japan, ceremonia del té, kimono</li>
+    <li>Excursión al monte Fuji</li>
+    <li>Tipo de habitación en el ryokan, por ejemplo con onsen privado</li>
+    <li>Servicios adicionales de vuelo que no se indiquen</li>
+   </ul>
+   <p class="nota" style="margin-top:12px">Lo que no aparezca en tu presupuesto, no está incluido.</p></div>
  </div>
 </div></section>
 
@@ -290,99 +399,6 @@ header.h a.tl{display:none}@media(min-width:760px){header.h a.tl{display:inline-
    <li><b>Itinerario en la app</b>, con horarios y billetes.</li>
   </ul>
  </div>
-</div></section>
-
-<section class="s" id="ruta" aria-labelledby="t-ruta"><div class="w">
- <span class="ey">Una ruta para imaginarte allí</span>
- <h2 id="t-ruta">Cinco etapas. <em>Muchas formas de vivir Japón.</em></h2>
- <p class="lead">Japón por los Alpes: de Osaka a Kioto, y por Kanazawa, Shirakawa-go y Takayama hasta Tokio. Es el punto de partida; después lo ajustamos contigo.</p>
- <ul class="sumas" aria-label="Resumen de la ruta">
-  <li>15 días de viaje</li><li>12 noches en Japón</li><li>2 · 3 · 1 · 2 · 4 noches</li><li>Shirakawa-go, visita</li>
- </ul>
-
- <article class="base">
-  <div class="bh"><img src="../../assets/img/f/dotonbori-640.webp" width="640" height="360" loading="lazy" alt="Calle fluvial de Dotonbori en Osaka con carteles luminosos"><div class="bt"><small>Osaka · 2 noches</small><h3>El primer encuentro</h3><p>Llegada con espacio para aclimatarte, entre luces y sabores.</p></div></div>
-  <details data-ev="route_expand" data-etapa="osaka"><summary>Ver el día completo</summary>
-   <div class="dias">
-    <div class="dia"><b>Día 1 · Salida de España</b><span>Vuelo internacional hacia Japón.</span></div>
-    <div class="dia"><b>Día 2 · Llegada a Osaka</b><span>Traslado al alojamiento y primer paseo sin prisa por Dotonbori y Namba. Noche 1.</span></div>
-    <div class="dia"><b>Día 3 · Osaka</b><span>Un día para descubrir la ciudad a tu ritmo: barrios animados, gastronomía y primeras sensaciones. Noche 2.</span></div>
-   </div>
-  </details>
- </article>
- <article class="base">
-  <div class="bh"><img src="../../assets/img/f/bambu-640.webp" width="640" height="360" loading="lazy" alt="Camino a través de un bosque de bambú en Arashiyama, Kioto"><div class="bt"><small>Kioto · 3 noches</small><h3>El Japón que imaginabas</h3><p>Templos, jardines y calles históricas, con calma.</p></div></div>
-  <details data-ev="route_expand" data-etapa="kioto"><summary>Ver el día completo</summary>
-   <div class="dias">
-    <div class="dia"><b>Día 4 · Hacia Kioto</b><span>Tren desde Osaka y primera tarde en la ciudad. Noche 1.</span></div>
-    <div class="dia"><b>Días 5 y 6 · Kioto</b><span>Templos y barrios tradicionales, con tiempo para elegir tus propios paseos. Noches 2 y 3.</span></div>
-   </div>
-  </details>
- </article>
- <article class="base">
-  <div class="bh"><img src="../../assets/img/f/koto-640.webp" width="640" height="360" loading="lazy" alt="Interior de una casa tradicional japonesa con luz suave"><div class="bt"><small>Kanazawa · 1 noche</small><h3>Una ciudad para pasear</h3><p>Una noche para conocer Kanazawa, camino de los Alpes.</p></div></div>
-  <details data-ev="route_expand" data-etapa="kanazawa"><summary>Ver el día completo</summary>
-   <div class="dias">
-    <div class="dia"><b>Día 7 · Kanazawa</b><span>Traslado desde Kioto y tiempo para conocer la ciudad. Noche 1.</span></div>
-   </div>
-  </details>
- </article>
- <article class="base">
-  <div class="bh"><img src="../../assets/img/redes/takayama.webp" width="640" height="360" loading="lazy" alt="Calle de la ciudad de montaña de Takayama"><div class="bt"><small>Shirakawa-go y Takayama · 2 noches</small><h3>Los Alpes japoneses</h3><p>Visita a Shirakawa-go, sin dormir allí, y dos noches en Takayama.</p></div></div>
-  <details data-ev="route_expand" data-etapa="takayama"><summary>Ver el día completo</summary>
-   <div class="dias">
-    <div class="dia"><b>Día 8 · Shirakawa-go y Takayama</b><span>Visita a Shirakawa-go, sin pernoctación, y llegada a Takayama. Noche 1.</span></div>
-    <div class="dia"><b>Día 9 · Takayama</b><span>Un día para recorrer la ciudad de montaña con calma. Noche 2.</span></div>
-   </div>
-  </details>
- </article>
- <article class="base">
-  <div class="bh"><img src="../../assets/img/f/torre-640.webp" width="640" height="360" loading="lazy" alt="Torre de Tokio iluminada de noche entre edificios"><div class="bt"><small>Tokio · 4 noches</small><h3>Todos los Tokios</h3><p>Barrios con personalidades distintas y experiencias a tu medida.</p></div></div>
-  <details data-ev="route_expand" data-etapa="tokio"><summary>Ver el día completo</summary>
-   <div class="dias">
-    <div class="dia"><b>Día 10 · Hacia Tokio</b><span>Llegada a Tokio y primera toma de contacto. Noche 1.</span></div>
-    <div class="dia"><b>Días 11 y 12 · Tokio</b><span>Barrios, diseño, gastronomía o cultura popular, según lo que te interese. Noches 2 y 3.</span></div>
-    <div class="dia"><b>Día 13 · Tokio</b><span>Último día completo para lo que te haya quedado pendiente. Noche 4.</span></div>
-    <div class="dia"><b>Día 14 · Regreso</b><span>Traslado al aeropuerto y vuelo de regreso.</span></div>
-    <div class="dia"><b>Día 15 · Llegada a España</b><span>Fin del viaje.</span></div>
-   </div>
-  </details>
- </article>
- <p class="nota">Los días suman 15 incluyendo los vuelos de ida y vuelta, y las noches suman 12 (2 + 3 + 1 + 2 + 4). Shirakawa-go es una visita, no una base. Itinerario de referencia: el detalle de cada día lo ajusta tu especialista.</p>
- <div class="ruta-btn"><button type="button" class="btn" id="usar-ruta">Quiero esta ruta como punto de partida</button></div>
-</div></section>
-
-<section class="s g" id="incluye" aria-labelledby="t-inc"><div class="w">
- <span class="ey">Claridad desde el principio</span>
- <h2 id="t-inc">Saber qué llevas. <em>Y qué puedes elegir.</em></h2>
- <div class="inc">
-  <div class="caja"><h3>La base del viaje</h3>
-   <ul>
-    <li>Vuelos y alojamientos de la propuesta</li>
-    <li>Trenes y traslados previstos en la ruta</li>
-    <li>Una noche en alojamiento tradicional (ryokan)</li>
-    <li>Seguro, documentación y organización del itinerario</li>
-    <li>Apoyo del equipo de Tokio, en español, con el alcance que se confirme</li>
-   </ul></div>
-  <div class="caja no"><h3>Lo que se concreta contigo</h3>
-   <ul>
-    <li>Comidas, salvo que tu propuesta diga otra cosa</li>
-    <li>Entradas y actividades</li>
-    <li>Extras y experiencias opcionales</li>
-   </ul>
-   <p class="nota" style="margin-top:12px">Todo esto se detalla en tu presupuesto. Lo que no está en él, no está incluido.</p></div>
- </div>
-</div></section>
-
-<section class="s" id="como" aria-labelledby="t-como"><div class="w">
- <span class="ey">Cómo trabaja Japonal</span>
- <h2 id="t-como">Por tu cuenta. <em>Con alguien cerca.</em></h2>
- <div class="tres">
-  <div><small>Antes</small><b>Un especialista</b><p>Diseña la ruta contigo y prepara una propuesta que entiendes.</p></div>
-  <div><small>Durante</small><b>Documentación y apoyo</b><p>Tu itinerario a mano y un equipo en Tokio al que acudir, en español.</p></div>
-  <div><small>Después</small><b>Seguimiento</b><p>Si corresponde. Japonal debe confirmar qué incluye.</p></div>
- </div>
- <p class="nota" style="margin-top:14px">El apoyo en destino no equivale a llevar un guía privado durante todo el recorrido.</p>
 </div></section>
 
 <section class="s jp" id="japones" aria-labelledby="t-jp"><div class="w">
@@ -427,6 +443,7 @@ header.h a.tl{display:none}@media(min-width:760px){header.h a.tl{display:inline-
  </div>
  <div class="card" id="card" aria-labelledby="c-tit">
   <div class="top"><span id="c-tit">Tu viaje a Japón</span><span id="c-paso" aria-live="polite">Paso 1 de 3</span></div>
+  <ol class="pasos" aria-label="Pasos del formulario"><li class="on" aria-current="step">Tu viaje</li><li>Preferencias</li><li>Contacto</li></ol>
   <div class="prog" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
   <div class="ctxf" id="ctxf"></div>
 
@@ -452,9 +469,9 @@ header.h a.tl{display:none}@media(min-width:760px){header.h a.tl{display:inline-
 
    <div id="st3" class="st" hidden>
     <h3 tabindex="-1">¿Cómo te respondemos?</h3>
-    <div class="g"><label for="f-nom">Tu nombre</label><input type="text" id="f-nom" autocomplete="given-name" aria-describedby="e-nom"><p class="err-m" id="e-nom" hidden></p></div>
-    <div class="g"><label for="f-mail">Correo electrónico</label><input type="email" id="f-mail" autocomplete="email" inputmode="email" aria-describedby="e-ct"></div>
-    <div class="g"><label for="f-tel">Teléfono (opcional si has puesto correo)</label><input type="tel" id="f-tel" autocomplete="tel" inputmode="tel" aria-describedby="e-ct"><p class="err-m" id="e-ct" hidden></p></div>
+    <div class="g"><label for="f-nom">Tu nombre</label><input type="text" id="f-nom" autocomplete="given-name" aria-describedby="e-nom" required><p class="err-m" id="e-nom" hidden></p></div>
+    <div class="g"><label for="f-mail">Correo electrónico</label><input type="email" id="f-mail" autocomplete="email" inputmode="email" aria-describedby="e-mail" required><p class="err-m" id="e-mail" hidden></p></div>
+    <div class="g"><label for="f-tel">Teléfono (opcional)</label><input type="tel" id="f-tel" autocomplete="tel" inputmode="tel" aria-describedby="e-tel"><p class="ayuda" id="a-tel">Con prefijo si no es de España. Solo si prefieres que te llamemos.</p><p class="err-m" id="e-tel" hidden></p></div>
     <div class="g"><label for="f-nota">¿Algo más que quieras contarnos? (opcional)</label><textarea id="f-nota" maxlength="500"></textarea></div>
     <div class="priv"><b>Tus datos.</b> Japonal usaría tu nombre y tu forma de contacto solo para responder a esta solicitud. En esta demostración no se guarda ni se envía nada. El texto legal definitivo lo aporta Japonal.</div>
     <label class="ck"><input type="checkbox" id="f-priv" aria-describedby="e-priv"><span>He leído la información sobre el uso de mis datos para recibir esta propuesta.</span></label>
@@ -486,34 +503,37 @@ header.h a.tl{display:none}@media(min-width:760px){header.h a.tl{display:inline-
 <section class="s" id="dudas" aria-labelledby="t-faq"><div class="w"><div class="faqw">
  <span class="ey">Antes de imaginar la maleta</span>
  <h2 id="t-faq">Lo que querrías <em>tener claro.</em></h2>
+ <details class="q"><summary>¿Cuánto cuesta?</summary><p>El precio de partida de Japonal para Japón en 15 días es desde 3.200 € por persona, con vuelos. El importe final depende de fechas, disponibilidad y servicios acordados, y se detalla en tu propuesta.</p></details>
  <details class="q"><summary>¿Viajaremos en grupo?</summary><p>No. Es un viaje independiente organizado a tu medida, no un grupo cerrado, salvo que contrataras expresamente una modalidad grupal.</p></details>
- <details class="q"><summary>¿Qué significa «15 días»?</summary><p>Son 15 días de viaje contando los vuelos de ida y vuelta. En la ruta hay 12 noches en Japón: 2 en Osaka, 3 en Kioto, 1 en Kanazawa, 2 en Takayama y 4 en Tokio. Shirakawa-go es una visita.</p></details>
- <details class="q"><summary>¿Incluye vuelos?</summary><p>Sí: el precio de partida de Japonal, desde 3.000 € por persona, es con vuelos. El alcance exacto se concreta en tu propuesta. Si ya los tienes comprados, tenemos <a class="lnk" href="../ya-tengo-vuelos/">una página para ti</a>.</p></details>
- <details class="q"><summary>¿Qué no incluye?</summary><p>Salvo que tu presupuesto diga lo contrario, no se dan por incluidas las comidas, las entradas ni los extras. Se concretan contigo y quedan por escrito.</p></details>
- <details class="q"><summary>¿Se puede cambiar el recorrido?</summary><p>Sí. La ruta es un punto de partida: puedes ajustar ritmo, visitas y fechas con tu especialista. El formulario recoge tus preferencias para eso, sin calcular precios.</p></details>
- <details class="q"><summary>¿Cómo funciona la asistencia en Japón?</summary><p>El equipo de Japonal en Tokio atiende tus dudas en español por el canal y horario que la agencia confirme. No equivale a un guía acompañante durante todo el viaje.</p></details>
+ <details class="q"><summary>¿Qué significa «15 días»?</summary><p>Son 15 días de viaje contando los vuelos de ida y vuelta. En la ruta hay 12 noches en Japón: 2 en Osaka, 4 en Kioto, 1 en Hakone y 5 en Tokio. Nara es una visita de paso, sin dormir allí.</p></details>
+ <details class="q"><summary>¿Incluye vuelos?</summary><p>Sí: el precio de partida es con vuelos. El alcance exacto se concreta en tu propuesta. Si ya los tienes comprados, tenemos <a class="lnk" href="../ya-tengo-vuelos/">una página para ti</a>.</p></details>
+ <details class="q"><summary>¿Qué no incluye?</summary><p>Salvo que tu presupuesto diga lo contrario, no se dan por incluidas las comidas, las entradas ni las actividades opcionales. Se concretan contigo y quedan por escrito.</p></details>
+ <details class="q"><summary>¿Se puede cambiar el recorrido?</summary><p>Sí. La ruta es un punto de partida: puedes ajustar ritmo, visitas y fechas con tu especialista. También existe una alternativa por los Alpes japoneses, con su propio precio de partida.</p></details>
+ <details class="q"><summary>¿Cómo funciona la asistencia en Japón?</summary><p>El equipo de Japonal en Tokio atiende tus dudas en español, a distancia, por el canal y horario que la agencia confirme. No equivale a un guía acompañante durante todo el viaje.</p></details>
 </div></div></section>
 
 <section class="cierre" aria-labelledby="t-cie"><div class="w">
- <h2 id="t-cie">Tu Japón <em>puede empezar aquí.</em></h2>
- <a class="btn" href="#preferencias" data-cta="cierre">Quiero diseñar mi viaje</a>
- <p class="nota">Sin reservar ni pagar en este paso.</p>
+ <h2 id="t-cie">Cuéntanos cómo imaginas <em>tu Japón.</em></h2>
+ <p class="cl">Un especialista de Japonal prepara contigo una propuesta de 15 días a tu medida. Empiezas por lo que te gusta; los datos de contacto, al final.</p>
+ <a class="btn" href="#preferencias" data-cta="cierre">Diseñar mi viaje a medida</a>
+ <p class="nota">Sin reservar ni pagar en este paso. ¿Prefieres hablar? <a class="lc" href="tel:+34604560992" data-ev="llamar">604 56 09 92</a></p>
 </div></section>
 <p class="puente">¿Ya has comprado los vuelos? <a class="lnk" href="../ya-tengo-vuelos/">Mira esta otra página</a>.</p>
 </main>
 
 <footer><div class="w">
  <img src="../../assets/img/logo.png" alt="Japonal" width="104" height="30">
- <p><a href="https://www.japonal.com/" rel="noopener">Japonal</a> es la agencia. Teléfono <a href="tel:+34604560992">+34 604 56 09 92</a> (lunes a jueves de 9 a 14 y de 17 a 20; viernes de 9 a 14, hora de Madrid), según su web. También <a href="mailto:info@japonal.com">info@japonal.com</a>.</p>
- <p style="margin-top:8px">Diseño de muestra para revisión privada. Textos creativos propuestos por Casiopea 360. Fotografías de archivo de Casiopea 360, no de Japonal. Ruta y condiciones pendientes de validación; precio de partida tomado de la web de Japonal antes de cualquier uso comercial. Esta página no usa cookies ni envía datos; las preferencias del formulario se guardan solo en esta pestaña.</p>
+ <p>Japonal es la agencia. Atención telefónica según su web: lunes a jueves de 9 a 14 y de 17 a 20; viernes de 9 a 14, hora de Madrid.</p>
+ <p class="fl"><a href="https://www.japonal.com/" rel="noopener">japonal.com</a><a href="tel:+34604560992">+34 604 56 09 92</a><a href="mailto:info@japonal.com">info@japonal.com</a></p>
+ <p style="margin-top:8px">Diseño de muestra para revisión privada. Textos creativos propuestos por Casiopea 360. Fotografías de archivo de Casiopea 360, no de Japonal. Ruta, incluido y precio de partida (desde 3.200 € por persona, con vuelos) a partir de la ficha pública de Japonal consultada el 29-11-2026; pendientes de validación por Japonal antes de cualquier uso comercial. Esta página no usa cookies ni envía datos; las preferencias del formulario se guardan solo en esta pestaña.</p>
 </div></footer>
 
-<div class="fijo" id="fijo"><a class="llam" href="tel:+34604560992" data-ev="llamar" aria-label="Llamar a Japonal, 604 56 09 92"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><span>Llamar</span></a><a class="btn" href="#preferencias" data-cta="sticky">Quiero diseñar mi viaje</a></div>
+<div class="fijo" id="fijo"><a class="btn" href="#preferencias" data-cta="sticky">Diseñar mi viaje a medida</a></div>
 
 <script>
 (()=>{'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const CFG={landing_id:'japon-15-dias-movil',variant:'demo-alpes-osaka-kioto-kanazawa-takayama-tokio',already_has_flights:false};
+const CFG={landing_id:'japon-15-dias-movil',variant:'demo-completo-osaka-nara-kioto-hakone-tokio',already_has_flights:false};
 /* analítica: solo en memoria y dataLayer si existiera; nada de red */
 window.dataLayer=window.dataLayer||[];window.__ev=[];
 const ev=(n,p)=>{const o=Object.assign({event:n,landing_id:CFG.landing_id,demo:true},p||{});window.__ev.push(o);try{window.dataLayer.push(o)}catch(_){}};
@@ -547,22 +567,28 @@ const setMn=v=>{mn=clamp(v,0,10);$('#mn-v').textContent=mn};
 $('#ad-m').onclick=()=>setAd(ad-1);$('#ad-p').onclick=()=>setAd(ad+1);
 $('#mn-m').onclick=()=>setMn(mn-1);$('#mn-p').onclick=()=>setMn(mn+1);
 $('#f-con').onchange=e=>{const v=e.target.value;if(v==='solo')setAd(1);else if(ad<2)setAd(2);guardar()};
-function ctx(){$('#ctxf').innerHTML='';const b=document.createElement('b');b.textContent='Japón en 15 días';$('#ctxf').append(b,document.createTextNode(ruta?' · ruta de partida: Osaka, Kioto, Kanazawa, Takayama y Tokio · adaptable':' · sin ruta de partida'))}
+function ctx(){$('#ctxf').innerHTML='';const b=document.createElement('b');b.textContent='Japón en 15 días';$('#ctxf').append(b,document.createTextNode(ruta?' · ruta de partida: Osaka, Nara, Kioto, Hakone y Tokio · adaptable':' · sin ruta de partida'))}
 function ints(){return $$('input[name=int]:checked').map(x=>x.value)}
 function guardar(){store.set({mes:$('#f-mes').value,con:$('#f-con').value,ad,mn,ints:ints(),ori:$('#f-ori').value,ruta,paso})}
 function restaurar(){const s=store.get();if(!s||!s.con)return;$('#f-mes').value=s.mes||'Por decidir';$('#f-con').value=s.con;if(s.ad)setAd(s.ad);setMn(s.mn||0);$$('input[name=int]').forEach(c=>c.checked=(s.ints||[]).includes(c.value));if(s.ori)$('#f-ori').value=s.ori;ruta=s.ruta===undefined?CFG.variant:s.ruta}
 ['#f-mes','#f-ori'].forEach(s=>$(s).addEventListener('change',guardar));$$('input[name=int]').forEach(c=>c.addEventListener('change',guardar));
 $('#usar-ruta').onclick=()=>{ruta=CFG.variant;ctx();guardar();ev('route_as_start',{variant:ruta});irForm('ruta')};
-function ver(){for(let i=1;i<=3;i++)$('#st'+i).hidden=i!==paso;$$('.prog i').forEach((x,i)=>x.classList.toggle('on',i<paso));$('#c-paso').textContent='Paso '+paso+' de 3';$('#vol').hidden=paso===1;$('#sig').textContent=paso===3?'Ver mi resumen':'Continuar'}
+function ver(){for(let i=1;i<=3;i++)$('#st'+i).hidden=i!==paso;$$('.prog i').forEach((x,i)=>x.classList.toggle('on',i<paso));$$('.pasos li').forEach((x,i)=>{x.classList.toggle('on',i<paso);if(i===paso-1)x.setAttribute('aria-current','step');else x.removeAttribute('aria-current')});$('#c-paso').textContent='Paso '+paso+' de 3';$('#vol').hidden=paso===1;$('#sig').textContent=paso===3?'Ver mi resumen':'Continuar'}
 const foco=()=>{const h=$('#st'+paso+' h3');h.focus({preventScroll:true});$('#card').scrollIntoView({block:'nearest'})};
 function err(id,msg){const e=$(id);e.hidden=!msg;e.textContent=msg||''}
-function validar(){let ok=true;err('#e-nom','');err('#e-ct','');err('#e-priv','');
+function validar(){let ok=true,primero=null;['#e-nom','#e-mail','#e-tel','#e-priv'].forEach(i=>err(i,''));
  const n=$('#f-nom').value.trim(),m=$('#f-mail').value.trim(),t=$('#f-tel').value.trim();
- if(!n){err('#e-nom','Escribe cómo te llamas.');ok=false;$('#f-nom').focus()}
- const mOk=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m),tOk=t.replace(/[^\d]/g,'').length>=9;
- if(!mOk&&!tOk){err('#e-ct',m||t?'Revisa el correo o el teléfono: no parece completo.':'Dinos un correo o un teléfono para responderte.');if(ok)$('#f-mail').focus();ok=false}
- if(!$('#f-priv').checked){err('#e-priv','Para continuar, marca que has leído la información sobre tus datos.');if(ok)$('#f-priv').focus();ok=false}
+ const mark=(el,id,msg)=>{err(id,msg);el.setAttribute('aria-invalid','true');ok=false;if(!primero)primero=el};
+ ['#f-nom','#f-mail','#f-tel'].forEach(i=>$(i).removeAttribute('aria-invalid'));
+ if(!n)mark($('#f-nom'),'#e-nom','Escribe cómo te llamas.');
+ if(!m)mark($('#f-mail'),'#e-mail','Escribe tu correo electrónico para que podamos responderte.');
+ else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m))mark($('#f-mail'),'#e-mail','Revisa el correo: debería parecerse a nombre@dominio.com.');
+ if(t){const d=t.replace(/[\s().-]/g,'');if(!/^\+?\d{9,15}$/.test(d))mark($('#f-tel'),'#e-tel','Revisa el teléfono: solo números, con prefijo si no es de España (entre 9 y 15 cifras).');}
+ if(!$('#f-priv').checked)mark($('#f-priv'),'#e-priv','Para continuar, marca que has leído la información sobre tus datos.');
+ if(primero)primero.focus();
  return ok}
+['#f-nom','#f-mail','#f-tel'].forEach(i=>$(i).addEventListener('input',()=>{const id={'#f-nom':'#e-nom','#f-mail':'#e-mail','#f-tel':'#e-tel'}[i];err(id,'');$(i).removeAttribute('aria-invalid')}));
+$('#f-priv').addEventListener('change',()=>err('#e-priv',''));
 $('#sig').onclick=()=>{
  if(paso===1){paso=2;guardar();ver();foco();return}
  if(paso===2){ev('form_step_1_complete',{variant:ruta});paso=3;guardar();ver();foco();return}
@@ -575,8 +601,8 @@ function resumen(){
  const con={pareja:'en pareja',familia:'en familia',amigos:'con amigos',solo:'por mi cuenta'}[$('#f-con').value];
  const I=ints(),n=ad+mn;
  $('#r-tf').innerHTML='';
- [['t1','Lo que tienes','Una idea de viaje y tus preferencias.'],['t2','Lo que quieres','Japón en 15 días'+(ruta?', con la ruta de los Alpes como punto de partida':'')+', '+con+'.'],['t3','Lo que falta','Que un especialista de Japonal confirme ruta, servicios y precio contigo.']].forEach(x=>{const d=document.createElement('div');d.className=x[0];const b=document.createElement('b');b.textContent=x[1];d.append(b,document.createTextNode(x[2]));$('#r-tf').append(d)});
- lineas=[['Producto','Japón en 15 días (demostración)'],['Ruta de partida',ruta?'Osaka, Kioto, Kanazawa, Takayama y Tokio (Japón por los Alpes)':'Sin ruta de partida'],['Cuándo',$('#f-mes').value],['Viajeros',n+' ('+ad+' adulto'+(ad>1?'s':'')+(mn?' y '+mn+' menor'+(mn>1?'es':''):'')+') '+con],['Intereses',I.length?I.join(', '):'Sin elegir'],['Salida desde',$('#f-ori').value],['Nombre',$('#f-nom').value.trim()],['Contacto',[$('#f-mail').value.trim(),$('#f-tel').value.trim()].filter(Boolean).join(' · ')],['Novedades por correo',$('#f-com').checked?'Sí, aceptado aparte':'No']];
+ [['t1','Lo que tienes','Una idea de viaje y tus preferencias.'],['t2','Lo que quieres','Japón en 15 días'+(ruta?', con la ruta Osaka, Nara, Kioto, Hakone y Tokio como punto de partida':'')+', '+con+'.'],['t3','Lo que falta','Que un especialista de Japonal confirme ruta, servicios y precio contigo.']].forEach(x=>{const d=document.createElement('div');d.className=x[0];const b=document.createElement('b');b.textContent=x[1];d.append(b,document.createTextNode(x[2]));$('#r-tf').append(d)});
+ lineas=[['Producto','Japón en 15 días · desde 3.200 € por persona, con vuelos (precio de partida; demostración)'],['Ruta de partida',ruta?'Osaka (2 noches), Nara (visita), Kioto (4), Hakone (1, ryokan) y Tokio (5)':'Sin ruta de partida'],['Cuándo',$('#f-mes').value],['Viajeros',n+' ('+ad+' adulto'+(ad>1?'s':'')+(mn?' y '+mn+' menor'+(mn>1?'es':''):'')+') '+con],['Intereses',I.length?I.join(', '):'Sin elegir'],['Salida desde',$('#f-ori').value],['Nombre',$('#f-nom').value.trim()],['Contacto',[$('#f-mail').value.trim(),$('#f-tel').value.trim()].filter(Boolean).join(' · ')],['Novedades por correo',$('#f-com').checked?'Sí, aceptado aparte':'No']];
  if(UTM.utm_campaign||UTM.utm_source)lineas.push(['Llegaste desde',(UTM.utm_campaign||UTM.utm_source)]);
  if($('#f-nota').value.trim())lineas.push(['Notas',$('#f-nota').value.trim()]);
  $('#r-d').innerHTML='';lineas.forEach(l=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=l[0];dd.textContent=l[1];$('#r-d').append(dt,dd)});
@@ -588,35 +614,37 @@ restaurar();ctx();ver();
 /* ===== microexperiencia de japonés ===== */
 /* Se pronuncia la lectura en kana de cada palabra: es la misma palabra y evita que una voz lea mal un kanji suelto. */
 const FR=[
- {t:'Buenos días',jp:'おはようございます',say:'おはようございます',r:'Ohayō gozaimasu',c:'Saludo cortés por la mañana.'},
- {t:'Hola / buenas tardes',jp:'こんにちは',say:'こんにちは',r:'Konnichiwa',c:'Saludo habitual durante el día. La última は suena «wa». No es una despedida.'},
- {t:'Entrada',jp:'入口',say:'いりぐち',k:'いりぐち',r:'Iriguchi',c:'Busca este símbolo en accesos a estaciones, edificios y comercios. La flecha contigua, si existe, indica el camino.'},
- {t:'Salida',jp:'出口',say:'でぐち',k:'でぐち',r:'Deguchi',c:'Salida habitual; la señal de evacuación de emergencia es diferente.'},
- {t:'Derecha',jp:'右',say:'みぎ',k:'みぎ',r:'Migi',c:'Indicación de dirección.'},
- {t:'Izquierda',jp:'左',say:'ひだり',k:'ひだり',r:'Hidari',c:'Indicación de dirección.'}];
+ {a:'p01',t:'Buenos días',jp:'おはようございます',say:'おはようございます',r:'Ohayō gozaimasu',c:'Saludo cortés por la mañana.'},
+ {a:'p02',t:'Hola / buenas tardes',jp:'こんにちは',say:'こんにちは',r:'Konnichiwa',c:'Saludo habitual durante el día. La última は suena «wa». No es una despedida.'},
+ {a:'S01',t:'Entrada',jp:'入口',say:'いりぐち',k:'いりぐち',r:'Iriguchi',c:'Busca este símbolo en accesos a estaciones, edificios y comercios. La flecha contigua, si existe, indica el camino.'},
+ {a:'S02',t:'Salida',jp:'出口',say:'でぐち',k:'でぐち',r:'Deguchi',c:'Salida habitual; la señal de evacuación de emergencia es diferente.'},
+ {a:'s-migi',t:'Derecha',jp:'右',say:'みぎ',k:'みぎ',r:'Migi',c:'Indicación de dirección.'},
+ {a:'s-hidari',t:'Izquierda',jp:'左',say:'ひだり',k:'ひだり',r:'Hidari',c:'Indicación de dirección.'}];
 let fi=0,abierto=false,boton=null,hablando=false;
 const synth=window.speechSynthesis,hay=!!(synth&&window.SpeechSynthesisUtterance);
 const voz=()=>{try{return (synth.getVoices()||[]).find(v=>/^ja(-|_|$)/i.test(v.lang))||null}catch(_){return null}};
 const est=(m,e)=>{const o=$('#jp-est');o.textContent=m||'';o.classList.toggle('err',!!e)};
-function estadoAudio(){if(!hay){est('Audio japonés no disponible en este dispositivo. Tienes el texto y la lectura.',true);return false}if(!voz()){est('Audio japonés no disponible en este dispositivo. Tienes el texto y la lectura.',true);return false}est('Audio disponible.');return true}
+function estadoAudio(){est('Voz sintética de demostración. Si no suena, tienes el texto y la lectura.');return true}
 function pintar(){const f=FR[fi];$('#jp-cont').textContent='Expresión '+(fi+1)+' de '+FR.length+(fi<2?' · saludo':' · señal');$('#jp-kana').textContent=f.jp;$('#jp-leer').textContent=f.k?f.r+' · '+f.k:f.r;$('#jp-sig').textContent=f.t;$('#jp-ctx').textContent=f.c;
  ['#jp-esc','#jp-len','#jp-rep'].forEach(s=>{const b=$(s),n={'#jp-esc':'Escuchar','#jp-len':'Escuchar más despacio','#jp-rep':'Repetir'}[s];b.setAttribute('aria-label',n+': '+f.t+', '+f.r)});
  $('#jp-pts').innerHTML=FR.map((_,i)=>'<i class="'+(i===fi?'on':'')+'"></i>').join('');$('#jp-ant').disabled=fi===0;$('#jp-sg').disabled=fi===FR.length-1;$('#jp-ant').style.opacity=fi===0?.4:1;$('#jp-sg').style.opacity=fi===FR.length-1?.4:1}
-function parar(){try{synth&&synth.cancel()}catch(_){}hablando=false}
+let au=null,ultLento=false;
+function parar(){try{if(au){au.onended=au.onerror=au.onplaying=null;au.pause();au=null}}catch(_){}try{synth&&synth.cancel()}catch(_){}hablando=false}
+const MSG_FALLO='No se ha podido reproducir el audio en este dispositivo. Tienes el texto y la lectura.';
+function conVoz(f,lento){/* respaldo: voz japonesa del dispositivo, si existe */
+ const v=hay&&voz();if(!v){est(MSG_FALLO,true);ev('audio_error',{motivo:hay?'sin_voz_ja':'sin_api'});return}
+ try{const u=new SpeechSynthesisUtterance(f.say);u.lang='ja-JP';u.voice=v;u.rate=lento?.75:.95;u.onstart=()=>{hablando=true;est('Reproduciendo con la voz del dispositivo…')};u.onend=()=>{hablando=false;estadoAudio()};u.onerror=e=>{hablando=false;if(e&&(e.error==='canceled'||e.error==='interrupted'))return;est(MSG_FALLO,true);ev('audio_error',{motivo:(e&&e.error)||'desconocido'})};synth.speak(u);ev('audio_play',{expresion:f.r,lento:!!lento,via:'voz_dispositivo'})}catch(_){est(MSG_FALLO,true)}}
 function hablar(lento){
- const f=FR[fi];
- if(!hay){est('Audio japonés no disponible en este dispositivo. Tienes el texto y la lectura.',true);ev('audio_error',{motivo:'sin_api'});return}
- const v=voz();
- if(!v){try{synth.getVoices()}catch(_){}est('Audio japonés no disponible en este dispositivo. Tienes el texto y la lectura.',true);ev('audio_error',{motivo:'sin_voz_ja'});return}
- parar();
- const u=new SpeechSynthesisUtterance(f.say);u.lang='ja-JP';u.voice=v;u.rate=lento?.75:.95;u.pitch=1;u.volume=1;
- u.onstart=()=>{hablando=true;est('Reproduciendo…')};
- u.onend=()=>{hablando=false;est('Audio disponible.')};
- u.onerror=e=>{hablando=false;if(e&&(e.error==='canceled'||e.error==='interrupted'))return;est('No se ha podido reproducir el audio en este dispositivo. Tienes el texto y la lectura.',true);ev('audio_error',{motivo:(e&&e.error)||'desconocido'})};
- try{synth.speak(u);ev('audio_play',{expresion:f.r,lento:!!lento})}catch(_){est('No se ha podido reproducir el audio en este dispositivo.',true);ev('audio_error',{motivo:'excepcion'})}}
+ const f=FR[fi];ultLento=!!lento;parar();
+ const a=new Audio('../../assets/audio/mp3/'+f.a+(lento?'-lento':'-normal')+'.mp3?v=1');au=a;a.preload='auto';
+ a.onplaying=()=>{hablando=true;est('Reproduciendo… Voz sintética de demostración.')};
+ a.onended=()=>{hablando=false;estadoAudio()};
+ a.onerror=()=>{if(au!==a)return;au=null;conVoz(f,lento)};
+ const p=a.play();if(p&&p.catch)p.catch(e=>{if(au!==a)return;au=null;if(e&&e.name==='AbortError')return;conVoz(f,lento)});
+ ev('audio_play',{expresion:f.r,lento:!!lento,via:'mp3'})}
 $('#jp-esc').onclick=()=>hablar(false);
 $('#jp-len').onclick=()=>hablar(true);
-$('#jp-rep').onclick=()=>hablar(false); /* cancel() previo evita voces superpuestas */
+$('#jp-rep').onclick=()=>hablar(ultLento); /* parar() previo evita voces superpuestas */
 $('#jp-ant').onclick=()=>{if(fi>0){parar();fi--;pintar();estadoAudio()}};
 $('#jp-sg').onclick=()=>{if(fi<FR.length-1){parar();fi++;pintar();estadoAudio()}};
 function abrir(){boton=$('#jp-abrir');abierto=true;$('#jp-lec').classList.add('on');boton.setAttribute('aria-expanded','true');pintar();estadoAudio();jpv=true;act();$('#jp-esc').focus({preventScroll:true});ev('audio_open')}
@@ -624,7 +652,7 @@ function cerrar(){parar();abierto=false;$('#jp-lec').classList.remove('on');boto
 $('#jp-abrir').onclick=()=>{abierto?cerrar():abrir()};
 $('#jp-cerrar').onclick=()=>{cerrar();$('#ruta').scrollIntoView({block:'start'})};
 $('#jp-lec').addEventListener('keydown',e=>{if(e.key==='Escape'&&abierto){e.preventDefault();cerrar()}});
-if(hay){try{synth.addEventListener('voiceschanged',()=>{if(abierto)estadoAudio()});synth.getVoices()}catch(_){}}
+if(hay){try{synth.getVoices()}catch(_){}}
 addEventListener('pagehide',parar);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)parar()});
 /* CTA tras la lección lleva al formulario sin dejar audio sonando */

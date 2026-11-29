@@ -805,6 +805,24 @@
    "revisor": null,
    "fecha": null,
    "estado": "voz sintetica provisional"
+  },
+  {
+   "id": "s-migi",
+   "audio_text_ja": "みぎ",
+   "normal": "mp3/s-migi-normal.mp3",
+   "lento": "mp3/s-migi-lento.mp3",
+   "revisor": null,
+   "fecha": null,
+   "estado": "voz sintetica provisional"
+  },
+  {
+   "id": "s-hidari",
+   "audio_text_ja": "ひだり",
+   "normal": "mp3/s-hidari-normal.mp3",
+   "lento": "mp3/s-hidari-lento.mp3",
+   "revisor": null,
+   "fecha": null,
+   "estado": "voz sintetica provisional"
   }
  ]
 }
