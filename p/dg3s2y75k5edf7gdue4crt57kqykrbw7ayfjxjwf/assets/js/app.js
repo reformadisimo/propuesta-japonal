@@ -173,7 +173,7 @@ function vistaHome() {
   </section>
   <div class="franja"><div class="w"><ul><li>${icono('ruta')}Ruta a medida</li><li>${icono('kit')}Kit de viaje</li><li>${icono('tokio')}Equipo en Tokio</li></ul></div></div>
   <section class="sec alt" id="video"><div class="w dos vid-dos">
-    <div><p class="ante">Así es viajar con Japonal</p><h2>Tu viaje, hecho a tu medida.</h2><p class="lead">Cultura, sabores y sorpresas, con tu ruta diseñada contigo y un equipo a tu lado. Míralo en 45 segundos.</p>
+    <div><p class="ante">Así es viajar con Japonal</p><h2>Tu viaje, hecho a tu medida.</h2><p class="lead">Cultura, sabores y sorpresas, con tu ruta diseñada contigo y un equipo a tu lado. Míralo en menos de medio minuto.</p>
       <p><a class="btn sec2" href="${href('japon-viajes/')}">Explora las rutas</a></p>
       <p class="peq suave">Vídeo de demostración de Casiopea 360 con imágenes de archivo, que no son de Japonal, y música provisional. Pendiente de la voz y del material propio de Japonal.</p></div>
     <div class="vid">
