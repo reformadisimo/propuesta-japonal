@@ -38,11 +38,17 @@ a{color:var(--accion);text-underline-offset:3px}
 .rolebar label{font-weight:700;color:var(--suave)}
 select,input[type=text],textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid #bfae98;border-radius:8px;padding:8px 10px;min-height:40px;max-width:100%}
 textarea{width:100%;min-height:120px;resize:vertical}
-nav.main{background:var(--pizarra)}
+nav.main{background:var(--pizarra);position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(42,36,34,.18)}
+.subir{position:fixed;right:18px;bottom:18px;z-index:60;width:48px;height:48px;border-radius:50%;border:0;background:var(--pizarra);color:#fff;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(42,36,34,.3)}
+.subir.on{display:flex}
+.subir:hover{background:#41546a}
+.subir svg{width:22px;height:22px}
+main,h1,h2,h3,[id]{scroll-margin-top:64px}
 nav.main ul{display:flex;flex-wrap:wrap;list-style:none;margin:0;padding:0}
 nav.main a{display:block;color:#fff;text-decoration:none;padding:12px 14px;font:600 15px/1.1 var(--f-txt);min-height:44px}
 nav.main a[aria-current=page]{background:var(--paper);color:var(--pizarra)}
 nav.main a:hover:not([aria-current=page]){background:#41546a}
+@media (max-width:700px){nav.main ul{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}nav.main li{flex:0 0 auto}nav.main a{white-space:nowrap}}
 main{padding:22px 0 60px;display:block}
 main:focus{outline:none}
 .lead{color:var(--suave);max-width:70ch}
@@ -1170,7 +1176,7 @@ function checks(){
  add('R18','Reconciliación',ev.stage==='conversation'&&ev.hist.length===3&&ev2.stage==='received'&&ev2.hist.length===2,'Evento duplicado ignorado; un evento tardío no revierte; cancelación y reapertura conservan historial');
  // R19
  const unnamed=[...document.querySelectorAll('button,select,input,textarea')].filter(el=>!(el.getAttribute('aria-label')||el.textContent.trim()||(el.labels&&el.labels.length)||el.getAttribute('placeholder')||el.title));
- add('R19','Usabilidad',unnamed.length===0&&!document.querySelector('[style*="position:fixed"],[style*="position: fixed"]'),'Controles con nombre accesible: '+unnamed.length+' sin nombre. Sin barras fijas. Teclado y móvil: ver evidencias de navegador');
+ add('R19','Usabilidad',unnamed.length===0&&!document.querySelector('[style*="position:fixed"],[style*="position: fixed"]'),'Controles con nombre accesible: '+unnamed.length+' sin nombre. Menú fijo arriba y botón de subir con nombre accesible. Teclado y móvil: ver evidencias de navegador');
  // R20
  const txt=document.body.innerText;
  add('R20','Honestidad',/datos ficticios/i.test(document.getElementById('banner').textContent)&&!/sincronizad[oa] con HubSpot|conectad[oa] a MOGU|resultados obtenidos/i.test(txt),'La interfaz declara demo y datos ficticios; no afirma integraciones ni resultados');
@@ -1287,6 +1293,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
 });
 window.__DEMO__={caseBook,caseTrip,caseCancelBooking,ctxFromCase,getCase:()=>CASE,newCase,caseDraft,caseSend,caseReply,caseProposal,caseAdvance,caseFollow,leadOf,leadExact,fmtDate,e07,CONTS,SEGS,segMembers,eligibleService,eligibleMarketing,validate,submitInquiry,transition,followupValid,evaluateEmail,EM,RECS,panel,checks,S,PAYLOAD,NET,applyEvents,describe,e01};
 render();
+(function(){const b=document.createElement('button');b.type='button';b.className='subir';b.setAttribute('aria-label','Subir al principio de la página');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';document.body.appendChild(b);
+const upd=()=>b.classList.toggle('on',window.scrollY>300);window.addEventListener('scroll',upd,{passive:true});upd();
+b.addEventListener('click',()=>{const rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:rm?'auto':'smooth'});const m=document.getElementById('main');if(m)m.focus({preventScroll:true})})})();
 </script>
 </body>
 </html>
