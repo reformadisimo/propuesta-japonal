@@ -183,7 +183,7 @@ footer a{color:#FFD9BF}
 <header class="nv"><div class="w">
 <img src="../assets/img/logo.png" alt="Japonal" width="152" height="44">
 <nav aria-label="Apartados" style="flex:1;min-width:0"><button type="button" class="idxb" id="idxb" aria-expanded="false" aria-controls="idx">Índice<span id="idxl"> · Japonal</span></button><ul id="idx">
-<li><a href="#resumen" data-g="japonal">Japonal</a></li><li><a href="#preparado" data-g="preparado">Muestras</a></li><li><a href="#evidencias" data-g="oportunidad">Oportunidad</a></li><li><a href="#plan" data-g="trabajo">Cómo trabajaríamos</a></li><li><a href="#quienes" data-g="casiopea">Casiopea 360</a></li><li><a href="#preguntas" data-g="hablemos">Hablemos</a></li>
+<li><a href="#resumen" data-g="japonal">Japonal</a></li><li><a href="#preparado" data-g="preparado">Muestras</a></li><li><a href="#evidencias" data-g="oportunidad">Oportunidad</a></li><li><a href="#plan" data-g="trabajo">Cómo trabajaríamos</a></li><li><a href="#quienes" data-g="casiopea">Casiopea 360</a></li><li><a href="#hablemos" data-g="hablemos">Hablemos</a></li>
 </ul></nav><a id="vm" class="vm" href="../" hidden>&larr; Volver a la muestra</a></div></header>
 
 <main id="top">
@@ -247,7 +247,7 @@ footer a{color:#FFD9BF}
 <div class="cards" style="margin-top:14px">
 <div class="card"><h3>Descubre Japón</h3><p>Diez experiencias interactivas en una sola URL.</p><a class="go" href="../descubre-japon/">Abrir</a></div>
 <div class="card"><h3>Japonés y costumbres</h3><p>Frases, carteles y costumbres, con voz.</p><a class="go" href="../japones-y-costumbres/">Abrir</a></div>
-<div class="card"><h3>Orientadores de consulta</h3><p>Siete herramientas para decidir: traslado Narita y Haneda, zona de Tokio, época, días por ciudad, comida y excursión.</p><a class="go" href="../orientador-traslado/">Traslado</a> <a class="go" href="../orientador-zona/">Zona</a> <a class="go" href="../comparador-estacional/">Época</a> <a class="go" href="../planificador-ciudad/">Ciudad</a> <a class="go" href="../explorador-comida/">Comida</a> <a class="go" href="../revisor-excursion/">Excursión</a></div>
+<div class="card"><h3>Orientadores de consulta</h3><p>Siete herramientas para decidir: traslado Narita y Haneda, zona de Tokio, época, días por ciudad, comida y excursión.</p><a class="go" href="../orientador-traslado/narita/">Traslado desde Narita</a> <a class="go" href="../orientador-traslado/haneda/">Traslado desde Haneda</a> <a class="go" href="../orientador-zona/tokio/">Zona de Tokio</a> <a class="go" href="../comparador-estacional/">Época</a> <a class="go" href="../planificador-ciudad/">Ciudad</a> <a class="go" href="../explorador-comida/">Comida</a> <a class="go" href="../revisor-excursion/">Excursión</a></div>
 <div class="card"><h3>Ayudas contextuales</h3><p>Catálogo de diseños de aviso en el momento justo.</p><a class="go" href="../popups/">Abrir el catálogo</a></div>
 <div class="card"><h3>La guía privada</h3><p>El estudio completo, con sus fuentes.</p><a class="go" href="../porque/">Leer la guía</a></div>
 </div></div></details>
@@ -826,7 +826,7 @@ $('#tabla').innerHTML='<thead><tr><th>Mes</th><th class="num">Visitas</th><th cl
 (function(){const g=id=>document.getElementById(id),v=id=>{const x=parseFloat(g(id).value);return isFinite(x)&&x>=0?x:0},has=id=>g(id).value!==''&&isFinite(parseFloat(g(id).value));
 function calc(){const sal=v('a-sal'),car=Math.min(v('a-car'),100),pro=v('a-prov');const interno=sal*(1+car/100)+pro;
 let h='<p><strong>Ruta interna, un año:</strong> '+fmt(sal*(1+car/100))+' € en salarios con cargas, más '+fmt(pro)+' € en proveedores: <strong>'+fmt(interno)+' €</strong>.</p>';
-if(has('a-cuo')){const cas=v('a-imp')+v('a-cuo')*12,d=interno-cas;h+='<p><strong>Con Casiopea, primer año:</strong> '+fmt(v('a-imp'))+' € de implementación y '+fmt(v('a-cuo')*12)+' € en cuotas: <strong>'+fmt(cas)+' €</strong>. '+(d>=0?'La diferencia a favor de esta ruta es de '+fmt(d)+' €.':'Con estas cifras la ruta interna cuesta '+fmt(-d)+' € menos.')+'</p>'}
+if(has('a-cuo')&&v('a-cuo')>0){const cas=v('a-imp')+v('a-cuo')*12,d=interno-cas;h+='<p><strong>Con Casiopea, primer año:</strong> '+fmt(v('a-imp'))+' € de implementación y '+fmt(v('a-cuo')*12)+' € en cuotas: <strong>'+fmt(cas)+' €</strong>. '+(d>=0?'La diferencia a favor de esta ruta es de '+fmt(d)+' €.':'Con estas cifras la ruta interna cuesta '+fmt(-d)+' € menos.')+'</p>'}
 else h+='<p><strong>Con Casiopea:</strong> implementación inicial y cuota mensual a consultar tras el diagnóstico. Sin esos dos valores no calculamos ahorro ni porcentaje.</p>';
 g('a-res').innerHTML=h}
 ['a-sal','a-car','a-prov','a-imp','a-cuo'].forEach(i=>g(i).addEventListener('input',calc));
@@ -839,6 +839,7 @@ function escRes(){const p=EP.p,inc=DIF*p/100,niv=V2+inc;
  $('#ecasos').innerHTML='<thead><tr><th>Parte explorada</th><th class="num">Adicionales al mes</th><th class="num">Nivel mensual</th></tr></thead><tbody>'+[0,50,100].map(q=>'<tr'+(q===p?' class="on"':'')+'><th scope="row">'+q+' %'+(q===50?' · ejemplo':'')+'</th><td class="num">'+fmt(DIF*q/100)+'</td><td class="num">'+fmt(V2+DIF*q/100)+'</td></tr>').join('')+(![0,50,100].includes(p)?'<tr class="on"><th scope="row">'+p+' %</th><td class="num">'+fmt(inc)+'</td><td class="num">'+fmt(niv)+'</td></tr>':'')+'</tbody>'}
 function setP(v){let p=Math.round(+v);if(!isFinite(p))p=0;p=Math.min(100,Math.max(0,p));EP.p=p;$('#e-pct').value=p;$('#e-rg').value=p;escRes();chart1()}
 $('#e-pct').addEventListener('input',e=>{if(e.target.value!=='')setP(e.target.value)});
+$('#e-pct').addEventListener('blur',e=>{if(e.target.value==='')e.target.value=EP.p});
 $('#e-rg').addEventListener('input',e=>setP(e.target.value));
 $('#e-reset').addEventListener('click',()=>setP(50));
 /* volver a la muestra (solo ruta de la propia demo; nunca datos personales) */
@@ -855,6 +856,10 @@ ib.addEventListener('click',()=>{const o=iu.classList.toggle('open');ib.setAttri
 iu.addEventListener('click',e=>{if(e.target.closest('a'))cl(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&iu.classList.contains('open'))cl(true)});
 addEventListener('scroll',spy,{passive:true});spy();
+/* Volver a la propuesta recupera la sección de la que se salió (solo sessionStorage con clave propia, sin datos personales) */
+(function(){const K='jp-prop-origen';
+document.addEventListener('click',e=>{const l=e.target.closest('a[href]');if(!l)return;const h=l.getAttribute('href');if(!h||h[0]==='#'||/^(https?:|mailto:|tel:)/.test(h))return;const sc=l.closest('section[id]');if(sc){try{sessionStorage.setItem(K,sc.id)}catch(_){}}},true);
+try{const id=sessionStorage.getItem(K);if(id&&(!location.hash||location.hash==='#contenido')&&document.referrer&&new URL(document.referrer).origin===location.origin&&!/\/propuesta\/?$/.test(new URL(document.referrer).pathname)){const t=document.getElementById(id);sessionStorage.removeItem(K);if(t)setTimeout(()=>{t.scrollIntoView();},250)}}catch(_){}})();
 
 
 /* mercado y competencia */
