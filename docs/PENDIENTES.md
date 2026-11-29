@@ -73,7 +73,7 @@ Hecho: motor, diseños, catálogo `/popups/`, sección `#ayudas` de la propuesta
 - [x] 5. Comparador estacional (otoño y primavera, E04/E37/E38) [HECHO 29-nov: comparador-estacional/, 80 combinaciones probadas; fechas de cerezos y hojas son ejemplos de 2025 y 2026, no promedios; pendiente validar con Japonal y que el otro chat añada la ruta estática]
 - [x] 6. Planificador de ciudad: cuántos días dedicar a Tokio, Kioto u Osaka [HECHO 29-nov: planificador-ciudad/, 12 combinaciones probadas; solo Tokio tiene guía oficial con cifra de días, Kioto y Osaka solo guías no oficiales; pendiente validar con Japonal y ruta estática del otro chat]
 - [x] 7. Explorador de comida por barrio (E19) [HECHO 29-nov: explorador-comida/, 30 combinaciones probadas sin fugas entre ciudades; sin precios, horarios ni restaurantes; pendiente validar con Japonal y ruta estática del otro chat]
-- [ ] 8. Revisor de ruta para excursiones desde Tokio, Kioto y Osaka
+- [x] 8. Revisor de ruta para excursiones desde Tokio, Kioto y Osaka [HECHO 29-nov: revisor-excursion/, 36 combinaciones probadas; 11 excursiones; NINGUNA fuente oficial con tiempos, rangos aproximados, sin tarifas ni pases; pendiente validar con Japonal y ruta estática del otro chat]
 - [ ] Al terminar cada una: probar en Chromium y móvil, actualizar `config.js`, el catálogo y el doc del proyecto
 - [ ] Pendientes del piloto: Safari, Firefox, lector de pantalla real, teclado virtual real; contrastar la política de Google sobre elementos intrusivos (WebFetch pidió aprobación y nadie contestó); actualizar la revisión jurídica con `#ayudas` y `#muestra-kumano`
 - [ ] Aviso al otro chat de las dos líneas en `app.html` (prompt entregado a Ig 15:22; falta confirmar que lo envió)

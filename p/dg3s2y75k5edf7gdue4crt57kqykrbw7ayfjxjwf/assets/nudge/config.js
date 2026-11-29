@@ -44,6 +44,7 @@ export const DESTINOS = {
   ORIENT_ESTACIONAL: { ruta: 'comparador-estacional/',        real: true,  estatico: true, nota: 'Comparador estacional (E04, E37, E38), página estática de la muestra' },
   ORIENT_CIUDAD:  { ruta: 'planificador-ciudad/',            real: true,  estatico: true, nota: 'Planificador de ciudad (E02), página estática de la muestra' },
   ORIENT_COMIDA:  { ruta: 'explorador-comida/',              real: true,  estatico: true, nota: 'Explorador de comida por barrio (E19), página estática de la muestra' },
+  ORIENT_EXCURSION: { ruta: 'revisor-excursion/',            real: true,  estatico: true, nota: 'Revisor de excursiones, página estática de la muestra' },
   ORIENT_HANEDA: { ruta: 'orientador-traslado/haneda/',       real: true,  estatico: true, nota: 'Orientador de Haneda (E44), página estática de la muestra' },
   MOVER_SHIN:    { ruta: 'como-moverte-por-japon/#shin',       real: true,  nota: 'Herramienta «Cómo moverte», pestaña Shinkansen' },
 };
@@ -82,8 +83,7 @@ export const MENSAJES = [
     titulo: '¿Ya sabes dónde dormir?', texto: 'Compara una zona para visitar con una zona para alojarte.', cta: 'Ver dónde alojarse', destino: 'E18' },
 
   { id: 'excursiones', familia: 'D', prioridad: 40, piloto: false, match: ['l/excursiones-desde-tokio', 'l/excursiones-desde-kioto', 'l/excursiones-desde-osaka'],
-    titulo: '¿Te compensa ir y volver en el día?', texto: 'Revisa desplazamientos antes de añadir otra etapa.', cta: 'Ver trenes entre ciudades', destino: 'MOVER_SHIN',
-    pendiente: 'Revisor de ruta: no existe; se enlaza a la herramienta de transporte.' },
+    titulo: '¿Te compensa ir y volver en el día?', texto: 'Revisa desplazamientos antes de añadir otra etapa.', cta: 'Revisar excursiones', destino: 'ORIENT_EXCURSION', cta2: 'Ver trenes entre ciudades', destino2: 'MOVER_SHIN' },
 
   { id: 'narita', familia: 'E', prioridad: 40, piloto: true, match: ['l/aeropuerto-narita-a-tokio'],
     titulo: '¿Qué traslado llega mejor a tu zona?', texto: 'Compara conexiones con tu alojamiento y equipaje.', cta: 'Orientar mi traslado', destino: 'ORIENT_NARITA',
