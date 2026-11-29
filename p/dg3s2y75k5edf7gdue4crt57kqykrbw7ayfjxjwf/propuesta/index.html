@@ -45,6 +45,20 @@ section.alt{background:var(--beige)}
 .hero h1{font-size:clamp(34px,4.6vw,56px);font-weight:700;margin-bottom:14px}
 .hero h2.sub{font-size:clamp(22px,2.6vw,31px);color:#FFD9BF;font-weight:600;margin-bottom:14px}
 .hero p{font-size:17px;color:#E6ECF3}
+.dolor{margin-top:18px;border-radius:28px;background:#16212F;color:#fff;padding:clamp(26px,4vw,52px);display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);align-items:center;border:1px solid rgba(255,255,255,.08)}
+.dolor .eyebrow{color:#FFB48A}
+.dolor h2{color:#fff;font-size:clamp(30px,4.4vw,54px);margin-bottom:16px}
+.dolor h2 em{font-style:normal;color:#FF8A57}
+.dolor p{color:#E6ECF3;font-size:18px;max-width:52ch}
+.dolor .dp{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.dolor .btn.sec{border-color:rgba(255,255,255,.55);color:#fff}
+.pts{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(5px,1vw,9px);max-width:440px;margin:0 auto;width:100%}
+.pts i{display:block;aspect-ratio:1;border-radius:50%;background:transparent;border:2px solid rgba(255,138,87,.38);position:relative}
+.pts i.v{background:#FF8A57;border-color:#FF8A57}
+.pts i.p::after{content:"";position:absolute;left:18%;right:18%;top:50%;height:2px;background:rgba(255,138,87,.5);transform:rotate(-45deg)}
+.pts-c{text-align:center;font-size:14.5px;color:#C9D3DE;margin-top:14px;max-width:440px;margin-left:auto;margin-right:auto}
+.pts-c b{color:#fff}
+@media(max-width:860px){.dolor{grid-template-columns:1fr}}
 .hero-i{background:#14202f url(../assets/img/f/fushimi.webp) center/cover no-repeat;min-height:260px;position:relative}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
 .chip{padding:7px 13px;border-radius:999px;font:700 14px/1 var(--f-txt);background:#fff;color:var(--nav)}
@@ -159,6 +173,17 @@ footer a{color:#FFD9BF}
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px"><a class="btn" href="#preparado">Ver lo que hemos preparado</a><a class="btn sec" href="#evidencias">Explorar la oportunidad</a></div>
 </div>
 <div class="hero-i" role="img" aria-label="Pasillo de torii naranjas en Fushimi Inari, Kioto. Foto de archivo, no de Japonal."></div>
+</div>
+<div class="dolor" id="dolor">
+<div>
+<span class="eyebrow">Lo que dicen los datos</span>
+<h2>De cada 100 visitas que recibía vuestra web hace un año, hoy llegan <em><span data-k="quedan">8</span></em>.</h2>
+<p>Las otras <strong><span data-k="pierden">92</span></strong> ya no llegan. Eran personas que buscaban en Google cómo viajar a Japón. Cada mes, unas <strong><span data-k="dif">23.266</span></strong> visitas que antes entraban ya no entran.</p>
+<p>Si vuestras solicitudes llegaban sobre todo por internet, esto no es un gráfico: es gente con ganas de ir a Japón que ya no os encuentra. Cuánto se ha notado en ventas lo sabéis vosotros. Lo calculamos juntos con vuestros datos y el simulador de esta página.</p>
+<div class="dp"><a class="btn" href="#grafico">Ver cómo ha caído</a><a class="btn sec" href="#cuota">Calcular lo que supone</a></div>
+</div>
+<div><div class="pts" id="pts" role="img" aria-label="Cien puntos que representan las visitas de octubre de 2025. Solo 8 siguen llegando en octubre de 2026."></div>
+<p class="pts-c"><b>Cada punto, 1 de cada 100 visitas de octubre de 2025.</b> Solo siguen llegando los llenos. Visitas orgánicas estimadas por Semrush, no viajeros ni ventas.</p></div>
 </div>
 <p class="fuente" style="margin-top:14px">Propuesta reservada para la dirección de Japonal. No es vuestra web ni requiere compromiso. Foto de archivo de Casiopea 360, no de Japonal.</p>
 </div></section>
@@ -609,8 +634,9 @@ const iOf=d=>S.findIndex(s=>s.d===d);
 const iO25=iOf('2025-10'),iO26=iOf('2026-10'),iS26=iOf('2026-09'),iO24=iOf('2024-10');
 const V1=S[iO25].v,V2=S[iO26].v,DIF=V1-V2,PERD=(V1-V2)/V1*100,MULT=V1/V2;
 const MAXI=S.reduce((a,s,i)=>s.v>S[a].v?i:a,0);
-const K={perdidoPct:pc0(PERD),mult:MULT.toFixed(1).replace('.',','),v1:fmt(V1),v2:fmt(V2),dif:fmt(DIF)};
+const K={perdidoPct:pc0(PERD),mult:MULT.toFixed(1).replace('.',','),v1:fmt(V1),v2:fmt(V2),dif:fmt(DIF),quedan:Math.round(V2/V1*100),pierden:100-Math.round(V2/V1*100)};
 $$('[data-k]').forEach(e=>e.textContent=K[e.dataset.k]);
+$('#pts').innerHTML=Array.from({length:100},(_,i)=>'<i class="'+(i<K.quedan?'v':'p')+'"></i>').join('');
 /* cifras */
 {const a=[['Un mes',S[iS26].v,V2,'de '+labL(iS26)+' a '+labL(iO26)],['Un año',V1,V2,'de '+labL(iO25)+' a '+labL(iO26)],['Dos años',S[iO24].v,V2,'de '+labL(iO24)+' a '+labL(iO26)]];
 $('#cifras').innerHTML=a.map(x=>'<div class="cifra"><b>'+pc(((x[2]-x[1])/x[1])*100)+'</b><span><strong>'+x[0]+'.</strong> '+fmt(x[1])+' a '+fmt(x[2])+' visitas estimadas al mes, '+x[3]+'.</span></div>').join('')}
