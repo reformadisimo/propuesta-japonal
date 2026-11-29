@@ -1,6 +1,7 @@
 import { FILTROS, ORDEN_FILTROS, RUTAS, OPCIONES_CONFIGURADOR, INCLUIDO, NO_INCLUIDO, EXPERIENCIAS, FAQ_FICHA, FAQ_HOME, FAQ_EXPLORADOR, FAQ_PROCESO, FAQ_SOLICITUD, PASOS_PROCESO, FORMATO_EUR, VERIFICADO } from './data.js';
 import { art, icono } from './art.js';
 import { VISTAS_AUX, opinionesHome } from './aux.js';
+import { vistaMuestra, tarjetaMuestra } from './muestra.js';
 import { vistaGuias, blogHome } from './guias.js';
 import { vistaRedes } from './redes.js';
 import { initForm, vistaSolicitud, resetBrief, brief } from './form.js';
@@ -15,7 +16,7 @@ export { BASE, esc, href, $, $$, REGISTRO, log };
 const NAV = [
   { t: 'Viajes', h: 'japon-viajes/', sub: [['Explora las rutas', 'japon-viajes/', 'Compara duración y estilo'], ['Luna de miel', 'luna-de-miel-en-japon/', 'A vuestro ritmo'], ['Japón en familia', 'japon-viajes/familia/', 'Rutas pensadas para quienes viajáis'], ['Encuentra tu ruta', 'encuentra-tu-ruta/', 'Dos opciones para decidir']] },
   { t: 'Cómo trabajamos', h: 'como-trabajamos/' },
-  { t: 'Blog', h: 'viajar-a-japon/', sub: [['Todas las guías', 'viajar-a-japon/', 'Por tema: ciudades, rutas, comer, cuándo ir'], ['Qué ver en Tokio', 'l/que-ver-en-tokio/', 'Barrios sin cruzar la ciudad'], ['Comer en Japón', 'l/comer-en-japon/', 'Zonas, presupuesto y reservas'], ['Cuándo viajar', 'viajar-a-japon/cuando-viajar-a-japon/', 'Elegir época'], ['Todos los artículos', 'blog-viajes-japon/', 'El archivo completo']] },
+  { t: 'Blog y guías', h: 'viajar-a-japon/', sub: [['Todas las guías', 'viajar-a-japon/', 'Por tema: ciudades, rutas, comer, cuándo ir'], ['Qué ver en Tokio', 'l/que-ver-en-tokio/', 'Barrios sin cruzar la ciudad'], ['Comer en Japón', 'l/comer-en-japon/', 'Zonas, presupuesto y reservas'], ['Cuándo viajar', 'viajar-a-japon/cuando-viajar-a-japon/', 'Elegir época'], ['Todos los artículos', 'blog-viajes-japon/', 'El archivo completo']] },
   { t: 'Opiniones', h: 'opiniones/' },
   { t: 'Conócenos', h: 'sobre-nosotros/' },
 ];
@@ -39,7 +40,7 @@ function pintarShell() {
     <div class="cuerpo"><ul class="m-cards">
       <li><a class="mc c1" href="${href('disenad-vuestro-viaje/')}">${ic('ruta', 26)}<b>Diseña tu viaje</b><small>Cuéntanos tu idea</small></a></li>
       <li><a class="mc c2" href="${href('encuentra-tu-ruta/')}">${ic('brujula', 26)}<b>Encuentra tu ruta</b><small>Compara dos caminos</small></a></li>
-      <li><a class="mc c3" href="${href('viajar-a-japon/')}">${ic('pagina', 26)}<b>Blog</b><small>Guías para tu viaje</small></a></li>
+      <li><a class="mc c3" href="${href('viajar-a-japon/')}">${ic('pagina', 26)}<b>Blog y guías</b><small>Guías para tu viaje</small></a></li>
       <li><button type="button" class="mc c4" data-g="chat" data-origen="menu-movil">${ic('chat', 26)}<b>Chat</b><small>Pregunta a la IA</small></button></li>
     </ul><p class="m-sep">Menú</p><nav aria-label="Principal (móvil)"><ul>
       ${NAV.map((n) => `<li><a href="${href(n.h)}">${n.t}</a>${n.sub ? `<ul>${n.sub.map(([t, h]) => `<li><a href="${href(h)}">${t}</a></li>`).join('')}</ul>` : ''}</li>`).join('')}
@@ -50,7 +51,7 @@ function pintarShell() {
   <footer class="pie-sitio" id="pie"><div class="w"><div class="cols">
     <div>${LOGO()}<p class="peq" style="margin-top:12px">Viajes a Japón a medida, siempre acompañados.</p><p class="peq pie-contacto"><button type="button" class="link-btn" data-g="canal" data-canal="telefono">${CANALES.telefono}</button><br><button type="button" class="link-btn" data-g="canal" data-canal="correo">${CANALES.correo}</button><br>L-J 09-14 y 17-20 · V 09-14 (hora de Madrid)</p><p class="peq">Demo de rediseño de Casiopea 360. Precios y condiciones: referencias públicas de Japonal verificadas el ${VERIFICADO}; se revalidan antes de publicar.</p></div>
     <div><h2>Viajes</h2><ul><li><a href="${href('japon-viajes/')}">Explora las rutas</a></li><li><a href="${href('luna-de-miel-en-japon/')}">Luna de miel</a></li><li><a href="${href('japon-viajes/familia/')}">En familia</a></li><li><a href="${href('encuentra-tu-ruta/')}">Encuentra tu ruta</a></li></ul></div>
-    <div><h2>Japonal</h2><ul><li><a href="${href('como-trabajamos/')}">Cómo trabajamos</a></li><li><a href="${href('opiniones/')}">Opiniones</a></li><li><a href="${href('viajar-a-japon/')}">Blog: guías de Japón</a></li><li><a href="${href('blog-viajes-japon/')}">Todos los artículos</a></li><li><a href="${href('guia-de-japon/')}">Tu Kit Japonal (guía y app)</a></li><li><a href="${href('sobre-nosotros/')}">Conócenos</a></li><li><a href="${href('contacto/')}">Contacto</a></li></ul></div>
+    <div><h2>Japonal</h2><ul><li><a href="${href('como-trabajamos/')}">Cómo trabajamos</a></li><li><a href="${href('opiniones/')}">Opiniones</a></li><li><a href="${href('viajar-a-japon/')}">Blog y guías: guías de Japón</a></li><li><a href="${href('blog-viajes-japon/')}">Todos los artículos</a></li><li><a href="${href('guia-de-japon/')}">Tu Kit Japonal (guía y app)</a></li><li><a href="${href('sobre-nosotros/')}">Conócenos</a></li><li><a href="${href('contacto/')}">Contacto</a></li></ul></div>
     <div><h2>Legal y demo</h2><ul><li><a href="${href('privacidad/')}">Política de privacidad</a></li><li><a href="${href('aviso-legal/')}">Aviso legal</a></li><li><a href="${href('cookies/')}">Cookies</a></li><li><a href="${href('redes/')}">Redes sociales (propuesta)</a></li><li><a data-puente="1" href="${href(CANALES.propuestaUrl)}">Ver propuesta de Casiopea</a></li><li><button type="button" class="link-btn" data-g="indice">Índice de la demo</button></li><li><a href="${href('demo/')}">Acerca de esta demo</a></li><li><button type="button" class="link-btn" id="ver-registro" style="color:#F5EEE4">Registro local de la demo</button></li></ul></div>
   </div></div></footer>
   <dialog class="reg" id="dlg-reg" aria-labelledby="dlg-reg-t"><h2 id="dlg-reg-t" style="font-size:22px">Registro local de la demo</h2><p class="peq suave">Solo identificadores y valores enumerados, en memoria. Nada se envía a ningún sitio y se borra al recargar.</p><pre id="reg-pre"></pre><button type="button" class="btn sec2" id="dlg-reg-c">Cerrar</button></dialog>`;
@@ -109,6 +110,7 @@ function ligarMenus() {
 const TITULOS = {
   '': 'Viajes a Japón a medida | Japonal', 'japon-viajes': 'Rutas por Japón: encuentra tu forma de viajar | Japonal',
   'como-trabajamos': 'Cómo trabajamos: tú imaginas, nosotros preparamos contigo | Japonal', 'disenad-vuestro-viaje': 'Diseña tu viaje a Japón | Japonal',
+  'asi-preparamos-tu-viaje': 'Descubre cómo preparamos tu viaje | Japonal',
   'encuentra-tu-ruta': 'Encuentra tu ruta: dos formas de imaginar tu Japón | Japonal',
 };
 export function rutaActual() { let p = location.pathname; if (p.startsWith(BASE)) p = p.slice(BASE.length); return p.replace(/^\/+|\/+$/g, ''); }
@@ -208,6 +210,7 @@ function vistaHome() {
     <div><h2>Personas que conocen Japón y escuchan tu idea.</h2><p class="lead">Cuéntanos qué te ilusiona, cuánto tiempo tienes y cómo te gusta viajar. Ahí empieza tu ruta.</p><p><a class="btn sec2" href="${href('sobre-nosotros/')}">Conoce Japonal</a></p></div>
     <div><h2>Empieza a ponerle forma.</h2><ul class="listado"><li><a class="enlace" href="${href('viajar-a-japon/cuando-viajar-a-japon/')}">Cuándo viajar a Japón</a></li><li><a class="enlace" href="${href('viajar-a-japon/cual-es-el-precio-de-un-viaje-a-japon/')}">Cuánto puede costar</a></li><li><a class="enlace" href="${href('viajar-a-japon/que-ver-en-japon/')}">Qué ver y hacer</a></li></ul></div>
   </div></section>
+  ${tarjetaMuestra(href)}
   <section class="sec"><div class="w" style="max-width:860px"><h2>Dudas habituales</h2>${acordeon(FAQ_HOME, 'fh')}</div></section>
   <section class="sec alt"><div class="w" style="text-align:center"><h2>¿Cómo imaginas tu Japón?</h2><p class="lead" style="margin-inline:auto">Cuéntanos tu idea y demos forma al viaje.</p><p style="margin-top:20px"><a class="btn" href="${href('disenad-vuestro-viaje/')}">Diseña tu viaje</a></p></div></section>`;
 }
@@ -240,7 +243,7 @@ function vistaExplorador() {
     <div id="vacio" class="vacio" hidden><h2 style="font-size:24px">No hay rutas con esa combinación de filtros</h2><p>Prueba con menos filtros o cuéntanos qué tienes en mente.</p><div class="acciones" style="justify-content:center"><button type="button" class="btn sec2" id="quitar">Quitar filtros</button><a class="btn" href="${href('disenad-vuestro-viaje/')}">Diseñar otra ruta</a></div></div>
   </div></section>
   <section class="sec alt"><div class="w dos">
-    <div><h2>¿10, 12 o 15 días?</h2><ul class="listado"><li><span><b>10:</b> una selección de las grandes ciudades.</span></li><li><span><b>12:</b> más variedad, con Hakone en la ruta.</span></li><li><span><b>15:</b> más noches en Kioto y Tokio, o la variante de montaña.</span></li></ul><p><a class="btn sec2" href="${href('disenad-vuestro-viaje/')}">Quiero que me orientéis</a></p></div>
+    <div><h2>¿10, 12 o 15 días?</h2><ul class="listado"><li><span><b>10:</b> una selección de las grandes ciudades.</span></li><li><span><b>12:</b> más variedad, con Hakone en la ruta.</span></li><li><span><b>15:</b> más noches en Kioto y Tokio, o la variante de montaña.</span></li></ul><p><a class="btn sec2" href="${href('disenad-vuestro-viaje/')}">Quiero que me orientéis</a></p><p class="peq"><a class="enlace" href="${href('asi-preparamos-tu-viaje/')}">Mira cómo prepararíamos un viaje</a></p></div>
     <div><h2>Para comparar con claridad.</h2><p class="suave">Cada tarjeta muestra una referencia por persona con vuelos. Antes de reservar, tu propuesta detallará alojamientos, transportes, actividades y precio final. Las experiencias opcionales se presupuestan según tu selección.</p><p class="peq suave">Precio orientativo. El importe final depende de las fechas, los alojamientos y los servicios de tu propuesta.</p></div>
   </div></section>
   <section class="sec"><div class="w" style="max-width:860px"><h2>Preguntas sobre las rutas</h2>${acordeon(FAQ_EXPLORADOR, 'fe')}
@@ -376,6 +379,7 @@ function vistaProceso() {
     <div class="rejilla" style="margin-top:20px"><div class="panel"><h3>Tu propuesta</h3><p class="suave">La ruta y los servicios que vais a acordar.</p></div><div class="panel"><h3>Tu Kit Japonal</h3><p class="suave">Guía y documentación para llevar contigo.</p><p style="margin:8px 0 0"><a class="enlace" href="${href('guia-de-japon/')}">Ver qué es el Kit</a></p></div><div class="panel"><h3>Tu app</h3><p class="suave">El itinerario y la información del recorrido en el móvil.</p></div></div></div></section>
   <section class="sec"><div class="w"><h2>Qué haces tú. Qué prepara Japonal.</h2>
     <div class="quien"><div><b>Tú</b><p style="margin:4px 0 10px">Nos cuentas cómo quieres viajar.</p><b>Japonal</b><p style="margin:4px 0 0">Te ayudamos a convertir la idea en una ruta.</p></div><div><b>Tú</b><p style="margin:4px 0 10px">Revisas la propuesta y decides.</p><b>Japonal</b><p style="margin:4px 0 0">Organizamos los servicios que has contratado.</p></div><div><b>Tú</b><p style="margin:4px 0 10px">Disfrutas Japón a tu ritmo.</p><b>Japonal</b><p style="margin:4px 0 0">Te acompañamos desde Tokio durante el viaje.</p></div></div></div></section>
+  ${tarjetaMuestra(href)}
   <section class="sec alt"><div class="w" style="max-width:860px"><h2>Preguntas frecuentes</h2>${acordeon(FAQ_PROCESO, 'fp')}
     <div class="nota-fuerte"><strong>Empecemos por tu idea.</strong><span>No necesitas tener decidido cada detalle.</span><a class="btn" style="justify-self:start;margin-top:8px" href="${href('disenad-vuestro-viaje/')}">Cuéntanos tu viaje</a></div></div></section>`;
 }
@@ -408,6 +412,7 @@ export function pintarRuta({ restaurar = false } = {}) {
   else if (FICHAS[p]) { html = vistaFicha(FICHAS[p]); { const F = resolverFicha(FICHAS[p]); titulo = F.desconocida ? 'Variante no encontrada | Japonal' : (F.alpes ? 'Japón por los Alpes, en 15 días' : F.r.titulo) + ' | Japonal'; } post = () => { ligarAcordeones(); ligarTabs(); log('trip_opened', { ruta: FICHAS[p] }); }; }
   else if (p === 'como-trabajamos') html = vistaProceso(), post = () => ligarAcordeones();
   else if (p === 'disenad-vuestro-viaje') { html = vistaSolicitud(); post = () => { initForm(); ligarAcordeones(); }; }
+  else if (p === 'asi-preparamos-tu-viaje') { const v = vistaMuestra({ href, art }); html = v.html; post = v.post; }
   else if (p === 'encuentra-tu-ruta') { const v = vistaConfigurador(); html = v.html; post = v.post; }
   else if (vistaRedes(p)) { const v = vistaRedes(p); html = v.html; titulo = v.titulo; post = v.post || null; }
   else if (vistaGuias(p)) { const v = vistaGuias(p); html = v.html; titulo = v.titulo; post = v.post || null; }

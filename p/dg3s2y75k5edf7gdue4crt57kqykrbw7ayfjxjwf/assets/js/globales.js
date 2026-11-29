@@ -3,7 +3,7 @@
 import { RUTAS } from './data.js';
 import { ARTICULOS, SINONIMOS, FAMILIAS, EMPIEZA } from './guias-datos.js';
 import { BASE, esc, href, $, $$, log } from './util.js';
-import { ctx } from './ctx.js';
+import { ctx, guardarRetorno } from './ctx.js';
 
 /* ---------- Configuración única de canales (fuente: contacto oficial de Japonal, comprobado el 29-11-2026) ---------- */
 export const CANALES = {
@@ -204,6 +204,7 @@ export function irPuente(a) {
   const destino = a.dataset.puente === '1' ? CANALES.propuestaUrl : a.dataset.puente;
   log('demo_proposal_open', { componente: 'puente', destino: destino.replace(/\/$/, ''), plantilla: plantilla() });
   history.replaceState({ ...(history.state || {}), y: window.scrollY }, '');
+  guardarRetorno(location.pathname);
   location.assign(hrefPuente(destino));
 }
 export function restaurarRetorno() { /* al volver desde la propuesta: la URL trae _y */
@@ -255,6 +256,7 @@ function pildora() { iniciarPildora(); }
 /* ---------- Búsqueda global (reutiliza rutas y guías existentes) ---------- */
 const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const INFO = [
+  ['Así preparamos tu viaje','Una muestra interactiva: alojamiento, ruta y organización de un viaje de ejemplo.','asi-preparamos-tu-viaje/','muestra ejemplo como preparamos viaje alojamiento ruta noches hakone kioto interactivo'],
   ['Cómo trabajamos', 'Del primer mensaje a la propuesta, paso a paso.', 'como-trabajamos/', 'proceso pasos propuesta asesor'],
   ['Diseña tu viaje', 'Cuéntanos tu idea; la solicitud te acompaña.', 'disenad-vuestro-viaje/', 'solicitud formulario pedir propuesta presupuesto'],
   ['Encuentra tu ruta', 'Compara dos formas de imaginar tu Japón.', 'encuentra-tu-ruta/', 'configurador elegir ruta ayuda'],
@@ -263,7 +265,7 @@ const INFO = [
   ['Conócenos', 'Las personas que preparan tu viaje.', 'sobre-nosotros/', 'equipo quienes somos japonal'],
   ['Contacto', 'Canales y horario.', 'contacto/', 'telefono correo horario whatsapp hablar'],
   ['Japón en familia', 'Rutas pensadas para quienes viajáis con niños.', 'japon-viajes/familia/', 'familia ninos hijos'],
-  ['Blog: guías de Japón', 'Todas las guías para preparar el viaje.', 'viajar-a-japon/', 'guias blog articulos informacion practica'],
+  ['Blog y guías de Japón', 'Todas las guías para preparar el viaje.', 'viajar-a-japon/', 'guias blog articulos informacion practica'],
 ];
 let indiceBusq = null;
 function indiceDatos() {

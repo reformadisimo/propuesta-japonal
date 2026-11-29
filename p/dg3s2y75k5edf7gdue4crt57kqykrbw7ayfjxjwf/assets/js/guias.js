@@ -51,6 +51,7 @@ function hub() {
   <p id="gcuenta" class="gcuenta" role="status" aria-live="polite"></p>
   <div id="gres" hidden></div>
   <div id="gbase">
+  ${tarjetaJR()}
   <h2 id="empieza" style="margin-top:36px">Empieza por aquí</h2>
   <ul class="gl gl3">${inicio.map((a) => tarjeta(a)).join('')}</ul>
   <h2 style="margin-top:44px">Elige por tema</h2>
@@ -175,7 +176,18 @@ function comer() {
 }
 
 /* ---------- Resolvedor ---------- */
+const SLUG_JR = 'l/subida-precio-japan-rail-pass';
+const tarjetaJR = () => `<aside class="jr-dest" aria-labelledby="jr-t"><div><p class="ante">Guía de muestra</p><h3 id="jr-t">¿Te compensa el Japan Rail Pass?</h3><p>Cuatro rutas calculadas con billetes sueltos y pases regionales para decidir sin pagar de más. Las tarifas se validan con las fuentes oficiales antes de publicar.</p></div><a class="btn" href="${href(SLUG_JR + '/')}">Leer la guía</a></aside>`;
+function vistaJR() {
+  const html = `<section class="sec"><div class="w"><nav class="migas" aria-label="Migas de pan"><a href="${href()}">Inicio</a> › <a href="${href('viajar-a-japon/')}">Blog y guías</a> › <span aria-current="page">Japan Rail Pass</span></nav>
+  <p class="aviso-demo" role="note"><strong>Artículo de muestra.</strong> Las tarifas siguen pendientes de validar con las fuentes oficiales; mantiene la URL de la guía actual.</p>
+  <iframe class="jr-marco" id="jr-marco" title="Japan Rail Pass: precios y cuándo merece la pena" src="${href('articulo/japan-rail-pass/')}?incrustado=1" loading="lazy"></iframe></div></section>`;
+  const post = () => { const f = document.getElementById('jr-marco'); if (!f) return; const aj = () => { try { const d = f.contentDocument; if (d && d.documentElement) f.style.height = Math.ceil(d.documentElement.scrollHeight) + 'px'; } catch (_) { /* mismo origen: no debería fallar */ } };
+    f.addEventListener('load', () => { aj(); try { new ResizeObserver(aj).observe(f.contentDocument.documentElement); } catch (_) { /* sin ResizeObserver */ } }); };
+  return { html, titulo: 'Japan Rail Pass: precios y cuándo merece la pena | Japonal', post };
+}
 export function vistaGuias(p) {
+  if (p === SLUG_JR) return vistaJR();
   if (p === 'viajar-a-japon') return hub();
   if (p === 'blog-viajes-japon') return archivo(1);
   const m = p.match(/^blog-viajes-japon\/pagina\/(\d+)$/); if (m) return Number(m[1]) === 1 ? null : archivo(Number(m[1]));
@@ -189,9 +201,10 @@ export function vistaGuias(p) {
 export function blogHome() {
   const dest = [...EMPIEZA.map((s) => porSlug(s)), ...['cuando', 'exp', 'ciudades'].map((f) => ARTICULOS.find((a) => a.fam === f && !EMPIEZA.includes(a.slug)))].filter(Boolean).slice(0, 6);
   return `<section class="sec blog-home" id="blog" style="border-top:1px solid var(--linea)"><div class="w">
-    <p class="ante">Blog</p><h2>Guías para preparar tu viaje a Japón</h2>
+    <p class="ante">Blog y guías</p><h2>Guías para preparar tu viaje a Japón</h2>
     <p class="lead">${ARTICULOS.length} guías para decidir mejor: qué ver, cuándo ir, cómo comer y cómo moverte.</p>
     <ul class="gfam" style="margin-top:20px">${FAMILIAS.map((x) => `<li><a class="gfam-a" href="${href('viajar-a-japon/')}#fam-${x.id}"><b>${x.t}</b><small>${x.sub}</small></a></li>`).join('')}</ul>
+    ${tarjetaJR()}
     <ul class="gl gl3">${dest.map((a) => tarjeta(a)).join('')}</ul>
     <p class="acciones"><a class="btn" href="${href('viajar-a-japon/')}">Ver todas las guías</a><a class="btn sec2" href="${href('blog-viajes-japon/')}">Todos los artículos</a></p>
   </div></section>`;

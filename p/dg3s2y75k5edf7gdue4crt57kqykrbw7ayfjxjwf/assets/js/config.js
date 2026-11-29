@@ -1,7 +1,7 @@
 import { OPCIONES_CONFIGURADOR as O } from './data.js';
 import { art, icono } from './art.js';
 import { esc, href, $, $$ } from './util.js';
-import { ctx } from './ctx.js';
+import { ctx, instantanea, consumirRetorno } from './ctx.js';
 
 const DUR = [['', 'Todavía no lo sé'], ['10', '10 días'], ['12', '12 días'], ['15', '15 días']];
 const CON = [['', 'Todavía no lo sé'], ['pareja', 'En pareja'], ['familia', 'En familia'], ['amigos', 'Con amigos'], ['solo', 'Solo/a'], ['otra', 'Otra composición']];
@@ -10,7 +10,8 @@ const RIT = [['', 'Todavía no lo sé'], ['tranquilo', 'Ritmo tranquilo'], ['equ
 const lab = (arr, v) => (arr.find((x) => x[0] === v) || [, ''])[1];
 
 function leer() {
-  const q = new URLSearchParams(location.search); const ok = (arr, v) => arr.some((x) => x[0] === v) ? v : '';
+  const q = new URLSearchParams(location.search);
+  if (![...q.keys()].length) { const r = consumirRetorno('conf', location.pathname); if (r) { q.set('dur', r.dur || ''); q.set('con', r.con || ''); q.set('int', (r.int || []).join(',')); q.set('ritmo', r.ritmo || ''); q.set('op', r.op || ''); } } const ok = (arr, v) => arr.some((x) => x[0] === v) ? v : '';
   const ints = (q.get('int') || '').split(',').filter((v) => INT.some((x) => x[0] === v));
   return { dur: ok(DUR, q.get('dur') || ''), con: ok(CON, q.get('con') || ''), int: INT.map((x) => x[0]).filter((v) => ints.includes(v)), ritmo: ok(RIT, q.get('ritmo') || ''), op: ['A', 'B'].includes(q.get('op')) ? q.get('op') : '' };
 }
@@ -59,6 +60,8 @@ export function vistaConfigurador() {
     <div><p id="c-msg" role="status" aria-live="polite" class="sr"></p><div id="c-res"></div></div></div></div></section>`;
   const post = () => {
     let c = leer();
+    if (c.dur || c.con || c.int.length || c.ritmo || c.op) history.replaceState(history.state, '', url(c));
+    window.addEventListener('jp:antes-de-salir', () => { if (document.getElementById('c-res')) instantanea.conf = { dur: c.dur, con: c.con, int: [...c.int], ritmo: c.ritmo, op: c.op }; });
     const sync = () => { $('#c-dur').value = c.dur; $('#c-con').value = c.con; $('#c-rit').value = c.ritmo; $$('[name=c-int]').forEach((i) => (i.checked = c.int.includes(i.value))); };
     const pintar = (anuncia) => {
       ctx.conf = { dur: c.dur, con: c.con, int: [...c.int], ritmo: c.ritmo, op: c.op };

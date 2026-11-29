@@ -1,7 +1,7 @@
 import { RUTAS, FAQ_SOLICITUD, OPCIONES_CONFIGURADOR } from './data.js';
 import { art, icono } from './art.js';
 import { esc, href, $, $$, log } from './util.js';
-import { ctx } from './ctx.js';
+import { ctx, instantanea, consumirRetorno } from './ctx.js';
 
 /* Contrato japonal.lead.v1 (simulación local). Los datos personales viven solo en memoria: nunca van a la URL, a localStorage, a sessionStorage ni al registro. */
 const VACIO = () => ({ comp: '', adultos: 2, menores: 0, bebes: 0, intereses: [], ritmo: '', precision: '', salida: '', regreso: '', mes: '', anio: '', estacion: '', flexible: false, durModo: '', durN: '', vuelos: '', ciudad: '', pres: '', notas: '', nombre: '', apellido: '', correo: '', canal: '', telefono: '', privacidad: false, marketing: false, ruta: '', alt: '', ejemplo: false });
@@ -60,6 +60,7 @@ export function vistaSolicitud() {
       <p class="sol-lead">Cuéntanos lo esencial. Lo demás lo decidimos contigo.</p>
       <ol class="prog" id="prog" aria-label="Progreso de la solicitud"></ol>
       <div id="bn-ruta"></div>
+      <div id="bn-muestra"></div>
       <details class="mini-resu" id="mini-resu"><summary>Tu idea, a mano</summary><div id="mini-cuerpo"></div></details>
       <div class="panel" id="panel-form"><div class="resumen-err" id="resumen-err" role="alert" tabindex="-1" hidden>Revisa los campos marcados</div>
         <form id="solicitud" novalidate><div id="paso"></div><div class="nav-form" id="navform"></div></form>
@@ -146,7 +147,7 @@ function textoFechas() {
 function textoDur() { const b = brief; if (!b.durModo) return ''; if (b.durModo === 'orienten') return 'Prefiero que me orientéis'; return `${b.durN} ${b.durModo === 'noches' ? 'noches en Japón' : b.durModo === 'destino' ? 'días en Japón' : 'días en total'} (provisional)`; }
 /* Ideas guardadas en las guías (en memoria). Solo viajan las que la persona deja marcadas para compartir; van en notes, sin ampliar el contrato. */
 const ideasCompartidas = () => (ctx.ideas || []).filter((i) => i.compartir);
-function notasPayload(b) { const n = b.notas.trim(); const ids = ideasCompartidas().map((i) => i.titulo); return [n, ids.length ? 'Ideas guardadas de las guías: ' + ids.join('; ') : ''].filter(Boolean).join('\n') || null; }
+function notasPayload(b) { const n = b.notas.trim(); const ids = ideasCompartidas().map((i) => i.titulo); return [n, S.muestraOn && ctx.muestra ? ctx.muestra.resumen : '', ids.length ? 'Ideas guardadas de las guías: ' + ids.join('; ') : ''].filter(Boolean).join('\n') || null; }
 function resumenHtml(edit = true) {
   const b = brief; const e = (n) => edit ? n : undefined;
   const gente = `${b.adultos} adulto${b.adultos > 1 ? 's' : ''}${b.menores ? `, ${b.menores} menor${b.menores > 1 ? 'es' : ''}` : ''}${b.bebes ? `, ${b.bebes} bebé${b.bebes > 1 ? 's' : ''}` : ''}`;
@@ -311,7 +312,21 @@ function rellenarEjemplo() {
   S.sub = 6; S.volver = false; S.avisoVuelos = false; pintarPaso(true); $('#estado').textContent = 'Caso de ejemplo cargado (Lucía y Diego). Solo en memoria.';
 }
 
+function pintarMuestra() {
+  const b = $('#bn-muestra'); if (!b) return;
+  if (!ctx.muestra || !S.muestraOn) { b.innerHTML = ''; return; }
+  b.innerHTML = `<div class="banner-ruta mu-banner" role="group" aria-label="Resumen de la muestra"><span><b>Vienes de la muestra «Así preparamos tu viaje».</b><br><span class="peq">${esc(ctx.muestra.resumen)}</span><br><span class="peq suave">Es solo contexto: tus fechas, viajeros y duración los eliges aquí. No se ha enviado nada.</span></span><span><button type="button" class="btn sec2" id="mu-copiar">Copiar resumen</button> <button type="button" class="btn sec2" id="mu-quitar">No llevar el resumen</button> <a class="enlace" href="${href('asi-preparamos-tu-viaje/')}">Volver a la muestra</a><span class="sr" role="status" id="mu-av"></span></span></div>`;
+  $('#mu-copiar').addEventListener('click', async () => { let ok = false; try { await navigator.clipboard.writeText(ctx.muestra.resumen); ok = true; } catch (_) { /* sin portapapeles */ } $('#mu-av').textContent = ok ? 'Resumen copiado' : 'No se ha podido copiar: selecciona el texto y cópialo a mano'; });
+  $('#mu-quitar').addEventListener('click', () => { S.muestraOn = false; pintarMuestra(); $('#estado') && ($('#estado').textContent = 'El resumen de la muestra no se llevará a la solicitud.'); });
+}
+const NO_PERSONAL = ['comp', 'adultos', 'menores', 'bebes', 'intereses', 'ritmo', 'precision', 'salida', 'regreso', 'mes', 'anio', 'estacion', 'flexible', 'durModo', 'durN', 'vuelos', 'pres', 'ruta', 'alt'];
+window.addEventListener('jp:antes-de-salir', () => {
+  if (!document.getElementById('panel-form') || brief.ejemplo || S.fase !== 'form') return;
+  const d = {}; NO_PERSONAL.forEach((k) => { d[k] = Array.isArray(brief[k]) ? [...brief[k]] : brief[k]; }); instantanea.form = { brief: d, sub: S.sub, conocidos: { ...S.conocidos } };
+});
 export function initForm() {
+  const rf = consumirRetorno('form', location.pathname);
+  if (rf && rf.brief) { NO_PERSONAL.forEach((k) => { if (k in rf.brief) brief[k] = rf.brief[k]; }); S.sub = Math.max(0, Math.min(+rf.sub || 0, 6)); S.conocidos = rf.conocidos || {}; S.restaurado = true; }
   const q = new URLSearchParams(location.search); const r0 = q.get('ruta');
   const r = r0 && ({ 'alpes-japoneses': 'alpes', 'japon-al-completo': 'completo', 'esencias-de-japon': 'esencias' }[r0] || r0);
   S.rutaDesconocida = !!(r0 && !idsRuta().includes(r));
@@ -326,6 +341,8 @@ export function initForm() {
     const rm = { tranquilo: 'relaxed', equilibrado: 'balanced', intenso: 'intensive' };
     if (rm[c.ritmo]) { brief.ritmo = rm[c.ritmo]; S.conocidos.ritmo = true; }
   }
+  S.muestraOn = !!(ctx.muestra && q.get('desde') === 'muestra');
+  pintarMuestra();
   if (S.fase === 'cierre') pintarCierre(); else pintarPaso(false);
   const f = $('#solicitud');
   f.addEventListener('submit', (e) => {
