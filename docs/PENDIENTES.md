@@ -248,3 +248,6 @@ Abierto antes de poder hablar de 9,5 (ningún P0 se declara cerrado sin esto):
 - Cuidado de no pisar «Japón en los doce meses» (Descubre Japón, otro chat).
 ## Combinados (29-nov)
 - Comparados con la ficha pública: Maldivas, Okinawa, Tailandia, Bali y Dubái. Añadidos «Dónde dormirás», «Datos del viaje» y «Cómo se organiza» (sin precios ni promociones). Pendiente comparar: rutas de 10, 12 y 15 días, luna de miel, familias, manga, Kumano y Kit Japonal.
+
+## Fichas Esencias (10 d) e Imprescindible (12 d) (29-nov)
+- Antes eran un resumen de una linea; ahora tienen etapas con mapa, que incluye, que no incluye, experiencias y preguntas propias (parafraseado, sin precios nuevos ni promociones). Pendiente de validar con Japonal.
