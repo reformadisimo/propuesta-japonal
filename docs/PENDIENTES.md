@@ -63,3 +63,25 @@ Por revisar: SEO plan editorial blog, Estudio estratégico.
 
 Lista original:
 Muestra interactiva viaje (prompt y cierre 9,5), Remate final 8,8 a 9,5, Elementos globales UX, Redes sociales propuesta, Configurador mejoras, Correcciones japonés y costumbres, SEO plan editorial blog, Estrategia contenido más allá del blog, Revisión primer boceto, PDF maestro rediseño, Estudio estratégico.
+
+## E. Ayudas contextuales (pop-ups) y herramientas que faltan (Ig 29-nov 15:35: sin prisa, poco a poco, todas)
+Hecho: motor, diseños, catálogo `/popups/`, sección `#ayudas` de la propuesta, cuatro escenarios piloto (commits af29482, d6f5fe9). Hoy cada botón lleva a contenido real porque estas herramientas no existen. Cuando exista una, se cambia `destino` y se quita `pendiente` en `assets/nudge/config.js`.
+- [ ] 1. Orientador de traslado de Narita (E43): qué conexión llega mejor a la zona y con equipaje. Datos oficiales de trenes y autobuses por verificar
+- [ ] 2. Orientador de traslado de Haneda (E44): tren, monorraíl o autobús. Mismas condiciones
+- [ ] 3. Selector de zona para dormir en Tokio (E18): Shinjuku, Ueno, Asakusa según lo que se quiere visitar
+- [ ] 4. Comparador de factores del presupuesto (E01): días, alojamiento, experiencias. Sin precios de Casiopea; solo orientación con fuentes
+- [ ] 5. Comparador estacional (otoño y primavera, E04/E37/E38)
+- [ ] 6. Planificador de ciudad: cuántos días dedicar a Tokio, Kioto u Osaka
+- [ ] 7. Explorador de comida por barrio (E19)
+- [ ] 8. Revisor de ruta para excursiones desde Tokio, Kioto y Osaka
+- [ ] Al terminar cada una: probar en Chromium y móvil, actualizar `config.js`, el catálogo y el doc del proyecto
+- [ ] Pendientes del piloto: Safari, Firefox, lector de pantalla real, teclado virtual real; contrastar la política de Google sobre elementos intrusivos (WebFetch pidió aprobación y nadie contestó); actualizar la revisión jurídica con `#ayudas` y `#muestra-kumano`
+- [ ] Aviso al otro chat de las dos líneas en `app.html` (prompt entregado a Ig 15:22; falta confirmar que lo envió)
+
+## F. Blog propio de Casiopea para Japonal (Ig 29-nov 15:28)
+- [x] Artículo 1: Kumano Kodō y Camino de Santiago (`articulo/kumano-kodo-camino-de-santiago/`, 14 fuentes, pendiente validación de Japonal). Ojo: el texto que Ig pegó decía hermanados «desde 1998»; lo oficial es acuerdo Tanabe–Santiago 13/05/2014 y programa Dual Pilgrim 1/02/2015
+- [ ] Artículo 2: Nakahechi por etapas (lleva al configurador)
+- [ ] Artículo 3: cómo conseguir la credencial de Peregrino de los Dos Caminos
+- [ ] Ampliar la ficha de Kumano Kodō en «Experiencias» (es del otro chat; coordinar)
+- [ ] Colección «Caminos y peregrinaciones» (con Shikoku) solo si los artículos funcionan
+- [ ] Propuesta: planteado el blog propio desde el primer día; Analytics dirá qué aporta el actual
