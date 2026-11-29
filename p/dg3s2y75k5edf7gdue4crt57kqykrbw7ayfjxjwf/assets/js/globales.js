@@ -253,10 +253,9 @@ export function abrirBusqueda() {
 /* ---------- Progreso de lectura (3 px, solo contenido largo) ---------- */
 let pctLectura = 0;
 function larga() {
-  const p = rutaDe(); if (p === 'disenad-vuestro-viaje') return false;
+  const p = rutaDe(); if (p === 'disenad-vuestro-viaje') return false; /* la solicitud tiene su propio progreso */
   const main = $('#main'); if (!main) return false;
-  const esLectura = p.startsWith('l/') || p.startsWith('viajar-a-japon/') || p.startsWith('japon-viajes/') || p === 'luna-de-miel-en-japon' || p === 'viaje-a-japon-de-12-dias' || p === 'como-trabajamos';
-  return esLectura && main.offsetHeight > window.innerHeight * 2;
+  return main.offsetHeight > window.innerHeight * 2;
 }
 export function actualizarLectura() {
   const b = $('#lectura'); if (!b) return;
@@ -301,6 +300,18 @@ export function iniciarGlobales() {
 /* Cada vez que se pinta una ruta */
 export function alPintarRuta() {
   pieVisible = false; tecladoAbierto = false; cerrarCapas();
-  pintarDock(); actualizarLectura(); pildora();
+  pintarDock(); actualizarLectura(); pildora(); revelar();
   const m = $('#main'); if (m) setTimeout(actualizarLectura, 300);
+}
+
+/* ---------- Aparición suave al hacer scroll (como en la propuesta de Klinik) ---------- */
+let io = null;
+const SEL_REV = '#main section .w > *, #main .rejilla > *, #main .pasos > li, #main .quien > *';
+export function revelar() {
+  const d = document.documentElement;
+  if (!('IntersectionObserver' in window) || sinMov.matches) { d.classList.remove('rv-on'); return; }
+  if (io) io.disconnect();
+  io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('vis'); io.unobserve(x.target); } }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  $$(SEL_REV).forEach((n) => { if (n.closest('.hero') || n.closest('[hidden]') || n.tagName === 'SCRIPT') return; n.classList.add('rv'); io.observe(n); });
+  d.classList.add('rv-on');
 }

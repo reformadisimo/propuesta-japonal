@@ -625,3 +625,11 @@ dialog.gp-centro{inset:0;width:100%;height:100dvh;margin:0}
 @media(max-width:360px){.burger span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.burger{padding:0 12px}.cab .w{gap:8px}}
 .m-demo{margin-top:10px}.pie-sitio .link-btn{color:#F5EEE4;min-height:44px;padding:0;font-size:inherit;font-family:inherit;text-align:left}
 .cab{background:var(--paper)}
+
+/* aparición al hacer scroll */
+.rv-on .rv{opacity:0;transform:translateY(18px)}
+.rv-on .rv.vis{opacity:1;transform:none}
+@media(prefers-reduced-motion:no-preference){.rv{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}.rv-on .rv.vis:nth-child(2n){transition-delay:.06s}.rv-on .rv.vis:nth-child(3n){transition-delay:.12s}}
+@media(prefers-reduced-motion:reduce){.rv-on .rv{opacity:1;transform:none}}
+@media print{.rv-on .rv{opacity:1;transform:none}}
+.lectura{height:4px}
