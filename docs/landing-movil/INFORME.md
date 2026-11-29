@@ -169,3 +169,10 @@ El sello rojo de la esquina de la foto está oculto al cargar y, a los 2 s, cae 
 3. Landing, saludo de la portada: mientras suena el audio, las letras laten con un brillo suave y el icono del altavoz pulsa; se para al acabar. (El audio no se probó en el navegador de pruebas.)
 
 Probado a 1280 y 390 px sin desbordes ni errores.
+
+## Vidilla en las tarjetas planas (30-nov)
+
+- `assets/js/vidilla-jp.js` (nuevo, importado en `app.js`) y bloque «Vidilla en las tarjetas planas» al final de `app.css`.
+- Afecta a las tarjetas de solo texto (experiencias, Descubre Japón, herramientas, categorías sin foto) y a las cifras de opiniones: franja de color arriba que se dibuja, kanji grande y tenue en la esquina elegido por el título (着 kimono, 山 Fuji, 寺 templo, 食 comer, 季 época…), aparición escalonada al verse, y levantarse con sombra al pasar el ratón.
+- Las tarjetas con foto no se tocan. Con «Reducir movimiento» se ven ya colocadas y sin transiciones.
+- Probado en Chromium a 1280 y 390 px: 22 tarjetas, sin desbordes ni errores. Capturas: `vidilla-tarjetas-390.png` y `vidilla-tarjetas-1280.png`.

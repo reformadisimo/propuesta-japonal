@@ -1480,3 +1480,28 @@ html.ef-quieto .rt .rt-p,html.ef-quieto .rt .rt-t{opacity:1;animation:none}
 .gidx-c:hover{border-color:var(--accion)}
 .gidx-c:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .gidx-c2{font-weight:600}
+
+/* ===== Vidilla en las tarjetas planas (vidilla-jp.js) ===== */
+.vd{position:relative;overflow:hidden;transition:transform .28s cubic-bezier(.2,.9,.3,1.2),box-shadow .28s,border-color .28s}
+.vd::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--vc,var(--accion));transform-origin:left;transform:scaleX(1);transition:transform .9s cubic-bezier(.2,.8,.2,1) var(--vd,0s)}
+.vd.vd-pre::before{transform:scaleX(0)}.vd.vd-pre.vd-on::before{transform:scaleX(1)}
+.vd.vd-pre{opacity:0;transform:translateY(18px)}
+.vd.vd-pre.vd-on{opacity:1;transform:none;transition:opacity .7s ease var(--vd,0s),transform .8s cubic-bezier(.2,.9,.3,1.1) var(--vd,0s),box-shadow .28s,border-color .28s}
+.vd-k{position:absolute;right:12px;top:14px;font:700 52px/1 "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color:var(--vc,var(--accion));opacity:.14;pointer-events:none;user-select:none;transition:opacity .3s,transform .5s cubic-bezier(.2,.9,.3,1.3)}
+.vd.vd-pre .vd-k{opacity:0;transform:translateY(-14px) rotate(-12deg) scale(.7)}
+.vd.vd-pre.vd-on .vd-k{opacity:.14;transform:none;transition:opacity .9s ease calc(var(--vd,0s) + .25s),transform 1s cubic-bezier(.2,.9,.3,1.3) calc(var(--vd,0s) + .25s)}
+.vd.tarj,.vd.gfam-a{padding-top:5px}
+.vd.tarj h3,.vd.gfam-a b{padding-right:54px}
+.vd.tarj .cuerpo{padding-top:20px}
+.vd.gfam-a{padding-top:22px}
+.opi-mini li.vd{padding:20px 22px 14px;min-width:150px}.opi-mini li.vd .vd-k{font-size:44px;top:10px}
+.opi-mini li.vd b{padding-right:36px}
+@media(hover:hover){
+  .vd:hover{transform:translateY(-5px);box-shadow:0 14px 28px -14px rgba(42,36,34,.4);border-color:var(--vc,var(--accion))}
+  .vd:hover .vd-k{opacity:.3;transform:rotate(-6deg) scale(1.08)}
+}
+.vd:focus-within{border-color:var(--vc,var(--accion))}
+@media(max-width:560px){.vd-k{font-size:48px;right:10px}.vd.tarj h3,.vd.gfam-a b{padding-right:46px}}
+html.vd-quieto .vd,html.vd-quieto .vd::before,html.vd-quieto .vd-k{transition:none!important}
+html.vd-quieto .vd:hover{transform:none}
+@media(prefers-reduced-motion:reduce){html:not(.mov) .vd:hover{transform:none}}
