@@ -106,3 +106,7 @@ Clasificación: PRESENTABLE CON RESERVAS.
 ## Saludo del hero de la web
 - A los 3 segundos, «ようこそ / Bienvenido / Yōkoso» cae y llega el saludo de la hora en España: antes de las 12 «Buenos días» (おはようございます), de 12 a 21 «Buenas tardes» (こんにちは), el resto «Buenas noches» (こんばんは). Con su pronunciación que se ilumina y el botón Escuchar con el audio correspondiente.
 - Con «reducir movimiento» el cambio es directo, sin animación. Probado a las 09:30, 15:00 y 22:30 y a 390 px, sin desbordes ni errores.
+
+## Signos japoneses con «pum» al bajar
+- En «Japonés y costumbres» (frases y carteles) y en las frases de la home, cada signo japonés aparece al llegar a la pantalla: sale pequeño y borroso y salta a su tamaño con un pequeño rebote. Los que entran a la vez van escalonados (70 ms entre uno y otro). También funciona al cambiar de pestaña o filtrar.
+- Con «reducir movimiento» se ven directamente. Código en `assets/js/aparece-jp.js` y al final de `app.css`. Sin desbordes a 390 y 1280 px.

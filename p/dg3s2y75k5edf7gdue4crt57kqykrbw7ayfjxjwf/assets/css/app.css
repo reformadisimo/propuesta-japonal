@@ -1423,3 +1423,9 @@ html.aa-on .stepper{flex-wrap:wrap;gap:6px}html.aa-on .stepper button{width:44px
 .hs-sube .hs-jp,.hs-sube .hs-t{animation:hs-llega .55s ease both}
 @keyframes hs-llega{from{transform:translateY(-22px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.hs .hs-jp,.hs .hs-t{transition:none}.hs-sube .hs-jp,.hs-sube .hs-t{animation:none}}
+
+/* Signos japoneses: aparecen con un «pum» al bajar */
+.jp-pre{opacity:0;transform:scale(.55) translateY(10px);filter:blur(6px);transform-origin:left center}
+.jp-pre.jp-on{animation:jp-pum .7s cubic-bezier(.2,1.2,.4,1) var(--jp-d,0ms) both}
+@keyframes jp-pum{0%{opacity:0;transform:scale(.55) translateY(10px);filter:blur(6px)}60%{opacity:1;transform:scale(1.08);filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){.jp-pre{opacity:1;transform:none;filter:none}.jp-pre.jp-on{animation:none}}

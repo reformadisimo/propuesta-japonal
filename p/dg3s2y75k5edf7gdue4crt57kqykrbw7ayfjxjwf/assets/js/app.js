@@ -5,6 +5,7 @@ import { ctx } from './ctx.js';
 import { iniciarGlobales, alPintarRuta, pintarDock, cerrarCapas, restaurarRetorno, abrirBusqueda, CANALES, ic } from './globales.js';
 
 import './dlg-x.js';
+import './aparece-jp.js';
 import { homeJapones, homeJaponesPost, signoHero } from './home-japones.js';
 import { BASE, esc, href, $, $$, REGISTRO, log } from './util.js';
 export { BASE, esc, href, $, $$, REGISTRO, log };
