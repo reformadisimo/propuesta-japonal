@@ -66,6 +66,7 @@ section.alt{background:var(--beige)}
 .cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:26px 0}
 .cifra{background:var(--card);border:1px solid var(--linea);border-radius:var(--r);padding:22px}
 .cifra b{display:block;font:700 clamp(34px,4vw,48px)/1 var(--f-tit);color:var(--rojo);margin-bottom:8px}
+.cifra .ct{display:block;font:700 12px/1 var(--f-txt);letter-spacing:.1em;text-transform:uppercase;color:var(--suave);margin-bottom:10px}
 .cifra span{font-size:15.5px;color:var(--suave)}
 .panel{background:var(--card);border:1px solid var(--linea);border-radius:var(--r);padding:clamp(18px,3vw,30px);margin-top:22px}
 .panel h3{margin-bottom:6px}
@@ -82,7 +83,7 @@ section.alt{background:var(--beige)}
 .leg i{display:inline-block;width:16px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
 .fuente{font-size:14px;color:var(--suave)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.grid2>.panel{margin-top:22px}
+.grid2>.panel{margin-top:22px;min-width:0}
 .tw{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
@@ -126,7 +127,7 @@ footer a{color:#FFD9BF}
 <header class="nv"><div class="w">
 <img src="../assets/img/logo.png" alt="Japonal" width="152" height="44">
 <nav aria-label="Capítulos" style="flex:1;min-width:0"><ul id="idx">
-<li><a href="#resumen">Resumen</a></li><li><a href="#caminos">Cinco caminos</a></li><li><a href="#evidencias">Evidencias</a></li><li><a href="#mercado">Mercado</a></li><li><a href="#recuperar">Recuperar</a></li><li><a href="#plan">Plan</a></li><li><a href="#quienes">Quiénes somos</a></li><li><a href="#entendido">Lo entendido</a></li><li><a href="#explorar">Explorar</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#hablemos">Hablemos</a></li>
+<li><a href="#resumen">Resumen</a></li><li><a href="#caminos">Cinco caminos</a></li><li><a href="#evidencias">Evidencias</a></li><li><a href="#mercado">Mercado</a></li><li><a href="#competencia">Competencia</a></li><li><a href="#recuperar">Recuperar</a></li><li><a href="#cuota">Cuota</a></li><li><a href="#captacion">Captación</a></li><li><a href="#plan">Plan</a></li><li><a href="#quienes">Quiénes somos</a></li><li><a href="#entendido">Lo entendido</a></li><li><a href="#explorar">Explorar</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#hablemos">Hablemos</a></li>
 </ul></nav></div></header>
 
 <main id="top">
@@ -169,14 +170,14 @@ footer a{color:#FFD9BF}
 <p class="lead">Tres cosas que hemos visto desde fuera, cada una con su fuente y su fecha. Distinguimos lo que se mide de lo que suponemos.</p>
 <div class="cards" style="margin-top:26px">
 <div class="card"><span class="n">Evidencia 1</span><h3>Las visitas desde Google han bajado un <span data-k="perdidoPct">92,1 %</span> en un año</h3><p>De <span data-k="v1">25.254</span> a <span data-k="v2">1.988</span> visitas orgánicas mensuales estimadas, octubre contra octubre.</p><a class="go" href="#grafico">Ver el gráfico</a></div>
-<div class="card"><span class="n">Evidencia 2</span><h3>Otras agencias también caen, pero menos</h3><p>Japan Experience baja un 6,0 %, Descubriendo Japón un 46,6 % y Japanspecialist un 64,3 %. Hay sector y hay algo propio.</p><a class="go" href="#comparativa">Ver la comparativa</a></div>
-<div class="card"><span class="n">Evidencia 3</span><h3>«Viaje a Japón» está en la posición 19</h3><p>Se busca unas 5.400 veces al mes. Hoy os encuentran sobre todo quienes ya os conocen.</p><a class="go" href="#huecos">Ver dónde está el hueco</a></div>
+<div class="card"><span class="n">Evidencia 2</span><h3>Japonal cae más que los seis rivales</h3><p>Entre los recursos comparados, desde un -9,1 % de Japan Experience a un -69,1 % de Japanspecialist. Dos suben desde bases pequeñas. Hay sector y hay algo propio.</p><a class="go" href="#competencia">Ver la comparación</a></div>
+<div class="card"><span class="n">Evidencia 3</span><h3>«Viaje a Japón» no os muestra en la primera pantalla</h3><p>Se busca unas 5.400 veces al mes y Japonal no aparece en las 20 primeras filas de la muestra del 29/11. Hoy os encuentran sobre todo quienes ya os conocen.</p><a class="go" href="#competencia">Ver las búsquedas</a></div>
 </div>
 <details id="tabla-ev"><summary>Ver las fuentes, el método y los límites de cada dato</summary><div>
 <div class="tw"><table><thead><tr><th>Dato</th><th>Fuente y fecha</th><th>Método</th><th>Limitación</th></tr></thead><tbody>
 <tr><td>Visitas orgánicas de japonal.com, 26 meses</td><td>Semrush, base España, cierres del día 15, leído el 29/11/2026</td><td>Estimación de visitas por posiciones en Google</td><td>No son visitas reales. Un cambio en cómo estima Semrush puede mover la cifra. Search Console lo confirmaría y solo lo tenéis vosotros.</td></tr>
-<tr><td>Comparación con otras cuatro webs</td><td>Semrush, mismo método, octubre de 2025 contra octubre de 2026</td><td>Estimación</td><td>Japonismo es un blog de contenido, no una agencia: sirve de referencia del sector, no de rival directo.</td></tr>
-<tr><td>«Viaje a Japón», 5.400 búsquedas al mes y posición 19</td><td>Semrush, 29/11/2026</td><td>Volumen estimado nacional y posición observada</td><td>Sin geolocalizar ni dispositivo. Por repetir en una búsqueda real.</td></tr>
+<tr><td>Comparación con seis rivales</td><td>Semrush, base España, escritorio, 15/10/2025 contra 15/10/2026, extracción del 29/11/2026</td><td>Estimación</td><td>Cada recurso tiene un perímetro distinto (dominio, subdominio o carpeta). Japonismo y Japón Secreto son editoriales y van aparte.</td></tr>
+<tr><td>«Viaje a Japón», 5.400 búsquedas al mes</td><td>Semrush, informe de resultados orgánicos, 20 filas, 29/11/2026</td><td>Volumen estimado nacional. Japonal no aparece en las 20 filas recibidas</td><td>El proveedor no da fecha individual de observación. Una lectura anterior (13/11/2026) la situaba en la posición 19: son instantáneas distintas. No es una comprobación de Google en directo.</td></tr>
 <tr><td>Dependencia de marca</td><td>Semrush, 29/11/2026</td><td>La portada reúne el 54 % del tráfico estimado y la guía de euros a yenes otro 20,7 %</td><td>Más o menos tres cuartas partes del tráfico es de marca o de una consulta práctica, no de gente que busca viaje.</td></tr>
 <tr><td>Reputación: Google 4,8 con 525 reseñas</td><td>Ficha de Google Maps, 29/11/2026</td><td>Lectura de la ficha</td><td>La puntuación no es calidad del servicio. No hemos leído las 17 reseñas de una estrella.</td></tr>
 <tr><td>Velocidad de la web</td><td>PageSpeed móvil, 29/11/2026</td><td>Laboratorio 55; usuarios reales superan las métricas principales (LCP 1,4 s)</td><td>No explica la caída.</td></tr>
@@ -185,35 +186,96 @@ footer a{color:#FFD9BF}
 
 <section id="mercado" class="alt"><div class="w">
 <span class="eyebrow">Mercado</span>
-<h2>Cada vez más españoles viajan a Japón.</h2>
-<p class="lead">Antes de hablar de vuestra web, el terreno. La demanda de viajes de españoles a Japón lleva tres años en máximos, y crece más despacio que antes. Son datos oficiales de JNTO, la oficina nacional de turismo de Japón. Mientras esa demanda sube, las visitas orgánicas estimadas de vuestra web bajan un <span data-k="perdidoPct">92,1 %</span>. No decimos que una cosa explique la otra. Decimos que la distancia entre las dos es la oportunidad que queremos estudiar con vosotros.</p>
+<h2>Hay demanda. Falta recuperar presencia.</h2>
+<p class="lead">Tres piezas que conviene mirar juntas, cada una con su periodo y su fuente. Describen fenómenos distintos: una demanda que se observa, una visibilidad que se estima y un resultado de negocio que todavía no podemos medir.</p>
 <div class="cifras">
-<div class="cifra"><b>245.576</b><span><strong>2025.</strong> Españoles que viajaron a Japón, un 34,7 % más que en 2024. En 2024 fueron unos 182.300, un 57,3 % más que en 2023.</span></div>
-<div class="cifra"><b>+9,6 %</b><span><strong>Enero a julio de 2026.</strong> 134.000 españoles frente a 122.317 del mismo periodo de 2025. Enero a junio fue +7,9 %. El crecimiento continúa, más moderado.</span></div>
-<div class="cifra"><b>-1,7 %</b><span><strong>Japón en total, enero a julio de 2026.</strong> Baja por la caída de China (-56,3 %). El mercado español, no.</span></div>
+<div class="cifra"><small class="ct">Demanda observada</small><b>+8,8 %</b><span>Entradas españolas en Japón, enero a octubre de 2026 frente al mismo periodo de 2025. Dato provisional de JNTO.</span></div>
+<div class="cifra"><small class="ct">Señal de captación</small><b>-92,1 %</b><span>Tráfico orgánico estimado de Japonal en España, de octubre de 2025 a octubre de 2026. Estimación de Semrush.</span></div>
+<div class="cifra"><small class="ct">Resultado de negocio</small><b>Por medir</b><span>Cuota comercial, reservas perdidas y margen por mercado. La información pública no basta para calcularlos.</span></div>
 </div>
-<div class="panel" id="cuota">
-<h3>Qué parte del mercado podría ser vuestra</h3>
-<p>Partimos de los 245.576 españoles de 2025. No sabemos cuántos viajeros gestionáis hoy, y es el dato que más falta nos hace. Con él calcularíamos vuestra cuota actual en lugar de suponerla. Mientras tanto, mueve la cuota y mira qué supone.</p>
-<div class="fld">
-<div><label for="m-base">Españoles que viajan a Japón al año</label><input id="m-base" type="number" min="0" step="1000" value="245576" inputmode="numeric"><small>JNTO, 2025. Podéis cambiarlo para otro escenario.</small></div>
-<div><label for="m-cuota">Cuota que os llevaríais (%)</label><input id="m-cuota" type="number" min="0" max="100" step="0.1" value="1" inputmode="decimal"><small>Ejemplo. Sobre todos los viajeros, vayan o no con agencia.</small></div>
-<div><label for="m-tkt">Importe por viajero (€)</label><input id="m-tkt" type="number" min="0" step="100" value="3200" inputmode="decimal"><small>3.200 € es el precio de partida publicado por Japonal de la ruta de 15 días, no la media real.</small></div>
+<p class="hip" role="note" style="margin-top:0">Lectura defendible: la demanda de viajes de españoles a Japón sigue creciendo, y otros operadores aparecen cuando se compara el viaje. No hemos demostrado que las visitas que pierde Japonal se conviertan en reservas de esos operadores.</p>
+
+<div class="grid2">
+<div class="panel" id="flujo">
+<h3>Casi un cuarto de millón de entradas</h3>
+<p class="fuente">JNTO, entradas de nacionalidad española, años completos seleccionados, datos definitivos.</p>
+<div class="chart"><svg id="svgA" viewBox="0 0 560 300" role="img" aria-label="Barras con las entradas españolas en Japón: 130.243 en 2019, 115.873 en 2023, 182.284 en 2024 y 245.576 en 2025"></svg></div>
+<p class="fuente">2025 crece un 34,7 % frente a 2024 y un 88,6 % frente a 2019. De las 245.576 entradas, 233.358 se clasifican como turismo, que también incluye visitas a familiares y amigos. No son personas únicas ni residentes exclusivamente en España.</p>
+<details><summary>Ver la tabla, la fuente y el método</summary><div><div class="tw"><table><thead><tr><th>Año</th><th class="num">Entradas</th><th>Estado</th></tr></thead><tbody>
+<tr><td>2019</td><td class="num">130.243</td><td>Definitivo</td></tr><tr><td>2023</td><td class="num">115.873</td><td>Definitivo</td></tr><tr><td>2024</td><td class="num">182.284</td><td>Definitivo</td></tr><tr><td>2025</td><td class="num">245.576</td><td>Definitivo (233.358 de turismo)</td></tr></tbody></table></div>
+<p class="fuente" style="margin-top:10px">Fuente: JNTO, llegadas de visitantes por nacionalidad y finalidad. JNTO clasifica por nacionalidad, no por país de residencia ni aeropuerto de salida, y una persona puede entrar más de una vez. No mide ventas de paquetes, gasto contratado en agencias españolas ni reservas de Japonal. La serie experimental del INE por residencia da 82.250 viajes en 2024 y 95.348 en 2025 con destino Japón (suma propia de doce meses): mide otra cosa y no se fusiona con JNTO ni se usa como denominador equivalente.</p></div></details>
 </div>
-<div class="res" id="mres" role="status" aria-live="polite"></div>
-<div class="hip" role="note">Es una referencia de tamaño, no una previsión. La facturación bruta no es margen. Una parte de los viajeros organiza el viaje por su cuenta y no consideraría una agencia, y no tenemos ese porcentaje. Ningún dato de esta sección dice cuántos viajeros podría captar Japonal.</div>
-<p class="fuente" id="mcmp"></p>
+<div class="panel" id="parcial">
+<h3>2026, solo hasta octubre</h3>
+<p class="fuente">JNTO, enero a octubre, cifras provisionales. Documento fechado el 18/11/2026.</p>
+<div class="cifras" style="grid-template-columns:1fr;margin:14px 0 8px"><div class="cifra"><b style="color:var(--nav)">226.000</b><span>Entradas españolas de enero a octubre de 2026, un 8,8 % más que en los mismos diez meses de 2025.</span></div></div>
+<p class="fuente">No se suma ni se extrapola como cierre anual, y no se mezcla con el año 2025 completo: el +8,8 % compara diez meses iguales. Provisional, puede revisarse.</p>
+<div class="hip" role="note">El crecimiento continúa, pero más moderado que en 2025 (+34,7 %).</div>
 </div>
-<details><summary>Ver las fuentes y los límites de estos datos</summary><div><div class="tw"><table><thead><tr><th>Dato</th><th>Fuente</th><th>Límite</th></tr></thead><tbody>
-<tr><td>245.576 españoles en 2025 (+34,7 %)</td><td>JNTO, llegadas de visitantes a Japón, año 2025, recogido por Honichi y Hosteltur (entrevista a JNTO España)</td><td>Cifra definitiva de JNTO. Incluye todos los motivos de viaje, no solo turismo organizado.</td></tr>
-<tr><td>182.300 en 2024 (+57,3 %)</td><td>JNTO, citado en la nota de prensa de FITUR 2026</td><td>Aproximado.</td></tr>
-<tr><td>134.000 de enero a julio de 2026 (+9,6 %)</td><td>JNTO, llegadas en julio de 2026, cifras provisionales</td><td>Provisional. Puede revisarse. No se puede anualizar sin más: el verano y el otoño pesan mucho.</td></tr>
-<tr><td>Total Japón -1,7 % y China -56,3 %</td><td>JNTO, mismo documento de julio de 2026</td><td>Provisional.</td></tr>
-<tr><td>Un vuelo directo España-Japón</td><td>Turespaña, ficha ejecutiva de Japón (Iberia, con una cuarta frecuencia semanal prevista en 2026)</td><td>Dato de la ficha de febrero de 2026. Conviene comprobar el estado actual.</td></tr>
-</tbody></table></div></div></details>
+</div>
+
+<div class="panel" id="piezas">
+<h3>Cómo organizan el viaje los residentes en España</h3>
+<p class="fuente">Encuesta de la Agencia de Turismo de Japón (JTA), 2025. Visitantes residentes en España, todas las finalidades, excluidos cruceristas. Porcentajes ponderados, 457 respuestas.</p>
+<div class="chart"><svg id="svgB" viewBox="0 0 560 190" role="img" aria-label="Barras horizontales: contratación separada 85,8 por ciento, paquete individual 8,1 por ciento, viaje en grupo 6,1 por ciento"></svg></div>
+<p><strong>Una oportunidad en los viajes por piezas.</strong> El 85,8 % no significa «sin agencia»: contratar por separado puede incluir intermediarios. Tampoco reduce el mercado de Japonal al 14,2 % restante. Sí es una razón para hacer visible una entrada «Ya tengo vuelos», que Japonal ya ofrece.</p>
+<details><summary>Ver la tabla y el método</summary><div><div class="tw"><table><thead><tr><th>Modalidad</th><th class="num">Porcentaje ponderado</th></tr></thead><tbody><tr><td>Contratación separada</td><td class="num">85,8 %</td></tr><tr><td>Paquete individual</td><td class="num">8,1 %</td></tr><tr><td>Viaje en grupo</td><td class="num">6,1 %</td></tr></tbody></table></div><p class="fuente" style="margin-top:10px">Fuente: JTA, tablas definitivas de 2025. Respuestas sin ponderar: 27, 28 y 402; los porcentajes no se obtienen dividiendo respuestas entre 457.</p></div></details>
+</div>
 </div></section>
 
-<section id="recuperar"><div class="w">
+<section id="competencia"><div class="w">
+<span class="eyebrow">Competencia</span>
+<h2>Japonal cae más que los seis rivales.</h2>
+<p class="lead">Semrush, España, escritorio, 15/10/2025 frente a 15/10/2026, extracción del 29/11/2026. Son estimaciones, no sesiones medidas. Los recursos tienen perímetros distintos y no permiten calcular una cuota comercial.</p>
+<div class="panel" id="comp">
+<h3>Cambio de visitas orgánicas estimadas</h3>
+<div class="chart"><svg id="svgC" viewBox="0 0 640 330" role="img" aria-label="Barras con el cambio porcentual de visitas orgánicas estimadas de siete recursos; Japonal baja un 92,1 por ciento"></svg></div>
+<p class="fuente">Las subidas de Japón a tu Medida y Japón Viajes parten de bases pequeñas. Los recursos incluyen contenidos y servicios distintos: no se dividen sus tráficos para obtener una cuota.</p>
+<details open><summary>Ver los valores exactos y el perímetro de cada recurso</summary><div><div class="tw"><table id="tcomp"></table></div></div></details>
+</div>
+<div class="grid2">
+<div class="panel"><h3>Menos consultas y menos posiciones visibles</h3>
+<p class="fuente">Mismo informe y cortes. Posiciones 1 a 10 de Google.</p>
+<div class="tw"><table><thead><tr><th>Recurso</th><th class="num">Palabras clave</th><th class="num">Top 10</th></tr></thead><tbody>
+<tr><td><strong>Japonal</strong></td><td class="num">7.598 a 3.151</td><td class="num">1.555 a 109</td></tr>
+<tr><td>Descubriendo Japón</td><td class="num">3.366 a 3.672</td><td class="num">549 a 561</td></tr>
+<tr><td>Japón a tu Medida</td><td class="num">131 a 145</td><td class="num">30 a 54</td></tr>
+<tr><td>Japón Viajes</td><td class="num">344 a 399</td><td class="num">43 a 98</td></tr>
+<tr><td>Japanspecialist ES</td><td class="num">4.098 a 2.262</td><td class="num">808 a 196</td></tr>
+<tr><td>Japan Experience /es/</td><td class="num">15.327 a 14.692</td><td class="num">3.327 a 3.195</td></tr>
+<tr><td>Destinos Asiáticos</td><td class="num">8.587 a 5.844</td><td class="num">1.470 a 984</td></tr></tbody></table></div>
+<p class="fuente" style="margin-top:10px">Octubre de 2025 a octubre de 2026. En Japonal, las palabras clave caen un 58,5 % y las del top 10 un 93,0 %. Son consultas detectadas, no personas ni búsquedas mensuales; la cobertura y el modelo de Semrush también cuentan.</p></div>
+<div class="panel"><h3>Dos referencias editoriales</h3>
+<p class="fuente">Se muestran aparte de las agencias: captan búsquedas informativas y pueden influir en la elección del viaje.</p>
+<div class="tw"><table><thead><tr><th>Recurso</th><th class="num">Oct. 2025</th><th class="num">Oct. 2026</th><th class="num">Cambio</th></tr></thead><tbody>
+<tr><td>japonismo.com</td><td class="num">230.449</td><td class="num">231.681</td><td class="num">+0,5 %</td></tr>
+<tr><td>japon-secreto.com</td><td class="num">74.619</td><td class="num">47.139</td><td class="num">-36,8 %</td></tr></tbody></table></div>
+<p class="fuente" style="margin-top:10px">Es tráfico de dominio con mezcla de intenciones. No equivale a viajeros disponibles para contratar ni a ventas. Aprendizaje: la respuesta útil debe llevar a una siguiente decisión, no quedarse en una lectura aislada.</p></div>
+</div>
+<div class="panel" id="busquedas">
+<h3>Quién aparece en búsquedas comerciales</h3>
+<p class="fuente">Semrush, resultados orgánicos de España, 20 filas por consulta, recuperados el 29/11/2026.</p>
+<div class="tw"><table><thead><tr><th>Consulta</th><th class="num">Búsquedas al mes</th><th>Posiciones relevantes del informe</th><th>Japonal</th></tr></thead><tbody>
+<tr><td>viaje a japon</td><td class="num">5.400 estimadas</td><td>El Corte Inglés 1, Carrefour 2, Logitravel 3, WeRoad 4, Descubriendo Japón 5, Japón Viajes 6</td><td>No aparece en las 20 filas</td></tr>
+<tr><td>luna de miel japon</td><td class="num">390 estimadas</td><td>Logitravel 1, Honimunn 4, Catai 8, Pangea 10, Japoneo 18</td><td>No aparece en las 20 filas</td></tr>
+<tr><td>viaje a japon 15 dias</td><td class="num">1.000 estimadas</td><td>Pangea 2, Destinos Asiáticos 7, Japan Experience 12, Japonismo 14</td><td>No aparece en las 20 filas</td></tr></tbody></table></div>
+<div class="hip" role="note">Es una muestra de 20 filas, sin fecha individual de observación. No es una comprobación de Google en directo, y no hay que sumar volúmenes como viajeros únicos. La ausencia en veinte filas no es un puesto fijo.</div>
+</div>
+<div class="panel" id="visibles">
+<h3>Qué hacen visible los especialistas al viajero</h3>
+<p class="fuente">Lectura de sus páginas públicas. Las diferencias de oferta no prueban la causa de su evolución en Google ni una mayor calidad real.</p>
+<div class="tw"><table><thead><tr><th>Recurso</th><th>Lo que se observa</th><th>Qué aprender para Japonal</th></tr></thead><tbody>
+<tr><td>Japón a tu Medida</td><td>Viajes por libre con vuelos y ejemplos de precio desde la portada</td><td>Mostrar modalidad, alcance y presupuesto antes de la solicitud</td></tr>
+<tr><td>Japón Viajes</td><td>Viajes a tu aire, circuitos en castellano y combinados, con días, noches y precios iniciales</td><td>Hacer comparables las rutas y explicar qué cambia entre opciones</td></tr>
+<tr><td>Descubriendo Japón</td><td>Personalización y asistencia en destino, con documentación y opciones de guía</td><td>Demostrar el apoyo en Japón: quién responde, para qué y cómo se prepara el viaje</td></tr>
+<tr><td>Japanspecialist ES</td><td>Filtros por mes, precio, duración e intereses, y vías de asesoramiento</td><td>Captar por decisiones concretas, sin crear una página por cada combinación de filtros</td></tr>
+<tr><td>Japan Experience</td><td>Circuitos y servicios; en su oferta a medida los vuelos suelen quedar fuera</td><td>Desarrollar la entrada de viajeros con vuelos, que Japonal ya admite</td></tr>
+<tr><td>Destinos Asiáticos</td><td>Japón por libre, organizado, a medida y combinado, con fichas de duración, ciudades y precios iniciales</td><td>Explicar alternativas de ruta y extensiones con alcance comparable</td></tr></tbody></table></div>
+<p class="fuente" style="margin-top:10px">Japonal ya publica rutas, precios, equipo, Kit y asistencia. El trabajo consiste en hacerlos más claros, coherentes y fáciles de comparar, no en presentarlos como si faltaran. El tráfico de Destinos Asiáticos comprende otros destinos: no es ventas de Japón. Japomundi y Japoneo siguen siendo referencias de oferta; este panel usa seis recursos con series recuperadas de forma homogénea y no es un censo de agencias.</p>
+</div>
+</div></section>
+
+<section id="recuperar" class="alt"><div class="w">
 <span class="eyebrow">Recuperar</span>
 <h2>Lo que ha pasado con las visitas, y cuándo podrían volver.</h2>
 <p class="lead">Todo lo que sigue son visitas estimadas por Semrush, nunca viajeros perdidos. Os dejamos los controles para mover las hipótesis.</p>
@@ -229,24 +291,18 @@ footer a{color:#FFD9BF}
 <div class="read" id="read1" role="status" aria-live="polite"></div>
 </div>
 
-<div class="grid2">
+<div class="grid2" style="grid-template-columns:1fr">
 <div class="panel" id="cambio">
 <h3>Cambio de un mes a otro</h3>
 <p class="fuente">Porcentaje frente al mes anterior. La bajada fuerte empieza en diciembre de 2025.</p>
 <div class="chart"><svg id="svg2" viewBox="0 0 560 280" role="img" aria-label="Barras con el cambio porcentual mensual de visitas"></svg></div>
-</div>
-<div class="panel" id="comparativa">
-<h3>Comparadas con otras webs</h3>
-<p class="fuente">Cambio de visitas estimadas, octubre de 2025 a octubre de 2026. Semrush, 29/11/2026.</p>
-<div class="chart"><svg id="svg3" viewBox="0 0 560 280" role="img" aria-label="Barras horizontales con el cambio de visitas de cinco webs"></svg></div>
-<p class="fuente">Japonismo es un blog, no una agencia. Hay un componente de sector y uno propio sin explicar.</p>
 </div>
 </div>
 
 <div class="panel" id="huecos">
 <h3>Qué no sabemos todavía</h3>
 <p>No atribuimos una causa. En lo visible desde fuera hemos descartado bloqueos a Google (robots, noindex), un cambio de plataforma (Webnode 2 desde enero de 2025) y la velocidad de carga. Quedan sin descartar las actualizaciones de Google, las respuestas de inteligencia artificial que se quedan con las consultas de información y la pérdida de posiciones en las palabras que traían el grueso del tráfico. Cerrar la causa exige Search Console y Analytics de Japonal.</p>
-<p style="margin:0">El hueco comercial sí se ve: «viaje a Japón» (unas 5.400 búsquedas al mes) está en la posición 19 con la página de Japón al completo, y las páginas de viaje apenas dan visitas.</p>
+<p style="margin:0">El hueco comercial sí se ve: «viaje a Japón» (unas 5.400 búsquedas al mes) no muestra a Japonal en las 20 primeras filas de la muestra del 29/11, y las páginas de viaje apenas dan visitas. Una lectura anterior la situaba en la posición 19: son instantáneas distintas.</p>
 </div>
 
 <div class="panel" id="fecha">
@@ -277,6 +333,93 @@ footer a{color:#FFD9BF}
 </div>
 
 <details><summary>Ver la tabla mes a mes</summary><div><div class="tw"><table id="tabla"></table></div></div></details>
+</div></section>
+
+<section id="cuota"><div class="w">
+<span class="eyebrow">Cuota y ambición</span>
+<h2>La cuota real necesita un dato vuestro.</h2>
+<p class="lead">La web de Japonal declara más de 700 viajes a medida en 2025. No dice cuántos viajeros, cuántos españoles ni qué parte corresponde a cada mercado. Con la información pública, la cuota de Japonal en el mercado español de viajes vendidos por agencias no es calculable. No es una cuota del 0 %.</p>
+<div class="grid2">
+<div class="panel"><h3>Cómo la calcularíamos</h3>
+<p><strong>Cuota comercial = viajeros de Japonal realmente viajados / total de viajeros del mismo mercado y modalidad, durante el mismo año.</strong></p>
+<p>Habría que confirmar la residencia, el destino, las fechas de viaje, los viajeros por expediente, las cancelaciones y si se incluye paquete completo o servicios parciales, siempre con datos agregados.</p>
+<p class="fuente">No dividimos una cifra de ingresos del grupo entre un gasto turístico general: cambian la marca, los destinos, el periodo y el concepto económico. Tampoco convertimos viajes en viajeros o expedientes sin saber cuántos hay en cada uno.</p></div>
+<div class="panel"><h3>Cuota observada</h3>
+<div class="cifras" style="grid-template-columns:1fr;margin:8px 0"><div class="cifra"><b style="color:var(--nav)">Pendiente</b><span>Faltan datos internos de Japonal. Hasta tenerlos, ninguna cifra de esta página es una cuota.</span></div></div></div>
+</div>
+
+<div class="panel" id="simpan">
+<h3>Qué representarían pequeñas participaciones</h3>
+<p>Un ejercicio de tamaño, no un diagnóstico de la empresa. Se puede ocultar si estorba.</p>
+<div class="ctl"><div class="seg" role="group" aria-label="Simulación"><button type="button" id="sim-on" aria-pressed="false">Mostrar la simulación</button><button type="button" id="sim-off" aria-pressed="true">Ocultarla</button></div></div>
+<div id="simbox" hidden>
+<div class="hip" role="note"><strong>SIMULACIÓN, NO ES CUOTA OBSERVADA.</strong> Parte de 233.358 entradas turísticas de nacionalidad española en 2025 (JNTO), que no es el mercado accesible de paquetes. El importe por viajero es un supuesto, no el ticket medio de Japonal ni el gasto oficial.</div>
+<div class="fld"><div><label for="t-tkt">Importe supuesto por viajero (€)</label><input id="t-tkt" type="number" min="0" step="100" value="5000" inputmode="numeric"><small>Ficticio. Sustituidlo por el vuestro.</small></div></div>
+<div class="tw"><table id="tsim"></table></div>
+<p class="fuente" style="margin-top:10px">Se calcula antes de redondear y las ventas se muestran en millones. Una entrada por viaje de una persona; no se estiman personas únicas. Estas ventas no son margen, beneficio ni ingreso contable neto. La tabla ayuda a dimensionar el esfuerzo; no pronostica resultados.</p>
+</div></div>
+
+<div class="panel" id="ambicion">
+<h3>Convertir la meta de 50 M€ en una operación</h3>
+<p class="fuente">La oferta de empleo de Japonal plantea acompañar el paso de 10 M€ a 50 M€ o más. Es una ambición autodeclarada: faltan plazo, perímetro y definición económica.</p>
+<div class="tw"><table><thead><tr><th class="num">Venta supuesta por viajero</th><th class="num">Viajeros para 50 M€</th><th>Lectura operativa</th></tr></thead><tbody>
+<tr><td class="num">4.000 €</td><td class="num">12.500 al año</td><td>Más volumen de viajeros. Comprobar horas de asesoría, capacidad y margen.</td></tr>
+<tr><td class="num">5.000 €</td><td class="num">10.000 al año</td><td>Con 2 viajeros por expediente, 5.000 expedientes al año, unos 417 al mes. Todo son supuestos.</td></tr>
+<tr><td class="num">6.000 €</td><td class="num">8.333 aprox.</td><td>Menos volumen, pero un ticket mayor puede exigir otro producto y servicio.</td></tr></tbody></table></div>
+<p class="fuente" style="margin-top:10px">Un plan por mercados y rentabilidad, no una predicción. Habría que aclarar si la meta incluye Japonal, A Corea y Chinalia, y si es de ventas brutas o ingresos netos. A diez años hacen falta escenarios, no un pronóstico.</p>
+</div>
+
+<div class="panel" id="otros">
+<h3>Ya venden fuera de España</h3>
+<p class="fuente">Sus preguntas frecuentes describen clientes internacionales y atención en español. México ya tiene una página comercial localizada. Entradas en Japón por nacionalidad, 2025, JNTO: no son clientes accesibles de Japonal.</p>
+<div class="tw"><table><thead><tr><th>Mercado</th><th class="num">Entradas 2025</th><th>Siguiente decisión</th></tr></thead><tbody>
+<tr><td>España, mercado actual</td><td class="num">245.576</td><td>Recuperar captación y conocer reservas, margen y conversión por producto.</td></tr>
+<tr><td>México, oferta ya activa</td><td class="num">200.395</td><td>Optimizar una expansión existente: mensajes, horarios, solicitudes y rentabilidad propios.</td></tr>
+<tr><td>Francia, a estudiar</td><td class="num">457.566</td><td>Validar búsqueda comercial, atención en francés y capacidad antes de una web completa.</td></tr>
+<tr><td>Reino Unido, a estudiar</td><td class="num">535.004</td><td>Un posible piloto en inglés, elegido por economía y servicio, no solo por tamaño.</td></tr>
+<tr><td>Estados Unidos, a estudiar</td><td class="num">3.306.820</td><td>Distinguir público hispanohablante y anglófono; no extrapolar una estrategia única.</td></tr></tbody></table></div>
+<p class="fuente" style="margin-top:10px">Inglés o francés implican venta, propuestas, documentación y asistencia completas. El objetivo japonés de 60 millones de visitantes en 2030 es una meta del gobierno, no una previsión garantizada.</p>
+</div>
+</div></section>
+
+<section id="captacion" class="alt"><div class="w">
+<span class="eyebrow">Captación</span>
+<h2>Primero recuperar, después escalar.</h2>
+<p class="lead">Ocho propuestas para experimentar. Sus efectos deben medirse; no son previsiones de crecimiento. Japonal ya ofrece la modalidad con vuelos propios y tiene México: se trata de optimizar lo que existe, no de inventarlo.</p>
+<div class="cards" style="margin-top:26px">
+<div class="card"><span class="n">Prioridad 1 · Captación con intención</span><h3>«Ya tengo vuelos»</h3><p><strong>Entregable:</strong> landing y rama del configurador que preguntan qué está reservado y qué falta.</p><p><strong>Medir:</strong> solicitudes válidas, reservas, margen por expediente y horas de asesoría.</p><a class="go" href="../landing/ya-tengo-vuelos/">Ver el boceto de la landing</a></div>
+<div class="card"><span class="n">Prioridad 1 · Claridad de oferta</span><h3>Presupuesto que se pueda comparar</h3><p><strong>Entregable:</strong> ejemplos reales con fechas, días y noches, vuelos, hoteles, tasas y extras, y una guía de qué incluye cada opción.</p><p><strong>Medir:</strong> consultas cualificadas y motivos de pérdida por precio o por incomprensión.</p></div>
+<div class="card"><span class="n">Prioridad 1 · Segmento concreto</span><h3>Parejas y luna de miel</h3><p><strong>Entregable:</strong> página con ritmo, experiencias y muestras de itinerario, y alianzas piloto con profesionales afines.</p><p><strong>Medir:</strong> coste de adquisición por reserva y margen, no solo formularios.</p></div>
+<div class="card"><span class="n">Prioridad 1 · Conversión</span><h3>Aprender de propuestas perdidas</h3><p><strong>Entregable:</strong> razones de no reserva, recontacto pertinente y alternativas para viajeros aún interesados.</p><p><strong>Medir:</strong> recuperación incremental. El competidor elegido solo se anota si el cliente lo comunica; no se adivina.</p></div>
+<div class="card"><span class="n">Prioridad 1 · Guía que ayuda a decidir</span><h3>Gastronomía por barrio y ruta</h3><p><strong>Entregable:</strong> mapa filtrable por zona, presupuesto y cocina, para guardar ideas y llevarlas al viaje, con revisión y fuente por ficha.</p><p><strong>Medir:</strong> uso útil, consultas y reservas asistidas. Sin cifras Michelin ni disponibilidad sin verificar.</p></div>
+<div class="card"><span class="n">Prioridad 2 · Ajuste de fechas</span><h3>Alternativas para viajeros flexibles</h3><p><strong>Entregable:</strong> comparación de meses o rutas apoyada en presupuestos y disponibilidad de Japonal.</p><p><strong>Medir:</strong> reservas que antes se perdían por fechas o presupuesto. No inventar ahorro ni plazas.</p></div>
+<div class="card"><span class="n">Prioridad 2 · Valor de cliente</span><h3>El siguiente viaje a Asia</h3><p><strong>Entregable:</strong> rutas para repetidores y conexiones con A Corea o Chinalia según el interés declarado.</p><p><strong>Medir:</strong> repetición y margen incremental. Cada marca por separado, respetando la relación comercial y los permisos existentes.</p></div>
+<div class="card"><span class="n">Prioridad 2 · Distribución</span><h3>Referidos y alianzas medibles</h3><p><strong>Entregable:</strong> un piloto con creador especializado o prescriptor, con página propia y condiciones claras.</p><p><strong>Medir:</strong> reservas y margen tras el coste de colaboración. No pagar por una cifra de seguidores sin trazabilidad.</p></div>
+</div>
+
+<div class="panel" id="d90">
+<h3>Plan de 90 días</h3>
+<p class="fuente">Calendario de trabajo propuesto. Los cambios de posicionamiento pueden tardar más: 90 días no son una promesa de recuperación en Google.</p>
+<div class="tw"><table><thead><tr><th>Etapa</th><th>Trabajo y responsables</th><th>Salida para decidir</th></tr></thead><tbody>
+<tr><td>Días 1 a 15</td><td>Casiopea y Marketing: Search Console, analítica, CRM, URLs y despliegues. Ventas y Finanzas: definiciones y margen.</td><td>Línea base por mercado, producto, canal y cohorte. Lista priorizada de pérdidas y fricciones.</td></tr>
+<tr><td>Días 16 a 30</td><td>Web y posicionamiento: páginas y enlaces prioritarios. Ventas: ejemplos de propuesta y razones de pérdida.</td><td>Primer piloto comercial listo, con medición verificada, contenido revisado y equipo preparado.</td></tr>
+<tr><td>Días 31 a 60</td><td>Captación: «ya tengo vuelos», parejas y contenido conectado. México: diagnóstico de la oferta existente.</td><td>Aprendizaje por segmento. Revisar calidad de consultas, cierre y horas, no solo clics.</td></tr>
+<tr><td>Días 61 a 90</td><td>Marketing y Operaciones: decidir qué ampliar, corregir o parar. Valorar un piloto en otro idioma.</td><td>Inversión condicionada a margen, capacidad y señal comercial suficiente.</td></tr></tbody></table></div>
+<p class="fuente" style="margin-top:10px">Antes de lanzar cada piloto, fijar volumen y plazo de evaluación compatibles con el ciclo de venta, coste máximo asumible y definición de éxito. Un resultado temprano con pocas reservas no demuestra rentabilidad estable.</p>
+</div>
+
+<div class="panel" id="medicion">
+<h3>Cómo sabremos si funciona: del buscador a una reserva verificable</h3>
+<p class="fuente">Un expediente y una definición común por etapa. Search Console da datos agregados y no identifica la búsqueda de cada persona. En el panel de la demo, lo que falta aparece como «sin datos»; no se rellena con ejemplos.</p>
+<div class="tw"><table><thead><tr><th>Capa</th><th>Dato mínimo</th><th>Decisión que permite</th></tr></thead><tbody>
+<tr><td>Mercado</td><td>País de residencia, idioma de venta, marca, destino y producto</td><td>Comparar España y otros mercados sin confundir aeropuerto con residencia</td></tr>
+<tr><td>Captación</td><td>Canal y campaña cuando corresponda, página de entrada y cohorte temporal</td><td>Identificar qué genera consultas de calidad, sin atribución determinista desde Search Console</td></tr>
+<tr><td>Propuesta</td><td>Fecha de solicitud, respuesta, propuesta y estado; número de viajeros</td><td>Medir plazos, conversión por cohorte y carga de asesoría</td></tr>
+<tr><td>Reserva</td><td>Fecha de reserva y de viaje, valor vendido, cancelación, viajeros efectivamente viajados</td><td>Separar reservas de este mes de salidas de este año y calcular el numerador de la cuota</td></tr>
+<tr><td>Rentabilidad</td><td>Margen definido con Finanzas; coste comercial y de captación por mercado</td><td>Escalar la oferta que deja contribución y puede atenderse</td></tr>
+<tr><td>Pérdida</td><td>Razón aportada: precio, fecha, ruta, confianza, demora, no viaja o ya reservado</td><td>Comprobar si hubo otro operador; dejar «desconocido» cuando no se sabe</td></tr></tbody></table></div>
+<p class="fuente" style="margin-top:10px">Se mapea a los campos del CRM existente y se conserva el contrato japonal.lead.v1. Que la interfaz esté dibujada no significa que el CRM, la publicidad o las reservas estén conectados: no lo están.</p>
+</div>
 </div></section>
 
 <section id="plan"><div class="w">
@@ -405,13 +548,6 @@ $$('[data-r]').forEach(b=>b.addEventListener('click',()=>{st.r=+b.dataset.r;$$('
  [-mx,-mx/2,0,mx/2,mx].forEach(v=>{el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:v===0?'#2A2422':'#E3D5C3'},svg);const t=el('text',{x:L-6,y:y(v)+4,'text-anchor':'end'},svg);t.textContent=v+'%'});
  ch.forEach((v,j)=>{const r=el('rect',{x:L+j*bw+2,width:Math.max(2,bw-4),y:v>=0?y(v):y(0),height:Math.max(1,Math.abs(y(v)-y(0))),fill:v>=0?'#2F6B45':'#B3261E',rx:2},svg);const t=el('title',{},r);t.textContent=lab(j+1)+': '+pc(v)});
  [0,6,12,18,24].forEach(j=>{const t=el('text',{x:L+j*bw+bw/2,y:H-10,'text-anchor':'middle'},svg);t.textContent=lab(j+1)})}
-/* gráfico 3 */
-const COMP=[['Japan Experience',-6.0],['Japonismo (blog)',(231681-230449)/230449*100],['Descubriendo Japón',-46.6],['Japanspecialist',-64.3],['Japonal',-PERD]];
-{const svg=$('#svg3'),W=560,H=280,L=150,R=70,T=10,rh=(H-T-10)/COMP.length;const sc=(W-L-R)/100;const z=L+20;
- el('line',{x1:z,x2:z,y1:T,y2:H-6,stroke:'#2A2422'},svg);
- COMP.forEach((c,i)=>{const yy=T+i*rh,w=Math.abs(c[1])*sc*0.88,jp=c[0]==='Japonal';const t=el('text',{x:L-10,y:yy+rh/2+4,'text-anchor':'end',style:jp?'font-weight:700;fill:#2A2422':''},svg);t.textContent=c[0];
-  const r=el('rect',{x:c[1]<0?z-w:z,y:yy+6,width:Math.max(2,w),height:rh-14,fill:jp?'#B3261E':c[1]<0?'#C98E86':'#2F6B45',rx:3},svg);
-  const v=el('text',{x:c[1]<0?z-w-6:z+w+6,y:yy+rh/2+4,'text-anchor':c[1]<0?'end':'start',style:'font-weight:700;fill:#2A2422'},svg);v.textContent=pc(c[1])})}
 /* tabla */
 $('#tabla').innerHTML='<thead><tr><th>Mes</th><th class="num">Visitas</th><th class="num">Cambio</th><th class="num">Palabras clave</th><th class="num">Palabras de pago</th></tr></thead><tbody>'+S.slice().reverse().map((s,j)=>{const i=S.length-1-j,p=i?S[i-1].v:null;return'<tr><td>'+labL(i)+'</td><td class="num">'+fmt(s.v)+'</td><td class="num">'+(p?pc((s.v-p)/p*100):'—')+'</td><td class="num">'+fmt(s.k)+'</td><td class="num">'+s.p+'</td></tr>'}).join('')+'</tbody>';
 /* fecha */
@@ -463,17 +599,34 @@ const secs=['resumen','caminos','evidencias','recuperar','plan','quienes','enten
 function spy(){let cur=secs[0];secs.forEach(id=>{const e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<140)cur=id});$$('#idx a').forEach(a=>{const on=a.getAttribute('href')==='#'+cur;if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
 addEventListener('scroll',spy,{passive:true});spy();
 
-/* mercado */
-function mer(){const g=id=>{const v=$(id).value;return v===''?null:+v};const b=g('#m-base'),c=g('#m-cuota'),t=g('#m-tkt');
- const ok=x=>x!=null&&x>=0&&isFinite(x);const bb=ok(b)?b:0,cc=ok(c)?Math.min(c,100):0,tt=ok(t)?t:0;
- const via=bb*cc/100,fac=via*tt;const f1=n=>n<100?n.toLocaleString('es-ES',{maximumFractionDigits:1}):fmt(n);
- const fm=n=>n>=1e6?(n/1e6).toLocaleString('es-ES',{maximumFractionDigits:1})+' M€':fmt(n)+' €';
- $('#mres').innerHTML='<div><b>'+f1(via)+'</b><span>Viajeros al año</span></div><div><b>'+fm(fac)+'</b><span>Facturación bruta de referencia al año</span></div><div><b>'+f1(bb*0.001)+'</b><span>Viajeros por cada 0,1 puntos de cuota</span></div>';
- const rs=DIF*(+$('#s-rec').value||0)/100*(+$('#s-conv').value||0)/100*(+$('#s-cie').value||0)/100*12;
- $('#mcmp').textContent=bb>0?'Para comparar: con los valores actuales del simulador de visitas, recuperar tráfico daría unas '+f1(rs)+' reservas al año, el '+(rs/bb*100).toLocaleString('es-ES',{maximumFractionDigits:2})+' % de los españoles que viajan a Japón. Si ese orden de magnitud os parece corto o largo, es una pista para ajustar las hipótesis, no una conclusión.':''}
-['#m-base','#m-cuota','#m-tkt','#s-rec','#s-conv','#s-cie'].forEach(s=>$(s).addEventListener('input',mer));
-chart1();fecha();sim();mer();
-window.__P__={mer,S,V1,V2,DIF,PERD,MULT,chart1,fecha,sim,show};
+
+/* mercado y competencia */
+const pcs=v=>(v>0?'+':v<0?'-':'')+Math.abs(v).toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1})+' %';
+{const svg=$('#svgA'),W=560,H=300,L=64,R=10,T=34,B=36,D=[['2019',130243,0],['2023',115873,0],['2024',182284,1],['2025',245576,2]],mx=300000;
+ const y=v=>T+(H-T-B)*(1-v/mx),bw=(W-L-R)/D.length;
+ [0,100000,200000,300000].forEach(v=>{el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:'#E3D5C3'},svg);const t=el('text',{x:L-8,y:y(v)+4,'text-anchor':'end'},svg);t.textContent=fmt(v)});
+ D.forEach((d,i)=>{const x=L+i*bw+bw*0.2,w=bw*0.6;const r=el('rect',{x:x,y:y(d[1]),width:w,height:y(0)-y(d[1]),fill:d[2]===2?'#1F2F44':d[2]===1?'#2F6B45':'#9AA79B',rx:3},svg);const tt=el('title',{},r);tt.textContent=d[0]+': '+fmt(d[1])+' entradas';
+  const v=el('text',{x:x+w/2,y:y(d[1])-8,'text-anchor':'middle',style:'font-weight:700;fill:#2A2422;font-size:14px'},svg);v.textContent=fmt(d[1]);
+  const l=el('text',{x:x+w/2,y:H-12,'text-anchor':'middle'},svg);l.textContent=d[0]})}
+{const svg=$('#svgB'),W=560,H=190,L=150,R=70,D=[['Contratación separada',85.8,'#1F2F44'],['Paquete individual',8.1,'#2F6B45'],['Viaje en grupo',6.1,'#9AA79B']];
+ const rh=(H-20)/D.length,sc=(W-L-R)/100;
+ D.forEach((d,i)=>{const yy=10+i*rh;const t=el('text',{x:L-10,y:yy+rh/2+4,'text-anchor':'end'},svg);t.textContent=d[0];const r=el('rect',{x:L,y:yy+10,width:Math.max(2,d[1]*sc),height:rh-20,fill:d[2],rx:3},svg);const tt=el('title',{},r);tt.textContent=d[0]+': '+d[1].toLocaleString('es-ES')+' %';
+  const v=el('text',{x:L+d[1]*sc+8,y:yy+rh/2+4,style:'font-weight:700;fill:#2A2422;font-size:14px'},svg);v.textContent=d[1].toLocaleString('es-ES',{minimumFractionDigits:1})+' %'})}
+const RC=[['japonal.com',25254,1988,'Dominio'],['descubriendojapon.com',11184,5978,'Dominio'],['japonatumedida.com',398,1080,'Dominio'],['japonviajes.net',513,1021,'Dominio'],['es.japanspecialist.com',6205,1919,'Subdominio español'],['japan-experience.com/es/',37828,34374,'Carpeta española'],['destinosasiaticos.com',13682,9214,'Dominio, varios destinos']].map(r=>r.concat([(r[2]/r[1]-1)*100]));
+{const svg=$('#svgC'),W=640,H=330,L=190,R=64,T=8,rh=(H-T-8)/RC.length,mn=-155,mxv=180,sc=(W-L-R)/(mxv-mn),z=L+(0-mn)*sc;
+ el('line',{x1:z,x2:z,y1:T,y2:H-6,stroke:'#2A2422'},svg);
+ RC.forEach((c,i)=>{const yy=T+i*rh,w=Math.abs(c[4])*sc,jp=i===0;const t=el('text',{x:L-10,y:yy+rh/2+4,'text-anchor':'end',style:jp?'font-weight:700;fill:#2A2422':''},svg);t.textContent=c[0];
+  const r=el('rect',{x:c[4]<0?z-w:z,y:yy+8,width:Math.max(2,w),height:rh-16,fill:jp?'#B3261E':c[4]<0?'#C98E86':'#2F6B45',rx:3},svg);const tt=el('title',{},r);tt.textContent=c[0]+': '+fmt(c[1])+' a '+fmt(c[2])+' ('+pcs(c[4])+')';
+  const v=el('text',{x:c[4]<0?z-w-6:z+w+6,y:yy+rh/2+4,'text-anchor':c[4]<0?'end':'start',style:'font-weight:700;fill:#2A2422'},svg);v.textContent=pcs(c[4])})}
+$('#tcomp').innerHTML='<thead><tr><th>Recurso</th><th class="num">Oct. 2025</th><th class="num">Oct. 2026</th><th class="num">Cambio</th><th>Perímetro</th></tr></thead><tbody>'+RC.map(c=>'<tr><td>'+(c===RC[0]?'<strong>'+c[0]+'</strong>':c[0])+'</td><td class="num">'+fmt(c[1])+'</td><td class="num">'+fmt(c[2])+'</td><td class="num">'+pcs(c[4])+'</td><td>'+c[3]+'</td></tr>').join('')+'</tbody>';
+/* simulación de tamaño */
+function simT(){const tk=$('#t-tkt').value===''?null:+$('#t-tkt').value,B=233358;const ok=tk!=null&&tk>=0&&isFinite(tk);
+ $('#tsim').innerHTML='<thead><tr><th class="num">Participación ilustrativa</th><th class="num">Viajes de una persona, aprox.</th><th class="num">Ventas ilustrativas</th></tr></thead><tbody>'+[0.5,1,2].map(p=>{const v=B*p/100;return'<tr><td class="num">'+p.toLocaleString('es-ES')+' %</td><td class="num">'+fmt(v)+'</td><td class="num">'+(ok?(v*tk/1e6).toLocaleString('es-ES',{maximumFractionDigits:1})+' M€':'Sin dato')+'</td></tr>'}).join('')+'</tbody>'}
+$('#t-tkt').addEventListener('input',simT);simT();
+const setSim=on=>{$('#simbox').hidden=!on;$('#sim-on').setAttribute('aria-pressed',on);$('#sim-off').setAttribute('aria-pressed',!on)};
+$('#sim-on').onclick=()=>setSim(true);$('#sim-off').onclick=()=>setSim(false);
+chart1();fecha();sim();
+window.__P__={S,V1,V2,DIF,PERD,MULT,chart1,fecha,sim,show};
 </script>
 </body>
 </html>
