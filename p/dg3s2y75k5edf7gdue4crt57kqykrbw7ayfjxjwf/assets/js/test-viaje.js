@@ -111,14 +111,13 @@ const tarjetaInt = (k, on, orden) => { const i = INTERESES[k]; const img = i.img
 
 const PREGUNTAS = [
   null,
-  { t: '¿Cuánto tiempo tienes?', ayuda: 'Cuenta los días en total, incluidos los de vuelo. Después ajustamos las noches con cada ruta.', r: (t) => `<div class="opts">${[['10', '10 días'], ['12', '12 días'], ['15', '15 días'], ['20', '20 días o más'], ['otra', 'Otra duración'], ['nose', 'No lo sé todavía']].map(([v, x]) => opcion('radio', 'dur', v, x, t.dur === v)).join('')}</div>
+  { t: '¿Cuánto tiempo tienes?', ayuda: 'Al elegir, pasamos a la siguiente. Cuenta los días en total, incluidos los de vuelo. Después ajustamos las noches con cada ruta.', r: (t) => `<div class="opts">${[['10', '10 días'], ['12', '12 días'], ['15', '15 días'], ['20', '20 días o más'], ['otra', 'Otra duración'], ['nose', 'No lo sé todavía']].map(([v, x]) => opcion('radio', 'dur', v, x, t.dur === v)).join('')}</div>
     <div class="campo" id="tv-otra" ${t.dur === 'otra' ? '' : 'hidden'}><label for="tv-durn">Días en total</label><input type="number" id="tv-durn" name="durN" min="5" max="60" inputmode="numeric" value="${esc(t.durN)}"></div>` },
   { t: '¿Qué te gustaría vivir?', ayuda: 'Elige hasta tres. El orden en que los marques cuenta: el primero pesa más.', r: (t) => `<div class="tv-ints">${Object.keys(INTERESES).map((k) => tarjetaInt(k, t.ints.includes(k), t.ints.indexOf(k) + 1)).join('')}</div>
     <p style="margin:12px 0 0"><button type="button" class="link-btn" id="tv-int-no">No lo sé todavía</button></p><p class="tv-aviso" id="tv-max" role="status" hidden>Puedes elegir hasta tres. Quita una para elegir otra.</p>
     <p class="peq suave">Fotos de archivo, no son de Japonal.</p>` },
   { t: '¿Con quién viajas?', ayuda: 'No preguntamos edades aquí. Si hace falta, las pedimos después en la solicitud.', r: (t) => `<div class="opts">${Object.entries(COMP).map(([v, [x]]) => opcion('radio', 'comp', v, x, t.comp === v)).join('')}</div>` },
-  { t: '¿Cómo te gusta viajar?', ayuda: 'Lo usamos para no proponerte cinco hoteles si prefieres cambiar poco.', r: (t) => `<div class="opts">${Object.entries(RITMO).map(([v, [x, , d]]) => opcion('radio', 'ritmo', v, `<span>${x}<small class="tv-peq">${d}</small></span>`, t.ritmo === v)).join('')}</div>
-    <fieldset class="campo"><legend>¿Te importa cambiar de hotel? <span class="suave" style="font-weight:400">(opcional)</span></legend><div class="opts">${Object.entries(HOTEL).map(([v, x]) => opcion('radio', 'hotel', v, x, t.hotel === v)).join('')}</div></fieldset>` },
+  { t: '¿Cómo te gusta viajar?', ayuda: 'Con un ritmo tranquilo te proponemos menos cambios de hotel.', r: (t) => `<div class="opts">${Object.entries(RITMO).map(([v, [x, , d]]) => opcion('radio', 'ritmo', v, `<span>${x}<small class="tv-peq">${d}</small></span>`, t.ritmo === v)).join('')}</div>` },
   { t: '¿En qué fechas irías?', ayuda: 'Con una idea aproximada basta. No confirmamos disponibilidad de ninguna fecha.', r: (t) => { const anios = [2026, 2027, 2028]; const sel = (n, id) => `<select id="${id}" name="${n}"><option value="">Elige</option>${anios.map((a) => `<option value="${a}" ${t.anio == a ? 'selected' : ''}>${a}</option>`).join('')}</select>`;
     return `<div class="opts">${[['mes', 'Un mes'], ['est', 'Una estación'], ['exact', 'Tengo fechas concretas'], ['nose', 'Todavía no lo sé']].map(([v, x]) => opcion('radio', 'fprec', v, x, t.fprec === v)).join('')}</div>
     <div class="campo" id="tv-f-mes" ${t.fprec === 'mes' ? '' : 'hidden'}><label for="tv-mes">Mes</label><select id="tv-mes" name="mes"><option value="">Elige</option>${MESES.map((m, i) => `<option value="${i + 1}" ${t.mes == i + 1 ? 'selected' : ''}>${m}</option>`).join('')}</select><label for="tv-anio1" style="margin-top:10px">Año</label>${sel('anio', 'tv-anio1')}</div>
@@ -218,7 +217,7 @@ export function vistaTest() {
       const f = $('#tv-form'); const v = (n) => (f.querySelector(`[name="${n}"]:checked`) || {}).value || '';
       if (p === 1) { T.dur = v('dur'); T.durN = $('#tv-durn') ? $('#tv-durn').value : ''; }
       if (p === 3) T.comp = v('comp');
-      if (p === 4) { T.ritmo = v('ritmo'); T.hotel = v('hotel'); }
+      if (p === 4) T.ritmo = v('ritmo');
       if (p === 5) { T.fprec = v('fprec'); T.mes = (f.querySelector('[name=mes]') || {}).value || ''; const est = (f.querySelector('[name=est]') || {}).value || ''; T.est = est; const a = [...f.querySelectorAll('[name=anio]')].filter((x) => !x.closest('[hidden]')).map((x) => x.value).find(Boolean) || ''; T.anio = a; T.salida = (f.querySelector('[name=salida]') || {}).value || ''; T.regreso = (f.querySelector('[name=regreso]') || {}).value || ''; }
       if (p === 6) { T.pres = v('pres'); T.vuelos = v('vuelos'); if (T.vuelos === 'comprados' && T.pres && T.pres !== 'orienta') T.pres = ''; }
     };
@@ -232,7 +231,9 @@ export function vistaTest() {
       const sig = () => { leer(p); const e = validar(p); if (e) { const x = $('#tv-err'); x.textContent = e; x.hidden = false; return false; } return true; };
       f.addEventListener('submit', (ev) => { ev.preventDefault(); if (!sig()) return; ir(p === 6 ? 7 : p + 1); });
       $('#tv-atras').addEventListener('click', () => { leer(p); ir(p - 1); });
-      $('#tv-saltar').addEventListener('click', () => { const x = { 1: ['dur', 'durN'], 3: ['comp'], 4: ['ritmo', 'hotel'], 5: ['fprec', 'mes', 'anio', 'est', 'salida', 'regreso'], 6: ['pres', 'vuelos'] }[p] || []; x.forEach((k) => { T[k] = ''; }); if (p === 2) T.ints = []; ir(p === 6 ? 7 : p + 1); });
+      $('#tv-saltar').addEventListener('click', () => { const x = { 1: ['dur', 'durN'], 3: ['comp'], 4: ['ritmo'], 5: ['fprec', 'mes', 'anio', 'est', 'salida', 'regreso'], 6: ['pres', 'vuelos'] }[p] || []; x.forEach((k) => { T[k] = ''; }); if (p === 2) T.ints = []; ir(p === 6 ? 7 : p + 1); });
+      const auto = () => { if (T.paso !== p) return; leer(p); if (validar(p)) return; const ok = { 1: T.dur && T.dur !== 'otra', 3: T.comp, 4: T.ritmo, 5: T.fprec === 'nose', 6: T.pres && T.vuelos }[p]; if (ok) ir(p === 6 ? 7 : p + 1); };
+      f.addEventListener('click', (ev) => { const t = ev.target; if (t.matches && t.matches('input[type=radio]') && ev.detail > 0) setTimeout(auto, 220); });
       f.addEventListener('input', (ev) => {
         const t = ev.target; $('#tv-err').hidden = true;
         if (t.name === 'ints') {

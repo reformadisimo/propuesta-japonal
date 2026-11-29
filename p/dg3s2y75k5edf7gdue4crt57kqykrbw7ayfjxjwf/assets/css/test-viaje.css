@@ -32,3 +32,4 @@
 .tv-porque ul{margin:10px 0 0;padding-left:20px}
 .tv-equipo pre.json{white-space:pre-wrap}
 @media(max-width:600px){.tv-nav .btn{flex:1 1 100%;text-align:center}.tv-card{padding:16px}}
+.tv-sinimg{aspect-ratio:16/5;background:linear-gradient(135deg,#1c2236,#3a4466)}
