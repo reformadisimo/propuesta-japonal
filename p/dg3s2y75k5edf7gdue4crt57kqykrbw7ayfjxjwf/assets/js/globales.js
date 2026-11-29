@@ -260,7 +260,8 @@ function iniciarPildora() {
   setInterval(() => { if (sube || !libre() || p.classList.contains('up')) return; p.classList.add('dk'); setTimeout(() => p.classList.remove('dk'), 1400); }, 12000);
   tmo = setTimeout(hero, 3000);
 }
-function pildora() { iniciarPildora(); }
+/* Rediseño editorial (29-nov): la pastilla flotante «Ver la propuesta» se retira de las páginas de viaje; el acceso queda en la barra de demo. */
+function pildora() { /* iniciarPildora(); */ }
 
 /* ---------- Búsqueda global (reutiliza rutas y guías existentes) ---------- */
 const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');

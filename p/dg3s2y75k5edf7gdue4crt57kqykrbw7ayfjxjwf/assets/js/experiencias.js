@@ -35,10 +35,15 @@ const migas = (ult, enl) => `<nav class="migas" aria-label="Migas de pan"><a hre
 export function vistaExperiencias(p) {
   const s = p.split('/')[1] || '';
   if (!s) {
-    const tarj = EXPERIENCIAS_J.map((x) => `<article class="tarj"><div class="cuerpo"><h3>${esc(x.t)}</h3><p class="suave" style="margin:0">${esc(x.r)}</p><div class="pie"><a class="enlace" href="${href('experiencias-japon/' + x.s + '/')}">Ver la experiencia<span class="sr">: ${esc(x.t)}</span></a></div></div></article>`).join('')
-      + `<article class="tarj"><div class="cuerpo"><h3>Parques de atracciones y temáticos</h3><p class="suave" style="margin:0">Diez parques para comparar, de Disney a Ghibli Park.</p><div class="pie"><a class="enlace" href="${href('experiencias-japon/parques-atracciones-tematicos/')}">Ver los diez parques<span class="sr">: parques de atracciones y temáticos</span></a></div></div></article>`;
+    const FOTO = {'alquiler-kimono':['kimono','Kioto, kimono'],'ceremonia-te-kioto':['koto','Interior japonés con shōji'],'excursion-monte-fuji':['fuji-chureito','Fuji y pagoda Chureito'],'dormir-templo-budista':['jizo','Estatua jizō en un templo'],'esquiar':['onsen','Onsen con vapor']};
+    const TONO = { samurai: 'tn1', 'entrenamiento-sumo': 'tn2', 'taller-kintsugi': 'tn3', 'buceo-okinawa': 'tn4', 'kyudo-tiro-con-arco': 'tn5', parques: 'tn2' };
+    const corta = (t) => { const f = t.split(/[.;]| y /)[0]; return f.length > 110 ? f.slice(0, 107).replace(/\s+\S*$/, '') + '…' : f; };
+    const px = (s, t, r, url, cta2) => { const f = FOTO[s]; const bg = f ? `<img src="${esc(new URL('../img/f/' + f[0] + '-640.webp', import.meta.url).href)}" alt="${esc(f[1])} (imagen de archivo)" loading="lazy" width="640" height="800">` : `<span class="px-t ${TONO[s] || 'tn1'}" aria-hidden="true"><em>Foto pendiente</em></span>`;
+      return `<a class="px" href="${url}">${bg}<span class="px-c"><b>${esc(t)}</b><span>${esc(corta(r))}</span><i>${cta2}<span class="sr">: ${esc(t)}</span></i></span></a>`; };
+    const tarj = EXPERIENCIAS_J.map((x) => px(x.s, x.t, x.r, href('experiencias-japon/' + x.s + '/'), 'Ver la experiencia')).join('')
+      + px('parques', 'Parques de atracciones y temáticos', 'Diez parques para comparar, de Disney a Ghibli Park.', href('experiencias-japon/parques-atracciones-tematicos/'), 'Ver los diez parques');
     return { titulo: 'Experiencias en Japón: actividades únicas para tu viaje | Japonal', post: null, html: `<section class="sec"><div class="w">${migas('Experiencias')}<p class="ante">Actividades que ofrece Japonal</p><h1>Experiencias en Japón</h1>
-      <p class="lead">Kimono, té, samurái, sumo, esquí y mucho más: actividades que se pueden añadir a tu ruta.</p>${AVISO}<div class="rejilla" style="margin-top:24px">${tarj}</div>
+      <p class="lead">Kimono, té, samurái, sumo, esquí y mucho más: actividades que se pueden añadir a tu ruta.</p>${AVISO}<p class="peq suave">Fotos de archivo orientativas; las experiencias sin foto la tendrán cuando Japonal aporte material propio.</p><div class="px-g" style="margin-top:24px">${tarj}</div>
       <p style="margin-top:18px">¿Buscas algo más para aprender antes de viajar? <a href="${href('descubre-japon/')}">Descubre Japón</a> reúne experiencias interactivas gratuitas, distintas de estas actividades.</p></div></section>` };
   }
   if (s === 'parques-atracciones-tematicos') {
