@@ -234,5 +234,5 @@ Abierto antes de poder hablar de 9,5 (ningún P0 se declara cerrado sin esto):
 
 
 ## Japón a la carta (29 nov)
-- Hecho: Hito 1 navegable (7 candidatos), cargador Overture probado solo con fixture sintético, bloque en la propuesta.
+- Hecho: Hito 1 navegable (19 candidatos: 12 fichas y 7 zonas; faltan 38 para llegar a 50 fichas, solo Kanazawa tiene listado oficial extraíble, Osaka y Tokio exigen buscar ficha a ficha), cargador Overture probado solo con fixture sintético, bloque en la propuesta.
 - Pendiente: ampliar a 50 locales revisados en fuente oficial; verificar licencias (Overture, Gurunavi, Google Places, Hot Pepper); acordar costes y derechos antes de activar conexiones; ficha de alergias con datos de fuente; pruebas en dispositivo real. Ver docs/gastronomia/CUENTAS-LICENCIAS-PRESUPUESTO.md.
