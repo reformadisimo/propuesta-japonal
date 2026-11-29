@@ -252,3 +252,4 @@ Abierto antes de poder hablar de 9,5 (ningún P0 se declara cerrado sin esto):
 ## Fichas Esencias (10 d) e Imprescindible (12 d) (29-nov)
 - Antes eran un resumen de una linea; ahora tienen etapas con mapa, que incluye, que no incluye, experiencias y preguntas propias (parafraseado, sin precios nuevos ni promociones). Pendiente de validar con Japonal.
 - Luna de miel (29-nov): ficha completa con ruta de 15 dias (variante de 16 por los Alpes en texto), incluido, experiencias y 7 preguntas, parafraseado y sin precios. Falta: Maldivas y Mexico, testimonios, Kit Japonal.
+- Idea de Ig (29-nov): articulo de blog sobre lunas de miel en Japon (a partir de la ficha de luna de miel). Sin hacer; solo apuntado.
