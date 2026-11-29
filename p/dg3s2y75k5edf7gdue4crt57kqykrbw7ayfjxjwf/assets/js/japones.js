@@ -101,7 +101,7 @@ function hablar(texto, lento, msg) {
   if (!id || (voces().length && !movil)) { hablarVoz(texto, lento, msg); return; }
   try {
     parar(); const my = ++tok;
-    const url = new URL(`../audio/mp3/${id}-${lento ? "lento" : "normal"}.mp3?v=2`, import.meta.url).href;
+    const url = new URL(`../audio/mp3/${id}-${lento ? "lento" : "normal"}.mp3?v=3`, import.meta.url).href;
     reproductor = new Audio(url);
     reproductor.onplaying = () => my === tok && msg(lento ? 'Voz sintética de demostración, más despacio.' : 'Voz sintética de demostración, velocidad normal.');
     reproductor.onended = () => { if (my !== tok) return; finProg(); };

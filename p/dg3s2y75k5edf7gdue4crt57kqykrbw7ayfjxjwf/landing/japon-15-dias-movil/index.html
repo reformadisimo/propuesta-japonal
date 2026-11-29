@@ -636,7 +636,7 @@ function conVoz(f,lento){/* respaldo: voz japonesa del dispositivo, si existe */
  try{const u=new SpeechSynthesisUtterance(f.say);u.lang='ja-JP';u.voice=v;u.rate=lento?.75:.95;u.onstart=()=>{hablando=true;est('Reproduciendo con la voz del dispositivo…')};u.onend=()=>{hablando=false;estadoAudio()};u.onerror=e=>{hablando=false;if(e&&(e.error==='canceled'||e.error==='interrupted'))return;est(MSG_FALLO,true);ev('audio_error',{motivo:(e&&e.error)||'desconocido'})};synth.speak(u);ev('audio_play',{expresion:f.r,lento:!!lento,via:'voz_dispositivo'})}catch(_){est(MSG_FALLO,true)}}
 function hablar(lento){
  const f=FR[fi];ultLento=!!lento;parar();
- const a=new Audio('../../assets/audio/mp3/'+f.a+(lento?'-lento':'-normal')+'.mp3?v=1');au=a;a.preload='auto';
+ const a=new Audio('../../assets/audio/mp3/'+f.a+(lento?'-lento':'-normal')+'.mp3?v=3');au=a;a.preload='auto';
  a.onplaying=()=>{hablando=true;est('Reproduciendo… Voz sintética de demostración.')};
  a.onended=()=>{hablando=false;estadoAudio()};
  a.onerror=()=>{if(au!==a)return;au=null;conVoz(f,lento)};

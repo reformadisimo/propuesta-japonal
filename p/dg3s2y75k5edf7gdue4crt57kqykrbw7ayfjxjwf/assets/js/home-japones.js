@@ -63,7 +63,7 @@ export function homeJaponesPost() {
       speechSynthesis.speak(u); msg(lento ? 'Voz de tu dispositivo, más despacio.' : 'Voz de tu dispositivo, velocidad normal.'); return;
     }
     try {
-      rep = new Audio(new URL(`../audio/mp3/${b.dataset.hj}-${lento ? 'lento' : 'normal'}.mp3?v=2`, import.meta.url).href);
+      rep = new Audio(new URL(`../audio/mp3/${b.dataset.hj}-${lento ? 'lento' : 'normal'}.mp3?v=3`, import.meta.url).href);
       rep.onplaying = () => { if (my !== tok) return; msg(lento ? 'Voz sintética de demostración, más despacio.' : 'Voz sintética de demostración, velocidad normal.'); const r = rep; const tic = () => { if (my !== tok || !r) return; if (r.duration > 0) pintar(r.currentTime / r.duration); raf = requestAnimationFrame(tic); }; cancelAnimationFrame(raf); raf = requestAnimationFrame(tic); };
       rep.onended = () => { if (my === tok) fin(); };
       rep.onerror = () => msg('No se ha podido reproducir el audio en este dispositivo. Lee la pronunciación escrita.');
