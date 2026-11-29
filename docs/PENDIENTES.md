@@ -237,6 +237,8 @@ Abierto antes de poder hablar de 9,5 (ningún P0 se declara cerrado sin esto):
 - Hecho: Hito 1 navegable con 35 candidatos (27 fichas y 8 zonas en Tokio, Osaka, Kioto y Kanazawa). Decidido por Ig 29-nov: la muestra se queda en 35, es la idea y se conectaría después a fuentes; no se amplía a 50. Cargador Overture probado solo con fixture sintético, bloque en la propuesta.
 - Pendiente: ampliar a 50 locales revisados en fuente oficial; verificar licencias (Overture, Gurunavi, Google Places, Hot Pepper); acordar costes y derechos antes de activar conexiones; ficha de alergias con datos de fuente; pruebas en dispositivo real. Ver docs/gastronomia/CUENTAS-LICENCIAS-PRESUPUESTO.md.
 
+- Posibilidad futura (decidida por Ig 29-nov, no se pregunta a Japonal ahora): si quieren la web, usar como fuente las «Listas de Google Maps con más de 500 sitios para comer» del Kit que anuncia la portada de japonal.com. No son un directorio publicado ni se han visto; la cifra no está verificada y haría falta autorización escrita y revisión local a local.
+
 ## Guías /l/ (29-nov)
 - Hecho: las 118 guías del inventario tienen URL propia (`assets/js/guias-l.js`, datos en `assets/js/gl/1-9.js`): foto de archivo, índice, 3-4 secciones parafraseadas, siguiente paso y lecturas relacionadas. Probado en 390 y 1440 px: 118 rutas resuelven, sin desbordes ni imágenes rotas.
 - Pendiente: Japonal valida los textos (resumen de 3-4 apartados, no el texto completo); fotos reales cuando las envíen; guías con datos cambiantes (tax-free, vuelos, ferias, previsiones) remiten a fuentes oficiales; E01-E39 siguen con su plantilla y E18-E20/E40-E60 como borradores.
