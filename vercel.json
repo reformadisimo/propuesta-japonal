@@ -22,7 +22,7 @@
   "rewrites": [
     {
       "source": "/p/07e444a07334bd63f5daaafe/:path*",
-      "destination": "/p/07e444a07334bd63f5daaafe/app.html"
+      "destination": "/p/07e444a07334bd63f5daaafe/app"
     }
   ]
 }
