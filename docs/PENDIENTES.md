@@ -16,7 +16,7 @@ Regla de Ig: todo lo que envía se apunta aquí. Cuando pregunte qué falta, se 
 - [ ] Revisión editorial, fuentes y derechos de fotos de todas (hoy: borrador, sin fotos)
 
 ## B. Auditoría Sitemap 224 URLs y rediseño visual (PDF 29-nov, P0)
-- [x] Recuperar «Experiencias» como entrada principal del menú, con hub y fichas (hecho 29-nov: `js/experiencias.js`, hub + 10 fichas + parques; resúmenes de una frase de la web real, sin precios; falta: desarrollar cada ficha con contenido propio revisado, fotos con derechos, y que las rutas enlacen a las experiencias)
+- [x] Recuperar «Experiencias» como entrada principal del menú, con hub y fichas (hecho 29-nov: `js/experiencias.js`, hub + 10 fichas + parques; resúmenes de una frase de la web real, sin precios; la portada ya enlaza a tres fichas y al hub; falta: desarrollar cada ficha con contenido propio revisado, fotos con derechos, y que las fichas de ruta enlacen a las experiencias)
 - [ ] Los diez parques temáticos en su página propia (/experiencias-japon/parques-atracciones-tematicos/), comparables
 - [ ] Conservar los 159 artículos /l/ y 65 recursos (URL, contenido, enlaces, metadatos); matriz de 224 URLs y equivalencia
 - [x] Menú: Viajes | Experiencias | Guías y blog | Descubre Japón | Cómo trabajamos | Opiniones | Conócenos | Diseña tu viaje (hecho; comprobar menú móvil con la red real de pestañas)

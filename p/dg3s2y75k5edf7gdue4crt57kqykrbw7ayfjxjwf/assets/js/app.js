@@ -177,6 +177,13 @@ function vistaHome() {
     </div>
     <p style="margin-top:20px">¿Todavía no lo tienes claro? <a class="enlace" href="${href('encuentra-tu-ruta/')}">Encuentra tu ruta</a></p>
   </div></section>
+  <section class="sec alt" id="experiencias-home"><div class="w">
+    <p class="ante">Actividades para tu ruta</p><h2>Experiencias que se añaden a tu viaje.</h2><p class="lead">Kimono, ceremonia del té, sumo, kintsugi, el Fuji y más: actividades que puedes sumar a la ruta.</p>
+    <div class="rejilla" style="margin-top:24px">
+      ${[['Alquiler de kimono', 'Con sesión de fotos en lugares conocidos.', 'alquiler-kimono'], ['Excursión al monte Fuji', 'Desde los Cinco Lagos o hasta la cima.', 'excursion-monte-fuji'], ['Dormir en un templo budista', 'Oraciones de la mañana y comida monástica.', 'dormir-templo-budista']].map(([t, d, s]) => `<article class="tarj"><div class="cuerpo"><h3>${t}</h3><p class="suave" style="margin:0">${d}</p><div class="pie"><a class="enlace" href="${href('experiencias-japon/' + s + '/')}">Ver la experiencia<span class="sr">: ${t}</span></a></div></div></article>`).join('')}
+    </div>
+    <p style="margin-top:18px"><a class="btn sec2" href="${href('experiencias-japon/')}">Ver todas las experiencias</a></p>
+  </div></section>
   <section class="sec" id="descubre-home"><div class="w">
     <p class="ante">Cultura y vida cotidiana</p><h2>Descubre Japón antes de viajar.</h2><p class="lead">Diez experiencias interactivas para entender cómo vive, come y celebra el país. Sin registro y sin enviar datos.</p>
     <div class="rejilla" style="margin-top:24px">
