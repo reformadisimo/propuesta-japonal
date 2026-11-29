@@ -444,6 +444,23 @@ function ordenarTitulos(raiz) {
   raiz.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach((h) => { let n = Number(h.tagName[1]); if (ult && n > ult + 1) { n = ult + 1; h.setAttribute('aria-level', String(n)); } ult = n; });
 }
 
+/* Migas de pan en todas las páginas que no las traen: Inicio primero y, en las que ya las tienen sin «Inicio», se completa. */
+const MIGAS = { 'japon-viajes': [['Viajes', null]], 'luna-de-miel-en-japon': [['Viajes', 'japon-viajes/'], ['Luna de miel', null]], 'como-trabajamos': [['Cómo trabajamos', null]], 'encuentra-tu-ruta': [['Viajes', 'japon-viajes/'], ['Encuentra tu ruta', null]], 'sobre-nosotros': [['Sobre nosotros', null]], 'opiniones': [['Opiniones', null]] };
+function migasGlobales(main, p) {
+  if (!p) return;
+  const prim = main.querySelector('nav.migas'); if (!prim && main.querySelector('.migas, [aria-label*="igas"]')) return;
+  if (prim) { const a = prim.querySelector('a'); if (a && !/inicio/i.test(a.textContent)) prim.insertAdjacentHTML('afterbegin', `<a href="${href()}">Inicio</a> › `); return; }
+  let t = MIGAS[p];
+  if (!t && p.startsWith('japon-viajes/')) { const h = main.querySelector('h1'); t = [['Viajes', 'japon-viajes/'], [(p === 'japon-viajes/familia' ? 'Japón en familia' : (h ? h.textContent.trim() : 'Ruta')), null]]; }
+  if (!t) return;
+  const sec = main.firstElementChild; if (!sec) return;
+  const items = [['Inicio', '']].concat(t);
+  const n = document.createElement('nav'); n.className = 'migas'; n.setAttribute('aria-label', 'Migas de pan'); n.style.margin = '0';
+  n.innerHTML = items.map(([l, h], i) => (i === items.length - 1 ? `<span aria-current="page">${esc(l)}</span>` : `<a href="${href(h)}">${esc(l)}</a>`)).join(' › ');
+  const fila = document.createElement('div'); fila.className = 'w migas-fila'; fila.style.paddingTop = '18px'; fila.appendChild(n);
+  main.insertBefore(fila, sec);
+}
+
 export function pintarRuta({ restaurar = false } = {}) {
   limpiarOverlays(); ctx.accion = null;
   const p = rutaActual(); document.body.classList.toggle('en-muestra', p === 'asi-preparamos-tu-viaje' || p === 'disenad-vuestro-viaje'); const main = $('#main'); let html, titulo = TITULOS[p]; let post = null;
@@ -461,7 +478,7 @@ export function pintarRuta({ restaurar = false } = {}) {
   else html = vistaNoEncontrada(), titulo = 'Página no encontrada | Japonal';
   main.innerHTML = html; ordenarTitulos(main); document.title = (titulo || 'Japonal') + (titulo && titulo.includes('Demo') ? '' : '');
   $$('.nav a.nl').forEach((a) => { const r = a.dataset.r.replace(/\/$/, ''); if (p === r || p.startsWith(r + '/') && r !== '') a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  if (post) post(); ordenarTitulos(main); alPintarRuta();
+  if (post) post(); ordenarTitulos(main); migasGlobales(main, p); alPintarRuta();
   const y = history.state && history.state.y;
   if (restaurar) window.scrollTo(0, y || 0);
   else if (location.hash && $(location.hash)) { const t = $(location.hash); t.scrollIntoView(); if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }
