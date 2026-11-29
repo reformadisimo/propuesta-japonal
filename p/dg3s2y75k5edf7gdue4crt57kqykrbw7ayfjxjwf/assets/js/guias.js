@@ -126,6 +126,7 @@ const guardada = (a) => (ctx.ideas || []).some((i) => i.id === a.e);
 function botonGuardar(a) { const g = guardada(a); return `<button type="button" class="btn sec2 gsave" data-guardar="${a.e}" aria-pressed="${g}" ${g ? '' : ''}>${g ? 'Idea guardada · Quitar' : 'Guardar idea'}</button>`; }
 /* Páginas estáticas (navegación completa, no SPA) que complementan una guía. */
 const ORIENTADORES = {
+  'l/donde-alojarse-en-tokio': ['orientador-zona/tokio/', 'Tres preguntas (lo que quieres tener cerca, el ambiente y cómo entras y sales de la ciudad) para saber qué zonas de Tokio mirar primero. Orienta; no recomienda un alojamiento concreto.'],
   'l/aeropuerto-narita-a-tokio': ['orientador-traslado/narita/', 'Tres preguntas (zona, equipaje y prioridad) para saber qué traslado mirar desde Narita. No da tarifas: orienta y remite a las fuentes oficiales.'],
   'l/aeropuerto-haneda-a-tokio': ['orientador-traslado/haneda/', 'Tres preguntas (zona, equipaje y prioridad) para saber qué traslado mirar desde Haneda. No da tarifas: orienta y remite a las fuentes oficiales.'],
 };

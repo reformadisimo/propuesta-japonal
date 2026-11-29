@@ -467,7 +467,7 @@ function interceptar() {
     const u = new URL(a.href, location.href); if (u.origin !== location.origin) return;
     if (!u.pathname.startsWith(BASE)) { e.preventDefault(); return; } /* nunca saltar en silencio fuera de la demo */
     if (u.pathname === location.pathname && u.search === location.search && u.hash) return;
-    if (/^(propuesta|porque|crm|mesa|panel|orientador-traslado|popups|articulo)(\/|$)/.test(u.pathname.slice(BASE.length))) return; /* módulos estáticos de la demo: navegación completa */
+    if (/^(propuesta|porque|crm|mesa|panel|orientador-traslado|orientador-zona|popups|articulo)(\/|$)/.test(u.pathname.slice(BASE.length))) return; /* módulos estáticos de la demo: navegación completa */
     e.preventDefault(); irA(u.pathname + u.search + u.hash);
   });
   window.addEventListener('popstate', () => pintarRuta({ restaurar: true }));
