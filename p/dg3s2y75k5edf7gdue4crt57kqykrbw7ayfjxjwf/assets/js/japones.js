@@ -97,7 +97,8 @@ function hablarVoz(texto, lento, msg) {
 function hablar(texto, lento, msg) {
   ultimo = { texto, lento };
   const id = idPorTexto(texto);
-  if (voces().length || !id) { hablarVoz(texto, lento, msg); return; }
+  const movil = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform));
+  if (!id || (voces().length && !movil)) { hablarVoz(texto, lento, msg); return; }
   try {
     parar(); const my = ++tok;
     const url = new URL(`../audio/mp3/${id}-${lento ? 'lento' : 'normal'}.mp3`, import.meta.url).href;
