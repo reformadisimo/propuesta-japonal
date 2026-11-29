@@ -144,6 +144,23 @@ export const FICHAS = [{
   sinComprobar: ['Precios de los platos', 'Reservas', 'Formas de pago', 'Dieta y alergias', 'Accesibilidad'],
   reverso: [['Lo que te va a gustar', 'Comer varias cosas distintas en un mismo sitio, dentro del mercado.'], ['Lo que conviene saber', 'No consta teléfono ni reserva, y la planta baja es para tomar de pie.'], ['Cuándo elegiríamos otra cosa', 'Si necesitas reservar mesa para un grupo: la ficha no da ningún canal.']],
   nota: 'Datos de la ficha del local en la web de la asociación del mercado, sin visita ni revisión de Japonal. Las tres frases del reverso son criterio editorial inferido y necesitan aprobación.',
+}, {
+  id: 'F-kobachiya', tipo: 'ficha', coleccion: 'comer-japon', slug: 'seleccion/comer-japon/uratemma-kobachiya',
+  titulo: 'Uratemma Kobachiya', ciudad: 'Osaka', barrio: 'Tenma (Ura-Tenma)', ocasion: 'Cenar de izakaya en el callejón de bares de Tenma',
+  estado: 'pendiente', comprobacion: 'documental', fuente: 'Ficha del local en Tabelog, con la información publicada por el propio restaurante (fuente comercial)', fecha: '29/11/2026', responsable: null,
+  relaciones: ['P-osaka-mas-alla'], gustos: ['tiempo'], dondeEncaja: 'Es el sitio candidato para sentarse a comer en el borrador «Osaka más allá de la foto de Dotonbori», cerca de Tenma. Aún sin horario comprobado.',
+  datos: [
+    ['Qué es', 'Un izakaya (taberna) de marisco y cocina japonesa, en el callejón Ura-Tenma Tenjin Yokocho.'],
+    ['Dirección', '8-6 Ikeda-cho, Kita-ku, Osaka (裏天満天神横丁).'],
+    ['Cómo llegar', 'A unos 4 minutos andando de la estación de Tenma (JR, línea de circunvalación de Osaka), según la ficha.'],
+    ['Reservas', 'La ficha indica que se puede reservar. Teléfono para reservas y consultas: 050-5590-7322.'],
+    ['Presupuesto', 'La ficha da un rango de 3.000 a 3.999 ¥ por persona; los menús que cita llevan 2 horas de bebida libre, para 2 o más personas, y se reservan antes de las 21:00 del día anterior.'],
+    ['Pago', 'Tarjetas VISA y JCB y pago con código QR (PayPay). No admite dinero electrónico. La ficha no dice si acepta efectivo.'],
+    ['Tabaco', 'La ficha dice que se puede fumar y que no hay asientos para no fumadores. Puede no estar actualizado: confirmar.'],
+  ],
+  sinComprobar: ['Horario y días de cierre (el campo está vacío en la fuente)', 'Fecha de actualización de la ficha', 'Qué pedir', 'Dieta y alergias', 'Accesibilidad'],
+  reverso: [['Lo que te va a gustar', 'Cenar en un callejón de bares de barrio, lejos de la zona más fotografiada de Osaka.'], ['Lo que conviene saber', 'Según la ficha se puede fumar dentro y no hay zona para no fumadores, y el horario no consta: hay que confirmarlo.'], ['Cuándo elegiríamos otra cosa', 'Si viajas con niños o te molesta el humo, o si solo puedes comer de día.']],
+  nota: 'Datos de una ficha comercial publicada por el propio local (Tabelog), sin visita ni revisión de Japonal y sin horario. Las tres frases del reverso son criterio editorial inferido y necesitan aprobación.',
 }];
 export const PLANES = [{
   id: 'P-libros-cafe', tipo: 'plan', coleccion: 'barrios-y-aficiones', slug: 'seleccion/barrios-y-aficiones/manana-entre-libros-y-cafe',
@@ -162,14 +179,14 @@ export const PLANES = [{
   id: 'P-osaka-mas-alla', tipo: 'plan', coleccion: 'barrios-y-aficiones', slug: 'seleccion/barrios-y-aficiones/osaka-mas-alla-de-dotonbori',
   titulo: 'Osaka más allá de la foto de Dotonbori', ciudad: 'Osaka', barrio: 'Tenma y Nakazakicho', ocasion: 'Conocer otro ambiente y sentarse a comer',
   estado: 'borrador', comprobacion: 'documental', fuente: 'Encargo editorial del PDF de estrategia; paradas con la Oficina de Convenciones y Turismo de Osaka', fecha: '29/11/2026', responsable: null,
-  relaciones: ['F-tenjinbashisuji', 'F-nakazakicho', 'F-kuromon'], gustos: ['paseo', 'cafe'],
+  relaciones: ['F-tenjinbashisuji', 'F-nakazakicho', 'F-kuromon', 'F-kobachiya'], gustos: ['paseo', 'cafe'],
   duracion: 'De dos a cuatro horas (objetivo del formato, no comprobado para este plan)',
-  paradas: ['F-nakazakicho', 'F-tenjinbashisuji'],
+  paradas: ['F-nakazakicho', 'F-tenjinbashisuji', 'F-kobachiya'],
   barrioTexto: 'Dos zonas del norte de Osaka (distrito de Kita): una de cafés en casas antiguas y una calle comercial cotidiana.',
-  paradasTexto: 'Las dos están en el distrito de Kita, según la oficina de turismo de Osaka. La distancia entre ellas, el orden y los tiempos no están comprobados. El mercado de Kuromon queda aparte, en el sur de la ciudad, como alternativa de comida.',
-  seQueda: 'Hasta entonces el plan se queda en borrador: no se propone ningún horario ni ruta completa. Falta, además, un sitio concreto donde sentarse a comer: ninguno está documentado todavía.',
-  falta: ['Un lugar concreto donde comer, con horario y condiciones', 'Recorrido revisado: distancia y tiempo entre Nakazakicho y Tenma', 'Qué cafés y tiendas elegir, con horario', 'Mejor momento del día y alternativa de lluvia, si procede', 'Qué queda fuera', 'Responsable y fecha de revisión'],
-  nota: 'Borrador: las dos zonas están documentadas por la oficina de turismo de Osaka, pero el recorrido no está comprobado ni hay un sitio concreto donde comer.',
+  paradasTexto: 'Las tres están en el distrito de Kita: Nakazakicho y Tenjinbashisuji, según la oficina de turismo de Osaka, y un posible sitio para comer (Uratemma Kobachiya) a unos 4 minutos de la estación de Tenma, según su ficha. La distancia entre ellas, el orden y los tiempos no están comprobados. El mercado de Kuromon queda aparte, en el sur de la ciudad, como alternativa de comida.',
+  seQueda: 'Hasta entonces el plan se queda en borrador: no se propone ningún horario ni ruta completa. El sitio para comer propuesto no tiene horario en su fuente y se puede fumar dentro: no se confirma hasta que Japonal lo revise.',
+  falta: ['Horario y días de cierre del sitio para comer, y si hay alternativa sin humo', 'Recorrido revisado: distancia y tiempo entre Nakazakicho y Tenma', 'Qué cafés y tiendas elegir, con horario', 'Mejor momento del día y alternativa de lluvia, si procede', 'Qué queda fuera', 'Responsable y fecha de revisión'],
+  nota: 'Borrador: las dos zonas están documentadas por la oficina de turismo de Osaka, pero el recorrido no está comprobado y el sitio para comer propuesto no tiene horario comprobado.',
 }];
 const OTROS_ENCARGOS = [['Cerámica que quieres llevarte a casa', 'Entender qué buscar y dedicar tiempo a elegir.'], ['Una tarde de arquitectura y diseño', 'Mirar la ciudad a través de edificios y espacios.']];
 
@@ -213,7 +230,7 @@ function vistaColeccion(id) {
   const piezas = comer ? FICHAS : PLANES;
   const cuerpo = comer
     ? `<h2>Fichas</h2><ul class="gl">${FICHAS.filter((f) => f.coleccion === 'comer-japon').map((f) => tarjetaPieza(f)).join('')}</ul>
-      <p class="suave">Seis lugares de ocasiones distintas: una comida a la que dedicar tiempo, una pausa de café y una comida sencilla (las tres en Tokio), un mercado en Osaka y un mercado con su local para comer en Kioto. El objetivo propuesto a 90 días es de 30 fichas; hoy hay estas seis, todas documentales. <a href="${href('seleccion/tokio-a-tu-gusto/')}">Las de Tokio, en el mapa</a>.</p>
+      <p class="suave">Siete lugares de ocasiones distintas: una comida a la que dedicar tiempo, una pausa de café y una comida sencilla (las tres en Tokio), un mercado y un izakaya en Osaka y un mercado con su local para comer en Kioto. El objetivo propuesto a 90 días es de 30 fichas; hoy hay estas siete, todas documentales. <a href="${href('seleccion/tokio-a-tu-gusto/')}">Las de Tokio, en el mapa</a>.</p>
       <h2>Planes relacionados</h2><ul class="gl">${PLANES.filter((p) => FICHAS.some((f) => f.coleccion === 'comer-japon' && f.relaciones.includes(p.id))).map((p) => tarjetaPieza(p)).join('')}</ul>
       <p class="peq suave">Guías ya existentes para organizar las comidas: <a href="${href('l/comer-en-japon/')}">Comer en Japón, sin complicarte el viaje</a> · <a href="${href('l/donde-comer-en-tokio/')}">Dónde comer en Tokio</a>.</p>`
     : `<h2>Planes</h2><ul class="gl">${PLANES.map((p) => tarjetaPieza(p)).join('')}</ul>
@@ -274,7 +291,7 @@ function vistaInventario() {
     <p class="ante">Selecciones con criterio · Piloto</p><h1>Inventario editorial de esta demo</h1><p class="lead">Qué existe, qué se conserva, qué se amplía y qué falta. El plan del blog (tres actualizaciones y dos artículos nuevos condicionados por semana) se mantiene aparte.</p>
     ${aviso('Esta página es interna de la demo: no forma parte de la web de Japonal.')}
     <div class="tabla-sc"><table class="inv"><thead><tr><th scope="col">Pieza</th><th scope="col">Decisión</th><th scope="col">Uso en el piloto</th><th scope="col">Falta</th></tr></thead><tbody>${filas.map((r) => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-    <h2>Piezas de la primera entrega</h2><ul class="falta"><li>3 fichas documentales de Tokio (Tempura Kondo, Sabouru, Bondy Jimbocho) 3 de Osaka (Tenjinbashisuji, Nakazakicho y el mercado de Kuromon; este último solo con fuentes secundarias) y 2 de Kioto (mercado de Nishiki y Nishiki Yatai Mura, con la web de la asociación del mercado): <strong>pendientes de comprobación</strong>; fuente y fecha 29/11/2026; sin revisor.</li><li>2 planes (Una mañana entre libros y café, en Jimbocho; Osaka más allá de la foto de Dotonbori): <strong>borrador</strong>; paradas documentadas, sin recorrido comprobado ni, en el de Osaka, un sitio concreto donde comer.</li><li>1 mapa esquemático de Tokio con 7 barrios y los filtros por gusto.</li><li>1 página de frases en japonés con audio del dispositivo.</li><li>2 encargos de plan: reservados, sin contenido.</li></ul>
+    <h2>Piezas de la primera entrega</h2><ul class="falta"><li>3 fichas documentales de Tokio (Tempura Kondo, Sabouru, Bondy Jimbocho) 4 de Osaka (Tenjinbashisuji, Nakazakicho, el mercado de Kuromon con fuentes secundarias y el izakaya Uratemma Kobachiya con una ficha comercial) y 2 de Kioto (mercado de Nishiki y Nishiki Yatai Mura, con la web de la asociación del mercado): <strong>pendientes de comprobación</strong>; fuente y fecha 29/11/2026; sin revisor.</li><li>2 planes (Una mañana entre libros y café, en Jimbocho; Osaka más allá de la foto de Dotonbori): <strong>borrador</strong>; paradas documentadas, sin recorrido comprobado ni, en el de Osaka, horario del sitio para comer.</li><li>1 mapa esquemático de Tokio con 7 barrios y los filtros por gusto.</li><li>1 página de frases en japonés con audio del dispositivo.</li><li>2 encargos de plan: reservados, sin contenido.</li></ul>
     <h2>Lo que necesita una decisión de Japonal</h2><ul class="falta"><li>Confirmar o cambiar los tres lugares elegidos, y quién revisa cada ficha.</li><li>Más fichas de las tres ciudades hasta llegar a las 30, y un plan de Kioto.</li><li>Librerías concretas y recorrido comprobado del plan de Jimbocho, y quién firma.</li><li>Aprobar o cambiar las frases del «reverso de la postal» de cada ficha.</li><li>Que una persona con japonés nativo revise las frases y grabe el audio.</li><li>Permiso para auditar el Kit privado.</li><li>Autorización de imágenes o testimonios, si se usan.</li><li>Dedicación y presupuesto, que se acuerdan por separado.</li></ul>
     <h2>Estados editoriales</h2><dl class="datos">${Object.entries(ESTADOS).map(([k, v]) => `<dt>${chip(k)}</dt><dd>${esc(v.d)}</dd>`).join('')}</dl>
     <h2>Cambios de URL</h2><p class="suave">Ninguno. Las URLs actuales de Japonal no cambian; las selecciones son páginas nuevas de esta demo.</p>
