@@ -62,6 +62,55 @@ export const FICHAS = [{
   sinComprobar: ['Carta y precios', 'Picante y opciones sin carne', 'Dieta y alergias', 'Formas de pago', 'Accesibilidad'],
   reverso: [['Lo que te va a gustar', 'Comer curry de estilo europeo en el barrio que presume de curry.'], ['Lo que conviene saber', 'Si no admite reservas, la espera depende de la hora a la que llegues.'], ['Cuándo elegiríamos otra cosa', 'Si buscas una comida pausada, como la de Tempura Kondo.']],
   nota: 'Datos de la Asociación de Turismo de Chiyoda, sin visita ni revisión de Japonal. Las tres frases del reverso son criterio editorial inferido y necesitan aprobación.',
+}
+, {
+  id: 'F-tenjinbashisuji', tipo: 'ficha', coleccion: 'barrios-y-aficiones', slug: 'seleccion/barrios-y-aficiones/tenjinbashisuji',
+  titulo: 'Calle comercial Tenjinbashisuji', ciudad: 'Osaka', barrio: 'Tenma', ocasion: 'Un paseo largo entre tiendas de barrio, sin prisa',
+  estado: 'pendiente', comprobacion: 'documental', fuente: 'Oficina de Convenciones y Turismo de Osaka (osaka-info.jp); el aviso del museo, de japan-guide.com (fuente secundaria)', fecha: '29/11/2026', responsable: null,
+  relaciones: ['P-osaka-mas-alla'], gustos: ['paseo'], dondeEncaja: 'Es una de las dos paradas del borrador «Osaka más allá de la foto de Dotonbori», en el norte de la ciudad.',
+  datos: [
+    ['Qué es', 'Calle comercial cubierta de unos 2,6 km que, según la oficina de turismo, se dice que es la más larga de Japón.'],
+    ['Tiempo a pie', 'Unos 40 minutos para recorrerla entera, sin contar paradas.'],
+    ['Cómo llegar', 'Estaciones Ogimachi, Tenjinbashisuji Rokuchome y Minamimorimachi (Osaka Metro, línea Sakaisuji) y Tenma (JR, línea de circunvalación de Osaka).'],
+    ['Horario y cierre', 'Varían según la tienda: no hay un horario único.'],
+    ['Dirección', '1-7 Tenjinbashi, Kita-ku, Osaka 530-0041.'],
+    ['Fiesta', 'El festival Tenjin se celebra cada año el 24 y el 25 de julio, con desfile de santuarios portátiles y puestos en la calle.'],
+    ['Museo de la calle', 'japan-guide.com (fuente secundaria) dice que el Museo de la Vivienda y la Vida de Osaka está cerrado por reformas hasta el 5 de enero de 2027. Confirmar antes de ir.'],
+  ],
+  sinComprobar: ['Dónde comer, con nombre', 'Precios', 'Qué tiendas merecen la pena', 'Mejor hora del día', 'Accesibilidad'],
+  reverso: [['Lo que te va a gustar', 'Ver un Osaka cotidiano, con tiendas de barrio, lejos de los focos más fotografiados.'], ['Lo que conviene saber', 'Cada tienda tiene su propio horario y día de cierre; hay que comprobarlo antes de planificar una compra concreta.'], ['Cuándo elegiríamos otra cosa', 'Si solo tienes una hora libre: recorrerla entera ya son unos 40 minutos, sin paradas.']],
+  nota: 'Datos de la oficina de turismo de Osaka, sin visita ni revisión de Japonal. Las tres frases del reverso son criterio editorial inferido y necesitan aprobación.',
+}, {
+  id: 'F-nakazakicho', tipo: 'ficha', coleccion: 'barrios-y-aficiones', slug: 'seleccion/barrios-y-aficiones/nakazakicho',
+  titulo: 'Nakazakicho', ciudad: 'Osaka', barrio: 'Nakazakicho', ocasion: 'Una tarde de cafés en casas antiguas',
+  estado: 'pendiente', comprobacion: 'documental', fuente: 'Oficina de Convenciones y Turismo de Osaka (osaka-info.jp); lo del efectivo, de tfp-group.co.jp (fuente secundaria)', fecha: '29/11/2026', responsable: null,
+  relaciones: ['P-osaka-mas-alla'], gustos: ['cafe', 'paseo'], dondeEncaja: 'Es la otra parada del borrador «Osaka más allá de la foto de Dotonbori», junto a la zona de Umeda.',
+  datos: [
+    ['Qué es', 'Una zona al norte de Hankyu Umeda con cafés, tiendas de objetos y ropa de segunda mano en casas antiguas.'],
+    ['Por qué quedan casas antiguas', 'Según la oficina de turismo, el barrio no sufrió los bombardeos de la guerra y conserva muchas casas de más de cien años.'],
+    ['Cómo llegar', 'Estación Nakazakicho (Osaka Metro, línea Tanimachi). La página indica que está a unos 10 minutos a pie de Hankyu Umeda.'],
+    ['Dirección', 'Nakazaki, Kita-ku, Osaka 530-0016.'],
+    ['Horario', 'La página no da un horario del barrio: cada local tiene el suyo.'],
+    ['Pagos', 'tfp-group.co.jp (fuente secundaria) dice que muchos cafés y tiendas pequeñas solo aceptan efectivo. Confirmar.'],
+  ],
+  sinComprobar: ['Qué café elegir, con horario', 'Precios', 'Días de cierre', 'Dieta y alergias', 'Accesibilidad'],
+  reverso: [['Lo que te va a gustar', 'Pasear entre casas antiguas con cafés pequeños, a pocos minutos de una gran estación.'], ['Lo que conviene saber', 'No hay horario del barrio: cada local abre y cierra a su manera, y algunos pueden aceptar solo efectivo.'], ['Cuándo elegiríamos otra cosa', 'Si buscas una comida formal o con reserva: el barrio es más de cafés y paseo.']],
+  nota: 'Datos de la oficina de turismo de Osaka, sin visita ni revisión de Japonal. Las tres frases del reverso son criterio editorial inferido y necesitan aprobación.',
+}, {
+  id: 'F-kuromon', tipo: 'ficha', coleccion: 'comer-japon', slug: 'seleccion/comer-japon/mercado-kuromon',
+  titulo: 'Mercado de Kuromon', ciudad: 'Osaka', barrio: 'Nipponbashi (Minami)', ocasion: 'Comer de pie entre puestos, mejor de día',
+  estado: 'pendiente', comprobacion: 'documental', fuente: 'Fuentes secundarias: Live Japan y Explore Osaka. La web oficial del mercado (kuromon.com) no se pudo abrir el 29/11/2026', fecha: '29/11/2026', responsable: null,
+  relaciones: ['P-osaka-mas-alla'], gustos: ['mercado'], dondeEncaja: 'No va en la misma mañana que Tenma y Nakazakicho: está en el sur de la ciudad (Minami). Queda como alternativa de comida del plan.',
+  datos: [
+    ['Qué es', 'Mercado cubierto de unos 580 a 600 metros (según la fuente) con puestos de pescado, carne, verdura y comida para tomar allí.'],
+    ['Cómo llegar', 'Cerca de la estación de Nipponbashi (líneas Sakaisuji y Sennichimae), salida 10, según Live Japan.'],
+    ['Horario', 'Varía según el puesto. Explore Osaka dice que la mayoría abre de 8:00 a 18:00 y que muchos de pescado cierran antes de las 16:30. Fuente secundaria: confirmar.'],
+    ['Cierre', 'Varía según la tienda.'],
+    ['Teléfono', '06-6631-0007 (según varias fuentes; Live Japan indica que atiende solo en japonés).'],
+  ],
+  sinComprobar: ['Datos de la web oficial', 'Normas de comer andando', 'Precios', 'Dieta y alergias', 'Accesibilidad'],
+  reverso: [['Lo que te va a gustar', 'Probar producto fresco en el mercado donde compra la ciudad.'], ['Lo que conviene saber', 'Es una visita de día: muchos puestos cierran por la tarde y cada uno tiene su horario.'], ['Cuándo elegiríamos otra cosa', 'Si quieres cenar o sentarte con calma: muchos puestos ya habrán cerrado.']],
+  nota: 'Datos de fuentes secundarias porque la web oficial no se pudo leer. Sin visita ni revisión de Japonal. Las tres frases del reverso son criterio editorial inferido y necesitan aprobación.',
 }];
 export const PLANES = [{
   id: 'P-libros-cafe', tipo: 'plan', coleccion: 'barrios-y-aficiones', slug: 'seleccion/barrios-y-aficiones/manana-entre-libros-y-cafe',
@@ -70,10 +119,26 @@ export const PLANES = [{
   relaciones: ['F-sabouru', 'F-bondy'], gustos: ['libros', 'cafe'],
   duracion: 'De dos a cuatro horas (objetivo del formato, no comprobado para este plan)',
   paradas: ['F-sabouru', 'F-bondy'],
+  barrioTexto: 'Conocido por sus librerías de segunda mano y sus cafés tradicionales.',
+  paradasTexto: 'Las dos están a poca distancia de la estación de Jimbocho, según la Asociación de Turismo de Chiyoda. El orden y los tiempos entre ellas no están comprobados.',
+  seQueda: 'Hasta entonces el plan se queda en borrador: no se propone ningún horario ni ruta completa.',
   falta: ['Librerías concretas y su horario', 'Recorrido revisado: distancias y tiempos entre paradas', 'Qué orden seguir según la hora', 'Alternativa de domingo, si procede', 'Qué queda fuera', 'Responsable y fecha de revisión'],
   nota: 'Borrador: el barrio y dos paradas están documentados, pero el recorrido no está comprobado ni se ha elegido ninguna librería.',
+}
+, {
+  id: 'P-osaka-mas-alla', tipo: 'plan', coleccion: 'barrios-y-aficiones', slug: 'seleccion/barrios-y-aficiones/osaka-mas-alla-de-dotonbori',
+  titulo: 'Osaka más allá de la foto de Dotonbori', ciudad: 'Osaka', barrio: 'Tenma y Nakazakicho', ocasion: 'Conocer otro ambiente y sentarse a comer',
+  estado: 'borrador', comprobacion: 'documental', fuente: 'Encargo editorial del PDF de estrategia; paradas con la Oficina de Convenciones y Turismo de Osaka', fecha: '29/11/2026', responsable: null,
+  relaciones: ['F-tenjinbashisuji', 'F-nakazakicho', 'F-kuromon'], gustos: ['paseo', 'cafe'],
+  duracion: 'De dos a cuatro horas (objetivo del formato, no comprobado para este plan)',
+  paradas: ['F-nakazakicho', 'F-tenjinbashisuji'],
+  barrioTexto: 'Dos zonas del norte de Osaka (distrito de Kita): una de cafés en casas antiguas y una calle comercial cotidiana.',
+  paradasTexto: 'Las dos están en el distrito de Kita, según la oficina de turismo de Osaka. La distancia entre ellas, el orden y los tiempos no están comprobados. El mercado de Kuromon queda aparte, en el sur de la ciudad, como alternativa de comida.',
+  seQueda: 'Hasta entonces el plan se queda en borrador: no se propone ningún horario ni ruta completa. Falta, además, un sitio concreto donde sentarse a comer: ninguno está documentado todavía.',
+  falta: ['Un lugar concreto donde comer, con horario y condiciones', 'Recorrido revisado: distancia y tiempo entre Nakazakicho y Tenma', 'Qué cafés y tiendas elegir, con horario', 'Mejor momento del día y alternativa de lluvia, si procede', 'Qué queda fuera', 'Responsable y fecha de revisión'],
+  nota: 'Borrador: las dos zonas están documentadas por la oficina de turismo de Osaka, pero el recorrido no está comprobado ni hay un sitio concreto donde comer.',
 }];
-const OTROS_ENCARGOS = [['Cerámica que quieres llevarte a casa', 'Entender qué buscar y dedicar tiempo a elegir.'], ['Una tarde de arquitectura y diseño', 'Mirar la ciudad a través de edificios y espacios.'], ['Osaka más allá de la foto de Dotonbori', 'Conocer otro ambiente y sentarse a comer.']];
+const OTROS_ENCARGOS = [['Cerámica que quieres llevarte a casa', 'Entender qué buscar y dedicar tiempo a elegir.'], ['Una tarde de arquitectura y diseño', 'Mirar la ciudad a través de edificios y espacios.']];
 
 const COLECCIONES = {
   'tokio-a-tu-gusto': { t: 'Tokio, a tu gusto', lead: 'Un mapa esquemático de Tokio para elegir barrio según lo que te apetece: comer con tiempo, un café, una comida sencilla o perderte entre libros.', ante: 'Selecciones con criterio · Piloto' },
@@ -114,15 +179,15 @@ function vistaColeccion(id) {
   const c = COLECCIONES[id]; const comer = id === 'comer-japon';
   const piezas = comer ? FICHAS : PLANES;
   const cuerpo = comer
-    ? `<h2>Fichas</h2><ul class="gl">${FICHAS.map((f) => tarjetaPieza(f)).join('')}</ul>
-      <p class="suave">Tres lugares de Tokio, de tres ocasiones distintas: una comida a la que dedicar tiempo, una pausa de café y una comida sencilla. El objetivo propuesto a 90 días es de 30 fichas, también de Kioto y Osaka; hoy hay estas tres, todas documentales. <a href="${href('seleccion/tokio-a-tu-gusto/')}">Míralas en el mapa de Tokio</a>.</p>
-      <h2>Plan relacionado</h2><ul class="gl">${PLANES.map((p) => tarjetaPieza(p)).join('')}</ul>
+    ? `<h2>Fichas</h2><ul class="gl">${FICHAS.filter((f) => f.coleccion === 'comer-japon').map((f) => tarjetaPieza(f)).join('')}</ul>
+      <p class="suave">Cuatro lugares de ocasiones distintas: una comida a la que dedicar tiempo, una pausa de café, una comida sencilla (las tres en Tokio) y un mercado en Osaka. El objetivo propuesto a 90 días es de 30 fichas, también de Kioto; hoy hay estas cuatro, todas documentales. <a href="${href('seleccion/tokio-a-tu-gusto/')}">Las de Tokio, en el mapa</a>.</p>
+      <h2>Planes relacionados</h2><ul class="gl">${PLANES.filter((p) => FICHAS.some((f) => f.coleccion === 'comer-japon' && f.relaciones.includes(p.id))).map((p) => tarjetaPieza(p)).join('')}</ul>
       <p class="peq suave">Guías ya existentes para organizar las comidas: <a href="${href('l/comer-en-japon/')}">Comer en Japón, sin complicarte el viaje</a> · <a href="${href('l/donde-comer-en-tokio/')}">Dónde comer en Tokio</a>.</p>`
     : `<h2>Planes</h2><ul class="gl">${PLANES.map((p) => tarjetaPieza(p)).join('')}</ul>
       <h2>Otros encargos que aún no se han validado</h2><ul class="gl">${OTROS_ENCARGOS.map(([t, d]) => hueco(t, d)).join('')}</ul>
       <p class="suave">Son ejemplos del encargo, no recorridos comprobados ni establecimientos seleccionados. Un plan se publica con una intención, un recorrido revisado, una condición que importa, una fecha y una persona responsable.</p>
-      <h2>Fichas que sostienen el plan</h2><ul class="gl">${FICHAS.filter((f) => f.relaciones.includes(PLANES[0].id)).map((f) => tarjetaPieza(f)).join('')}</ul>
-      <p class="peq suave">Guía existente para elegir zonas: <a href="${href('l/barrios-tokio/')}">Barrios de Tokio</a>.</p>`;
+      <h2>Fichas que sostienen los planes</h2><ul class="gl">${FICHAS.filter((f) => f.relaciones.length).map((f) => tarjetaPieza(f)).join('')}</ul>
+      <p class="peq suave">Guía existente para elegir zonas de Tokio: <a href="${href('l/barrios-tokio/')}">Barrios de Tokio</a>.</p>`;
   const html = `<section class="sec"><div class="w" style="max-width:980px">${migas(`<span aria-current="page">${esc(c.t)}</span>`)}
     <p class="ante">${esc(c.ante)}</p><h1>${esc(c.t)}</h1><p class="lead">${esc(c.lead)}</p>
     ${aviso('Primera entrega del piloto: una colección pequeña que ya permite elegir. Ningún lugar ni plan ha sido revisado todavía por Japonal; cada pieza muestra su estado. Las cifras de volumen son objetivos propuestos, no un compromiso.')}
@@ -132,7 +197,7 @@ function vistaColeccion(id) {
 }
 
 function vistaFicha(f) {
-  const html = `<section class="sec"><div class="w" style="max-width:820px">${migas(`<a href="${href('seleccion/comer-japon/')}">Comer Japón</a>`, `<span aria-current="page">${esc(f.titulo)}</span>`)}
+  const html = `<section class="sec"><div class="w" style="max-width:820px">${migas(f.coleccion === 'comer-japon' ? `<a href="${href('seleccion/comer-japon/')}">Comer Japón</a>` : `<a href="${href('seleccion/barrios-y-aficiones/')}">Barrios y aficiones</a>`, `<span aria-current="page">${esc(f.titulo)}</span>`)}
     <p class="ante">Ficha de lugar · ${esc(f.barrio)}, ${esc(f.ciudad)}</p><h1>${esc(f.titulo)}</h1><p class="lead">${esc(f.ocasion)}.</p>
     <p>${chip(f.estado)}</p>
     ${aviso(esc(f.nota))}
@@ -140,9 +205,9 @@ function vistaFicha(f) {
     <p class="peq suave"><b>Sin comprobar, por eso no se muestran:</b> ${f.sinComprobar.map(esc).join(', ')}.</p>
     ${reverso(f)}
     <div class="gantes"><h2>Trazabilidad</h2><dl><dt>Tipo de comprobación</dt><dd>${esc(COMPROBACION[f.comprobacion])}. No es una visita.</dd><dt>Fuente</dt><dd>${esc(f.fuente)}, consultada el ${f.fecha}.</dd><dt>Revisor</dt><dd><strong>Pendiente de asignar por Japonal.</strong> La firma solo se añade tras su revisión y aprobación.</dd><dt>Estado</dt><dd>${esc(ESTADOS[f.estado].t)}: ${esc(ESTADOS[f.estado].d)}</dd></dl></div>
-    <h2>Dónde encaja</h2><p class="suave">${esc(f.dondeEncaja)} ${f.relaciones.includes(PLANES[0].id) ? `Plan relacionado: «<a href="${href(PLANES[0].slug + '/')}">${esc(PLANES[0].titulo)}</a>», que sigue en borrador.` : ''} <a href="${href('seleccion/tokio-a-tu-gusto/')}">Verlo en el mapa de Tokio</a>.</p>
+    <h2>Dónde encaja</h2><p class="suave">${esc(f.dondeEncaja)} ${(() => { const pl = PLANES.find((x) => f.relaciones.includes(x.id)); return pl ? `Plan relacionado: «<a href="${href(pl.slug + '/')}">${esc(pl.titulo)}</a>», que sigue en borrador.` : ''; })()} ${f.ciudad === 'Tokio' ? `<a href="${href('seleccion/tokio-a-tu-gusto/')}">Verlo en el mapa de Tokio</a>.` : ''}</p>
     ${cta(f)}
-    <p style="margin-top:24px"><a class="enlace" href="${href('seleccion/comer-japon/')}">Volver a Comer Japón</a></p></div></section>`;
+    <p style="margin-top:24px"><a class="enlace" href="${href(f.coleccion === 'comer-japon' ? 'seleccion/comer-japon/' : 'seleccion/barrios-y-aficiones/')}">${f.coleccion === 'comer-japon' ? 'Volver a Comer Japón' : 'Volver a Barrios y aficiones'}</a></p></div></section>`;
   return { titulo: `${f.titulo}: ficha documental | Japonal`, html, post: () => ligarCta(f) };
 }
 
@@ -151,10 +216,10 @@ function vistaPlan(p) {
     <p class="ante">Plan por afición · ${esc(p.ciudad)}</p><h1>${esc(p.titulo)}</h1><p class="lead">${esc(p.ocasion)}.</p>
     <p>${chip(p.estado)}</p>
     ${aviso(esc(p.nota))}
-    <div class="gantes"><h2>Qué es este plan</h2><dl><dt>Duración</dt><dd>${esc(p.duracion)}</dd><dt>Barrio</dt><dd>${esc(p.barrio)}, ${esc(p.ciudad)}. Conocido por sus librerías de segunda mano y sus cafés tradicionales.</dd></dl></div>
-    <h2>Paradas documentadas</h2><p class="suave">Las dos están a poca distancia de la estación de Jimbocho, según la Asociación de Turismo de Chiyoda. El orden y los tiempos entre ellas no están comprobados.</p><ul class="gl">${p.paradas.map((id) => tarjetaPieza(FICHAS.find((f) => f.id === id))).join('')}</ul>
+    <div class="gantes"><h2>Qué es este plan</h2><dl><dt>Duración</dt><dd>${esc(p.duracion)}</dd><dt>Zona</dt><dd>${esc(p.barrio)}, ${esc(p.ciudad)}. ${esc(p.barrioTexto)}</dd></dl></div>
+    <h2>Paradas documentadas</h2><p class="suave">${esc(p.paradasTexto)}</p><ul class="gl">${p.paradas.map((id) => tarjetaPieza(FICHAS.find((f) => f.id === id))).join('')}</ul>
     <h2>Lo que falta para publicarlo</h2><ul class="falta">${p.falta.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-    <p class="suave">Hasta entonces el plan se queda en borrador: no se propone ningún horario ni ruta completa.</p>
+    <p class="suave">${esc(p.seQueda)}</p>
     <p class="peq suave">Fuente: ${esc(p.fuente)}. Responsable: <strong>pendiente de asignar por Japonal</strong>.</p>
     ${cta(p)}
     <p style="margin-top:24px"><a class="enlace" href="${href('seleccion/barrios-y-aficiones/')}">Volver a Barrios y aficiones</a></p></div></section>`;
@@ -176,8 +241,8 @@ function vistaInventario() {
     <p class="ante">Selecciones con criterio · Piloto</p><h1>Inventario editorial de esta demo</h1><p class="lead">Qué existe, qué se conserva, qué se amplía y qué falta. El plan del blog (tres actualizaciones y dos artículos nuevos condicionados por semana) se mantiene aparte.</p>
     ${aviso('Esta página es interna de la demo: no forma parte de la web de Japonal.')}
     <div class="tabla-sc"><table class="inv"><thead><tr><th scope="col">Pieza</th><th scope="col">Decisión</th><th scope="col">Uso en el piloto</th><th scope="col">Falta</th></tr></thead><tbody>${filas.map((r) => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-    <h2>Piezas de la primera entrega</h2><ul class="falta"><li>3 fichas documentales de Tokio (Tempura Kondo, Sabouru, Bondy Jimbocho): <strong>pendientes de comprobación</strong>; fuente y fecha 29/11/2026; sin revisor.</li><li>1 plan (Una mañana entre libros y café, Jimbocho): <strong>borrador</strong>; dos paradas documentadas, sin recorrido comprobado.</li><li>1 mapa esquemático de Tokio con 7 barrios y los filtros por gusto.</li><li>1 página de frases en japonés con audio del dispositivo.</li><li>3 encargos de plan: reservados, sin contenido.</li></ul>
-    <h2>Lo que necesita una decisión de Japonal</h2><ul class="falta"><li>Confirmar o cambiar los tres lugares elegidos, y quién revisa cada ficha.</li><li>Fichas de Kioto y Osaka.</li><li>Librerías concretas y recorrido comprobado del plan de Jimbocho, y quién firma.</li><li>Aprobar o cambiar las frases del «reverso de la postal» de cada ficha.</li><li>Que una persona con japonés nativo revise las frases y grabe el audio.</li><li>Permiso para auditar el Kit privado.</li><li>Autorización de imágenes o testimonios, si se usan.</li><li>Dedicación y presupuesto, que se acuerdan por separado.</li></ul>
+    <h2>Piezas de la primera entrega</h2><ul class="falta"><li>3 fichas documentales de Tokio (Tempura Kondo, Sabouru, Bondy Jimbocho) y 3 de Osaka (Tenjinbashisuji, Nakazakicho y el mercado de Kuromon; este último solo con fuentes secundarias): <strong>pendientes de comprobación</strong>; fuente y fecha 29/11/2026; sin revisor.</li><li>2 planes (Una mañana entre libros y café, en Jimbocho; Osaka más allá de la foto de Dotonbori): <strong>borrador</strong>; paradas documentadas, sin recorrido comprobado ni, en el de Osaka, un sitio concreto donde comer.</li><li>1 mapa esquemático de Tokio con 7 barrios y los filtros por gusto.</li><li>1 página de frases en japonés con audio del dispositivo.</li><li>2 encargos de plan: reservados, sin contenido.</li></ul>
+    <h2>Lo que necesita una decisión de Japonal</h2><ul class="falta"><li>Confirmar o cambiar los tres lugares elegidos, y quién revisa cada ficha.</li><li>Fichas de Kioto, y más de Osaka y Tokio hasta llegar a las 30.</li><li>Librerías concretas y recorrido comprobado del plan de Jimbocho, y quién firma.</li><li>Aprobar o cambiar las frases del «reverso de la postal» de cada ficha.</li><li>Que una persona con japonés nativo revise las frases y grabe el audio.</li><li>Permiso para auditar el Kit privado.</li><li>Autorización de imágenes o testimonios, si se usan.</li><li>Dedicación y presupuesto, que se acuerdan por separado.</li></ul>
     <h2>Estados editoriales</h2><dl class="datos">${Object.entries(ESTADOS).map(([k, v]) => `<dt>${chip(k)}</dt><dd>${esc(v.d)}</dd>`).join('')}</dl>
     <h2>Cambios de URL</h2><p class="suave">Ninguno. Las URLs actuales de Japonal no cambian; las selecciones son páginas nuevas de esta demo.</p>
     <h2>Mantenimiento propuesto</h2><p class="suave">Revisión mensual de fichas destacadas y antes de incorporarlas a un presupuesto; revisión completa trimestral y adicional cuando se anuncie un cambio. La fecha solo cambia tras una revisión real.</p>
@@ -221,7 +286,7 @@ function vistaMapa() {
       const F = FICHAS.filter((f) => f.barrio === b.t);
       $('#tm-detalle').innerHTML = `<h2>${esc(b.t)}</h2><p>${esc(b.d)}</p>
         ${F.length ? `<p class="peq suave">Fichas de este barrio:</p><ul class="gl">${F.map((f) => tarjetaPieza(f)).join('')}</ul>` : '<p class="peq suave">Todavía no hay fichas de lugares en este barrio.</p>'}
-        ${F.length && PLANES.some((p) => p.barrio === b.t) ? `<p class="peq"><a class="enlace" href="${href(PLANES[0].slug + '/')}">Plan relacionado: ${esc(PLANES[0].titulo)} (borrador)</a></p>` : ''}
+        ${F.length && PLANES.some((p) => p.barrio === b.t) ? `<p class="peq"><a class="enlace" href="${href(PLANES.find((p) => p.barrio === b.t).slug + '/')}">Plan relacionado: ${esc(PLANES.find((p) => p.barrio === b.t).titulo)} (borrador)</a></p>` : ''}
         ${b.guia ? `<p class="peq"><a class="enlace" href="${href(b.guia + '/')}">Guía de Japonal sobre ${esc(b.t)}</a></p>` : ''}
         <p class="peq suave">Descripción general del barrio, no una selección de Japonal.</p>`;
     };

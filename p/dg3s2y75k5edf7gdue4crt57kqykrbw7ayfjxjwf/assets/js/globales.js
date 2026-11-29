@@ -274,6 +274,7 @@ const INFO = [
   ['Teléfonos útiles en Japón', 'Urgencias, embajada, llamar a España y WhatsApp.', 'telefonos-utiles-japon/', 'telefonos emergencia policia ambulancia 110 119 embajada whatsapp llamar españa roaming esim internet cobertura'],
   ['Frases en japonés para tu viaje', 'Vocabulario básico con pronunciación y audio.', 'frases-en-japones/', 'frases vocabulario japones audio pronunciacion hola gracias restaurante'],
   ['Tokio, a tu gusto', 'Mapa de barrios para elegir según tus gustos.', 'seleccion/tokio-a-tu-gusto/', 'mapa barrios tokio gustos jimbocho ginza'],
+  ['Osaka más allá de Dotonbori', 'Borrador de plan: Nakazakicho y la calle Tenjinbashisuji.', 'seleccion/barrios-y-aficiones/osaka-mas-alla-de-dotonbori/', 'osaka dotonbori nakazakicho tenma tenjinbashisuji kuromon cafes mercado plan'],
 ];
 let indiceBusq = null;
 function indiceDatos() {
