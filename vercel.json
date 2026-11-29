@@ -21,12 +21,12 @@
   ],
   "rewrites": [
     {
-      "source": "/p/07e444a07334bd63f5daaafe",
-      "destination": "/p/07e444a07334bd63f5daaafe/app"
+      "source": "/p/dg3s2y75k5edf7gdue4crt57kqykrbw7ayfjxjwf",
+      "destination": "/p/dg3s2y75k5edf7gdue4crt57kqykrbw7ayfjxjwf/app"
     },
     {
-      "source": "/p/07e444a07334bd63f5daaafe/(.*)",
-      "destination": "/p/07e444a07334bd63f5daaafe/app"
+      "source": "/p/dg3s2y75k5edf7gdue4crt57kqykrbw7ayfjxjwf/(.*)",
+      "destination": "/p/dg3s2y75k5edf7gdue4crt57kqykrbw7ayfjxjwf/app"
     }
   ]
 }
