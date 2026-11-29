@@ -205,6 +205,7 @@ const SLUG_JR = 'l/subida-precio-japan-rail-pass';
 const tarjetaJR = () => `<aside class="jr-dest" aria-labelledby="jr-t"><div><p class="ante">Guía de muestra</p><h3 id="jr-t">¿Te compensa el Japan Rail Pass?</h3><p>Cuatro rutas calculadas con billetes sueltos y pases regionales para decidir sin pagar de más. Las tarifas se validan con las fuentes oficiales antes de publicar.</p></div><a class="btn" href="${href(SLUG_JR + '/')}">Leer la guía</a></aside>`;
 function vistaJR() {
   const html = `<section class="sec"><div class="w"><nav class="migas" aria-label="Migas de pan"><a href="${href()}">Inicio</a> › <a href="${href('viajar-a-japon/')}">Blog y guías</a> › <span aria-current="page">Japan Rail Pass</span></nav>
+  <h1 class="sr">Japan Rail Pass: precios y cuándo merece la pena</h1>
   <p class="aviso-demo" role="note"><strong>Artículo de muestra.</strong> Las tarifas siguen pendientes de validar con las fuentes oficiales; mantiene la URL de la guía actual.</p>
   <iframe class="jr-marco" id="jr-marco" title="Japan Rail Pass: precios y cuándo merece la pena" src="${href('articulo/japan-rail-pass/')}?incrustado=1" loading="lazy"></iframe></div></section>`;
   const post = () => { const f = document.getElementById('jr-marco'); if (!f) return; const aj = () => { try { const d = f.contentDocument; if (d && d.documentElement) f.style.height = Math.ceil(d.documentElement.scrollHeight) + 'px'; } catch (_) { /* mismo origen: no debería fallar */ } };
@@ -221,7 +222,7 @@ export function vistaGuias(p) {
   if (p === 'descubre-japon') return vistaDescubre();
   if (p === 'telefonos-utiles-japon') return vistaTelefonos();
   if (p === 'como-moverte-por-japon') return vistaTransporte();
-  if (p === 'frases-en-japones') { try { history.replaceState(null, '', location.pathname + location.search + '#frases'); } catch (_) { /* sin historial */ } return vistaJaponesCostumbres(); }
+  if (p === 'frases-en-japones') { try { history.replaceState(null, '', location.pathname + location.search + '#frases'); } catch (_) { /* sin historial */ } const v = vistaJaponesCostumbres(); return { ...v, titulo: 'Frases en japonés para tu viaje | Japonal' }; }
   const sel = vistaSeleccion(p); if (sel) return sel;
   if (p === 'l/comer-en-japon') return comer();
   const a = porSlug(p); if (a) return articulo(a);
