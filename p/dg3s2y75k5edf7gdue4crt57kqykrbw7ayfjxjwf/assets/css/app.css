@@ -1183,3 +1183,14 @@ dialog.jc-dlg[open],dialog.fr-dlg[open],dialog.reg[open]{overflow:auto}
 .dj-ul{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))!important;gap:.6rem!important}.dj-ca{padding:.75rem .9rem!important}.dj-i{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media(max-width:700px){.dc-g{grid-template-columns:1fr}.dc{aspect-ratio:16/8}.dh{min-height:300px}.dh-c{padding:20px}}
 @media(prefers-reduced-motion:reduce){.dc img{transition:none}.dc:hover img{transform:none}}
+
+/* Rediseño editorial 29-nov: categorías visuales de Guías */
+.gfam.gfam{display:grid;gap:16px;grid-template-columns:repeat(3,1fr);list-style:none;padding:0}
+.gfam-f{position:relative;display:block;aspect-ratio:3/2;border-radius:16px;overflow:hidden;color:#fff;text-decoration:none;background:#203338;padding:0!important;border:0!important}
+.gfam-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.gfam-c{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:16px;background:linear-gradient(to top,rgba(20,30,32,.92),rgba(20,30,32,.2) 70%)}
+.gfam-c b{font:600 22px/1.2 var(--f-tit);color:#fff}.gfam-c small{font-size:14.5px;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gfam-f:hover img{transform:scale(1.04)}.gfam-f:focus-visible{outline:3px solid #D5A361;outline-offset:3px}
+@media(max-width:900px){.gfam.gfam{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.gfam.gfam{grid-template-columns:1fr}.gfam-f{aspect-ratio:16/8}}
+@media(prefers-reduced-motion:reduce){.gfam-f img{transition:none}.gfam-f:hover img{transform:none}}

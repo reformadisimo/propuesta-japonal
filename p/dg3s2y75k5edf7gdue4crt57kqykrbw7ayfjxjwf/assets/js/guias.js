@@ -41,6 +41,7 @@ function buscar(q, f, c) {
 
 const tarjeta = (a, extra = '') => `<li class="gt"><a class="gt-a" href="${demoUrl(a)}"><span class="gt-meta">${esc(fam(a.fam).t)} · ${esc(a.ciudad)}</span><span class="gt-t">${esc(a.t)}</span><span class="gt-r">${esc(a.r)}</span></a>${extra}</li>`;
 
+const FOTO_FAM = { plan: 'tokio', ciudades: 'asakusa', rutas: 'bambu', comer: 'izakaya', exp: 'kimono', cuando: 'kioto-noche' }; /* fotos de archivo orientativas */
 /* ---------- Hub /viajar-a-japon/ ---------- */
 function hub() {
   const sp = new URLSearchParams(location.search); const q0 = sp.get('q') || ''; const f0 = FAMILIAS.some((x) => x.id === sp.get('f')) ? sp.get('f') : ''; const c0 = CIUDADES.includes(sp.get('c')) ? sp.get('c') : '';
@@ -62,8 +63,8 @@ function hub() {
   ${tarjetaJR()}
   <h2 id="empieza" style="margin-top:36px">Empieza por aquí</h2>
   <ul class="gl gl3">${inicio.map((a) => tarjeta(a)).join('')}</ul>
-  <h2 style="margin-top:44px">Elige por tema</h2>
-  <ul class="gfam">${FAMILIAS.map((x) => `<li><a class="gfam-a" href="#fam-${x.id}"><b>${x.t}</b><small>${x.sub}</small></a></li>`).join('')}</ul>
+  <h2 style="margin-top:44px">Elige por tema</h2><p class="peq suave">Fotos de archivo orientativas. Cada tema reúne todas sus guías.</p>
+  <ul class="gfam">${FAMILIAS.map((x) => { const f = FOTO_FAM[x.id]; return `<li><a class="gfam-a gfam-f" href="#fam-${x.id}"><img src="${new URL('../img/f/' + f + '-640.webp', import.meta.url).href}" alt="" loading="lazy" width="640" height="400"><span class="gfam-c"><b>${x.t}</b><small>${x.d}</small></span></a></li>`; }).join('')}</ul>
   ${FAMILIAS.map((x) => { const L = ARTICULOS.filter((a) => a.fam === x.id); return `<section class="gsec" id="fam-${x.id}" aria-labelledby="h-${x.id}"><h2 id="h-${x.id}">${x.t}</h2><p class="suave">${x.d}</p><ul class="gl">${L.slice(0, 6).map((a) => tarjeta(a)).join('')}</ul>${L.length > 6 ? `<details class="gmas"><summary>Ver las ${L.length - 6} guías restantes de ${x.t.toLowerCase()}</summary><ul class="gl">${L.slice(6).map((a) => tarjeta(a)).join('')}</ul></details>` : ''}</section>`; }).join('')}
   <div class="gfin"><h2>¿Prefieres que te ayudemos a elegir?</h2><p>Cuéntanos tu idea y te proponemos dos caminos posibles. No hay compromiso ni reserva.</p><div class="acciones"><a class="btn" href="${href('encuentra-tu-ruta/')}">Encuentra tu ruta</a><a class="btn sec2" href="${href('blog-viajes-japon/')}">Todos los artículos</a></div></div>
   </div></div></section>`;
