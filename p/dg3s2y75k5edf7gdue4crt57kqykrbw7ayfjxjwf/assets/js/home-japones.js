@@ -62,7 +62,7 @@ const cambiarSigno = () => {
     es.textContent = s.es.replace('Hola / b', 'B').replace(/ \(.*\)/, ''); ro.innerHTML = sil(s.ro.replace('.', '')); ro.setAttribute('aria-label', `Se pronuncia: ${s.ro}`);
     b.dataset.hj = s.id; b.dataset.t = s.jp; b.setAttribute('aria-label', `Escuchar: ${s.jp}, ${s.es.toLowerCase()}`);
   };
-  const quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const quieto = !document.documentElement.classList.contains('mov') && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (quieto) { poner(); return; }
   hs.classList.add('hs-cae'); setTimeout(() => { poner(); hs.classList.remove("hs-cae"); hs.classList.add("hs-sube"); setTimeout(() => hs.classList.remove("hs-sube"), 900); }, 600);
 };
