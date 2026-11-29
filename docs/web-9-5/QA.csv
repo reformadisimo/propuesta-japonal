@@ -1,0 +1,22 @@
+id,prueba,estado,evidencia
+T01,Paridad de contenido con el original (paginas principales),PARCIAL,Matriz y registro de URLs existentes; no se ha rastreado el original completo
+T02,Parques,PARCIAL,Fichas existen y buscables; fotos sin licencia documentada
+T03,Experiencias (kimono te sumo samurai),PARCIAL,Existen y buscables; profundidad no comparada con original
+T04,Itinerario dia a dia en fichas,PARCIAL,10/12/15 dias completos (t04.js); luna de miel por tramos 13 dias; familia por tramos; Alpes sin detalle en original
+T05,Combinados,PARCIAL,7 paginas existen; no comparadas con originales
+T06,Guia de transporte,NO PROBADO,
+T07,Sin 404 ni paginas rotas,PASS,Rastreo 172 paginas a 375 y 1280 px sin fallos ni NO EXISTE (29-11 20:3x)
+T08,Buscador,PASS,t08.js con viajes experiencias parques combinados guias
+T09,Filtros,PASS,t09b.js
+T10,Menu en 8 anchos,PASS,t10.js
+T11,Configurador y persistencia al recargar,PASS,t11b.js; solo simulacion; datos personales no se guardan
+T12,Pop-ups,PARCIAL,t13b.js; solo rutas piloto por diseno
+T13,Sin desborde horizontal,PASS,Rastreo 375 y 1280: DESBORDE vacio
+T14,Accesibilidad automatica (axe),PARCIAL,Sin fallos reales; lector de pantalla y teclado completo no probados
+T15,Imagenes y licencias,FAIL,Fotos de archivo sin autorizacion; falta asset-manifest.csv
+T16,Paginas legales,NO PROBADO,
+T17,Demo no indexable y sin datos enviados,PASS,SIN ROBOTS 0 en rastreo (noindex en todas); sin cookies
+T18,Lighthouse y Web Vitals,NO PROBADO,
+T19,Dispositivos reales Safari Firefox Android,NO PROBADO,
+T20,Modulo del tiempo y /tiempo-en-japon/,BLOCKED,Requiere datos reales; sin construir
+T21,Articulo JR Pass,PASS,Contenido en iframe articulo/japan-rail-pass (2590 palabras); el aviso de poco texto del rastreo es falso positivo
