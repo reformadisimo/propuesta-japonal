@@ -230,3 +230,4 @@ Abierto antes de poder hablar de 9,5 (ningún P0 se declara cerrado sin esto):
 - Autor «Claude» en el commit b232b75: lo corrige Ig con `git commit --amend --reset-author` y `git push --force-with-lease`; no lo hago yo.
 
 - 29-nov (tarde): Parques: hub con fotos de archivo y 10 URL propias (`experiencias-japon/parques-atracciones-tematicos/<slug>/`); cada experiencia con ficha de héroe fotográfico. Contenido solo de la ficha pública; sin horarios ni precios. Pendiente: 7 productos y 118 guías /l/.
+- 29-nov: Desarrolladas las 7 URL de producto que faltaban (Dubái, Navidad, lujo, Kumano a tu aire, temporadas, opiniones, luna de miel desde México). Sin precios ni opiniones inventadas; fotos de archivo. Pendiente: 118 guías /l/.

@@ -40,7 +40,12 @@ const resumen = (dur, precio, nota) => `<div class="fx-res"><div class="panel"><
 
 const dias = (a) => `<ol class="fx-dias">${a.map(([d, t]) => `<li><b>${d}</b><span>${t}</span></li>`).join('')}</ol>`;
 
+const heroFoto = (k, alt, ante, h1, lead) => `<header class="fr-h"><img src="${new URL('../img/f/' + k + '.webp', import.meta.url).href}" alt="${alt} (imagen de archivo)" width="1400" height="788"><div class="fr-t w"><p class="fr-a">${ante}</p><h1>${h1}</h1><p>${lead}</p></div></header>`;
 const fichaViaje = (href, d, actual) => {
+  if (d.foto) { const p = fichaViaje0(href, d, actual); return heroFoto(d.foto[0], d.foto[1], d.ante, d.h1, d.lead) + p.replace(/<section class="sec"><div class="w" style="max-width:880px"><p class="ante">[\s\S]*?<\/p><h1>[\s\S]*?<\/h1><p class="lead">[\s\S]*?<\/p>/, '<section class="sec"><div class="w" style="max-width:880px">'); }
+  return fichaViaje0(href, d, actual);
+};
+const fichaViaje0 = (href, d, actual) => {
   const inc = d.incluye ? `<div class="panel"><h2 style="margin-top:0;font-size:22px">Qué incluye</h2>${lista(d.incluye)}</div>` : '';
   const noinc = `<div class="panel"><h2 style="margin-top:0;font-size:22px">Qué no incluye</h2>${d.noIncluye ? lista(d.noIncluye) : '<p class="suave">La página original no detalla exclusiones. Se confirmaría en la propuesta personalizada.</p>'}</div>`;
   return pagina(d.ante, d.h1, d.lead,
@@ -142,7 +147,74 @@ const kumanoExtra = (href) => `<p class="btn-fila"><a class="btn sec2" href="${h
 
 const hubCard = (h, href, t, dur, precio, desc, ruta) => `<div class="panel"><h2 style="margin-top:0;font-size:22px">${t}</h2><p class="suave">${dur} · desde ${precio} por persona</p><p>${desc}</p><p><a class="btn sec2" href="${href(ruta)}">Ver este combinado</a></p></div>`;
 
+
+const DUBAI = {
+  foto: ['tokio', 'Tokio de noche'], ante: 'Combinados', h1: 'Viaje combinado Japón y Dubái', lead: 'Quince días por Japón y cinco en Dubái: tradición japonesa primero y, después, hoteles de lujo y arquitectura futurista.',
+  dur: 'Unos 20 días (15 en Japón y 5 en Dubái)', precio: 'presupuesto a medida', notaPrecio: 'En esta demo no se publica ningún importe: se calcula en la propuesta.', ruta: 'japon-viajes/combinados/dubai/',
+  recorrido: dias([['Tokio', 'Primer contacto con la ciudad y escapada a Hakone para dormir en un ryokan con baño termal.'], ['Kioto y Nara', 'Fushimi Inari, templos y una excursión a Nara.'], ['Osaka', 'Un tramo urbano y gastronómico antes de subir al norte.'], ['Takayama, Shirakawago y Kanazawa', 'Montaña, casas de tejado inclinado y barrios históricos.'], ['Vuelta a Tokio', 'Último tramo en Japón antes de volar a Dubái.'], ['Dubái', 'Cinco días libres en un hotel todo incluido. La ficha sugiere el Burj Khalifa y los zocos.']]),
+  exp: ['Noche en ryokan con onsen', 'Excursiones a Nara y Shirakawago', 'Estancia libre en Dubái con hotel todo incluido'],
+  incluye: ['Vuelos', 'Pase ilimitado de trenes, con tren bala y ferry', 'Hoteles céntricos', 'Una noche en ryokan con onsen', 'SIM con datos ilimitados', 'Asesoramiento personalizado y dossier de viaje', 'Asistencia médica telefónica 24 horas en castellano', 'Seguro de viaje'],
+  noIncluye: null,
+  faq: [['¿Se puede adaptar?', 'Sí. La ficha original lo presenta como un itinerario modificable según cada persona.'], ['¿Para quién es?', 'Para quien quiere combinar cultura, gastronomía y naturaleza con alojamientos de lujo, y ver dos destinos sin planificarlo todo.']],
+  pendiente: ['Precio, vuelos entre Tokio y Dubái y requisitos de entrada a Emiratos: se validan con Japonal antes de publicar.', 'La ficha no detalla exclusiones.'],
+};
+const NAVIDAD = {
+  foto: ['kioto-noche', 'Kioto de noche'], ante: 'Viajes por temporada', h1: 'Viaje a Japón en Navidad y Fin de Año', lead: 'Quince días para vivir las fiestas de invierno: luces, templos en Nochevieja, nieve y gastronomía de temporada.',
+  dur: '15 días', precio: 'presupuesto a medida', notaPrecio: 'En esta demo no se publica ningún importe: depende de fechas y de la temporada.', ruta: 'japon-viajes/viaje-japon-navidad/',
+  recorrido: dias([['Osaka', 'Llegada y primer tramo de la ruta.'], ['Kioto y Nara', 'Templos, barrios tradicionales y excursión a Nara.'], ['Takayama y Shirakawago', 'Pueblos de montaña en pleno invierno.'], ['Matsumoto y Nagano', 'Castillo y entorno alpino.'], ['Tokio', 'Final del viaje, con escapadas opcionales a Kamakura, Kawagoe o Nikko.']]),
+  exp: ['Luces y mercados navideños en varias ciudades', 'Templos para Nochevieja y Año Nuevo', 'Festivales de nieve y de linternas', 'Gastronomía típica de la temporada'],
+  incluye: ['Vuelos', 'Pase ilimitado de trenes, con tren bala', 'Hoteles céntricos con desayuno', 'Una noche en ryokan con onsen', 'SIM con datos', 'Asesoramiento personalizado y dossier de viaje', 'Asistencia médica telefónica 24 horas en castellano', 'Seguro de viaje'],
+  noIncluye: null,
+  faq: [['¿Se puede personalizar?', 'Sí, el itinerario es una base ajustable.'], ['¿Qué se vive en Año Nuevo?', 'Es la fiesta más importante del país: los templos reciben visitas a medianoche y se mantienen tradiciones de fin de año.']],
+  pendiente: ['Precio y fechas concretas: se validan con Japonal.', 'En estas fechas muchos negocios cierran unos días: se confirma al preparar la propuesta.'],
+};
+const LUJO = {
+  foto: ['kiyomizu', 'Templo de Kiyomizu-dera'], ante: 'Viajes de lujo', h1: 'Viajes de lujo a Japón', lead: 'Alojamientos exclusivos, alta gastronomía y experiencias poco habituales, con un itinerario base de doce días que se adapta a ti.',
+  dur: '12 días (itinerario modelo)', precio: 'presupuesto a medida', notaPrecio: 'Japonal no publica precio para esta propuesta.', ruta: 'japon-viajes/lujo/',
+  recorrido: dias([['Tokio', 'Ciudad y restauración de alto nivel.'], ['Hakone', 'Noche en ryokan con onsen.'], ['Kioto', 'Templos y barrios históricos.'], ['Nara', 'Parque, venados y templos.'], ['Osaka', 'Cierre gastronómico del viaje.']]),
+  exp: ['Vuelos en helicóptero', 'Kimono y ceremonia del té', 'Entrenamiento de sumo y experiencia samurái', 'Alojamientos de lujo como Aman Tokyo, Hoshinoya Tokyo o Gora Kadan', 'Transporte exclusivo, como el Shinkansen Gran Class o trenes turísticos'],
+  incluye: ['Vuelos, directos o con escala', 'Pase ilimitado de trenes, con tren bala', 'Hoteles céntricos con desayuno y una noche en ryokan con onsen', 'SIM con datos ilimitados', 'Asesoramiento personalizado y guía de Japonal', 'Asistencia médica telefónica 24 horas en castellano', 'Seguro de viaje'],
+  noIncluye: null,
+  faq: [['¿Para quién es?', 'Para quien busca exclusividad, itinerarios flexibles y atención personalizada: parejas, familias o viajeros con interés cultural y comodidad.'], ['¿Se combina con otros destinos?', 'Sí: Maldivas, Okinawa, Tailandia o Bali.']],
+  pendiente: ['Nombres de hoteles y de experiencias, tal como aparecen en la ficha pública: se confirma su disponibilidad.', 'Las valoraciones de Google y Bodas.net se muestran en Opiniones.'],
+};
+const KUMANO_AIRE = {
+  foto: ['bambu', 'Bosque de bambú'], ante: 'A tu aire', h1: 'Viaje a tu aire por el Kumano Kodo', lead: 'Quince días entre las grandes ciudades y la ruta de peregrinación de Wakayama, con onsen tradicionales.',
+  dur: '15 días', precio: 'presupuesto a medida', notaPrecio: 'Al ser un viaje a medida, el importe se calcula en la propuesta.', ruta: 'viajes-a-japon/a-tu-aire/kumano-kodo/',
+  recorrido: dias([['Días 1-3', 'Vuelo a Tokio y ciudad: Asakusa, Harajuku, Shibuya y Akihabara.'], ['Día 4', 'Excursión a Nikko, Patrimonio de la Humanidad.'], ['Día 5', 'Hakone: barco, teleférico y noche en ryokan con onsen privado.'], ['Días 6-7', 'Takayama y Kanazawa.'], ['Días 8-10', 'Kioto y Nara.'], ['Día 11', 'Osaka, con Himeji o Kobe como opción.'], ['Días 12-13', 'Kii-Katsuura y Nachi Taisha, ruta del Kumano Kodo y Yunomine Onsen.'], ['Día 14', 'Regreso en tren a Tokio.'], ['Día 15', 'Vuelo de vuelta.']]),
+  exp: ['Tramo de senderismo del Kumano Kodo', 'Onsen tradicionales', 'Excursión a Nikko'],
+  incluye: ['Vuelos, directos o con escala', 'Pase ilimitado de trenes, con tren bala y ferry', 'Hoteles céntricos y una noche en ryokan con onsen privado', 'SIM con datos ilimitados', 'Asesoramiento personalizado y dossier de viaje', 'Asistencia en castellano 24 horas', 'Seguro de asistencia médica'],
+  noIncluye: null,
+  faq: [['¿Qué esfuerzo físico requiere?', 'La ficha no lo indica. Menciona un tramo de senderismo y una cuesta, así que conviene contar con bastante caminata.'], ['¿Cuándo ir?', 'La ficha original no recomienda épocas; en temporada alta pueden subir los precios.']],
+  pendiente: ['Nivel físico y mejores fechas: no figuran en la ficha, se validan con Japonal.', 'Existe también la ruta temática de Kumano Kodo (ver enlace inferior).'],
+  extraBtn: ' <a class="btn sec2" href="HREF_KUMANO">Ruta temática de Kumano Kodo</a>',
+  relacionados: false,
+};
+const MEXICO = {
+  foto: ['fushimi', 'Torii de Fushimi Inari'], ante: 'Luna de miel', h1: 'Luna de miel en Japón desde México', lead: 'Una ruta de quince días para parejas, a vuestro ritmo y con apoyo por WhatsApp en español durante todo el viaje.',
+  dur: '15 días', precio: 'presupuesto a medida', notaPrecio: 'En esta demo no se publica ningún importe.', ruta: 'luna-de-miel-en-japon-desde-mexico/',
+  recorrido: dias([['Osaka', '2 noches: comida callejera, mirador y, si queréis, un parque temático.'], ['Nara', 'Parada de un día: venados, Todai-ji y Kasuga Taisha.'], ['Kioto', '4 noches: Fushimi Inari, Kiyomizu-dera, Gion, Kinkaku-ji y Arashiyama.'], ['Hakone', '1 noche en ryokan con onsen privado, cena kaiseki y vistas al Fuji si despeja.'], ['Tokio', '5 noches con días libres: Asakusa, Shibuya, Shinjuku, Ueno y Akihabara.']]),
+  exp: ['Paseo en kimono por Kioto', 'Ceremonia del té', 'Detalle para la pareja y aviso de luna de miel a los hoteles'],
+  incluye: ['Vuelos redondos desde vuestra ciudad', 'Hospedaje con desayuno cerca del metro', 'Una noche en ryokan', 'Traslados privados de llegada y salida', 'Trenes entre ciudades y pases de transporte', 'Dos SIM con internet', 'Seguro de viaje con cancelación', 'Asistencia por WhatsApp en español', 'Guía impresa y app con itinerario'],
+  noIncluye: ['Check-in en vuelos', 'Entradas a templos y museos, salvo indicación', 'Comidas fuera de la cotización', 'Otros traslados no especificados'],
+  faq: [['¿Cuánto dura el vuelo?', 'El directo desde Ciudad de México a Tokio dura unas 14 horas. Desde otras ciudades se conecta o se elige escala.'], ['¿Necesito visa?', 'Según la ficha, con pasaporte mexicano no hace falta visa para estancias turísticas cortas, con el pasaporte vigente durante el viaje. Comprobadlo en fuente oficial.'], ['¿Cuándo reservar?', 'La ficha recomienda hacerlo entre 6 y 9 meses antes, sobre todo para ryokan y para cerezos u otoño.'], ['¿Y si hay tatuajes?', 'Los pequeños se cubren con parche; si son grandes, se reserva un onsen privado.']],
+  pendiente: ['Requisitos de entrada y de escala en Estados Unidos: se revisan en fuente oficial antes de publicar.', 'Importes en pesos y condiciones: los valida Japonal.'],
+  relacionados: false,
+};
+const TEMPORADAS = [['Japón al completo', '15 días: de Tokio a los templos de Kioto.', 'japon-viajes/japon-al-completo/'], ['Tour manga y anime', 'Akihabara y actividades de cultura pop.', 'japon-viajes/manga-y-anime/'], ['Luna de miel', 'Tradición y romanticismo, con playas de Okinawa.', 'luna-de-miel-en-japon/'], ['Kumano Kodo', 'Peregrinación por bosques y santuarios.', 'japon-viajes/kumano-kodo/'], ['Japón imprescindible', '12 días por Tokio, Kioto y Nara.', 'viaje-a-japon-de-12-dias/'], ['Japón en familia', 'Castillos, templos y parques temáticos.', 'japon-viajes/familia/']];
+
 export const VISTAS_EXTRA = {
+  'japon-viajes/combinados/dubai': ({ href }) => ({ titulo: 'Viaje combinado Japón y Dubái', html: fichaViaje(href, DUBAI, 'japon-viajes/combinados/dubai/') }),
+  'japon-viajes/viaje-japon-navidad': ({ href }) => ({ titulo: 'Viaje a Japón en Navidad y Fin de Año', html: fichaViaje(href, NAVIDAD, '') }),
+  'japon-viajes/lujo': ({ href }) => ({ titulo: 'Viajes de lujo a Japón', html: fichaViaje(href, LUJO, '') }),
+  'viajes-a-japon/a-tu-aire/kumano-kodo': ({ href }) => ({ titulo: 'Viaje a tu aire por el Kumano Kodo', html: fichaViaje(href, { ...KUMANO_AIRE, extraBtn: KUMANO_AIRE.extraBtn.replace('HREF_KUMANO', href('japon-viajes/kumano-kodo/')) }, '') }),
+  'luna-de-miel-en-japon-desde-mexico': ({ href }) => ({ titulo: 'Luna de miel en Japón desde México', html: fichaViaje(href, MEXICO, '') }),
+  'viajes-japon-temporada': ({ href }) => ({ titulo: 'Viajes a Japón por época del año', html: pagina('Temporadas', 'Viajes a Japón según la época.', 'La página original no ordena los viajes por estaciones; presenta seis rutas para 2026, todas personalizables. Aquí las agrupamos para elegir mejor.',
+    `<div class="rejilla" style="margin-top:22px">${TEMPORADAS.map(([t, d, r]) => `<div class="panel"><h2 style="margin-top:0;font-size:22px">${t}</h2><p>${d}</p><p><a class="btn sec2" href="${href(r)}">Ver este viaje</a></p></div>`).join('')}</div>
+    <h2 style="margin-top:28px">Cuándo ir</h2><p>Primavera (marzo a mayo, con los cerezos en flor) y otoño (octubre y noviembre) son las épocas de más demanda. El verano trae fuegos artificiales y el invierno, nieve, luces y onsen.</p>
+    <p><a class="enlace" href="${href('japon-viajes/viaje-japon-navidad/')}">Viaje en Navidad y Fin de Año</a></p>
+    ${pend(['Las estaciones y el calendario no figuran en la página original: se validan con Japonal.', 'Los precios no se muestran.'], 'viajes-japon-temporada/')}${acciones(href)}`) }),
+
   'japon-viajes/combinados': ({ href }) => ({ titulo: 'Viajes combinados a Japón', html: pagina('Combinados', 'Japón y unos días de playa en otro destino.', 'Un combinado une el viaje por Japón con una estancia de descanso fuera. Incluye vuelos entre ambos destinos, hoteles y traslados.',
     `<div class="rejilla" style="margin-top:22px">
     ${hubCard(0, href, 'Japón y Maldivas', '20 días', '5.900 €', 'Japón y unos días en un resort del atolón, con buceo y esnórquel entre corales.', 'japon-viajes/combinados/maldivas/')}

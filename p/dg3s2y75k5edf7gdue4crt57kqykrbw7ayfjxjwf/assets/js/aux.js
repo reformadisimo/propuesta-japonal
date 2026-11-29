@@ -111,3 +111,4 @@ export const VISTAS_AUX = {
      <p class="peq suave">La demo demuestra interacción y coherencia del flujo. No prueba aumento de consultas, conversión, ingresos ni ahorro.</p>`), post: () => { const b = document.getElementById('abrir-reg'); b && b.addEventListener('click', () => document.getElementById('ver-registro').click()); } }),
 };
 Object.assign(VISTAS_AUX, VISTAS_EXTRA);
+VISTAS_AUX['opiniones-viajes-japon'] = VISTAS_AUX.opiniones;
