@@ -1426,8 +1426,8 @@ html.aa-on .stepper{flex-wrap:wrap;gap:6px}html.aa-on .stepper button{width:44px
 
 /* Signos japoneses: aparecen con un «pum» al bajar */
 .jp-pre{opacity:0;transform:scale(.55) translateY(10px);filter:blur(6px);transform-origin:left center}
-.jp-pre.jp-on{animation:jp-pum .7s cubic-bezier(.2,1.2,.4,1) var(--jp-d,0ms) both}
-@keyframes jp-pum{0%{opacity:0;transform:scale(.55) translateY(10px);filter:blur(6px)}60%{opacity:1;transform:scale(1.08);filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
+.jp-pre.jp-on{animation:jp-pum 1.7s cubic-bezier(.22,1,.36,1) var(--jp-d,0ms) both}
+@keyframes jp-pum{0%{opacity:0;transform:scale(.55) translateY(10px);filter:blur(6px)}60%{opacity:1;transform:scale(1.04);filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
 @media (prefers-reduced-motion:reduce){.jp-pre{opacity:1;transform:none;filter:none}.jp-pre.jp-on{animation:none}}
 
 /* Hero: las cuatro letras de ようこそ entran volando (arriba y desde los lados) y se juntan */

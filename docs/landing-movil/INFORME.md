@@ -117,3 +117,6 @@ Clasificación: PRESENTABLE CON RESERVAS.
 ## Letras del saludo, más despacio y también en el cambio
 - Las letras de ようこそ entran más despacio (1,7 s cada una, escalonadas). «Bienvenido» se queda 3 s una vez colocadas (el cambio llega a los 5,2 s de abrir la web).
 - Al cambiar al saludo de la hora (おはようございます, こんにちは o こんばんは), sus letras vuelven a entrar volando y se colocan igual; la traducción y la pronunciación aparecen con un fundido.
+
+## Signos al bajar, más despacio
+- El «pum» de los signos de Japonés y costumbres y de la home dura ahora 1,7 s (antes 0,7 s), con rebote más suave y 180 ms entre un signo y el siguiente.
