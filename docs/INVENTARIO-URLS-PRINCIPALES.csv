@@ -1,0 +1,66 @@
+url_original;estado_en_demo;h1_demo;propuesta;decide
+/;OK;Tu Japón, a tu manera.;Misma URL en la demo;-
+/contacto/;OK;Hablemos de tu viaje.;Misma URL en la demo;-
+/aviso-legal/;OK;Aviso legal;Misma URL en la demo;-
+/cookies/;OK;Uso de cookies;Misma URL en la demo;-
+/privacidad/;OK;Política de privacidad;Misma URL en la demo;-
+/condiciones/;NO EXISTE;;"Página legal nueva (texto de Japonal; no inventar)";Japonal / abogados
+/luna-de-miel-en-japon/;OK;Luna de miel en Japón;Misma URL en la demo;-
+/luna-de-miel-en-japon/maldivas/;NO EXISTE;;Ficha de combinado dentro del hub «Combinados»;Japonal (existe el viaje, precios)
+/viajar-a-japon/;OK;Guías para viajar a Japón;Misma URL en la demo;-
+/viajar-a-japon/preguntas-frecuentes/;NO EXISTE;;Página «Preguntas frecuentes» a partir de las FAQ de la demo y de la original;Casiopea
+/viajar-a-japon/cuando-viajar-a-japon/;OK;Cuándo viajar a Japón: elegir época según tu viaje;Misma URL en la demo;-
+/viajar-a-japon/que-ver-en-japon/;OK;Qué ver en Japón en un primer viaje: cómo elegir destinos;Misma URL en la demo;-
+/viajar-a-japon/como-moverse-por-japon/;OK;Cómo moverse por Japón: elegir transporte según tu ruta;Misma URL en la demo;-
+/viajar-a-japon/que-idioma-se-habla-en-japon/;NO EXISTE;;"Equivalente parcial: /frases-en-japones/ y /japones-y-costumbres/; falta la guía de «qué idioma se habla»";Casiopea
+/viajar-a-japon/comida-japon/;OK;Qué comer en Japón: platos y experiencias para tu viaje;Misma URL en la demo;-
+/viajar-a-japon/dinero-japon/;NO EXISTE;;Página «dinero» (Japón en datos, ya en sección C);Casiopea
+/viajar-a-japon/cual-es-el-precio-de-un-viaje-a-japon/;OK;Cuánto cuesta viajar a Japón: presupuestos y decisiones que cambian el;Misma URL en la demo;-
+/viajar-a-japon/dinero-japon/guia-revolut/;NO EXISTE;;"Guía nueva bajo dinero; comprobar condiciones vigentes de Revolut";Casiopea (verificar)
+/viajar-a-japon/dinero-japon/donde-cambiar-euros-a-yenes/;NO EXISTE;;Guía nueva bajo dinero (cajeros Seven Bank, cambio);Casiopea (verificar)
+/japon-viajes/;OK;Encuentra tu forma de viajar a Japón.;Misma URL en la demo;-
+/japon-viajes/japon-al-completo/;OK;Tu primer Japón, en 15 días.;Misma URL en la demo;-
+/japon-viajes/esencias-de-japon/;OK;Esencias de Japón · 10 días;Misma URL en la demo;-
+/japon-viajes/manga-y-anime/;NO EXISTE;;"Ruta temática nueva; hay material en Akihabara y guías";Japonal (itinerario real)
+/japon-viajes/combinados/;NO EXISTE;;Hub nuevo «Combinados: Japón + playa u otro país»;Japonal
+/japon-viajes/combinados/maldivas/;NO EXISTE;;Ficha de combinado;Japonal
+/japon-viajes/combinados/okinawa/;NO EXISTE;;"Ficha de combinado; reutilizar /l/okinawa y buceo-okinawa";Japonal
+/japon-viajes/combinados/dubai/;NO EXISTE;;Ficha de combinado;Japonal
+/japon-viajes/combinados/tailandia/;NO EXISTE;;Ficha de combinado;Japonal
+/japon-viajes/combinados/bali/;NO EXISTE;;Ficha de combinado;Japonal
+/japon-viajes/kumano-kodo/;NO EXISTE;;"Ruta nueva; enlaza con el blog propio (sección F)";Japonal + Casiopea
+/japon-viajes/viaje-japon-navidad/;NO EXISTE;;"Ruta temática; enlazar guías de Navidad y año nuevo";Japonal
+/japon-viajes/lujo/;NO EXISTE;;Ruta nueva «Japón de lujo»;Japonal
+/japon-viajes/familia/;OK;Una ruta que tenga en cuenta a quienes viajáis.;Misma URL en la demo;-
+/blog-viajes-japon/;OK;Todos los artículos;Misma URL en la demo;-
+/viajes-a-japon/a-tu-aire/kumano-kodo/;NO EXISTE;;Redirigir a la ruta Kumano Kodo (misma intención);Casiopea
+/coronavirus-informacion-de-viajes-a-japon-covid-19/;NO EXISTE;;"No reproducir; proponer 301 a «Cómo preparar el viaje» o mantener archivo";Japonal decide
+/sobre-nosotros/;OK;Personas que conocen Japón y escuchan tu idea.;Misma URL en la demo;-
+/viajes-japon-temporada/;NO EXISTE;;"Hub de temporadas; reutilizar guías de otoño, primavera e invierno";Casiopea
+/trabaja-con-japonal/;NO EXISTE;;Página de empleo (contenido de Japonal);Japonal
+/experiencias-japon/;OK;Experiencias en Japón;Misma URL en la demo;-
+/experiencias-japon/parques-atracciones-tematicos/;OK;Parques de atracciones y temáticos de Japón;Misma URL en la demo;-
+/experiencias-japon/alquiler-kimono/;OK;Alquiler de kimono;Misma URL en la demo;-
+/experiencias-japon/ceremonia-te-kioto/;OK;Ceremonia del té en Kioto;Misma URL en la demo;-
+/experiencias-japon/samurai/;OK;Experiencia samurái;Misma URL en la demo;-
+/experiencias-japon/entrenamiento-sumo/;OK;Entrenamiento de sumo en Tokio;Misma URL en la demo;-
+/experiencias-japon/taller-kintsugi/;OK;Taller de kintsugi;Misma URL en la demo;-
+/experiencias-japon/buceo-okinawa/;OK;Buceo en Okinawa;Misma URL en la demo;-
+/experiencias-japon/esquiar/;OK;Esquiar en Japón;Misma URL en la demo;-
+/experiencias-japon/excursion-monte-fuji/;OK;Excursión al monte Fuji;Misma URL en la demo;-
+/experiencias-japon/dormir-templo-budista/;OK;Dormir en un templo budista;Misma URL en la demo;-
+/experiencias-japon/kyudo-tiro-con-arco/;OK;Kyūdō: tiro con arco japonés en Tokio;Misma URL en la demo;-
+/opiniones-viajes-japon/;NO EXISTE;;"Equivalente: /opiniones/ (URL distinta; redirigir y comprobar)";Casiopea
+/como-trabajamos/;OK;Tú imaginas el viaje. Lo preparamos contigo.;Misma URL en la demo;-
+/gracias/;NO EXISTE;;"Página de confirmación; en la demo no hay envío: dejar la simulación actual";Casiopea
+/otono-landing/;NO EXISTE;;Landing de temporada (campañas);Japonal
+/invierno-landing/;NO EXISTE;;Landing de temporada (campañas);Japonal
+/primavera-landing/;NO EXISTE;;Landing de temporada (campañas);Japonal
+/experiencia-fuji/;NO EXISTE;;"Landing; reutilizar /experiencias-japon/excursion-monte-fuji/";Japonal
+/black-friday-viaje-a-japon/;NO EXISTE;;"No dejar permanente; caduca 30-11-2026";Japonal
+/black-november-japonal/;NO EXISTE;;"No dejar permanente; caduca con la campaña";Japonal
+/recomienda-japonal/;NO EXISTE;;"Programa de recomendación; condiciones de Japonal";Japonal
+/viaje-a-japon-de-12-dias/;OK;Japón imprescindible · 12 días;Misma URL en la demo;-
+/luna-de-miel-en-japon-desde-mexico/;NO EXISTE;;Variante México (precios, vuelos);Japonal
+/viajes-a-japon-desde-mexico/;NO EXISTE;;Variante México;Japonal
+/financiacion-viajes-japonal/;NO EXISTE;;Página de financiación (condiciones de la entidad);Japonal

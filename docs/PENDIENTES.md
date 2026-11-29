@@ -97,7 +97,7 @@ Hallazgos (UX-01 a UX-09):
 - [x] UX-06 P1 (29-nov, NO REPRODUCIDO: el botón final es «Ver resumen de demostración», la pantalla dice «Simulación completada. No se ha enviado ninguna solicitud.», cero peticiones POST; enviar vacío da «Revisa los campos marcados» y lleva el foco al primer campo): demo sin envío visible: botón simulado con «Esta es una demostración; no enviamos tus datos», nunca «enviado» falso
 - [x] UX-07 P1 (29-nov, NO REPRODUCIDO: la FAQ abre con 1 clic, cierra con el 2.º, Enter y Espacio alternan bien; sin doble listener): posible doble listener en la FAQ del configurador (abre y cierra en un clic): prueba de regresión
 - [ ] UX-08 P0 verificar: móvil real sin comprobar (320-430 px, teclado virtual)
-- [ ] UX-09 P0 inventario: combinados (Maldivas, Okinawa, Tailandia, Bali), México, financiación, empleo, manga y anime, Kumano Kodo, condiciones: sin mapear a equivalente visible
+- [x] UX-09 P0 inventario (HECHO 29-nov, ver apartado «Inventario UX-09» al final de la sección G; quedan por crear las páginas, no el inventario): combinados (Maldivas, Okinawa, Tailandia, Bali), México, financiación, empleo, manga y anime, Kumano Kodo, condiciones: sin mapear a equivalente visible
 Trabajo por bloques:
 - [ ] Cabecera/menú: mega menú Viajes en 2-3 columnas (clásicos 10/12/15 días; familias y luna de miel; combinados y temáticos), un solo CTA dominante «Diseña tu viaje», buscador accesible, banda de Casiopea como marco de DEMO. Anchos de QA: 320, 360, 390, 430, 768, 1024, 1280, 1440, 1680, 1920, zoom 200 %, horizontal móvil
 - [ ] Matriz por URL (13 columnas, CSV): original frente a demo; 36 guías con la MISMA URL, 24 guías nuevas con slug comprobado libre; 11 fichas de experiencias; viajes con duración, itinerario, incluido y no incluido; 301 al equivalente, nunca a portada; contacto reconocible; footer completo (condiciones, financiación si vigente, empleo, México, redes); A Corea y Chinalia solo si Japonal confirma
@@ -162,3 +162,11 @@ H12 Fuentes 01-16 (p.21): revalidar cada enlace con fecha al publicar (incluye A
 H13 Entrega (p.22)
 - [ ] URL revisable, lista de archivos, Q01-Q14, enlaces pendientes de validar, capturas escritorio y móvil, texto comercial incorporado; no declarar completado lo no comprobado
 Pendiente de Japonal: validar cada ficha, quién revisa y con qué calendario; responsable de teléfonos; aprobar el aviso legal de la guía abierta; decidir si se enlaza desde la web real
+
+## Inventario UX-09 (29-nov, comprobado contra el sitemap real de japonal.com y la demo local)
+- Sitemap real: 224 URLs (65 principales + 159 en /l/). Archivos: `docs/INVENTARIO-URLS-PRINCIPALES.csv` (estado, equivalente propuesto y quién decide) y `docs/INVENTARIO-GUIAS-L-FALTAN.txt`.
+- Principales: 32 con página en la demo, 33 SIN equivalente (muestran «Esta página no existe en la demo»).
+- Guías /l/: la demo tiene 54 slugs /l/ y 6 /viajar-a-japon|japon-viajes; solo 30 de los 159 /l/ reales coinciden en slug; faltan 129. 24 guías de la demo son slugs nuevos (aeropuertos, dónde alojarse/comer, etc.).
+- Sin equivalente, por tipo: combinados (hub + Maldivas, Okinawa, Dubái, Tailandia, Bali), rutas (manga y anime, Kumano Kodo x2, Navidad, lujo), dinero (3), México (2), financiación, condiciones, preguntas frecuentes, qué idioma se habla, temporadas + 3 landings, experiencia-fuji, Black Friday y Black November (caducan), recomienda, empleo, covid, gracias.
+- Una URL cambia de slug y está cubierta: opiniones-viajes-japon -> /opiniones/ (requiere 301 en producción).
+- Decisión: no se inventan páginas comerciales (precios, combinados, financiación, México, empleo) sin datos de Japonal; sí puede hacer Casiopea ya: FAQ, idioma, dinero (con verificación), temporadas. Ver el CSV, columna «decide».
