@@ -53,6 +53,9 @@ const fichaViaje0 = (href, d, actual) => {
     <h2>Recorrido</h2>${d.recorrido}
     ${d.exp ? `<h2 style="margin-top:28px">Experiencias</h2>${lista(d.exp)}` : ''}
     <div class="fx-dos" style="margin-top:26px">${inc}${noinc}</div>
+    ${d.aloj ? `<h2 style="margin-top:28px">Dónde dormirás</h2>${lista(d.aloj)}` : ''}
+    ${d.datos ? `<h2 style="margin-top:28px">Datos del viaje</h2>${lista(d.datos)}` : ''}
+    ${d.proceso ? `<h2 style="margin-top:28px">Cómo se organiza</h2>${lista(d.proceso)}` : ''}
     <h2 style="margin-top:28px">Preguntas frecuentes</h2>${faq(d.faq)}
     ${pend(d.pendiente, d.ruta)}
     ${acciones(href, d.extraBtn || '')}${d.relacionados === false ? '' : relacionados(href, actual)}`);
@@ -72,6 +75,12 @@ const MALDIVAS = {
 };
 MALDIVAS.exp = ['Kimono en Kioto', 'Ceremonia del té', 'Excursión al monte Fuji', 'teamLab en Tokio', 'Experiencia samurái', 'Entrenamiento de sumo', 'Parque de atracciones', 'Dormir en un templo budista'];
 MALDIVAS.extraBtn = '';
+/* Bloques añadidos tras comparar con la ficha pública de Japonal (29-nov): alojamiento, datos del destino y proceso, con palabras propias y sin precios ni promociones. */
+const PROCESO = ['Cuentas tu idea (fechas, acompañantes, ritmo) y un especialista de Japonal se pone en contacto.', 'La ruta se ajusta a tu medida: ciudades, noches y alojamientos se pueden cambiar.', 'Unos 70 días antes de salir se eligen las experiencias opcionales.', 'Un mes antes llega el Kit Japonal; al aterrizar se abre el chat de WhatsApp con el equipo de Tokio.'];
+MALDIVAS.aloj = ['Osaka, Kioto y Tokio: hoteles céntricos con desayuno.', 'Hakone: ryokan con cena kaiseki, desayuno japonés y suelo de tatami; con onsen privado como opción para parejas o viajeros con tatuajes.', 'Maldivas: villa sobre el agua con todo incluido. Resorts propuestos: OBLU Xperience Ailafushi, Sheraton Full Moon, Kuramathi y Centara Ras Fushi (este, solo adultos).'];
+MALDIVAS.datos = ['Archipiélago de más de mil islas, a unos 7.600 km de Tokio; casi cada resort ocupa una isla entera.', 'El régimen es todo incluido porque en la isla no hay otros sitios donde comer.', 'Muchas nacionalidades obtienen el visado a la llegada; hay formulario en línea. Comprobar siempre en fuente oficial.', 'Se llega al resort en lancha rápida o hidroavión desde Malé.', 'Si prefieres la playa al principio, se puede invertir el orden.'];
+MALDIVAS.proceso = PROCESO;
+
 
 const OKINAWA = {
   ante: 'Combinados', h1: 'Viaje a Japón y Okinawa', lead: 'Un recorrido clásico por el interior de Japón y cinco días en las islas del sur, entre playas y cultura de Ryukyu.',
@@ -158,6 +167,19 @@ const DUBAI = {
   faq: [['¿Se puede adaptar?', 'Sí. La ficha original lo presenta como un itinerario modificable según cada persona.'], ['¿Para quién es?', 'Para quien quiere combinar cultura, gastronomía y naturaleza con alojamientos de lujo, y ver dos destinos sin planificarlo todo.']],
   pendiente: ['Precio, vuelos entre Tokio y Dubái y requisitos de entrada a Emiratos: se validan con Japonal antes de publicar.', 'La ficha no detalla exclusiones.'],
 };
+
+OKINAWA.aloj = ['Hoteles céntricos elegidos por limpieza, confort y ubicación.', 'Una noche en ryokan con onsen en Hakone.', 'En Okinawa, traslado desde el aeropuerto de Naha hasta el alojamiento.'];
+OKINAWA.datos = ['Japón: Tokio, Hakone, Kioto, Nara, Osaka, Takayama, Shirakawago y Kanazawa.', 'Okinawa: playas de arena blanca y aguas cristalinas; islas como Iriomote y Miyako.', 'Acuario Churaumi, snorkel con tortugas y ferry a islas cercanas; el dugongo es un animal protegido de la zona.', 'Experiencias opcionales: té, sumo, samurái, kintsugi y kimono.'];
+OKINAWA.proceso = PROCESO;
+TAILANDIA.aloj = ['Hoteles céntricos elegidos por limpieza, confort y ubicación.', 'Una noche en ryokan con onsen en Hakone.', 'Cinco noches en Phuket, en las playas del sur de Tailandia.'];
+TAILANDIA.datos = ['Japón: Tokio, Hakone, Kioto, Osaka, Takayama, Shirakawago y Kanazawa; opcionales Hiroshima, Miyajima y Nikko.', 'Tailandia: Phuket, con opción a las islas Phi Phi; otras opciones: Bangkok, Chiang Mai, Ayutthaya, Sukhothai, Kanchanaburi y Pai.', 'Moneda: yen en Japón y baht en Tailandia; las tarjetas suelen aceptarse.', 'El visado puede hacer falta según la nacionalidad: comprobar en fuente oficial. Se recomienda contratar seguro de viaje.', 'El clima cambia mucho entre ambos países y según la época.'];
+TAILANDIA.proceso = PROCESO;
+BALI.aloj = ['Osaka, Kioto y Tokio: hoteles céntricos bien comunicados a pie y en metro.', 'Hakone: ryokan con tatami y yukata, con onsen privado como opción para parejas.', 'Nusa Dua (sur de Bali): resort todo incluido con playa y piscina.'];
+BALI.datos = ['Ruta de 18 días: Osaka, Kioto, Nara, Hakone, Tokio y Bali; Nara se visita en excursión de un día desde Kioto.', 'Vuelo de Tokio a Bali: unas siete horas y media.', 'Con pasaporte español no hace falta visado para Japón por turismo; Indonesia exige visado de llegada y Bali cobra una tasa turística. Comprobar en fuente oficial.', 'Mejores meses para el conjunto: abril, mayo y octubre; la temporada seca de Bali va de abril a octubre.', 'Se pueden repartir las noches entre Bali, Ubud o la costa.'];
+BALI.proceso = PROCESO;
+DUBAI.aloj = ['Dubái: hotel Riu todo incluido para los últimos días.', 'Hakone: ryokan con onsen.', 'Hoteles elegidos por limpieza, confort y ubicación; todo personalizable.'];
+DUBAI.datos = ['Japón: Tokio y Kioto, con Osaka, Nara, Takayama, Shirakawago y Kanazawa en la ruta.', 'Vuelo Japón-Dubái: de 11 a 12 horas según aerolínea y escalas.', 'Japón, mejor en primavera y otoño; Dubái, de noviembre a marzo.', 'Moneda: yen y dírham; tarjetas muy aceptadas, conviene algo de efectivo.', 'Respetar costumbres locales (zapatos fuera en templos y casas; cuidar la vestimenta en lugares religiosos de Dubái). Comprobar visados según nacionalidad.'];
+DUBAI.proceso = ['Rellenas el formulario con tus datos y preferencias.', 'El equipo diseña contigo el itinerario, totalmente personalizable.', 'Incluye asesoramiento y dossier de viaje.', 'Asistencia en destino por WhatsApp y teléfono de emergencias en castellano.'];
 const NAVIDAD = {
   foto: ['kioto-noche', 'Kioto de noche'], ante: 'Viajes por temporada', h1: 'Viaje a Japón en Navidad y Fin de Año', lead: 'Quince días para vivir las fiestas de invierno: luces, templos en Nochevieja, nieve y gastronomía de temporada.',
   dur: '15 días', precio: 'presupuesto a medida', notaPrecio: 'En esta demo no se publica ningún importe: depende de fechas y de la temporada.', ruta: 'japon-viajes/viaje-japon-navidad/',

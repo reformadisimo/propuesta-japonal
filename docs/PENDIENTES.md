@@ -246,3 +246,5 @@ Abierto antes de poder hablar de 9,5 (ningún P0 se declara cerrado sin esto):
 - Decidido con Ig: solo lo real sin red. «Ahora», rueda de 24 horas y previsión de 14 días quedan como módulos marcados para conectar a una API en producción, sin cifras inventadas.
 - Bloqueado: faltan las medias climáticas 1991-2020 de las seis ciudades (leer de fuente, no de memoria); la consulta a Wikipedia no se pudo aprobar. Reintentar.
 - Cuidado de no pisar «Japón en los doce meses» (Descubre Japón, otro chat).
+## Combinados (29-nov)
+- Comparados con la ficha pública: Maldivas, Okinawa, Tailandia, Bali y Dubái. Añadidos «Dónde dormirás», «Datos del viaje» y «Cómo se organiza» (sin precios ni promociones). Pendiente comparar: rutas de 10, 12 y 15 días, luna de miel, familias, manga, Kumano y Kit Japonal.
