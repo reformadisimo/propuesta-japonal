@@ -244,7 +244,7 @@ function vistaHome() {
     <div><h2>Del primer tren a ese lugar que no quieres perderte.</h2><p class="lead">Tu viaje, bien organizado. La guía y la app reúnen la información que necesitas para seguir tu ruta y disfrutarla a tu manera.</p>
       <ul class="listado" style="margin:16px 0">${ITEM('Itinerario y documentación')}${ITEM('Mapas y recomendaciones')}${ITEM('Horarios y billetes de tu viaje')}</ul>
       <a class="btn sec2" href="${href('como-trabajamos/')}">Descubre cómo lo preparamos</a></div>
-    <div class="hero-img">${art('senso', 'Foto de archivo: templo Senso-ji, Asakusa')}</div>
+    <div class="hero-img">${art('senso', 'Foto de archivo: templo Senso-ji, Asakusa', 'prio')}</div>
   </div></section>
   <section class="sec alt"><div class="w dos">
     <div><h2>Personas que conocen Japón y escuchan tu idea.</h2><p class="lead">Cuéntanos qué te ilusiona, cuánto tiempo tienes y cómo te gusta viajar. Ahí empieza tu ruta.</p><p><a class="btn sec2" href="${href('sobre-nosotros/')}">Conoce Japonal</a></p></div>
@@ -257,7 +257,7 @@ function vistaHome() {
 
 function tarjetaRuta(r) {
   const url = href(r.slug);
-  return `<article class="tarj" data-id="${r.id}"><div class="img">${art(r.arte, 'Ilustración de ejemplo de ' + r.titulo)}</div><div class="cuerpo">
+  return `<article class="tarj" data-id="${r.id}"><div class="img">${art(r.arte, 'Ilustración de ejemplo de ' + r.titulo, 'prio')}</div><div class="cuerpo">
     <h3>${esc(r.titulo)}${r.dias ? ' · ' + r.dias + ' días' : ''}</h3><p class="suave" style="margin:0">${esc(r.resumen)}</p>
     <ul class="meta"><li>${esc(r.chip)}</li>${r.dias ? `<li>${r.dias} días</li>` : '<li>Duración a tu medida</li>'}</ul>
     <div class="pie">${precio(r)}<a class="enlace" href="${url}">${r.variante ? 'Explorar la variante' : r.id === 'luna' ? 'Ver luna de miel' : 'Ver la ruta'}<span class="sr">: ${esc(r.titulo)}</span></a></div></div></article>`;
@@ -412,7 +412,7 @@ function vistaProceso() {
   return `
   <section class="hero"><div class="w"><div><p class="ante">Así viajamos contigo</p><h1>Tú imaginas el viaje. Lo preparamos contigo.</h1><p class="lead">Una conversación, una ruta que encaja y la información que necesitas para disfrutar Japón a tu ritmo.</p>
     <div class="acciones"><a class="btn" href="${href('disenad-vuestro-viaje/')}">Cuéntanos tu idea</a><a class="enlace" href="#pasos">Ver el proceso</a></div></div>
-    <div class="hero-img">${art('senso', 'Foto de archivo: templo Senso-ji, Asakusa')}</div></div></section>
+    <div class="hero-img">${art('senso', 'Foto de archivo: templo Senso-ji, Asakusa', 'prio')}</div></div></section>
   <section class="sec ancla" id="pasos"><div class="w"><h2>De lo que te ilusiona a lo que vas a vivir.</h2>
     <ol class="pasos">${PASOS_PROCESO.map(([e, t, d]) => `<li><div><span class="peq suave">${e}</span><strong>${t}</strong><span class="suave">${d}</span></div></li>`).join('')}</ol>
     <div class="nota-fuerte"><strong>Cada viaje tiene su ritmo.</strong><span>Si tu itinerario requiere un diseño especial, te explicaremos las condiciones antes de empezar.</span></div></div></section>

@@ -67,7 +67,7 @@ export function art(kind, alt = '', cls = '') {
   const ph = FOTO[kind];
   if (ph) {
     const a = alt ? `alt="${alt.replace(/"/g, '&quot;').replace(/^Ilustración de ejemplo:? ?/i, 'Foto de archivo: ')}"` : 'alt=""';
-    return `<img class="art foto ${cls}" src="${BASE_IMG}${ph[0]}-640.webp" srcset="${BASE_IMG}${ph[0]}-640.webp 640w, ${BASE_IMG}${ph[0]}.webp 1280w" sizes="(min-width:760px) 600px, 100vw" loading="lazy" decoding="async" ${a}>`;
+    return `<img class="art foto ${cls}" src="${BASE_IMG}${ph[0]}-640.webp" srcset="${BASE_IMG}${ph[0]}-640.webp 640w, ${BASE_IMG}${ph[0]}.webp 1280w" sizes="(min-width:760px) 600px, 100vw" ${/\bprio\b/.test(cls) ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async" ${a}>`;
   }
   const f = ESCENAS[kind] || ESCENAS.kyoto;
   const a = alt ? `role="img" aria-label="${alt.replace(/"/g, '&quot;')}"` : 'aria-hidden="true" focusable="false"';
