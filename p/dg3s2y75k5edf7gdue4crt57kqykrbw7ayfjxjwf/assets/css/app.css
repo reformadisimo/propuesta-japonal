@@ -1235,3 +1235,8 @@ dialog.jc-dlg[open],dialog.fr-dlg[open],dialog.reg[open]{overflow:auto}
 dialog.gp-busca{position:fixed}}
 dialog.gp-busca .dlg-xw{display:none}
 article.fr{display:block;padding:0;border:0;gap:0}article.fr>.fr-h{width:100%}
+.pie-hermanas{margin-top:28px;padding-top:22px;border-top:1px solid rgba(245,238,228,.18)}
+.pie-hermanas h2{font-size:15px;margin:0 0 12px}
+.pie-hermanas-l{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
+.pie-hermanas-l a{display:inline-flex;align-items:center;background:#F5EEE4;border-radius:12px;padding:12px 18px}
+.pie-hermanas-l img{display:block;height:30px;width:auto;max-width:100%}
