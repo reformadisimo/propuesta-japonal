@@ -3,7 +3,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const BASE = document.documentElement.dataset.base || '../../';
 const PESOS = { cocina: 30, cerca: 25, presu: 20, situ: 15, evid: 10 };
-const CIUDADES = ['Tokio', 'Osaka', 'Kanazawa'];
+const CIUDADES = ['Tokio', 'Osaka', 'Kioto', 'Kanazawa'];
 const NOMBRE_COC = Object.fromEntries(COCINAS);
 const S = { ciudad: '', barrio: '', cocina: [], presu: 'flex', comida: 'cena', dieta: 'ninguna', situ: [], momento: 'planificar', porConsultar: false, modo: 'filtros', paso: 0, sel: null };
 let FAV = [];
@@ -74,7 +74,7 @@ function esquema(lista) {
     const la = all.map((r) => r.coords[0]), lo = all.map((r) => r.coords[1]);
     const mnla = Math.min(...la) - 0.012, mxla = Math.max(...la) + 0.012, mnlo = Math.min(...lo) - 0.012, mxlo = Math.max(...lo) + 0.012;
     const X = (v) => 30 + ((v - mnlo) / (mxlo - mnlo)) * 240, Y = (v) => 110 - ((v - mnla) / (mxla - mnla)) * 90;
-    return `<figure class="gc-m"><svg viewBox="0 0 300 130" role="group" aria-label="Esquema de zonas de ${c}"><rect x="1" y="1" width="298" height="128" rx="12" fill="#FFFDF8" stroke="#E3D5C3"/>${pts.map((e) => { const r = e.r, x = X(r.coords[1]), y = Y(r.coords[0]), on = S.sel === r.id; return `<g class="gc-pt" tabindex="0" role="button" aria-label="${esc(r.nombre)}, ${esc(r.barrio)}" aria-pressed="${on}" data-id="${r.id}"><circle cx="${x}" cy="${y}" r="${on ? 11 : 8}" fill="${on ? '#2A2422' : '#A83A2A'}"/><text x="${x + 13}" y="${y + 4}" font-size="11" fill="#2A2422">${esc(r.barrio)}</text></g>`; }).join('')}</svg><figcaption>${c}: esquema de zonas. Posición aproximada del barrio, no es un mapa de calles.</figcaption></figure>`;
+    return `<figure class="gc-m"><svg viewBox="0 0 300 130" role="group" aria-label="Esquema de zonas de ${c}"><rect x="1" y="1" width="298" height="128" rx="12" fill="#FFFDF8" stroke="#E3D5C3"/>${(() => { const vistos = {}, etiq = {}; return pts.map((e) => { const r = e.r, k = r.coords.join(','), n = (vistos[k] = (vistos[k] || 0) + 1) - 1, ang = n * 2.4, x0 = X(r.coords[1]) + (n ? Math.cos(ang) * 9 : 0), y0 = Y(r.coords[0]) + (n ? Math.sin(ang) * 9 : 0), x = Math.min(285, Math.max(15, x0)), y = Math.min(118, Math.max(12, y0)), on = S.sel === r.id, izq = x > 170, primera = !etiq[r.barrio] && (etiq[r.barrio] = 1); return `<g class="gc-pt" tabindex="0" role="button" aria-label="${esc(r.nombre)}, ${esc(r.barrio)}" aria-pressed="${on}" data-id="${r.id}"><circle cx="${x}" cy="${y}" r="${on ? 10 : 6}" fill="${on ? '#2A2422' : '#A83A2A'}"/>${primera ? `<text x="${izq ? x - 12 : x + 12}" y="${y + 4}" text-anchor="${izq ? 'end' : 'start'}" font-size="10" fill="#2A2422">${esc(r.barrio.length > 22 ? r.barrio.slice(0, 21) + '…' : r.barrio)}</text>` : ''}</g>`; }).join(''); })()}</svg><figcaption>${c}: esquema de zonas. Posición aproximada del barrio, no es un mapa de calles.</figcaption></figure>`;
   }).join('')}</div>`;
 }
 
