@@ -175,6 +175,9 @@ export function vistaDescubre() {
   <nav class="migas" aria-label="Migas de pan"><a href="${href()}">Inicio</a> › <span aria-current="page">Descubre Japón</span></nav>
   <div id="dj-ind"><p class="ante">Cultura y vida cotidiana</p><h1>Descubre Japón</h1><p class="lead">El Japón que todavía no conoces. Explora cómo vive, come, celebra y se expresa un país fascinante antes de viajar.</p>
   <p class="aviso-demo" role="note"><strong>Demo.</strong> Las diez experiencias están construidas como borrador, pendientes de revisión editorial. Sin registro y sin enviar datos.</p>
+  <a class="dh" href="#una-casa"><img src="${new URL('../img/f/koto-640.webp', import.meta.url).href}" alt="Interior japonés con puerta shōji (imagen de archivo)" width="640" height="360"><span class="dh-c"><i>Para empezar</i><b>Entra en una casa japonesa</b><span>Genkan, tatami, shōji y pequeños gestos del día a día.</span><em>Entrar y explorar</em></span></a>
+  <div class="dc-g" role="group" aria-label="Explorar por tema">${[['vida','Vida cotidiana','Cómo se vive el día a día','asakusa'],['comida','Comer en Japón','Supermercados, máquinas y bentō','izakaya'],['cultura','Cultura y rituales','Templos, objetos y fiestas','fushimi']].map(([v,t,s,f])=>`<button type="button" class="dc" data-cat="${v}" data-ir="1"><img src="${new URL('../img/f/'+f+'-640.webp', import.meta.url).href}" alt="" loading="lazy" width="640" height="400"><span class="dc-c"><b>${t}</b><span>${s}</span><i>Explorar</i></span></button>`).join('')}</div>
+  <p class="peq suave">Fotos de archivo orientativas. Las diez experiencias siguen abajo, con buscador y filtros.</p>
   <div class="dj-bus" role="search"><label for="dj-q">Busca un tema</label><input type="search" id="dj-q" placeholder="Por ejemplo: baño, bentō, festival" autocomplete="off"></div>
   <div class="jc-chips" role="group" aria-label="Filtrar por tema">${CATS.map(([v, t]) => `<button type="button" class="jc-chip" data-cat="${v}" aria-pressed="${E.cat === v}">${esc(t)}</button>`).join('')}</div>
   <p id="dj-n" class="jc-n" role="status" aria-live="polite"></p>
@@ -208,7 +211,7 @@ function montar() {
   window.addEventListener('hashchange', mostrar); filtrar(); cuenta(); mostrar();
   $('#dj-q').addEventListener('input', (e) => { E.q = e.target.value; filtrar(); });
   raiz.addEventListener('click', (e) => {
-    const t = e.target; const c = t.closest('[data-cat]'); if (c && c.tagName === 'BUTTON') { E.cat = c.dataset.cat; $$('.jc-chip[data-cat]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === E.cat))); filtrar(); return; }
+    const t = e.target; const c = t.closest('[data-cat]'); if (c && c.tagName === 'BUTTON') { if (c.dataset.ir) { const l = $('#dj-n'); if (l) setTimeout(() => l.scrollIntoView({ block: 'start' }), 30); } E.cat = c.dataset.cat; $$('.jc-chip[data-cat]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === E.cat))); filtrar(); return; }
     if (t.closest('[data-todas]')) { e.preventDefault(); history.pushState(null, '', location.pathname + location.search); mostrar(); return; }
     const p = t.closest('[data-perfil]'); if (p) { E.perfil = p.dataset.perfil; if (E.otro === E.perfil) E.otro = PERFILES.find((x) => x[0] !== E.perfil)[0]; pintaDia(); return; }
     const h = t.closest('.dj-hb'); if (h) { E.i = Number(h.dataset.i); pintaDia(); return; }
