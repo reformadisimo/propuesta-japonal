@@ -124,10 +124,16 @@ function relacionadas(a) {
 }
 const guardada = (a) => (ctx.ideas || []).some((i) => i.id === a.e);
 function botonGuardar(a) { const g = guardada(a); return `<button type="button" class="btn sec2 gsave" data-guardar="${a.e}" aria-pressed="${g}" ${g ? '' : ''}>${g ? 'Idea guardada · Quitar' : 'Guardar idea'}</button>`; }
+/* Páginas estáticas (navegación completa, no SPA) que complementan una guía. */
+const ORIENTADORES = {
+  'l/aeropuerto-narita-a-tokio': ['orientador-traslado/narita/', 'Tres preguntas (zona, equipaje y prioridad) para saber qué traslado mirar desde Narita. No da tarifas: orienta y remite a las fuentes oficiales.'],
+  'l/aeropuerto-haneda-a-tokio': ['orientador-traslado/haneda/', 'Tres preguntas (zona, equipaje y prioridad) para saber qué traslado mirar desde Haneda. No da tarifas: orienta y remite a las fuentes oficiales.'],
+};
 function articulo(a) {
   const f = fam(a.fam); const rel = relacionadas(a);
   const siguiente = a.fam === 'comer' ? ['Seguir al configurador', 'disenad-vuestro-viaje/'] : a.fam === 'plan' || a.fam === 'cuando' ? ['Pedir una propuesta con tus fechas', 'disenad-vuestro-viaje/'] : ['Encuentra la ruta que encaje', 'encuentra-tu-ruta/'];
   const h2 = H2[a.e] || ['Se define con el especialista y las fuentes oficiales', 'Recomendaciones del equipo, identificadas como tales', 'Qué comprobar antes de decidir'];
+  const ori = ORIENTADORES[a.slug] ? `<div class="gfin" style="margin-bottom:18px"><h2>Orientador de muestra</h2><p>${ORIENTADORES[a.slug][1]}</p><div class="acciones"><a class="btn" href="${href(ORIENTADORES[a.slug][0])}">Abrir el orientador</a></div></div>` : '';
   const html = `<section class="sec"><div class="w" style="max-width:880px"><nav class="migas" aria-label="Migas de pan"><a href="${href('viajar-a-japon/')}">Guías de Japón</a> › <a href="${href('viajar-a-japon/')}#fam-${f.id}">${f.t}</a> › <span aria-current="page">${esc(a.ciudad)}</span></nav>
   <p class="ante">${esc(f.t)}</p><h1>${esc(a.t)}</h1><p class="lead">${esc(a.r)}</p>
   ${aviso(`Plantilla de artículo de la demo. El contenido real de esta guía se conserva en Japonal con su URL actual (<code>${esc(a.u)}</code>); la demo muestra la estructura propuesta y no inventa texto, datos, fotografías ni autor.`)}
@@ -135,6 +141,7 @@ function articulo(a) {
   <div class="gantes"><h2>Antes de decidir</h2><dl><dt>Para quién encaja</dt><dd>Lo valida el especialista de Japonal.</dd><dt>Tiempo orientativo</dt><dd>Se indica solo si está comprobado.</dd><dt>Qué comprobar</dt><dd>Fuente oficial y fecha de verificación de horarios, tarifas y reservas.</dd></dl></div>
   <details class="gindice" open><summary>Índice de la guía</summary><ol>${h2.map((x, i) => `<li><a href="#s${i}">${esc(x)}</a></li>`).join('')}</ol></details>
   ${h2.map((x, i) => `<h2 id="s${i}" style="scroll-margin-top:90px">${esc(x)}</h2><p class="suave">Sección de la estructura propuesta. ${H2[a.e] ? 'Orden fijado en el plan editorial.' : 'El contenido se redacta y se revisa por una persona antes de publicar.'}</p>`).join('')}
+  ${ori}
   <div class="gfin"><h2>Siguiente paso</h2><p>Cuando sepas qué te encaja, cuéntanoslo. Guardar ideas no es una reserva.</p><div class="acciones"><a class="btn" href="${href(siguiente[1])}">${siguiente[0]}</a>${botonGuardar(a)}</div></div>
   <h2 style="margin-top:36px">Lecturas relacionadas</h2><ul class="gl">${rel.map((x) => tarjeta(x)).join('')}</ul>
   <details class="gficha"><summary>Ficha editorial (interna de la demo)</summary><dl><dt>Pieza</dt><dd>${a.e} · semana ${a.sem} del programa</dd><dt>Estado</dt><dd>${ETQ[a.est]}${a.est === 'condicionada' ? ': no se publica sin confirmar hueco, intención y validación' : ''}</dd><dt>URL</dt><dd><code>${esc(a.u)}</code> (no cambia)</dd></dl></details>
