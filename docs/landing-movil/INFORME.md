@@ -153,3 +153,7 @@ En la portada de la home, a los 2,2 s se dibuja bajo el precio el mismo trazo de
 ## Con «reducir movimiento» las líneas se ven quietas
 
 La pincelada del precio, las de los títulos y la ruta del mapa no aparecían en dispositivos con «reducir movimiento» (solo con `?mov=1` dentro de la misma sesión). Ahora en ese caso se ven ya dibujadas, sin animar. El sello del logo y los pétalos siguen sin salir (son puro movimiento).
+
+## Artículos: foto en cada tarjeta, etiquetas e índice por temas
+
+`assets/js/guias.js` y `app.css`: todas las tarjetas de guías (archivo, hub y resultados de búsqueda) llevan foto de archivo arriba (16:9), elegida por ciudad o, si es de todo Japón, por tema, variada para que no se repita. Debajo del resumen, dos etiquetas (`#comer`, `#tokio`). En el archivo (`blog-viajes-japon/`), un índice «Elige un tema / O una ciudad o zona» con el número de guías de cada uno; cada botón lleva al hub ya filtrado (`viajar-a-japon/?f=comer`, `?c=Tokio`). Probado a 1280 y 390 px sin desbordes ni errores.
