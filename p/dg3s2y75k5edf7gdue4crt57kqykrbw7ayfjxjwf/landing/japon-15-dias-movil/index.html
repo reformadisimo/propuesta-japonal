@@ -46,6 +46,7 @@ header.h a.c{display:inline-flex;align-items:center;min-height:44px;padding:0 4p
 .hero .im{position:relative;aspect-ratio:16/10;background:#22343b;overflow:hidden}
 .hero .im img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
 .hero .im:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.35))}
+.hanko{position:absolute;left:14px;bottom:14px;width:48px;height:48px;z-index:2;transform:rotate(-6deg);filter:drop-shadow(0 1px 2px rgba(0,0,0,.35));pointer-events:none}
 .hero .cred{font-size:.75rem;color:var(--sec);padding:6px var(--m) 0}
 .hero .cu{padding:22px var(--m) 30px}
 .hero h1{font-size:clamp(1.85rem,8.6vw,2.3rem);line-height:1.1;margin-bottom:14px}
@@ -239,7 +240,7 @@ header.h a.tl{display:none}@media(min-width:760px){header.h a.tl{display:inline-
 
 <main id="inicio">
 <section class="hero" aria-labelledby="h1">
- <div class="im"><img src="../../assets/img/f/kiyomizu-640.webp" srcset="../../assets/img/f/kiyomizu-640.webp 640w, ../../assets/img/f/kiyomizu.webp 1280w" sizes="(min-width:760px) 50vw, 100vw" width="640" height="360" alt="Pagoda roja de Kiyomizu-dera en Kioto bajo un cielo claro" fetchpriority="high"></div>
+ <div class="im"><img src="../../assets/img/f/kiyomizu-640.webp" srcset="../../assets/img/f/kiyomizu-640.webp 640w, ../../assets/img/f/kiyomizu.webp 1280w" sizes="(min-width:760px) 50vw, 100vw" width="640" height="360" alt="Pagoda roja de Kiyomizu-dera en Kioto bajo un cielo claro" fetchpriority="high"><svg class="hanko" viewBox="0 0 54 54" aria-hidden="true" focusable="false"><rect x="3" y="3" width="48" height="48" rx="4" fill="#b8392b"/><rect x="7" y="7" width="40" height="40" rx="2" fill="none" stroke="#f6e3dd" stroke-width="1.5" opacity=".75"/><text x="27" y="38" text-anchor="middle" font-size="30" fill="#fbeee9" lang="ja" font-family="'Hiragino Mincho ProN','Noto Serif JP','Yu Mincho',serif">旅</text></svg></div>
  <p class="cred">Foto de archivo de Casiopea 360, no de Japonal · Kiyomizu-dera, Kioto</p>
  <div class="cu">
   <span class="ey">Viajes a Japón a medida · 15 días</span>
