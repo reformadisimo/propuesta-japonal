@@ -57,19 +57,28 @@ export function pintarDock() {
   const sinDock = !a;
   d.className = 'dock'; d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'Ayuda y contacto');
   if (sinDock) { d.hidden = true; d.innerHTML = ''; document.body.classList.remove('con-barra'); document.documentElement.style.setProperty('--dock-h', '0px'); return; }
+  const cta = a.url || href(a.h);
   d.innerHTML = `<div class="dock-in">
-    <button type="button" class="dk dk-wa" data-g="canal" data-canal="whatsapp">${ic('wa')}<span>WhatsApp</span></button>
-    <a class="btn dk-main" href="${a.url || href(a.h)}">${esc(a.t)}</a>
-    <button type="button" class="dk dk-tel" data-g="canal" data-canal="telefono">${ic('tel')}<span>Llamar</span></button>
-    <button type="button" class="dk dk-ayuda" id="dk-ayuda" data-g="ayuda" aria-haspopup="dialog">${ic('chat')}<span>Chat</span></button>
+    <a class="btn dk-main" href="${cta}">${esc(a.t)}</a>
+    <button type="button" class="dk dk-mas" id="dk-mas" data-g="dock-mas" aria-expanded="false" aria-controls="dk-panel" aria-haspopup="true"><span class="dk-mas-t">Hablamos</span><span class="dk-pts" aria-hidden="true">···</span><span class="sr">Contacto y ayuda</span></button>
     <button type="button" class="dk dk-up" id="dk-up" data-g="subir" aria-label="Volver arriba" hidden>${ic('up')}</button>
+  </div>
+  <div class="dk-panel" id="dk-panel" role="group" aria-label="Contacto y ayuda" hidden>
+    <p class="dk-ptit">¿Hablamos de tu viaje?</p>
+    <a class="btn dk-pmain" href="${cta}">${esc(a.t)}</a>
+    <button type="button" class="dk-pi dk-wa" data-g="canal" data-canal="whatsapp">${ic('wa')}<span>WhatsApp<small>Te respondemos en el día</small></span></button>
+    <button type="button" class="dk-pi dk-tel" data-g="canal" data-canal="telefono">${ic('tel')}<span>Llamar<small>${esc(CANALES.telefono)}</small></span></button>
+    <button type="button" class="dk-pi dk-ayuda" id="dk-ayuda" data-g="ayuda" aria-haspopup="dialog">${ic('chat')}<span>Chat con la IA<small>Resuelve una duda al momento</small></span></button>
   </div>`;
   actualizarDock();
 }
+function cerrarPanelDock(devolverFoco) { const p = $('#dk-panel'), b = $('#dk-mas'); if (!p || p.hidden) return; p.hidden = true; if (b) { b.setAttribute('aria-expanded', 'false'); if (devolverFoco) b.focus(); } }
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarPanelDock(true); });
+document.addEventListener('click', (e) => { const p = $('#dk-panel'); if (!p || p.hidden) return; if (e.target.closest('#dk-panel a, #dk-panel button')) { setTimeout(() => cerrarPanelDock(false), 0); return; } if (!e.target.closest('#dk-mas')) cerrarPanelDock(false); });
 function actualizarDock() {
   const d = $('#barra-movil'); if (!d || !d.innerHTML) return;
   const oculto = !!document.querySelector('dialog[open]') || !$('#mpanel').hidden || tecladoAbierto;
-  d.hidden = oculto;
+  d.hidden = oculto; if (oculto) cerrarPanelDock(false);
   document.body.classList.toggle('con-barra', !oculto);
   document.documentElement.style.setProperty('--dock-h', oculto ? '0px' : d.offsetHeight + 'px');
   const sube = window.scrollY > window.innerHeight * 1.5;
@@ -389,6 +398,7 @@ export function iniciarGlobales() {
     else if (k === 'cerrar') { const d = g.closest('dialog'); if (d) d.close(); }
     else if (k === 'buscar') abrirBusqueda();
     else if (k === 'indice') abrirIndiceDemo();
+    else if (k === 'dock-mas') { const b = $('#dk-mas'), p = $('#dk-panel'); const ab = p.hidden; p.hidden = !ab; b.setAttribute('aria-expanded', String(ab)); }
     else if (k === 'subir') { window.scrollTo(0, 0); const m = $('#main'); if (m) m.focus({ preventScroll: true }); }
     else if (k === 'resultado') { log('search_select', { componente: 'buscar', grupo: g.dataset.grupo }); }
     else if (k === 'pildora-x') { e.preventDefault(); }

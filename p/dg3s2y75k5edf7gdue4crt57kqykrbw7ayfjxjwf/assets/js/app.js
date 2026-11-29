@@ -438,6 +438,12 @@ const FICHAS = { 'japon-viajes/japon-al-completo': 'completo', 'japon-viajes/ese
 
 function actualizarBarra() { pintarDock(); }
 
+/* Accesibilidad: un título no salta de nivel (h1 seguido de h3 pasa a nivel 2 para lectores de pantalla; el aspecto no cambia). */
+function ordenarTitulos(raiz) {
+  let ult = 0;
+  raiz.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach((h) => { let n = Number(h.tagName[1]); if (ult && n > ult + 1) { n = ult + 1; h.setAttribute('aria-level', String(n)); } ult = n; });
+}
+
 export function pintarRuta({ restaurar = false } = {}) {
   limpiarOverlays(); ctx.accion = null;
   const p = rutaActual(); document.body.classList.toggle('en-muestra', p === 'asi-preparamos-tu-viaje' || p === 'disenad-vuestro-viaje'); const main = $('#main'); let html, titulo = TITULOS[p]; let post = null;
@@ -453,9 +459,9 @@ export function pintarRuta({ restaurar = false } = {}) {
   else if (vistaGuias(p)) { const v = vistaGuias(p); html = v.html; titulo = v.titulo; post = v.post || null; }
   else if (VISTAS_AUX[p]) { const v = VISTAS_AUX[p]({ esc, href, art, icono, acordeon }); html = v.html; titulo = v.titulo + ' | Japonal'; post = v.post || null; }
   else html = vistaNoEncontrada(), titulo = 'Página no encontrada | Japonal';
-  main.innerHTML = html; document.title = (titulo || 'Japonal') + (titulo && titulo.includes('Demo') ? '' : '');
+  main.innerHTML = html; ordenarTitulos(main); document.title = (titulo || 'Japonal') + (titulo && titulo.includes('Demo') ? '' : '');
   $$('.nav a.nl').forEach((a) => { const r = a.dataset.r.replace(/\/$/, ''); if (p === r || p.startsWith(r + '/') && r !== '') a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  if (post) post(); alPintarRuta();
+  if (post) post(); ordenarTitulos(main); alPintarRuta();
   const y = history.state && history.state.y;
   if (restaurar) window.scrollTo(0, y || 0);
   else if (location.hash && $(location.hash)) { const t = $(location.hash); t.scrollIntoView(); if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }

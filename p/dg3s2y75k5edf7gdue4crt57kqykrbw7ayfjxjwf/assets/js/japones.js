@@ -121,16 +121,16 @@ const ro = (s) => `<span class="jc-ro" lang="ja-Latn">${esc(s)}</span>`;
 const fuentesHtml = (lista) => `<ul class="jc-fuentes">${String(lista || '').split(', ').map((c) => { const k = c.split(' ·')[0].trim(); const adap = /adaptación/.test(c) ? ' (adaptada)' : ''; return `<li>${esc(FUENTES[k] || k)}${adap}</li>`; }).join('')}</ul>`;
 
 function filaFrase(x) {
-  return `<li class="jc-it"><button type="button" class="jc-ficha" data-ver="${x.id}" aria-label="Abrir ficha: ${esc(x.es)}">
+  return `<li class="jc-it"><button type="button" class="jc-ficha" data-ver="${x.id}">
     <span class="jc-es">${esc(x.es)}</span>${jp(x.jp)}${ro(x.ro)}</button>
     <button type="button" class="btn sec2 jc-oir" data-oir="${x.id}" aria-label="Escuchar: ${esc(x.es)}">Escuchar</button></li>`;
 }
 function filaSenal(x) {
-  return `<li class="jc-it jc-it-s"><button type="button" class="jc-ficha" data-ver="${x.id}" aria-label="Abrir ficha: ${esc(x.es)}">
+  return `<li class="jc-it jc-it-s"><button type="button" class="jc-ficha" data-ver="${x.id}">
     ${jp(x.jp, 'jc-cartel')}<span class="jc-es">${esc(x.es)}</span>${ro(x.ro)}</button></li>`;
 }
 function filaCostumbre(x) {
-  return `<li class="jc-it jc-it-c"><button type="button" class="jc-ficha" data-ver="${x.id}" aria-label="Abrir ficha: ${esc(x.titulo)}">
+  return `<li class="jc-it jc-it-c"><button type="button" class="jc-ficha" data-ver="${x.id}">
     <span class="jc-cat">${esc(x.cat)}</span><span class="jc-es">${esc(x.titulo)}</span><span class="jc-que">${esc(x.que)}</span></button></li>`;
 }
 const fila = (x) => (x.tipo === 'senal' ? filaSenal(x) : x.tipo === 'costumbre' ? filaCostumbre(x) : filaFrase(x));

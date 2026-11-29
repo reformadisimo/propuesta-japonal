@@ -32,7 +32,7 @@ function tarjeta(k, c) {
     ${k === 'B' ? `<p class="concepto" role="note">${o.estado}</p>` : `<p class="peq suave">${o.estado} <a href="${href('japon-viajes/japon-al-completo/')}">Ver la ficha pública</a></p>`}
     <button type="button" class="btn ${k === 'A' ? 'sec2' : ''}" data-op="${k}" aria-pressed="${sel}">${sel ? 'Elegida: ' : ''}${k === 'A' ? 'Ver esta propuesta' : 'Me interesa esta opción'}</button></div></article>`;
 }
-const tabla = () => `<div class="tabla-w"><table><caption>Qué cambia entre A y B</caption><thead><tr><th scope="col">Dato</th><th scope="col">A · ${O.A.titulo}</th><th scope="col">B · ${O.B.titulo}</th></tr></thead><tbody>
+const tabla = () => `<div class="tabla-w" tabindex="0" role="region" aria-label="Tabla desplazable"><table><caption>Qué cambia entre A y B</caption><thead><tr><th scope="col">Dato</th><th scope="col">A · ${O.A.titulo}</th><th scope="col">B · ${O.B.titulo}</th></tr></thead><tbody>
   <tr><th scope="row">Noches en Japón</th><td>12</td><td>12</td></tr><tr><th scope="row">Bases de alojamiento</th><td>4</td><td>3</td></tr>
   <tr><th scope="row">Osaka</th><td>2 noches</td><td>2 noches</td></tr><tr><th scope="row">Kioto</th><td>4 noches</td><td>5 noches</td></tr>
   <tr><th scope="row">Hakone</th><td>1 noche</td><td>No incluida</td></tr><tr><th scope="row">Tokio</th><td>5 noches</td><td>5 noches</td></tr>

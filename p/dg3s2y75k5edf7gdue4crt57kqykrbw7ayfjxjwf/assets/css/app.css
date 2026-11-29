@@ -713,7 +713,7 @@ body:has(dialog[open]) .evf,body:has(dialog[open]) .evf-x,body:has(.mpanel:not([
 /* Opiniones */
 .opi-res{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin:22px 0}
 .opi-card{text-align:center}.opi-card p{margin:0 0 6px}
-.opi-n{font:700 44px/1.05 var(--f-tit,inherit)}.opi-n span{font-size:18px;font-weight:600;opacity:.6}
+.opi-n{font:700 44px/1.05 var(--f-tit,inherit)}.opi-n span{font-size:18px;font-weight:600;opacity:.8}
 .opi-s{color:#b07a1a;letter-spacing:2px;font-size:20px}
 .opi-dos{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-bottom:18px}
 .opi-barras{list-style:none;margin:12px 0;padding:0;display:grid;gap:10px}
@@ -1106,3 +1106,39 @@ p:has(>.btn+.btn)>.btn{margin:0}
 .mega-h{margin:0 0 6px;padding:0 10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--suave,#6b625e)}
 .mega-c a{display:block}
 .mega-todo{display:block;margin-top:10px;padding:10px;border-top:1px solid var(--linea);font-weight:700}
+
+/* Contacto: un solo botón «Hablamos» (escritorio) o una acción + «···» (móvil) que abren un panel con las vías (UX, 29-nov) */
+.dock .dk-panel[hidden]{display:none}
+.dk-panel{position:absolute;right:0;bottom:calc(100% + 10px);width:300px;max-width:calc(100vw - 24px);background:var(--card);border:1px solid var(--linea);border-radius:16px;box-shadow:0 14px 40px rgba(42,36,34,.25);padding:14px;display:grid;gap:8px;text-align:left}
+.dk-ptit{margin:0 0 2px;font:700 17px/1.2 var(--f-txt)}
+.dk-pmain{display:block;text-align:left;padding:12px 14px;min-height:48px}
+.dk-pmain small,.dk-pi small{display:block;font:400 13px/1.3 var(--f-txt)}
+.dk-pmain small{color:rgba(255,255,255,.88)}
+.dk-pi{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;min-height:52px;padding:8px 14px;border:1px solid var(--linea);border-radius:12px;background:var(--card);font:600 15px/1.2 var(--f-txt);text-align:left;width:100%}
+.dk-pi small{color:var(--suave,#6b625e);font-weight:400}
+.dk-pi .ico{width:24px;height:24px;flex:none}
+.dk-pi:hover{background:var(--beige)}
+.dk-pts{font-size:22px;line-height:1;letter-spacing:1px}
+/* Móvil: acción principal a todo el ancho y botón redondo «···» */
+@media(max-width:999px){
+  .dock-in{display:grid;grid-template-columns:1fr auto;max-width:none;position:relative}
+  .dk-mas{min-width:48px;min-height:48px;padding:0;border:1.5px solid var(--linea);border-radius:50%;background:var(--card)}
+  .dk-mas-t{display:none}
+  .dk-pmain{display:none}
+  .dk-panel{right:0;bottom:calc(100% + 8px)}
+}
+/* Escritorio: solo un botón flotante abajo a la derecha */
+@media(min-width:1000px){
+  .dock,body.en-muestra .dock{left:auto;right:24px;bottom:24px;transform:none;width:auto;max-width:none;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+  .dock-in{display:flex;justify-content:flex-end;gap:10px;max-width:none}
+  .dk-main{display:none}
+  .dk-mas{flex-direction:row;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;background:var(--accion);color:#fff;box-shadow:0 8px 28px rgba(0,0,0,.28);font-size:16px}
+  .dk-mas:hover{background:var(--accion-h);color:#fff}
+  .dk-pts{display:none}
+  body.con-barra{padding-bottom:12px}
+  body.con-barra .evf{bottom:22px}
+  .dk-up{position:static;border:1.5px solid var(--linea);background:var(--card);box-shadow:0 4px 14px rgba(42,36,34,.18);min-width:52px;min-height:52px;border-radius:50%}
+}
+.dk-pi.dk-tel{display:flex}
+#lugares{position:relative}#lugares .credito{padding-bottom:2px}
+.credito{opacity:.85}
