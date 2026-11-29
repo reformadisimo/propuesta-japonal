@@ -17,7 +17,7 @@ Regla de Ig: todo lo que envía se apunta aquí. Cuando pregunte qué falta, se 
 
 ## B. Auditoría Sitemap 224 URLs y rediseño visual (PDF 29-nov, P0)
 - [x] Recuperar «Experiencias» como entrada principal del menú, con hub y fichas (hecho 29-nov: `js/experiencias.js`, hub + 10 fichas + parques; resúmenes de una frase de la web real, sin precios; la portada ya enlaza a tres fichas y al hub; falta: desarrollar cada ficha con contenido propio revisado, fotos con derechos, y que las fichas de ruta enlacen a las experiencias)
-- [ ] Los diez parques temáticos en su página propia (/experiencias-japon/parques-atracciones-tematicos/), comparables
+- [x] Los diez parques temáticos en su página propia (hecho 29-nov, js/experiencias.js) (/experiencias-japon/parques-atracciones-tematicos/), comparables
 - [ ] Conservar los 159 artículos /l/ y 65 recursos (URL, contenido, enlaces, metadatos); matriz de 224 URLs y equivalencia
 - [x] Menú: Viajes | Experiencias | Guías y blog | Descubre Japón | Cómo trabajamos | Opiniones | Conócenos | Diseña tu viaje (hecho; comprobar menú móvil con la red real de pestañas)
 - [ ] Rediseño con más imagen y ritmo (sin postal ni colores estridentes), 7 mockups del PDF
@@ -48,4 +48,9 @@ Regla de Ig: todo lo que envía se apunta aquí. Cuando pregunte qué falta, se 
 - [ ] Confirmar despliegues READY en Vercel de los últimos commits
 
 ## D. PDFs subidos que NO consta que estén aplicados (comprobar uno a uno)
+Revisados (29-nov, 14:45):
+- [x] 1. Muestra interactiva viaje (prompt, 19 págs; el PDF está subido dos veces, idéntico) y Cierre 9,5: APLICADOS en la demo (`js/muestra.js`, ruta `asi-preparamos-tu-viaje/`, commits 549baa1, 174dcfa, 3f3667e). Falta solo comprobar punto por punto el texto del cierre 9,5 (27 págs) contra muestra.js.
+Por revisar: Remate 8,8 a 9,5, Elementos globales UX, Redes sociales, Configurador mejoras, Japonés y costumbres (Correcciones), SEO plan editorial blog, Estrategia contenido más allá del blog, Revisión primer boceto, PDF maestro rediseño, Estudio estratégico.
+
+Lista original:
 Muestra interactiva viaje (prompt y cierre 9,5), Remate final 8,8 a 9,5, Elementos globales UX, Redes sociales propuesta, Configurador mejoras, Correcciones japonés y costumbres, SEO plan editorial blog, Estrategia contenido más allá del blog, Revisión primer boceto, PDF maestro rediseño, Estudio estratégico.
