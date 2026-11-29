@@ -628,6 +628,49 @@ footer a{color:#FFD9BF}
 </div>
 </div></section>
 
+<section id="ayudas" class="alt"><div class="w">
+<span class="eyebrow">Ayudas en la web · Propuesta, no desplegado</span>
+<h2>Quien lee una guía de Tokio todavía no sabe qué hacer después. Una frase útil, en el momento justo, se lo dice.</h2>
+<p class="lead">Hoy la persona termina de leer y se va: la guía no le ofrece el siguiente paso. Proponemos una tarjeta pequeña que aparece cuando ya ha leído lo que vino a buscar y le acerca a la herramienta o la guía que le sirve. No tapa el texto, no pide el correo y no se repite.</p>
+
+<div class="grid2" style="margin-top:22px">
+<div class="panel">
+<h3>Qué problema resuelve</h3>
+<p>Las guías atraen búsquedas de gente que aún no ha elegido agencia, pero cada una acaba en un callejón: sin una pista de qué mirar después, la visita se queda en lectura. La ayuda convierte cada guía en un primer paso hacia el configurador, sin interrumpir.</p>
+<p class="fuente">Planteamiento de la propuesta. Los resultados reales dependen de las visitas y se miden en el piloto.</p>
+</div>
+<div class="panel">
+<h3>Cómo se personaliza por página</h3>
+<ul>
+<li><b>Presupuesto:</b> «¿Qué hace variar el presupuesto?» lleva al configurador, que compara rutas por duración y ritmo.</li>
+<li><b>Dónde alojarse en Tokio:</b> «¿Shinjuku, Ueno o Asakusa?» lleva a la guía de barrios.</li>
+<li><b>Narita y Haneda:</b> cada aeropuerto con su propia pregunta, sin mezclarlos.</li>
+<li><b>Muestra interactiva:</b> solo tras interactuar, ofrece preparar un viaje así.</li>
+</ul>
+</div>
+</div>
+
+<div class="grid2" style="margin-top:22px">
+<div class="panel">
+<h3>Por qué un formato discreto</h3>
+<p>La documentación de Google para quienes crean webs advierte contra los elementos que estorban el contenido principal al llegar desde el buscador, sobre todo en móvil. No sabemos cómo valoraría Google cada caso concreto y no prometemos que no tenga efecto en el posicionamiento: por eso la tarjeta es pequeña, aparece después de leer, se cierra con un toque y deja el texto visible.</p>
+<p class="fuente">Pendiente de vuestro equipo técnico: contrastar la política vigente de Google antes de publicar.</p>
+</div>
+<div class="panel">
+<h3>Qué mediríamos</h3>
+<ul>
+<li>Cuántas visitas ven la ayuda y cuántas la cierran.</li>
+<li>Cuántas pulsan el botón y llegan al configurador.</li>
+<li>Comparación con un grupo que no la ve.</li>
+<li>Sin correo y sin datos personales.</li>
+</ul>
+</div>
+</div>
+
+<p style="margin-top:22px"><a class="btn" href="../popups/">Ver los diseños en ordenador y móvil</a></p>
+<p class="fuente">Material de propuesta. No está publicado en la web de Japonal. En la demo, los cuatro escenarios se pueden ver añadiendo <code>?nudge=ya</code> a la dirección de la guía. Fase 1: cuatro situaciones. Fase 2, según resultados: el resto de familias.</p>
+</div></section>
+
 <section id="quienes" class="alt"><div class="w">
 <span class="eyebrow">Quiénes somos</span>
 <h2>Quién está detrás.</h2>
@@ -759,8 +802,8 @@ $('#e-reset').addEventListener('click',()=>setP(50));
 const subir=$('#subir');const upd=()=>subir.classList.toggle('on',window.scrollY>400);addEventListener('scroll',upd,{passive:true});upd();
 subir.addEventListener('click',()=>{window.scrollTo({top:0});const m=document.getElementById('top');m.setAttribute('tabindex','-1');m.focus({preventScroll:true})});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;let p=t;while(p){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement}});
-const secs=['resumen','entendido','preparado','evidencias','mercado','competencia','recuperar','cuota','plan','alternativa','captacion','contenido','quienes','preguntas','hablemos'];
-const GR={resumen:'japonal',entendido:'japonal',preparado:'preparado',evidencias:'oportunidad',mercado:'oportunidad',competencia:'oportunidad',recuperar:'oportunidad',cuota:'oportunidad',plan:'trabajo',alternativa:'trabajo',captacion:'trabajo',contenido:'trabajo',quienes:'casiopea',preguntas:'hablemos',hablemos:'hablemos'};
+const secs=['resumen','entendido','preparado','evidencias','mercado','competencia','recuperar','cuota','plan','alternativa','captacion','contenido','ayudas','quienes','preguntas','hablemos'];
+const GR={resumen:'japonal',entendido:'japonal',preparado:'preparado',evidencias:'oportunidad',mercado:'oportunidad',competencia:'oportunidad',recuperar:'oportunidad',cuota:'oportunidad',plan:'trabajo',alternativa:'trabajo',captacion:'trabajo',contenido:'trabajo',ayudas:'trabajo',quienes:'casiopea',preguntas:'hablemos',hablemos:'hablemos'};
 function spy(){let cur=secs[0];secs.forEach(id=>{const e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<140)cur=id});const g=GR[cur];let nm='';$$('#idx a').forEach(a=>{const on=a.dataset.g===g;if(on){a.setAttribute('aria-current','true');nm=a.textContent}else a.removeAttribute('aria-current')});$('#idxl').textContent=' · '+nm}
 const ib=$('#idxb'),iu=$('#idx');const cl=(f)=>{iu.classList.remove('open');ib.setAttribute('aria-expanded','false');if(f)ib.focus()};
 ib.addEventListener('click',()=>{const o=iu.classList.toggle('open');ib.setAttribute('aria-expanded',o)});
