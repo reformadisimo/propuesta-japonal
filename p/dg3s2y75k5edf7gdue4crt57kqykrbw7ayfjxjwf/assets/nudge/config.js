@@ -42,6 +42,7 @@ export const DESTINOS = {
   ORIENT_NARITA: { ruta: 'orientador-traslado/narita/',       real: true,  estatico: true, nota: 'Orientador de Narita (E43), página estática de la muestra' },
   ORIENT_ZONA:   { ruta: 'orientador-zona/tokio/',           real: true,  estatico: true, nota: 'Selector de zona para dormir en Tokio (E18), página estática de la muestra' },
   ORIENT_ESTACIONAL: { ruta: 'comparador-estacional/',        real: true,  estatico: true, nota: 'Comparador estacional (E04, E37, E38), página estática de la muestra' },
+  ORIENT_CIUDAD:  { ruta: 'planificador-ciudad/',            real: true,  estatico: true, nota: 'Planificador de ciudad (E02), página estática de la muestra' },
   ORIENT_HANEDA: { ruta: 'orientador-traslado/haneda/',       real: true,  estatico: true, nota: 'Orientador de Haneda (E44), página estática de la muestra' },
   MOVER_SHIN:    { ruta: 'como-moverte-por-japon/#shin',       real: true,  nota: 'Herramienta «Cómo moverte», pestaña Shinkansen' },
 };
@@ -67,8 +68,7 @@ export const MENSAJES = [
     titulo: '¿Esta estación encaja con tu ruta?', texto: 'Valora qué lugares y experiencias priorizar.', cta: 'Ver cuándo viajar', destino: 'E04' },
 
   { id: 'ciudad', familia: 'D', prioridad: 40, piloto: false, match: ['l/que-ver-en-tokio', 'l/que-ver-en-kioto', 'l/que-ver-en-osaka'],
-    titulo: '¿Cuántos días dedicarías aquí?', texto: 'Explora qué visitas agrupar y cuáles dejar para otra ocasión.', cta: 'Ver cuántos días dedicar', destino: 'E02',
-    pendiente: 'Planificador de ciudad: no existe; se enlaza a la guía de duración (E02).' },
+    titulo: '¿Cuántos días dedicarías aquí?', texto: 'Explora qué visitas agrupar y cuáles dejar para otra ocasión.', cta: 'Ver cuántos días dedicar', destino: 'ORIENT_CIUDAD' },
 
   { id: 'tokyo-hotel', familia: 'D', prioridad: 40, piloto: true, match: ['l/donde-alojarse-en-tokio'],
     titulo: '¿Shinjuku, Ueno o Asakusa?', texto: 'Compara zonas según los lugares que quieres conocer.', cta: 'Elegir mi zona', destino: 'ORIENT_ZONA',
