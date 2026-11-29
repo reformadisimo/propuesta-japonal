@@ -1420,7 +1420,7 @@ html.aa-on .stepper{flex-wrap:wrap;gap:6px}html.aa-on .stepper button{width:44px
 /* Saludo del hero: las letras caen y llega el saludo de la hora */
 .hs .hs-jp,.hs .hs-t{transition:transform .45s ease,opacity .45s ease}
 .hs-cae .hs-jp,.hs-cae .hs-t{transform:translateY(22px);opacity:0}
-.hs-sube .hs-jp,.hs-sube .hs-t{animation:hs-llega .55s ease both}
+.hs-sube .hs-t{animation:hs-llega .8s ease both}
 @keyframes hs-llega{from{transform:translateY(-22px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.hs .hs-jp,.hs .hs-t{transition:none}.hs-sube .hs-jp,.hs-sube .hs-t{animation:none}}
 
@@ -1431,7 +1431,7 @@ html.aa-on .stepper{flex-wrap:wrap;gap:6px}html.aa-on .stepper button{width:44px
 @media (prefers-reduced-motion:reduce){.jp-pre{opacity:1;transform:none;filter:none}.jp-pre.jp-on{animation:none}}
 
 /* Hero: las cuatro letras de ようこそ entran volando (arriba y desde los lados) y se juntan */
-.hs-c{display:inline-block;animation:hs-vuela 1.15s cubic-bezier(.2,1.15,.3,1) calc(.25s + var(--i) * .16s) both}
-.hs-c:nth-child(1){--x:-150px;--y:-170px;--r:-40deg}.hs-c:nth-child(2){--x:-30px;--y:-230px;--r:25deg}.hs-c:nth-child(3){--x:40px;--y:-230px;--r:-25deg}.hs-c:nth-child(4){--x:160px;--y:-170px;--r:40deg}
+/* (letras: cada una con --x --y --r y --d en línea) */
+.hs-c{display:inline-block;animation:hs-vuela 1.7s cubic-bezier(.2,1.1,.3,1) var(--d,0s) both}
 @keyframes hs-vuela{0%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.4);filter:blur(5px)}55%{opacity:1;filter:blur(0)}80%{transform:translate(0,4px) rotate(0) scale(1.12)}100%{opacity:1;transform:none;filter:none}}
 @media (prefers-reduced-motion:reduce){.hs-c{animation:none}}

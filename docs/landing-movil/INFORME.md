@@ -113,3 +113,7 @@ Clasificación: PRESENTABLE CON RESERVAS.
 
 ## Entrada del ようこそ
 - Al abrir la web, las cuatro letras de ようこそ entran volando desde arriba y desde los lados, giran y se juntan en su sitio con un pequeño rebote (1,9 s en total). A los 3 s sigue el cambio al saludo de la hora. Con «reducir movimiento» aparecen quietas. Sin desbordes a 390 y 1280 px.
+
+## Letras del saludo, más despacio y también en el cambio
+- Las letras de ようこそ entran más despacio (1,7 s cada una, escalonadas). «Bienvenido» se queda 3 s una vez colocadas (el cambio llega a los 5,2 s de abrir la web).
+- Al cambiar al saludo de la hora (おはようございます, こんにちは o こんばんは), sus letras vuelven a entrar volando y se colocan igual; la traducción y la pronunciación aparecen con un fundido.
