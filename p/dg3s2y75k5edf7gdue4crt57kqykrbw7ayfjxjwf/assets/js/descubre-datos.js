@@ -8,9 +8,9 @@ export const EXPERIENCIAS = [
   { id: 'maquinas', n: '04', t: 'Las máquinas que sorprenden', cat: 'practico', intro: 'Practica con simulaciones: la máquina de tickets, las taquillas, el pedido por pantalla.', estado: 'revisar', clave: 'maquinas expendedora tickets taquilla pantalla' },
   { id: 'templo-santuario', n: '05', t: '¿Templo o santuario?', cat: 'cultura', intro: 'Aprende a distinguirlos con un juego sin castigo y con pistas.', estado: 'revisar', clave: 'templo santuario torii pagoda sintoismo budismo' },
   { id: 'veinte-objetos', n: '06', t: 'Japón en 20 objetos', cat: 'cultura', intro: 'Un museo en miniatura: la historia y la vida cotidiana contadas con objetos.', estado: 'revisar', clave: 'objetos historia museo ceramica estampa kimono' },
-  { id: 'doce-meses', n: '07', t: 'Japón en los doce meses', cat: 'tiempo', intro: 'Elige un mes y una región y mira qué suele cambiar en clima, comida y ambiente.', estado: 'preparacion', clave: 'meses estaciones clima cerezos otoño temporadas' },
+  { id: 'doce-meses', n: '07', t: 'Japón en los doce meses', cat: 'tiempo', intro: 'Elige un mes y una región y mira qué suele cambiar en clima, comida y ambiente.', estado: 'revisar', clave: 'meses estaciones clima cerezos otoño temporadas' },
   { id: 'aficiones', n: '08', t: 'Tu universo japonés', cat: 'aficiones', intro: 'Dinos qué te gusta y te enseñamos lugares reales que encajan.', estado: 'revisar', clave: 'aficiones anime manga arquitectura jardines fotografia diseño' },
-  { id: 'sabrias-reaccionar', n: '09', t: '¿Sabrías reaccionar?', cat: 'practico', intro: 'Ocho situaciones con recomendaciones de fuentes oficiales: terremoto, tifón, pasaporte perdido.', estado: 'preparacion', clave: 'seguridad terremoto tifon emergencia pasaporte' },
+  { id: 'sabrias-reaccionar', n: '09', t: '¿Sabrías reaccionar?', cat: 'practico', intro: 'Ocho situaciones con recomendaciones de fuentes oficiales: terremoto, tifón, pasaporte perdido.', estado: 'revisar', clave: 'seguridad terremoto tifon emergencia pasaporte' },
   { id: 'festivales', n: '10', t: 'El Japón que celebra', cat: 'cultura', intro: 'Un calendario visual de festivales y costumbres regionales.', estado: 'revisar', clave: 'festivales matsuri gion celebraciones' },
 ];
 
@@ -281,4 +281,52 @@ export const LUGARES = [
   { id: 'arita', n: 'Arita', ciu: 'Kyūshū', ints: ['artesania'], por: 'Localidad conocida por su porcelana.', ojo: 'Algunas fechas del año concentran visitantes.' },
   { id: 'himeji', n: 'Castillo de Himeji', ciu: 'Himeji', ints: ['samurai', 'arquitectura', 'foto'], por: 'Uno de los castillos mejor conservados del país.', ojo: 'Confirma horarios y accesos en la web oficial.' },
   { id: 'matsumoto', n: 'Castillo de Matsumoto', ciu: 'Matsumoto', ints: ['samurai', 'foto'], por: 'Castillo de madera oscura sobre un foso, conocido como el «castillo del cuervo».', ojo: 'Consulta el aforo en días de más visitas.' }
+];
+
+/* ---------- 07 · Japón en los doce meses (borrador; patrones generales, sin temperaturas ni fechas) ---------- */
+export const REGIONES = [['norte', 'Norte (Hokkaidō y Tōhoku)'], ['centro', 'Centro (Tokio, Kioto, Osaka)'], ['sur', 'Sur (Kyūshū y Okinawa)']];
+export const MESES_NOTA = 'Son patrones generales de cada mes, no previsiones. El tiempo cambia de un año a otro y de una zona a otra: antes de viajar, mira la previsión de la Agencia Meteorológica de Japón (JMA) y de la zona concreta.';
+export const MES12 = [
+  null,
+  { n: 'Enero', cl: { norte: 'Mucho frío y nieve abundante en Hokkaidō y en la costa del mar de Japón.', centro: 'Frío, con muchos días de cielo despejado y aire seco en la zona de Tokio.', sur: 'Más templado; Okinawa es la zona más suave del país.' }, co: 'Platos calientes de olla (nabe), mandarinas y comida típica de Año Nuevo.', am: 'Año Nuevo: muchos negocios cierran los primeros días y los santuarios se llenan.' },
+  { n: 'Febrero', cl: { norte: 'Sigue la nieve; es temporada de esquí y de festivales de nieve.', centro: 'Frío seco; a finales pueden empezar a florecer los ciruelos.', sur: 'Frío suave; en Okinawa pueden florecer cerezos de floración temprana.' }, co: 'Ramen y sopas calientes; fresas de temporada.', am: 'Setsubun y festivales de invierno; buena época para ver nieve.' },
+  { n: 'Marzo', cl: { norte: 'Todavía hay nieve en muchas zonas.', centro: 'Transición hacia la primavera; a finales pueden abrir los primeros cerezos en Tokio.', sur: 'Más cálido; los cerezos suelen llegar antes que en el centro.' }, co: 'Dulces con sabor a flor de cerezo y verduras de primavera.', am: 'Empieza el hanami; es época de cambio de curso y de trabajo en muchas empresas.' },
+  { n: 'Abril', cl: { norte: 'Deshielo; los cerezos llegan más tarde que en el sur.', centro: 'Cerezos en flor a principios de mes en muchas zonas de Kioto y Tokio, según el año.', sur: 'Agradable y a menudo con algo de lluvia.' }, co: 'Dulces de cerezo y brotes de bambú.', am: 'Hanami muy concurrido; a finales empieza la Golden Week, con muchos desplazamientos por el país.' },
+  { n: 'Mayo', cl: { norte: 'Cerezos en Hokkaidō y verde nuevo.', centro: 'Tiempo agradable y paisajes verdes.', sur: 'En Okinawa puede empezar la temporada de lluvias hacia mediados de mes.' }, co: 'Té nuevo de primavera y pescados de temporada.', am: 'Golden Week al principio: transportes y alojamientos muy solicitados.' },
+  { n: 'Junio', cl: { norte: 'Más seco y fresco que el resto del país.', centro: 'Temporada de lluvias (tsuyu), con humedad y días nublados.', sur: 'Lluvias; en Okinawa la temporada suele acabar a finales de mes.' }, co: 'Ciruelas (ume) y platos frescos.', am: 'Hortensias en flor en jardines y templos.' },
+  { n: 'Julio', cl: { norte: 'Más fresco; en Hokkaidō florecen campos de lavanda.', centro: 'Calor y humedad al terminar las lluvias.', sur: 'Calor intenso y sol.' }, co: 'Fideos fríos, hielo rallado con sirope y anguila.', am: 'Festivales de verano y fuegos artificiales; empieza la temporada de ascenso al monte Fuji.' },
+  { n: 'Agosto', cl: { norte: 'El más agradable del norte.', centro: 'Mucho calor y humedad; puede haber tormentas y tifones.', sur: 'Calor fuerte y riesgo de tifón.' }, co: 'Sandía, edamame con cerveza y platos fríos.', am: 'Obon a mediados de mes: muchas personas viajan y el transporte se llena.' },
+  { n: 'Septiembre', cl: { norte: 'Empieza a refrescar.', centro: 'Sigue el calor a principios; es época de tifones.', sur: 'Tifones y calor.' }, co: 'Castañas, caqui y primeros productos de otoño.', am: 'Contemplación de la luna (tsukimi) y primeros paisajes de otoño en las montañas.' },
+  { n: 'Octubre', cl: { norte: 'Las hojas empiezan a enrojecer.', centro: 'Agradable y templado.', sur: 'Aún cálido, con menos riesgo de tifón al final.' }, co: 'Setas, castañas y pescados de otoño.', am: 'Festivales de cosecha y clima cómodo para caminar.' },
+  { n: 'Noviembre', cl: { norte: 'Frío y primeras nieves.', centro: 'Hojas rojas, sobre todo a finales de mes; las noches refrescan.', sur: 'Templado y agradable.' }, co: 'Ostras, caqui y vuelven las ollas calientes.', am: 'Momiji muy concurrido en Kioto; celebración de Shichi-go-san.' },
+  { n: 'Diciembre', cl: { norte: 'Nieve y frío intenso.', centro: 'Frío y cielos despejados en el lado del Pacífico.', sur: 'Fresco pero suave.' }, co: 'Ollas calientes y fideos de fin de año.', am: 'Iluminaciones en las ciudades y preparativos de Año Nuevo; campanadas de templos el 31.' }
+];
+
+/* ---------- 09 · ¿Sabrías reaccionar? (borrador; basado en fuentes oficiales consultadas el 29-nov-2026) ---------- */
+export const SIT_REV = 'Fuentes oficiales consultadas de forma selectiva el 29 de noviembre de 2026. Los números y procedimientos pueden cambiar: comprueba la fuente antes de viajar. Esto no sustituye a las indicaciones de las autoridades en el momento.';
+export const F = {
+  jnto: ['JNTO · Safety tips', 'https://www.jnto.go.jp/safety-tips/eng/index.html'],
+  emerg: ['JNTO · Staying safe in Japan', 'https://www.japan.travel/en/plan/emergencies/'],
+  hot: ['JNTO · Japan Visitor Hotline', 'https://www.japan.travel/en/plan/hotline/'],
+  mofa: ['Ministerio de Asuntos Exteriores de Japón · Emergency numbers', 'https://www.mofa.go.jp/j_info/visit/visa/pdfs/leaflet_living_en.pdf'],
+  sal: ['JNTO · Información en caso de enfermedad o lesión', 'https://www.japan.travel/en/practical-coronavirus-information/in-case-of-emergency/'],
+  emb: ['Embajada de España en Tokio · Recomendaciones de viaje', 'https://www.exteriores.gob.es/Embajadas/Tokio/es/ViajarA/Paginas/Recomendaciones-de-viaje.aspx']
+};
+export const SITUACIONES = [
+  { id: 'terremoto', t: 'Estás dentro de un edificio y empieza a temblar', op: ['Salgo corriendo a la calle', 'Mantengo la calma y me quedo dentro hasta que sea seguro salir', 'Subo en el ascensor para bajar antes'], ok: 1,
+    haz: ['Las alertas tempranas de terremoto se emiten por televisión, radio y teléfonos móviles: si recibes una, mantén la calma y prioriza tu seguridad.', 'La mayoría de los edificios de Japón resisten bastante bien los terremotos: si estás dentro, quédate hasta que sea seguro salir.'], f: ['jnto'] },
+  { id: 'tsunami', t: 'Tras un terremoto fuerte suena un aviso de tsunami', op: ['Voy a la playa a ver si llega', 'Evacuo hacia un lugar alto y no vuelvo hasta que cancelen el aviso', 'Espero un rato por si se pasa'], ok: 1,
+    haz: ['Tras un terremoto fuerte, o débil pero largo, empieza a evacuar hacia un lugar alto sin juzgar tú el peligro.', 'Quédate en un lugar seguro hasta que se cancele el aviso: puede haber varias olas durante mucho tiempo.'], f: ['jnto'] },
+  { id: 'lluvia', t: 'Se anuncian lluvias muy fuertes o vientos intensos para tu zona', op: ['Sigo con mi plan sin mirar nada', 'Consulto la información de la Agencia Meteorológica (JMA) y sigo los avisos', 'Me fío de un mensaje reenviado por redes'], ok: 1,
+    haz: ['La JMA emite tres niveles: avisos (advisories) por lluvias o vientos que pueden causar daños, alertas (warnings) por posibles desastres graves y alertas de emergencia cuando hay una posibilidad fuerte de desastre devastador.', 'Consulta la información de la JMA enlazada desde la página oficial de JNTO.'], f: ['jnto'] },
+  { id: 'emergencia', t: 'Presencias un accidente grave y hay heridos', op: ['Llamo al 110 (policía) o al 119 (ambulancia y bomberos), según el caso', 'Pido ayuda por redes sociales', 'Espero a que alguien lo haga'], ok: 0,
+    haz: ['Policía: 110. Ambulancia y bomberos: 119. Las líneas están abiertas las 24 horas.', 'Se puede llamar desde teléfono fijo, público o móvil.'], f: ['mofa', 'emerg'] },
+  { id: 'enfermo', t: 'Te encuentras mal, pero no es una urgencia', op: ['Busco en la guía oficial para viajeros enfermos o llamo a la línea de ayuda al visitante', 'Aguanto hasta volver a España', 'Voy a cualquier farmacia y tomo lo que me den sin explicar'], ok: 0,
+    haz: ['La Agencia de Turismo de Japón tiene una guía en línea (Guide for when you are feeling ill) con buscador de centros médicos.', 'La línea Japan Visitor Hotline (050-3816-2787) atiende las 24 horas en inglés, chino y coreano. Para una urgencia, llama al 119.'], f: ['sal', 'hot'] },
+  { id: 'pasaporte', t: 'Te roban o pierdes el pasaporte', op: ['No hago nada: ya aparecerá', 'Hago la denuncia en la policía y contacto con la Embajada de España', 'Viajo con una foto del pasaporte'], ok: 1,
+    haz: ['Si necesitas que te reexpidan el pasaporte, hará falta un informe de la policía: acude al koban (puesto de policía) más cercano; si estás en un hotel, pide ayuda en recepción.', 'La Embajada de España recomienda, además de contactar con ella, denunciar ante las autoridades japonesas, porque la denuncia puede pedirse a la salida del país.', 'El DNI no es documento válido para viajar a Japón.'], f: ['emerg', 'emb'] },
+  { id: 'objeto', t: 'Has perdido algo en la calle o en el transporte', op: ['Acudo a un koban o llamo a objetos perdidos de la policía', 'Doy el objeto por perdido y no pregunto', 'Vuelvo cada día al lugar a buscarlo'], ok: 0,
+    haz: ['JNTO indica el koban como lugar al que acudir ante cualquier problema.', 'En su lista de teléfonos útiles aparece un teléfono de objetos perdidos de la policía (0570-550-142); confirma que sigue vigente.'], f: ['emerg', 'hot'] },
+  { id: 'ayuda', t: 'Necesitas ayuda y no sabes a quién acudir', op: ['Voy a un koban o llamo a la Japan Visitor Hotline', 'Espero a que alguien pase', 'No pido ayuda'], ok: 0,
+    haz: ['Los koban son pequeños puestos de policía repartidos por los barrios.', 'La Japan Visitor Hotline atiende las 24 horas, todo el año, para emergencias, catástrofes naturales e información turística.'], f: ['emerg', 'hot'] }
 ];

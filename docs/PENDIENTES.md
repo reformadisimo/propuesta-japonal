@@ -10,8 +10,8 @@ Regla de Ig: todo lo que envía se apunta aquí. Cuando pregunte qué falta, se 
 - [~] 05 Templo y santuario, 06 Veinte objetos, 10 Festivales (lote C, código escrito, en pruebas; sin fechas de año concreto)
 - [~] 04 Máquinas (lote D, hecho, pendiente revisión)
 - [~] 08 Aficiones (lote D, hecho, pendiente revisión de lugares)
-- [ ] 07 Doce meses (lote E)
-- [ ] 09 ¿Sabrías reaccionar? (lote E; fuentes oficiales y fecha de revisión)
+- [~] 07 Doce meses (lote E, hecho, pendiente revisión)
+- [~] 09 ¿Sabrías reaccionar? (lote E, hecho con fuentes oficiales revisadas el 29-nov; falta revisión editorial y comprobar teléfonos vigentes)
 - [ ] Lote F: bloque en la home con 3 tarjetas, SEO (H1/H2, meta), accesibilidad, móvil, eventos de medición, entrada en api/_conocimiento.js, QA, documento de entrega
 - [ ] Revisión editorial, fuentes y derechos de fotos de todas (hoy: borrador, sin fotos)
 
