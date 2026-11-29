@@ -1268,3 +1268,10 @@ article.fr{display:block;padding:0;border:0;gap:0}article.fr>.fr-h{width:100%}
 .hj-es{display:block;font-weight:700}.hj-jp{display:block;font-size:1.5rem;margin-top:4px}.hj-ro{display:block;color:var(--suave,#6b625e);margin-top:2px}
 .hj-b{display:flex;flex-wrap:wrap;gap:8px}
 @media(min-width:760px){.hj-l{grid-template-columns:1fr 1fr}}
+
+.dia-a-dia{list-style:none;padding:0;margin:14px 0 10px;display:grid;gap:0}
+.dia-a-dia li{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--linea)}
+.dia-a-dia li:first-child{border-top:0}
+.dia-a-dia .dd-dia{font-weight:700;color:var(--rojo,#A83A2A);font-size:.92rem}
+.dia-a-dia p{margin:4px 0 0;color:var(--suave,#5a504b)}
+@media(max-width:600px){.dia-a-dia li{grid-template-columns:1fr;gap:2px}}

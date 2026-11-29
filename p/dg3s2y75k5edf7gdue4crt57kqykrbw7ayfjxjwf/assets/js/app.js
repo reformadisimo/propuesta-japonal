@@ -337,7 +337,7 @@ function mapaRuta(etapas) {
     <p class="peq suave" style="margin:8px 0 0">${esc(resumen)} Las mismas etapas están listadas arriba como texto.</p></div>`;
 }
 
-function bloqueRuta(etapas, h2, lead, pie) {
+function bloqueRuta(etapas, h2, lead, pie, diario) {
   const n = (e) => (e.noches ? e.noches + (e.noches === 1 ? ' noche' : ' noches') : 'Visita sin pernoctación');
   return `<section class="sec alt ancla" id="ruta"><div class="w"><h2>${h2}</h2>
     <p class="lead">${lead}</p>
@@ -346,7 +346,8 @@ function bloqueRuta(etapas, h2, lead, pie) {
       ${etapas.map((e, i) => `<div class="etapa-panel" role="tabpanel" id="pan-${i}" aria-labelledby="tab-${i}" ${i ? 'hidden' : ''}><h4 style="margin-bottom:4px">${e.ciudad} · ${n(e)}</h4><p class="suave" style="margin:0">${esc(e.texto)}</p></div>`).join('')}
       <h3 style="margin-top:22px">Todas las etapas</h3><ol class="listado" style="padding-left:0">${etapas.map((e) => `<li><span><b>${e.ciudad}</b> · ${n(e).toLowerCase()}. ${esc(e.texto)}</span></li>`).join('')}</ol>
       <p class="peq suave">${pie}</p></div>
-      <div>${mapaRuta(etapas)}</div></div></div></section>
+      <div>${mapaRuta(etapas)}</div></div>
+    ${diario ? `<h3 style="margin-top:30px">Itinerario día a día</h3><ol class="dia-a-dia">${diario.dias.map(([d, t, x]) => `<li><span class="dd-dia">${esc(d)}</span><div><b>${esc(t)}</b>${x ? `<p>${esc(x)}</p>` : ''}</div></li>`).join('')}</ol><p class="peq suave">${esc(diario.nota)}</p>` : ''}</div></section>
 `;
 }
 
@@ -387,7 +388,7 @@ function vistaFicha(ruta) {
     ${completa || alpes ? `<nav class="subnav" aria-label="En esta ficha"><a href="#ruta">Ruta</a><a href="#incluye">Qué incluye</a><a href="#experiencias">Experiencias</a><a href="#preguntas">Preguntas</a></nav>` : ''}
   </div></section>
   ${completa ? `
-  ${bloqueRuta(etapas, 'Un recorrido, muchas formas de vivirlo.', r.full ? r.full.lead : 'La propuesta de partida tiene 12 noches en Japón. El día de salida y el regreso forman parte de los 15 días.', 'El orden y las estancias se concretan al preparar tu propuesta.')}
+  ${bloqueRuta(etapas, 'Un recorrido, muchas formas de vivirlo.', r.full ? r.full.lead : 'La propuesta de partida tiene 12 noches en Japón. El día de salida y el regreso forman parte de los 15 días.', 'El orden y las estancias se concretan al preparar tu propuesta.', r.diario)}
   <section class="sec ancla" id="incluye"><div class="w dos"><div><h2>Qué contempla esta ruta</h2><h3 style="margin-top:12px">Incluido en la referencia publicada</h3><ul class="listado">${(r.full ? r.full.incluye : INCLUIDO).map(ITEM).join('')}</ul></div>
     <div><h3 style="margin-top:44px">No incluido salvo indicación</h3><ul class="listado no">${(r.full ? r.full.noIncluye : NO_INCLUIDO).map((t) => `<li>${icono('menos')}<span>${t}</span></li>`).join('')}</ul><p class="suave">Tu presupuesto identifica exactamente lo incluido y las condiciones de cada servicio.</p><p class="peq suave">Datos de la ficha pública verificados el ${VERIFICADO}; se revalidan servicios, póliza y condiciones antes de publicar.</p></div></div></section>
   <section class="sec alt ancla" id="experiencias"><div class="w dos"><div><h2>Haz espacio para lo que te ilusiona.</h2><p class="lead">Estas experiencias son opcionales. Se valoran y se añaden a tu propuesta según tu elección.</p>
@@ -396,7 +397,7 @@ function vistaFicha(ruta) {
       <h3 style="margin-top:22px">El viaje es tuyo. La preparación, compartida.</h3><p class="suave">Tu especialista prepara la ruta contigo. La guía y la app reúnen el itinerario, y el equipo de Tokio te acompaña durante el viaje.</p><p><a class="enlace" href="${href('como-trabajamos/')}">Así trabajamos</a></p></div>` : ''}</div></section>
   <section class="sec ancla" id="preguntas"><div class="w" style="max-width:860px"><h2>Preguntas sobre esta ruta</h2>${acordeon(r.full ? r.full.faq : FAQ_FICHA, 'ff')}
     <div class="nota-fuerte"><strong>Hagamos que esta ruta encaje contigo.</strong><span>Cuéntanos tus fechas y qué te gustaría cambiar.</span><a class="btn" style="justify-self:start;margin-top:8px" href="${linkRuta}">Adapta esta ruta a ti</a></div></div></section>` : alpes ? `
-  ${bloqueRuta(etapas, 'Una variante de montaña.', 'La variante tiene 12 noches en Japón, dentro de los 15 días con vuelos. Shirakawa-go se visita sin pasar la noche.', 'El orden y las estancias se concretan al preparar tu propuesta. <a class="enlace" href="' + href('japon-viajes/japon-al-completo/') + '">Ver la ruta base: Japón al completo</a>')}
+  ${bloqueRuta(etapas, 'Una variante de montaña.', 'La variante tiene 12 noches en Japón, dentro de los 15 días con vuelos. Shirakawa-go se visita sin pasar la noche.', 'El orden y las estancias se concretan al preparar tu propuesta. La ficha pública de esta variante solo indica paradas y noches, sin detalle día a día. <a class="enlace" href="' + href('japon-viajes/japon-al-completo/') + '">Ver la ruta base: Japón al completo</a>')}
   <section class="sec ancla" id="incluye"><div class="w"><h2>Qué incluye</h2><p class="suave">Servicios incluidos y condiciones de esta variante: <b>pendientes de validar con Japonal</b>. No se copian los de la ruta base.</p></div></section>
   <section class="sec alt ancla" id="experiencias"><div class="w"><h2>Experiencias opcionales</h2><p class="suave">Las experiencias opcionales se presupuestan según tu selección.</p></div></section>
   <section class="sec ancla" id="preguntas"><div class="w" style="max-width:860px"><h2>Preguntas</h2>${acordeon(FAQ_FICHA.slice(0, 3), 'ff')}<p style="margin-top:20px"><a class="btn" href="${linkRuta}">Adapta esta ruta a ti</a></p></div></section>` : `
