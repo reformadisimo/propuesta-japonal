@@ -6,6 +6,7 @@ import { esc, href, $, $$, log } from './util.js';
 import { ctx } from './ctx.js';
 import { art } from './art.js';
 import { vistaSeleccion } from './coleccion.js';
+import { vistaFrases } from './frases.js';
 
 const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const demoUrl = (a) => href(a.slug + '/');
@@ -168,7 +169,7 @@ function comer() {
   <h2 id="antes" style="scroll-margin-top:90px">Antes de elegir</h2><p class="suave">Parte de la ciudad y el barrio en los que estarás, y piensa en cómo encaja una comida en el recorrido del día. Para platos y cultura culinaria, ve a <a class="enlace" href="${href('viajar-a-japon/comida-japon/')}">Qué comer en Japón</a>.</p>
   <h2 id="donde" style="scroll-margin-top:90px">Dónde comer</h2><p class="suave">Guías locales para cada zona. Guarda las que te apetezca incluir.</p>
   <ul class="gl">${locales.slice(0, 8).map((x) => tarjeta(x, botonGuardar(x))).join('')}</ul>
-  <aside class="gantes" aria-labelledby="sel-t"><h2 id="sel-t">Selecciones con criterio (piloto)</h2><p class="suave">Una ficha con fuente y fecha, y un plan por afición. Ninguna está revisada todavía por Japonal y se indica su estado.</p><p class="acciones"><a class="btn sec2" href="${href('seleccion/comer-japon/')}">Comer Japón</a><a class="btn sec2" href="${href('seleccion/barrios-y-aficiones/')}">Barrios y aficiones</a></p></aside>
+  <aside class="gantes" aria-labelledby="sel-t"><h2 id="sel-t">Selecciones con criterio (piloto)</h2><p class="suave">Una ficha con fuente y fecha, y un plan por afición. Ninguna está revisada todavía por Japonal y se indica su estado.</p><p class="acciones"><a class="btn sec2" href="${href('seleccion/comer-japon/')}">Comer Japón</a><a class="btn sec2" href="${href('seleccion/tokio-a-tu-gusto/')}">Tokio, a tu gusto</a><a class="btn sec2" href="${href('frases-en-japones/')}">Frases en japonés</a></p></aside>
   <h2 id="reservar" style="scroll-margin-top:90px">Cómo reservar</h2><p class="suave">Las condiciones de reserva de cada lugar se comprueban con su canal oficial y se indica la fecha de verificación. Japonal no confirma mesas automáticamente.</p>
   <h2 id="seleccion" style="scroll-margin-top:90px" tabindex="-1"><span id="gsel-t" tabindex="-1">Tu selección</span></h2><p id="gsave-msg" class="sr" role="status" aria-live="polite"></p><div id="gsel"></div>
   <p class="peq suave" style="margin-top:24px">Michelin: cualquier cifra debe citar edición y fuente y no convertirse en disponibilidad actual. En esta demo no se muestra ninguna.</p>
@@ -193,6 +194,7 @@ export function vistaGuias(p) {
   if (p === 'viajar-a-japon') return hub();
   if (p === 'blog-viajes-japon') return archivo(1);
   const m = p.match(/^blog-viajes-japon\/pagina\/(\d+)$/); if (m) return Number(m[1]) === 1 ? null : archivo(Number(m[1]));
+  if (p === 'frases-en-japones') return vistaFrases();
   const sel = vistaSeleccion(p); if (sel) return sel;
   if (p === 'l/comer-en-japon') return comer();
   const a = porSlug(p); if (a) return articulo(a);

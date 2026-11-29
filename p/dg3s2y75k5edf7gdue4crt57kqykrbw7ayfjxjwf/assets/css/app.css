@@ -825,3 +825,28 @@ dl.datos dt{font-weight:700;margin-top:10px}dl.datos dd{margin:2px 0 0;color:var
 ul.falta{padding-left:20px}ul.falta li{margin:6px 0}
 .tabla-sc{overflow-x:auto}.inv{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}.inv th,.inv td{border:1px solid var(--linea);padding:10px 12px;text-align:left;vertical-align:top}.inv thead th{background:var(--card)}
 @media (max-width:640px){.inv{min-width:0}.inv thead{display:none}.inv tr{display:block;margin-bottom:12px;border:1px solid var(--linea);border-radius:12px;overflow:hidden}.inv th,.inv td{display:block;border:0;border-bottom:1px solid var(--linea)}}
+
+/* Mapa «Tokio, a tu gusto» */
+.tm-filtros{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.tm-chip{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--linea);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.tm-chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tm-caja{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:820px){.tm-caja{grid-template-columns:1fr}}
+.tm-mapa{position:relative;aspect-ratio:1/1;width:100%;border:1px solid var(--linea);border-radius:var(--r);background:#F3EFE6;overflow:hidden}
+.tm-mapa svg{position:absolute;inset:0;width:100%;height:100%}
+.tm-mar{fill:#D6E4EA}.tm-rio{fill:none;stroke:#BFD3DC;stroke-width:1.6}.tm-yama{fill:none;stroke:#C9BFA9;stroke-width:.5;stroke-dasharray:2 1.6}.tm-est{font-size:3px;fill:#8A8170}
+.tm-pin{position:absolute;transform:translate(-50%,-50%);min-width:44px;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--ink)}
+.tm-punto{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--card);border:2px solid var(--ink);font-size:13px;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tm-pin[aria-pressed="true"] .tm-punto{background:var(--ink);color:#fff}
+.tm-pin:focus-visible{outline:3px solid var(--ink);outline-offset:0;border-radius:12px}
+.tm-nom{font-size:12px;font-weight:700;background:rgba(255,253,248,.85);padding:0 4px;border-radius:4px;white-space:nowrap}
+.tm-pin.tm-off{opacity:.35}
+.tm-detalle{padding:16px 18px;border:1px solid var(--linea);border-radius:var(--r);background:var(--card);min-height:120px}.tm-detalle h2{margin:0 0 6px;font-size:22px}
+
+/* Frases en japonés */
+.fr-barra{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0 4px}.fr-barra input[type=search]{min-height:44px;min-width:260px;padding:8px 14px;border:1px solid var(--linea);border-radius:12px;font:inherit;background:var(--card)}
+.fr-ul{list-style:none;padding:0;margin:0}.fr{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--linea)}
+.fr-txt{display:flex;flex-direction:column;gap:2px;flex:1 1 260px}.fr-es{font-weight:700}.fr-jp{font-size:22px}.fr-ro{color:var(--suave)}.fr-pr{font-size:15px}
+.fr-acc{display:flex;gap:8px}.fr[hidden],.fr-ul[hidden]{display:none}
+.fr-dlg{border:0;border-radius:20px;padding:28px;max-width:min(96vw,900px);width:100%;text-align:center}.fr-dlg::backdrop{background:rgba(0,0,0,.6)}
+.fr-dlg-es{font-size:20px;margin:0 0 8px}.fr-dlg-jp{font-size:clamp(34px,9vw,84px);line-height:1.2;margin:0 0 8px;font-weight:700}.fr-dlg-ro{font-size:20px;color:var(--suave);margin:0 0 20px}

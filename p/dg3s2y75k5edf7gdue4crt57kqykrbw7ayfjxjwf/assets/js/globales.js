@@ -266,6 +266,8 @@ const INFO = [
   ['Contacto', 'Canales y horario.', 'contacto/', 'telefono correo horario whatsapp hablar'],
   ['Japón en familia', 'Rutas pensadas para quienes viajáis con niños.', 'japon-viajes/familia/', 'familia ninos hijos'],
   ['Blog y guías de Japón', 'Todas las guías para preparar el viaje.', 'viajar-a-japon/', 'guias blog articulos informacion practica'],
+  ['Frases en japonés para tu viaje', 'Vocabulario básico con pronunciación y audio.', 'frases-en-japones/', 'frases vocabulario japones audio pronunciacion hola gracias restaurante'],
+  ['Tokio, a tu gusto', 'Mapa de barrios para elegir según tus gustos.', 'seleccion/tokio-a-tu-gusto/', 'mapa barrios tokio gustos jimbocho ginza'],
 ];
 let indiceBusq = null;
 function indiceDatos() {

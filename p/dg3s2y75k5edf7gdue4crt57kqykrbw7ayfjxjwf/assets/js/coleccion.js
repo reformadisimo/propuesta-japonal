@@ -20,7 +20,7 @@ export const FICHAS = [{
   id: 'F-tempura-kondo', tipo: 'ficha', coleccion: 'comer-japon', slug: 'seleccion/comer-japon/tempura-kondo',
   titulo: 'Tempura Kondo', ciudad: 'Tokio', barrio: 'Ginza', ocasion: 'Comida a la que dedicar tiempo',
   estado: 'pendiente', comprobacion: 'documental', fuente: 'Web oficial del restaurante (tempura-kondo.com/en/)', fecha: '29/11/2026', responsable: null,
-  relaciones: ['P-libros-cafe'],
+  relaciones: ['P-libros-cafe'], gustos: ['tiempo'], dondeEncaja: 'Ginza es el barrio de esta ficha. Aún no hay un plan de barrio validado para Ginza.',
   datos: [
     ['Menú de almuerzo', 'Desde 13.200 ¥, con 2 horas de servicio.'],
     ['Menú de cena', 'Desde 22.000 ¥, con 2 horas y 30 minutos.'],
@@ -31,18 +31,52 @@ export const FICHAS = [{
   sinComprobar: ['Qué pedir', 'Dieta y alergias', 'Accesibilidad', 'Otra elección cercana'],
   reverso: [['Lo que te va a gustar', 'Dedicar una parte del día a la comida.'], ['Lo que conviene saber', 'El tiempo de servicio condiciona la agenda.'], ['Cuándo elegiríamos otra cosa', 'Si buscas una pausa rápida.']],
   nota: 'Ejemplo documental, pendiente de selección por Japonal. Es una propuesta editorial a partir de las condiciones publicadas, no una reseña basada en una visita. Las tres frases del reverso son criterio editorial inferido: Japonal debe aprobarlas antes de firmarlas.',
+}, {
+  id: 'F-sabouru', tipo: 'ficha', coleccion: 'comer-japon', slug: 'seleccion/comer-japon/sabouru',
+  titulo: 'Sabouru', ciudad: 'Tokio', barrio: 'Jimbocho', ocasion: 'Una pausa de café en el barrio de las librerías',
+  estado: 'pendiente', comprobacion: 'documental', fuente: 'Asociación de Turismo de Chiyoda (visit-chiyoda.tokyo)', fecha: '29/11/2026', responsable: null,
+  relaciones: ['P-libros-cafe'], gustos: ['cafe', 'libros'], dondeEncaja: 'Es una de las dos paradas documentadas del plan «Una mañana entre libros y café», en el barrio de Jimbocho.',
+  datos: [
+    ['Dirección', '1-11 Kanda-Jimbocho, Chiyoda-ku.'],
+    ['Horario', 'De lunes a sábado, de 9:30 a 23:00 (última comanda a las 22:30).'],
+    ['Domingos', 'La página lista «domingos y festivos irregulares» junto al horario, pero no dice con claridad que cierre. Comprobar antes de ir.'],
+    ['Cómo llegar', 'Frente a la salida A7 de la estación de metro de Jimbocho, o a 6 minutos andando de la estación de Ochanomizu (JR).'],
+    ['Teléfono', '03-3291-8404.'],
+  ],
+  sinComprobar: ['Carta y precios', 'Reservas', 'Formas de pago', 'Dieta y alergias', 'Accesibilidad'],
+  reverso: [['Lo que te va a gustar', 'Sentarte en un café de siempre en pleno barrio de librerías.'], ['Lo que conviene saber', 'Los horarios dependen del día: de lunes a sábado según la fuente, y el domingo hay que confirmarlo.'], ['Cuándo elegiríamos otra cosa', 'Si tu único día libre en el barrio es domingo y no has podido confirmar que abre.']],
+  nota: 'Datos de la Asociación de Turismo de Chiyoda, sin visita ni revisión de Japonal. Las tres frases del reverso son criterio editorial inferido y necesitan aprobación.',
+}, {
+  id: 'F-bondy', tipo: 'ficha', coleccion: 'comer-japon', slug: 'seleccion/comer-japon/bondy-jimbocho',
+  titulo: 'Bondy Jimbocho (curry)', ciudad: 'Tokio', barrio: 'Jimbocho', ocasion: 'Una comida sencilla de curry, sin salir del barrio',
+  estado: 'pendiente', comprobacion: 'documental', fuente: 'Asociación de Turismo de Chiyoda (visit-chiyoda.tokyo); reservas según el texto del restaurante recogido por Tabelog (fuente secundaria)', fecha: '29/11/2026', responsable: null,
+  relaciones: ['P-libros-cafe'], gustos: ['sencilla', 'libros'], dondeEncaja: 'Es la segunda parada documentada del plan «Una mañana entre libros y café», en Jimbocho.',
+  datos: [
+    ['Local', 'Tienda principal de Jimbocho, en el 2.º piso del edificio Kanda Kosho Center (Kanda-Jimbocho 2-3).'],
+    ['Horario', 'De 11:00 a 22:30 (última comanda a las 22:00).'],
+    ['Cierre', 'Fin de año y Año Nuevo.'],
+    ['Cómo llegar', 'A 1 minuto andando de la estación de Jimbocho (75 m, según la fuente).'],
+    ['Teléfono', '03-3234-2080.'],
+    ['Reservas', 'Tabelog recoge un texto del propio restaurante que dice que no se aceptan reservas y que hay que ir directamente. Fuente secundaria: confirmar.'],
+  ],
+  sinComprobar: ['Carta y precios', 'Picante y opciones sin carne', 'Dieta y alergias', 'Formas de pago', 'Accesibilidad'],
+  reverso: [['Lo que te va a gustar', 'Comer curry de estilo europeo en el barrio que presume de curry.'], ['Lo que conviene saber', 'Si no admite reservas, la espera depende de la hora a la que llegues.'], ['Cuándo elegiríamos otra cosa', 'Si buscas una comida pausada, como la de Tempura Kondo.']],
+  nota: 'Datos de la Asociación de Turismo de Chiyoda, sin visita ni revisión de Japonal. Las tres frases del reverso son criterio editorial inferido y necesitan aprobación.',
 }];
 export const PLANES = [{
   id: 'P-libros-cafe', tipo: 'plan', coleccion: 'barrios-y-aficiones', slug: 'seleccion/barrios-y-aficiones/manana-entre-libros-y-cafe',
-  titulo: 'Una mañana entre libros y café', ciudad: 'Tokio', barrio: null, ocasion: 'Disfrutar de un barrio con tiempo para curiosear',
-  estado: 'borrador', comprobacion: null, fuente: 'Encargo editorial ilustrativo (PDF de estrategia)', fecha: '29/11/2026', responsable: null, relaciones: [],
+  titulo: 'Una mañana entre libros y café', ciudad: 'Tokio', barrio: 'Jimbocho', ocasion: 'Disfrutar de un barrio con tiempo para curiosear',
+  estado: 'borrador', comprobacion: 'documental', fuente: 'Encargo editorial del PDF de estrategia; paradas con la Asociación de Turismo de Chiyoda', fecha: '29/11/2026', responsable: null,
+  relaciones: ['F-sabouru', 'F-bondy'], gustos: ['libros', 'cafe'],
   duracion: 'De dos a cuatro horas (objetivo del formato, no comprobado para este plan)',
-  falta: ['Barrio y paradas', 'Recorrido revisado: distancias y tiempos', 'Una pausa gastronómica con ficha propia', 'Condición que importa: horario, ritmo o reserva', 'Qué queda fuera', 'Responsable y fecha de revisión'],
-  nota: 'Encargo aún no validado: no describe un recorrido comprobado ni establecimientos seleccionados.',
+  paradas: ['F-sabouru', 'F-bondy'],
+  falta: ['Librerías concretas y su horario', 'Recorrido revisado: distancias y tiempos entre paradas', 'Qué orden seguir según la hora', 'Alternativa de domingo, si procede', 'Qué queda fuera', 'Responsable y fecha de revisión'],
+  nota: 'Borrador: el barrio y dos paradas están documentados, pero el recorrido no está comprobado ni se ha elegido ninguna librería.',
 }];
 const OTROS_ENCARGOS = [['Cerámica que quieres llevarte a casa', 'Entender qué buscar y dedicar tiempo a elegir.'], ['Una tarde de arquitectura y diseño', 'Mirar la ciudad a través de edificios y espacios.'], ['Osaka más allá de la foto de Dotonbori', 'Conocer otro ambiente y sentarse a comer.']];
 
 const COLECCIONES = {
+  'tokio-a-tu-gusto': { t: 'Tokio, a tu gusto', lead: 'Un mapa esquemático de Tokio para elegir barrio según lo que te apetece: comer con tiempo, un café, una comida sencilla o perderte entre libros.', ante: 'Selecciones con criterio · Piloto' },
   'comer-japon': { t: 'Comer Japón', lead: 'Una selección acotada para entender qué comida te apetece, cuánto espacio ocupa en el día y cómo encaja en tu viaje.', ante: 'Selecciones con criterio · Piloto' },
   'barrios-y-aficiones': { t: 'Barrios y aficiones', lead: 'Planes de dos a cuatro horas construidos alrededor de un deseo reconocible: pocas paradas próximas, una pausa gastronómica y una razón que las une.', ante: 'Selecciones con criterio · Piloto' },
 };
@@ -80,14 +114,14 @@ function vistaColeccion(id) {
   const c = COLECCIONES[id]; const comer = id === 'comer-japon';
   const piezas = comer ? FICHAS : PLANES;
   const cuerpo = comer
-    ? `<h2>Fichas</h2><ul class="gl">${FICHAS.map((f) => tarjetaPieza(f)).join('')}${hueco('Ficha pendiente de selección por Japonal', 'Tokio. Un lugar elegido y comprobado por el equipo.')}${hueco('Ficha pendiente de selección por Japonal', 'Kioto u Osaka. Un lugar elegido y comprobado por el equipo.')}</ul>
-      <p class="suave">El objetivo propuesto a 90 días es de 30 fichas, con material validado por Japonal; hoy solo existe la ficha documental de arriba. Los huecos se rellenan cuando haya un lugar, una fuente y una persona que lo revise, nunca antes.</p>
-      <h2>Relacionado</h2><ul class="gl">${PLANES.map((p) => tarjetaPieza(p)).join('')}</ul>
+    ? `<h2>Fichas</h2><ul class="gl">${FICHAS.map((f) => tarjetaPieza(f)).join('')}</ul>
+      <p class="suave">Tres lugares de Tokio, de tres ocasiones distintas: una comida a la que dedicar tiempo, una pausa de café y una comida sencilla. El objetivo propuesto a 90 días es de 30 fichas, también de Kioto y Osaka; hoy hay estas tres, todas documentales. <a href="${href('seleccion/tokio-a-tu-gusto/')}">Míralas en el mapa de Tokio</a>.</p>
+      <h2>Plan relacionado</h2><ul class="gl">${PLANES.map((p) => tarjetaPieza(p)).join('')}</ul>
       <p class="peq suave">Guías ya existentes para organizar las comidas: <a href="${href('l/comer-en-japon/')}">Comer en Japón, sin complicarte el viaje</a> · <a href="${href('l/donde-comer-en-tokio/')}">Dónde comer en Tokio</a>.</p>`
     : `<h2>Planes</h2><ul class="gl">${PLANES.map((p) => tarjetaPieza(p)).join('')}</ul>
       <h2>Otros encargos que aún no se han validado</h2><ul class="gl">${OTROS_ENCARGOS.map(([t, d]) => hueco(t, d)).join('')}</ul>
       <p class="suave">Son ejemplos del encargo, no recorridos comprobados ni establecimientos seleccionados. Un plan se publica con una intención, un recorrido revisado, una condición que importa, una fecha y una persona responsable.</p>
-      <h2>Relacionado</h2><ul class="gl">${FICHAS.map((f) => tarjetaPieza(f)).join('')}</ul>
+      <h2>Fichas que sostienen el plan</h2><ul class="gl">${FICHAS.filter((f) => f.relaciones.includes(PLANES[0].id)).map((f) => tarjetaPieza(f)).join('')}</ul>
       <p class="peq suave">Guía existente para elegir zonas: <a href="${href('l/barrios-tokio/')}">Barrios de Tokio</a>.</p>`;
   const html = `<section class="sec"><div class="w" style="max-width:980px">${migas(`<span aria-current="page">${esc(c.t)}</span>`)}
     <p class="ante">${esc(c.ante)}</p><h1>${esc(c.t)}</h1><p class="lead">${esc(c.lead)}</p>
@@ -106,7 +140,7 @@ function vistaFicha(f) {
     <p class="peq suave"><b>Sin comprobar, por eso no se muestran:</b> ${f.sinComprobar.map(esc).join(', ')}.</p>
     ${reverso(f)}
     <div class="gantes"><h2>Trazabilidad</h2><dl><dt>Tipo de comprobación</dt><dd>${esc(COMPROBACION[f.comprobacion])}. No es una visita.</dd><dt>Fuente</dt><dd>${esc(f.fuente)}, consultada el ${f.fecha}.</dd><dt>Revisor</dt><dd><strong>Pendiente de asignar por Japonal.</strong> La firma solo se añade tras su revisión y aprobación.</dd><dt>Estado</dt><dd>${esc(ESTADOS[f.estado].t)}: ${esc(ESTADOS[f.estado].d)}</dd></dl></div>
-    <h2>Dónde encaja</h2><p class="suave">Esta ficha se conectará con un plan de barrio cuando Japonal lo valide. Por ahora está relacionada con el encargo «<a href="${href(PLANES[0].slug + '/')}">${esc(PLANES[0].titulo)}</a>», que sigue en borrador.</p>
+    <h2>Dónde encaja</h2><p class="suave">${esc(f.dondeEncaja)} ${f.relaciones.includes(PLANES[0].id) ? `Plan relacionado: «<a href="${href(PLANES[0].slug + '/')}">${esc(PLANES[0].titulo)}</a>», que sigue en borrador.` : ''} <a href="${href('seleccion/tokio-a-tu-gusto/')}">Verlo en el mapa de Tokio</a>.</p>
     ${cta(f)}
     <p style="margin-top:24px"><a class="enlace" href="${href('seleccion/comer-japon/')}">Volver a Comer Japón</a></p></div></section>`;
   return { titulo: `${f.titulo}: ficha documental | Japonal`, html, post: () => ligarCta(f) };
@@ -117,10 +151,11 @@ function vistaPlan(p) {
     <p class="ante">Plan por afición · ${esc(p.ciudad)}</p><h1>${esc(p.titulo)}</h1><p class="lead">${esc(p.ocasion)}.</p>
     <p>${chip(p.estado)}</p>
     ${aviso(esc(p.nota))}
-    <div class="gantes"><h2>Qué es este plan</h2><dl><dt>Duración</dt><dd>${esc(p.duracion)}</dd><dt>Ciudad</dt><dd>${esc(p.ciudad)}. El barrio se fija cuando Japonal lo elija.</dd></dl></div>
+    <div class="gantes"><h2>Qué es este plan</h2><dl><dt>Duración</dt><dd>${esc(p.duracion)}</dd><dt>Barrio</dt><dd>${esc(p.barrio)}, ${esc(p.ciudad)}. Conocido por sus librerías de segunda mano y sus cafés tradicionales.</dd></dl></div>
+    <h2>Paradas documentadas</h2><p class="suave">Las dos están a poca distancia de la estación de Jimbocho, según la Asociación de Turismo de Chiyoda. El orden y los tiempos entre ellas no están comprobados.</p><ul class="gl">${p.paradas.map((id) => tarjetaPieza(FICHAS.find((f) => f.id === id))).join('')}</ul>
     <h2>Lo que falta para publicarlo</h2><ul class="falta">${p.falta.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-    <p class="suave">Mientras tanto no se enseña ninguna parada, horario ni precio: no hay material comprobado. Esta página existe para que se vea la forma del plan y qué debe tener antes de publicarse.</p>
-    <p class="peq suave">Fuente del encargo: ${esc(p.fuente)}. Responsable: <strong>pendiente de asignar por Japonal</strong>.</p>
+    <p class="suave">Hasta entonces el plan se queda en borrador: no se propone ningún horario ni ruta completa.</p>
+    <p class="peq suave">Fuente: ${esc(p.fuente)}. Responsable: <strong>pendiente de asignar por Japonal</strong>.</p>
     ${cta(p)}
     <p style="margin-top:24px"><a class="enlace" href="${href('seleccion/barrios-y-aficiones/')}">Volver a Barrios y aficiones</a></p></div></section>`;
   return { titulo: `${p.titulo}: encargo en borrador | Japonal`, html, post: () => ligarCta(p) };
@@ -141,8 +176,8 @@ function vistaInventario() {
     <p class="ante">Selecciones con criterio · Piloto</p><h1>Inventario editorial de esta demo</h1><p class="lead">Qué existe, qué se conserva, qué se amplía y qué falta. El plan del blog (tres actualizaciones y dos artículos nuevos condicionados por semana) se mantiene aparte.</p>
     ${aviso('Esta página es interna de la demo: no forma parte de la web de Japonal.')}
     <div class="tabla-sc"><table class="inv"><thead><tr><th scope="col">Pieza</th><th scope="col">Decisión</th><th scope="col">Uso en el piloto</th><th scope="col">Falta</th></tr></thead><tbody>${filas.map((r) => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-    <h2>Piezas de la primera entrega</h2><ul class="falta"><li>1 ficha documental (Tempura Kondo): <strong>pendiente de comprobación</strong>; fuente oficial, 29/11/2026; sin revisor.</li><li>1 plan (Una mañana entre libros y café): <strong>borrador</strong>; sin recorrido ni paradas.</li><li>2 huecos de ficha y 3 encargos de plan: reservados, sin contenido.</li></ul>
-    <h2>Lo que necesita una decisión de Japonal</h2><ul class="falta"><li>Tres fichas reales (Tokio, Kioto, Osaka), cada una con lugar, fuente, fecha y quién la revisa.</li><li>Un plan con barrio, paradas y recorrido comprobado, y quién firma.</li><li>Aprobar o cambiar las tres frases del «reverso de la postal» de Tempura Kondo.</li><li>Permiso para auditar el Kit privado.</li><li>Autorización de imágenes o testimonios, si se usan.</li><li>Dedicación y presupuesto, que se acuerdan por separado.</li></ul>
+    <h2>Piezas de la primera entrega</h2><ul class="falta"><li>3 fichas documentales de Tokio (Tempura Kondo, Sabouru, Bondy Jimbocho): <strong>pendientes de comprobación</strong>; fuente y fecha 29/11/2026; sin revisor.</li><li>1 plan (Una mañana entre libros y café, Jimbocho): <strong>borrador</strong>; dos paradas documentadas, sin recorrido comprobado.</li><li>1 mapa esquemático de Tokio con 7 barrios y los filtros por gusto.</li><li>1 página de frases en japonés con audio del dispositivo.</li><li>3 encargos de plan: reservados, sin contenido.</li></ul>
+    <h2>Lo que necesita una decisión de Japonal</h2><ul class="falta"><li>Confirmar o cambiar los tres lugares elegidos, y quién revisa cada ficha.</li><li>Fichas de Kioto y Osaka.</li><li>Librerías concretas y recorrido comprobado del plan de Jimbocho, y quién firma.</li><li>Aprobar o cambiar las frases del «reverso de la postal» de cada ficha.</li><li>Que una persona con japonés nativo revise las frases y grabe el audio.</li><li>Permiso para auditar el Kit privado.</li><li>Autorización de imágenes o testimonios, si se usan.</li><li>Dedicación y presupuesto, que se acuerdan por separado.</li></ul>
     <h2>Estados editoriales</h2><dl class="datos">${Object.entries(ESTADOS).map(([k, v]) => `<dt>${chip(k)}</dt><dd>${esc(v.d)}</dd>`).join('')}</dl>
     <h2>Cambios de URL</h2><p class="suave">Ninguno. Las URLs actuales de Japonal no cambian; las selecciones son páginas nuevas de esta demo.</p>
     <h2>Mantenimiento propuesto</h2><p class="suave">Revisión mensual de fichas destacadas y antes de incorporarlas a un presupuesto; revisión completa trimestral y adicional cuando se anuncie un cambio. La fecha solo cambia tras una revisión real.</p>
@@ -151,7 +186,60 @@ function vistaInventario() {
   return { titulo: 'Inventario editorial | Japonal', html };
 }
 
+
+/* ---------- Mapa «Tokio, a tu gusto» ---------- */
+/* Esquema, no a escala: posiciones relativas aproximadas para que los puntos no se solapen. */
+const BARRIOS = [
+  { id: 'shinjuku', t: 'Shinjuku', x: 14, y: 44, d: 'Gran nudo de estaciones, rascacielos y callejones.', guia: 'l/shinjuku' },
+  { id: 'shibuya', t: 'Shibuya', x: 22, y: 76, d: 'El cruce más famoso, con compras y ocio.' },
+  { id: 'jimbocho', t: 'Jimbocho', x: 38, y: 34, d: 'Barrio de librerías de segunda mano, cafés tradicionales y curry.', gustos: ['libros'] },
+  { id: 'akihabara', t: 'Akihabara', x: 62, y: 44, d: 'Tiendas de electrónica, manga y anime.', guia: 'l/akihabara' },
+  { id: 'ueno', t: 'Ueno', x: 64, y: 14, d: 'Un gran parque con museos.' },
+  { id: 'asakusa', t: 'Asakusa', x: 86, y: 28, d: 'La zona del templo Senso-ji.' },
+  { id: 'ginza', t: 'Ginza', x: 52, y: 72, d: 'Barrio de tiendas y restaurantes.' },
+];
+const GUSTOS = [['todo', 'Todo'], ['tiempo', 'Comer con tiempo'], ['cafe', 'Un café'], ['sencilla', 'Comida sencilla'], ['libros', 'Libros']];
+const id2barrio = (t) => BARRIOS.find((b) => b.t === t);
+const gustosBarrio = (b) => [...new Set([...(b.gustos || []), ...FICHAS.filter((f) => f.barrio === b.t).flatMap((f) => f.gustos)])];
+
+function vistaMapa() {
+  const c = COLECCIONES['tokio-a-tu-gusto'];
+  const html = `<section class="sec"><div class="w" style="max-width:980px">${migas(`<span aria-current="page">${esc(c.t)}</span>`)}
+    <p class="ante">${esc(c.ante)}</p><h1>${esc(c.t)}</h1><p class="lead">${esc(c.lead)}</p>
+    ${aviso('Esquema no geográfico: las posiciones son aproximadas. Solo tres lugares tienen ficha y ninguna está revisada todavía por Japonal; el resto de los barrios llevan una descripción general, no una selección.')}
+    <div class="tm-filtros" role="group" aria-label="Elige qué te apetece">${GUSTOS.map(([k, t], i) => `<button type="button" class="tm-chip" data-gusto="${k}" aria-pressed="${i === 0}">${esc(t)}</button>`).join('')}</div>
+    <div class="tm-caja"><div class="tm-mapa" id="tm-mapa">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="tm-mar" d="M58 100 C62 88 76 84 86 76 C94 70 100 72 100 72 L100 100 Z"/><path class="tm-rio" d="M92 4 C88 20 84 36 80 52 C78 62 80 72 84 80"/><ellipse class="tm-yama" cx="42" cy="50" rx="34" ry="30"/><text x="55" y="58" class="tm-est">Estación de Tokio</text><text x="90" y="92" class="tm-est" text-anchor="end">Bahía</text></svg>
+      ${BARRIOS.map((b) => `<button type="button" class="tm-pin" data-barrio="${b.id}" style="left:${b.x}%;top:${b.y}%" aria-pressed="false" aria-label="${esc(b.t)}${FICHAS.some((f) => f.barrio === b.t) ? ', con ficha' : ''}"><span class="tm-punto">${FICHAS.filter((f) => f.barrio === b.t).length || ''}</span><span class="tm-nom">${esc(b.t)}</span></button>`).join('')}
+    </div>
+    <div class="tm-detalle" id="tm-detalle" role="region" aria-live="polite" aria-label="Detalle del barrio"><p class="suave">Toca un barrio para ver qué hay en él. El número indica cuántas fichas tiene.</p></div></div>
+    <h2>Barrios y fichas</h2><ul class="gl" id="tm-lista"></ul>
+    <p class="peq suave" style="margin-top:16px">Guías ya existentes: <a href="${href('l/barrios-tokio/')}">Barrios de Tokio</a> · <a href="${href('l/que-ver-en-tokio/')}">Qué ver en Tokio</a>. <a href="${href('seleccion/inventario/')}">Inventario editorial</a>.</p></div></section>`;
+  const post = () => {
+    let gusto = 'todo'; let sel = null;
+    const detalle = (b) => {
+      const F = FICHAS.filter((f) => f.barrio === b.t);
+      $('#tm-detalle').innerHTML = `<h2>${esc(b.t)}</h2><p>${esc(b.d)}</p>
+        ${F.length ? `<p class="peq suave">Fichas de este barrio:</p><ul class="gl">${F.map((f) => tarjetaPieza(f)).join('')}</ul>` : '<p class="peq suave">Todavía no hay fichas de lugares en este barrio.</p>'}
+        ${F.length && PLANES.some((p) => p.barrio === b.t) ? `<p class="peq"><a class="enlace" href="${href(PLANES[0].slug + '/')}">Plan relacionado: ${esc(PLANES[0].titulo)} (borrador)</a></p>` : ''}
+        ${b.guia ? `<p class="peq"><a class="enlace" href="${href(b.guia + '/')}">Guía de Japonal sobre ${esc(b.t)}</a></p>` : ''}
+        <p class="peq suave">Descripción general del barrio, no una selección de Japonal.</p>`;
+    };
+    const pintar = () => {
+      $$('.tm-pin').forEach((el) => { const b = BARRIOS.find((x) => x.id === el.dataset.barrio); const ok = gusto === 'todo' || gustosBarrio(b).includes(gusto); el.classList.toggle('tm-off', !ok); el.setAttribute('aria-pressed', String(sel === b.id)); });
+      $$('.tm-chip').forEach((el) => el.setAttribute('aria-pressed', String(el.dataset.gusto === gusto)));
+      const L = BARRIOS.filter((b) => gusto === 'todo' || gustosBarrio(b).includes(gusto));
+      $('#tm-lista').innerHTML = L.length ? L.map((b) => { const F = FICHAS.filter((f) => f.barrio === b.t && (gusto === 'todo' || f.gustos.includes(gusto))); return `<li class="gt"><div class="gt-a"><span class="gt-meta">Barrio</span><span class="gt-t">${esc(b.t)}</span><span class="gt-r">${esc(b.d)}</span>${F.map((f) => `<a class="enlace" href="${href(f.slug + '/')}">${esc(f.titulo)}</a>`).join('')}</div></li>`; }).join('') : '<li class="suave">Ningún barrio con ese gusto todavía.</li>';
+    };
+    $$('.tm-chip').forEach((el) => el.addEventListener('click', () => { gusto = el.dataset.gusto; log('mapa_filtro', { gusto }); pintar(); }));
+    $$('.tm-pin').forEach((el) => el.addEventListener('click', () => { const b = BARRIOS.find((x) => x.id === el.dataset.barrio); sel = sel === b.id ? null : b.id; if (sel) detalle(b); else $('#tm-detalle').innerHTML = '<p class="suave">Toca un barrio para ver qué hay en él.</p>'; pintar(); }));
+    pintar();
+  };
+  return { titulo: `${c.t} | Japonal`, html, post };
+}
+
 export function vistaSeleccion(p) {
+  if (p === 'seleccion/tokio-a-tu-gusto') return vistaMapa();
   if (p === 'seleccion/inventario') return vistaInventario();
   const m = p.match(/^seleccion\/(comer-japon|barrios-y-aficiones)$/); if (m) return vistaColeccion(m[1]);
   const f = FICHAS.find((x) => x.slug === p); if (f) return vistaFicha(f);
