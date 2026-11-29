@@ -29,3 +29,10 @@ Sin scroll horizontal ni dianas menores de 44 px en 320, 360, 375, 390, 414, 430
 - Precio: se quita el tono de «consultado/pendiente de validación»; queda «El importe final depende de fechas, servicios y disponibilidad».
 - No tenemos los vídeos del Kit (solo la foto); no se han incluido.
 - Pruebas: 64/64, sin desbordes a 320, 390, 760 y 1440 px.
+
+## Actualización 29/11 (noche): ruta y sello
+- La ruta de muestra pasa de Osaka-Kioto-Hakone-Tokio a la variante «Japón por los Alpes» de la ficha pública de Japonal: Osaka 2, Kioto 3, Kanazawa 1, Shirakawa-go (visita) y Takayama 2, Tokio 4 = 12 noches, 15 días con los dos vuelos. Datos de `assets/js/data.js` (id `alpes`), sin añadir paradas ni actividades nuevas.
+- Prueba automática: los días 1 a 15 se cubren sin hueco ni repetición y las noches de las cinco etapas suman 12 (65/65).
+- Sello hanko 旅 en el hero (SVG inline).
+- Precio: la landing sigue con «Desde 3.000 € por persona, con vuelos» (decisión de Ig); la ficha de los Alpes publica 3.500 €. Decide Ig si se iguala.
+- Fotos: Kanazawa y Shirakawa-go no tienen foto propia en el repositorio; la etapa usa la imagen de casa tradicional.
