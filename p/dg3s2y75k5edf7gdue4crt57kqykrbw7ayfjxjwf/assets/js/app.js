@@ -163,6 +163,7 @@ function vistaHome() {
   <section class="hero hero-foto">
     <video class="hero-video" id="hv" muted loop playsinline preload="none" poster="${BASE}assets/img/f/fuji-chureito${innerWidth < 760 ? '-640' : ''}.webp" aria-hidden="true" tabindex="-1"><source src="${BASE}assets/img/f/hero.mp4" type="video/mp4"></video>
     <div class="hero-vel"></div>
+    <svg class="hanko" viewBox="0 0 54 54" aria-hidden="true" focusable="false"><defs><filter id="hk-t" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter></defs><g filter="url(#hk-t)"><rect x="3" y="3" width="48" height="48" rx="4" fill="#b8392b"/><rect x="7" y="7" width="40" height="40" rx="2" fill="none" stroke="#f6e3dd" stroke-width="1.5" opacity=".75"/><text x="27" y="38" text-anchor="middle" font-size="30" fill="#fbeee9" lang="ja" font-family="'Hiragino Mincho ProN','Noto Serif JP','Yu Mincho',serif">旅</text></g></svg>
     <div class="w hero-txt">
       <p class="ante">Viajes a Japón a medida</p>
       <h1>Tu Japón, a tu manera.</h1>
