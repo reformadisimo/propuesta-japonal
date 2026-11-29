@@ -124,3 +124,7 @@ Clasificación: PRESENTABLE CON RESERVAS.
 ## Signos más lentos y en toda la web
 - Al bajar: cada signo tarda 3,4 s en aparecer (antes 1,7 s) y 320 ms entre uno y otro. Ahora vale para todo texto en japonés de bloque de la web (`lang="ja"`): frases, carteles, home y Descubre Japón; no toca los de los diálogos, la cabecera ni el hero.
 - Home, ようこそ: empieza 0,7 s después de cargar (para que dé tiempo a verlo la primera vez), cada letra tarda 2,4 s con 0,42 s entre una y otra; «Bienvenido» se queda unos 3 s colocado y el cambio al saludo de la hora llega a los 7,8 s. El saludo nuevo vuela con el mismo ritmo.
+
+## Saludo sin caja (home y landing móvil)
+- Home: el recuadro de ようこそ / saludo pierde la caja (fondo, borde y relleno); queda el texto suelto con una sombra suave para leerse sobre la foto.
+- Landing `japon-15-dias-movil`: la foto de portada empieza limpia. A los 2 s bajan las letras de ようこそ sobre la foto (abajo a la izquierda, sin caja), aparecen «Bienvenido / Yōkoso» y «Escuchar» (enlace con altavoz, audio yokoso). Unos 3 s después de colocarse, cambia al saludo de la hora en España (antes de las 12 buenos días, de 12 a 21 buenas tardes, después buenas noches), con su audio. Con «Reducir movimiento» no vuela (con `?mov=1` sí). Sin desbordes a 390 y 1280 px.

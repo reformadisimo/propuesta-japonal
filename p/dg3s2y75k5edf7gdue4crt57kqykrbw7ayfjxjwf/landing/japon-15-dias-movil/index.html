@@ -47,6 +47,20 @@ header.h a.c{display:inline-flex;align-items:center;min-height:44px;padding:0 4p
 .hero .im img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
 .hero .im:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.35))}
 .hanko{position:absolute;right:14px;bottom:14px;width:48px;height:48px;z-index:2;transform:rotate(-6deg);filter:drop-shadow(0 1px 2px rgba(0,0,0,.35));pointer-events:none}
+.sal{position:absolute;left:14px;right:72px;bottom:10px;z-index:2;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.65),0 0 2px rgba(0,0,0,.5);display:flex;flex-wrap:wrap;align-items:flex-end;gap:0 14px;pointer-events:none}
+.sal>*{pointer-events:auto}
+.sal-jp{font:700 clamp(30px,9.5vw,44px)/1.1 'Hiragino Sans','Noto Sans JP','Yu Gothic','Meiryo',sans-serif;letter-spacing:.04em;min-height:1.1em}
+.sal-t{display:flex;flex-direction:column;line-height:1.2;opacity:0;transform:translateY(6px);transition:opacity .9s ease,transform .9s ease}
+.sal-t.on{opacity:1;transform:none}
+.sal-es{font-weight:700;font-size:.9375rem}.sal-ro{font-weight:800;font-size:clamp(1.25rem,5.2vw,1.75rem)}
+.sal-b{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;border:0;background:none;color:#fff;font:700 .9375rem/1 inherit;font-family:inherit;text-decoration:underline;text-underline-offset:4px;text-shadow:inherit;cursor:pointer;opacity:0;transition:opacity .9s ease}
+.sal-b:not(.on){pointer-events:none}.sal-b.on{opacity:1}.sal-b:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sal.cae .sal-jp,.sal.cae .sal-t{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.sal-c{display:inline-block;animation:sal-vuela 2.4s cubic-bezier(.2,1.1,.3,1) var(--d,0s) both}
+@keyframes sal-vuela{0%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.4);filter:blur(5px)}55%{opacity:1;filter:blur(0)}80%{transform:translate(0,4px) rotate(0) scale(1.1)}100%{opacity:1;transform:none;filter:none}}
+html:not(.mov) .sal.quieto .sal-c{animation:none}
+@media (min-width:760px){.sal{left:24px;bottom:22px}.sal-jp{font-size:clamp(40px,4.4vw,60px)}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hero .cred{position:absolute;right:8px;bottom:8px;z-index:2;font-size:.6875rem;line-height:1.3;color:#fff;background:rgba(0,0,0,.58);padding:3px 9px;border-radius:99px}
 .hero .cu{padding:18px var(--m) 28px}
 .hero h1{font-size:clamp(1.85rem,8.6vw,2.3rem);line-height:1.1;margin-bottom:12px}
@@ -266,7 +280,7 @@ header.h a.tl{display:none}@media(min-width:760px){header.h a.tl{display:inline-
 
 <main id="inicio">
 <section class="hero" aria-labelledby="h1">
- <div class="im"><img src="../../assets/img/f/kiyomizu-640.webp" srcset="../../assets/img/f/kiyomizu-640.webp 640w, ../../assets/img/f/kiyomizu.webp 1280w" sizes="(min-width:760px) 50vw, 100vw" width="640" height="360" alt="Pagoda roja de Kiyomizu-dera en Kioto bajo un cielo claro" fetchpriority="high"><svg class="hanko" viewBox="0 0 54 54" aria-hidden="true" focusable="false"><rect x="3" y="3" width="48" height="48" rx="4" fill="#b8392b"/><rect x="7" y="7" width="40" height="40" rx="2" fill="none" stroke="#f6e3dd" stroke-width="1.5" opacity=".75"/><text x="27" y="38" text-anchor="middle" font-size="30" fill="#fbeee9" lang="ja" font-family="'Hiragino Mincho ProN','Noto Serif JP','Yu Mincho',serif">旅</text></svg></div>
+ <div class="im"><img src="../../assets/img/f/kiyomizu-640.webp" srcset="../../assets/img/f/kiyomizu-640.webp 640w, ../../assets/img/f/kiyomizu.webp 1280w" sizes="(min-width:760px) 50vw, 100vw" width="640" height="360" alt="Pagoda roja de Kiyomizu-dera en Kioto bajo un cielo claro" fetchpriority="high"><svg class="hanko" viewBox="0 0 54 54" aria-hidden="true" focusable="false"><rect x="3" y="3" width="48" height="48" rx="4" fill="#b8392b"/><rect x="7" y="7" width="40" height="40" rx="2" fill="none" stroke="#f6e3dd" stroke-width="1.5" opacity=".75"/><text x="27" y="38" text-anchor="middle" font-size="30" fill="#fbeee9" lang="ja" font-family="'Hiragino Mincho ProN','Noto Serif JP','Yu Mincho',serif">旅</text></svg><div class="sal" id="sal" lang="es"><span class="sal-jp" id="sal-jp" lang="ja" aria-hidden="true"></span><span class="sal-t" id="sal-t"><span class="sal-es" id="sal-es">Bienvenido</span><span class="sal-ro" id="sal-ro" lang="ja-Latn">Yōkoso</span></span><button type="button" class="sal-b" id="sal-b" aria-label="Escuchar: ようこそ, bienvenido"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 9v6h4l5 4V5L9 9H5z" fill="currentColor"/><path d="M17 8.5a5 5 0 010 7M19.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span>Escuchar</span></button><span class="sr-only" id="sal-st" role="status" aria-live="polite"></span></div></div>
  <div class="cu">
   <h1 id="h1">Japón en 15 días. <em>Todo organizado. A tu ritmo.</em></h1>
   <p class="sub">Descubre Osaka, Nara, Kioto, Hakone y Tokio sin incorporarte a un grupo cerrado. Diseñamos el itinerario contigo y cuentas con el apoyo de nuestro equipo en Japón, en español.</p>
@@ -681,5 +695,39 @@ $('#jp-lec [data-cta]').addEventListener('click',parar);
 /* enlaces del formulario no deben tapar el teclado */
 })();
 </script>
+<script>
+/* Saludo de la portada: foto limpia; a los 2 s las letras de ようこそ bajan y se juntan, sale «Bienvenido» y «Escuchar», y a los 3 s cambia al saludo de la hora (España). Sin caja. */
+(()=>{'use strict';
+const sal=document.getElementById('sal');if(!sal)return;
+const $=id=>document.getElementById(id);
+let mov=false;try{mov=!!sessionStorage.getItem('jp-mov')||/[?&]mov=1/.test(location.search);if(/[?&]mov=1/.test(location.search))sessionStorage.setItem('jp-mov','1')}catch(_){}
+const quieto=!mov&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(quieto)sal.classList.add('quieto');
+const HORA=[{id:'p01',es:'Buenos días',jp:'おはようございます',ro:'Ohayō gozaimasu'},{id:'p02',es:'Buenas tardes',jp:'こんにちは',ro:'Konnichiwa'},{id:'p03',es:'Buenas noches',jp:'こんばんは',ro:'Konbanwa'}];
+const saludo=()=>{let h=12;try{h=Number(new Intl.DateTimeFormat('es-ES',{hour:'numeric',hourCycle:'h23',timeZone:'Europe/Madrid'}).format(new Date()))}catch(_){h=new Date().getHours()}return h>=6&&h<12?HORA[0]:h>=12&&h<21?HORA[1]:HORA[2]};
+const letras=t=>{const l=[...t],p=l.length<=4?.42:.2;return l.map((c,i)=>{const d=i%2?1:-1;return '<span class="sal-c" style="--x:'+d*(60+(i*47)%110)+'px;--y:'+-(150+(i*53)%90)+'px;--r:'+d*(20+(i*17)%25)+'deg;--d:'+(i*p).toFixed(2)+'s">'+c+'</span>'}).join('')};
+const dur=t=>{const n=[...t].length,p=n<=4?.42:.2;return ((n-1)*p+2.4)*1000};
+let cur={id:'yokoso',jp:'ようこそ',es:'Bienvenido',ro:'Yōkoso'},au=null;
+const b=$('sal-b');
+b.addEventListener('click',()=>{try{if(au){au.pause();au=null}}catch(_){}
+ const a=new Audio('../../assets/audio/mp3/'+cur.id+'-normal.mp3?v=3');au=a;
+ a.onplaying=()=>{$('sal-st').textContent='Reproduciendo. Voz sintética de demostración.'};
+ a.onerror=()=>{$('sal-st').textContent='No se ha podido reproducir el audio en este dispositivo.'};
+ const p=a.play();if(p&&p.catch)p.catch(()=>{$('sal-st').textContent='No se ha podido reproducir el audio en este dispositivo.'});
+ try{window.dataLayer&&window.dataLayer.push({event:'audio_play',landing_id:'japon-15-dias-movil',expresion:cur.ro,via:'saludo_portada'})}catch(_){}});
+const poner=g=>{cur=g;const j=$('sal-jp');j.innerHTML=quieto?g.jp:letras(g.jp);$('sal-es').textContent=g.es;$('sal-ro').textContent=g.ro;b.dataset.id=g.id;b.setAttribute('aria-label','Escuchar: '+g.jp+', '+g.es.toLowerCase());$('sal-jp').setAttribute('aria-label',g.jp)};
+const aterrizado=g=>{setTimeout(()=>{$('sal-t').classList.add('on');b.classList.add('on')},quieto?0:Math.max(dur(g.jp)-900,0))};
+const arrancar=()=>{
+ poner(cur);aterrizado(cur);
+ const g=saludo();
+ setTimeout(()=>{
+  if(quieto){poner(g);return}
+  sal.classList.add('cae');
+  setTimeout(()=>{$('sal-t').classList.remove('on');poner(g);sal.classList.remove('cae');setTimeout(()=>$('sal-t').classList.add('on'),Math.max(dur(g.jp)-900,0))},700)
+ },dur(cur.jp)+3000)};
+setTimeout(arrancar,2000);
+})();
+</script>
+
 </body>
 </html>

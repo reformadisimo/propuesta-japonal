@@ -1304,7 +1304,7 @@ article.fr{display:block;padding:0;border:0;gap:0}article.fr>.fr-h{width:100%}
  .acciones a.enlace,.panel.rv a.enlace{display:inline-flex;align-items:center;min-height:44px}
 }
 /* Signo de bienvenida en la portada (js/home-japones.js) */
-.hs{display:inline-flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin:6px 0 18px;padding:10px 14px;border-radius:16px;background:rgba(20,26,43,.55);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px);color:#fff}
+.hs{display:inline-flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin:6px 0 18px;padding:0;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.55)}
 .hs-jp{font-size:clamp(28px,5vw,40px);line-height:1;font-weight:700}
 .hs-t{display:flex;flex-direction:column;line-height:1.25}.hs-es{font-weight:700}.hs-ro{font-size:1rem;color:#fff}
 .hs .hj-ro.oyendo .jc-sil{color:rgba(255,255,255,.55)}.hs .hj-ro.oyendo .jc-sil.on{color:#ffb38a}
