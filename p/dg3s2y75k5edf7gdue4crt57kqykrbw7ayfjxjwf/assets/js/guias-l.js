@@ -11,6 +11,22 @@ const SIG = { plan: ['Pedir una propuesta con tus fechas', 'disenad-vuestro-viaj
 
 export const guiasL = Object.keys(DATOS);
 
+/* Foto por tema (palabras del titular o del slug); si no hay coincidencia, rota entre las 20 de archivo para que no se repita en la misma página. */
+const TEMAS = [[/fuji|lagos/, 'fuji-lago'], [/onsen|termal|tatuaj|ryokan|kinosaki/, 'onsen'], [/kimono|boda|geisha|gion|hinamatsuri|shichi/, 'kimono'], [/bamb|arashiyama|kumano|nakasendo|yakushima|jardin|bonsai/, 'bambu'], [/dotonbori|osaka|shinsekai|takoyaki|okonomiyaki/, 'dotonbori'], [/fushimi|inari|torii/, 'fushimi'], [/kiyomizu/, 'kiyomizu'], [/sensoji|asakusa|templo|santuario|omamori|goshuin|hatsumode/, 'sensoji'], [/shibuya|shinjuku|harajuku|karaoke|maid|tokio|kabuki/, 'shinjuku'], [/izakaya|sushi|nigiri|sake|matcha|mochi|kakigori|wagyu|comer/, 'izakaya'], [/jizo|daruma|yokai|reiki|kintsugi|origami/, 'jizo'], [/torre|vuelos|moverse|tax|maleta|horario|aplicaciones/, 'torre'], [/koto|libros|vocabulario|ikigai|kaizen|bushido|mono/, 'koto'], [/nieve|invierno|diciembre|octubre|navid|momiji|tsuyu|tifon|sakura|hanami|ume/, 'kioto-noche']];
+const TODAS = ['asakusa','bambu','dotonbori','fuji-chureito','fuji-lago','fushimi','izakaya','jizo','kimono','kioto-noche','kioto-yasaka','kiyomizu','kiyomizu-bosque','koto','onsen','osaka','sensoji','shinjuku','tokio','torre'];
+const foto = (k) => { const x = TEMAS.find(([r]) => r.test(k)); return x ? x[1] : TODAS[Math.abs([...k].reduce((a, c) => a * 31 + c.charCodeAt(0), 7)) % TODAS.length]; };
+for (const k of guiasL) DATOS[k].ph = foto(k);
+
+/* Cierre variado por familia: orientación general, sin datos que cambien. */
+const ENCAJE = {
+  plan: ['Esto se resuelve mejor con el viaje ya trazado: cuéntanos fechas y ritmo y lo ajustamos a tu ruta.', 'Son detalles que conviene tener claros antes de salir; los dejamos preparados dentro de tu propuesta.', 'Lo práctico se ve mejor sobre tu itinerario real: dinos por dónde vas y lo adaptamos.'],
+  ciudades: ['Este lugar puede ser una parada o un día entero: según tu ruta, te proponemos cuánto tiempo darle.', 'Encaja bien dentro de una ruta mayor; lo situamos junto a lo que ya tengas pensado visitar.', 'Antes de decidir cuánto tiempo darle, miramos cómo conecta con el resto de tu viaje.'],
+  rutas: ['Una ruta así pide calma: te ayudamos a decidir qué tramos hacer y cuáles dejar para otra vez.', 'Se combina bien con unos días en ciudad; la integramos en tu viaje sin ir con prisas.', 'La logística pesa más que en las ciudades: la cuidamos nosotros dentro de tu propuesta.'],
+  comer: ['Lo mejor es probarlo con alguien que te guíe; lo añadimos como parada en tu viaje.', 'Más que una lista de platos, es una forma de entender el país: la ponemos en tu ruta.', 'Te decimos dónde y cómo disfrutarlo sin caer en los sitios más turísticos.'],
+  exp: ['Esta experiencia se puede incluir en tu viaje a medida, en la ciudad y el día que mejor encajen.', 'Cuéntanos si te apetece y la colocamos donde menos choque con el resto de planes.', 'Se organiza con proveedores locales y se adapta a tu grupo y a tu ritmo.'],
+  cuando: ['La época cambia mucho el viaje; según tus fechas, te proponemos qué ver y qué evitar.', 'Antes de reservar, conviene mirar cómo encaja con tus fechas: lo valoramos contigo.', 'Cada fecha tiene su ritmo: te ayudamos a elegir la que mejor encaje con lo que buscas.']
+};
+
 export function vistaGuiaL(p) {
   const m = p.match(/^l\/([^/]+)$/); if (!m) return null;
   const s = m[1], d = DATOS[s]; if (!d) return null;
@@ -19,10 +35,12 @@ export function vistaGuiaL(p) {
   const i0 = Math.max(0, guiasL.indexOf(s) % Math.max(1, rel.length));
   const sel = [0, 1, 2].map((n) => rel[(i0 + n) % rel.length]).filter((v, i, a) => v && a.indexOf(v) === i);
   const sig = SIG[d.f] || SIG.plan;
+  const enc = (ENCAJE[d.f] || ENCAJE.plan)[Math.abs([...s].reduce((a, c) => a + c.charCodeAt(0), 0)) % 3];
   const indice = d.s.length > 2 ? `<nav class="gindice-l" aria-label="En esta guía"><b>En esta guía</b><ol>${d.s.map(([h], i) => `<li><a href="#s${i}">${esc(h)}</a></li>`).join('')}</ol></nav>` : '';
   const html = `<article class="fr"><header class="fr-h"><img src="${esc(FT(d.ph))}" alt="Imagen de archivo orientativa (no es del lugar)" width="640" height="360"><div class="fr-t w"><p class="fr-a">${esc(f.t)}</p><h1>${esc(d.h1)}</h1><p>${esc(d.lead)}</p></div></header>
   <div class="w fr-b"><nav class="migas" aria-label="Migas de pan"><a href="${href()}">Inicio</a> › <a href="${href('viajar-a-japon/')}">Guías de Japón</a> › <a href="${href('viajar-a-japon/')}#fam-${f.id}">${esc(f.t)}</a> › <span aria-current="page">${esc(d.h1)}</span></nav>
   ${indice}${d.s.map(([h, t], i) => `<section class="fr-s" id="s${i}" style="scroll-margin-top:90px"><h2>${esc(h)}</h2><p>${esc(t)}</p></section>`).join('')}
+  <section class="fr-s"><h2>Cómo encaja en tu viaje</h2><p>${esc(enc)}</p></section>
   <p class="peq suave">Resumen con palabras propias de la guía pública de Japonal. Los datos que cambian (fechas, tarifas, horarios, previsiones) se comprueban en la fuente oficial antes de viajar. Imagen de archivo.</p>
   <div class="gfin"><h2>Siguiente paso</h2><p>Cuando sepas qué te encaja, cuéntanoslo. Guardar ideas no es una reserva.</p><div class="acciones"><a class="btn" href="${href(sig[1])}">${sig[0]}</a></div></div>
   <h2 style="margin-top:32px">Sigue leyendo</h2><ul class="gl-l">${sel.map((k) => `<li><a href="${href('l/' + k + '/')}"><img src="${esc(FT(DATOS[k].ph))}" alt="" loading="lazy" width="640" height="360"><b>${esc(DATOS[k].h1)}</b></a></li>`).join('')}</ul>
