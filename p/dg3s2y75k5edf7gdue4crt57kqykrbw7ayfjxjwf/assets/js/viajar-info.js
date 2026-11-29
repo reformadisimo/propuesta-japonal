@@ -69,7 +69,7 @@ const PF = [
   ['¿Puedo pagar con tarjeta?', 'En muchos sitios sí, pero conviene llevar algo de efectivo y saber dónde sacar yenes.', [['Dinero en Japón', 'viajar-a-japon/dinero-japon/']]],
   ['¿Cómo me muevo entre ciudades?', 'Tren, avión y autobús según la ruta. La guía compara opciones y explica las tarjetas de transporte.', [['Cómo moverte por Japón', 'como-moverte-por-japon/'], ['Japan Rail Pass', 'l/subida-precio-japan-rail-pass/']]],
   ['¿Qué hago si hay una urgencia?', 'Cada tipo de urgencia tiene su número. Lo tienes reunido, con el de la Embajada de España.', [['Teléfonos útiles', 'telefonos-utiles-japon/']]],
-  ['¿Qué como y cómo reservo?', 'La guía de comida explica platos y cultura culinaria; el explorador te ayuda a decidir qué probar.', [['Qué comer en Japón', 'viajar-a-japon/comida-japon/'], ['Explorador de comida', 'explorador-comida/']]],
+  ['¿Qué como y cómo reservo?', 'La guía de comida explica platos y cultura culinaria; el explorador te ayuda a decidir qué probar.', [['Qué comer en Japón', 'viajar-a-japon/comida-japon/'], ['Explorador de comida', 'explorador-comida/'], ['Japón a la carta (muestra)', 'gastronomia-japon/']]],
 ];
 
 export function vistaPreguntas() {
