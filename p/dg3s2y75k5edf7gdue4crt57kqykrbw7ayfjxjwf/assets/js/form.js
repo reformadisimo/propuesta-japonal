@@ -81,7 +81,8 @@ export function vistaSolicitud() {
 }
 
 /* ---- Piezas ---- */
-const radio = (name, val, txt, checked) => `<label class="opt"><input type="radio" name="${name}" value="${val}" ${checked ? 'checked' : ''}><span class="caja">${txt}</span></label>`;
+const KJ = { couple: '二', honeymoon: '愛', family: '家', friends: '友', solo: '一', unknown: '旅' };
+const radio = (name, val, txt, checked) => `<label class="opt"><input type="radio" name="${name}" value="${val}" ${checked ? 'checked' : ''}><span class="caja">${name === 'comp' && KJ[val] ? `<span class="ok" lang="ja" aria-hidden="true">${KJ[val]}</span>` : ''}${txt}</span></label>`;
 const check = (name, val, txt, checked) => `<label class="opt chk"><input type="checkbox" name="${name}" value="${val}" ${checked ? 'checked' : ''}><span class="caja">${txt}</span></label>`;
 const err = (f) => `<p class="err" id="e-${f}" hidden></p>`;
 const stepper = (f, v, etq, min) => `<div class="stepper"><button type="button" data-st="${f}" data-d="-1" aria-label="Quitar: ${etq}" ${v <= min ? 'aria-disabled="true"' : ''}>${icono('menos')}</button><output id="v-${f}" aria-live="polite" aria-label="${etq}">${v}</output><button type="button" data-st="${f}" data-d="1" aria-label="Añadir: ${etq}">${icono('mas')}</button></div>`;
@@ -90,10 +91,10 @@ const op = (t) => `<span class="suave" style="font-weight:400">${t}</span>`;
 
 function sub0() {
   const b = brief;
-  return `<fieldset class="campo" aria-describedby="e-comp"><legend>¿Con quién viajas?</legend>${conocido('comp')}<div class="opts">${Object.entries(L.comp).map(([v, t]) => radio('comp', v, t, b.comp === v)).join('')}</div>${err('comp')}</fieldset>
-  <div class="campo"><span class="lbl">Personas adultas</span>${conocido('adultos')}${stepper('adultos', b.adultos, 'personas adultas', 1)}${err('adultos')}</div>
-  <div class="campo"><span class="lbl">Menores de 2 a 17 años ${op('(opcional)')}</span>${stepper('menores', b.menores, 'menores de edad', 0)}</div>
-  <div class="campo"><span class="lbl">Bebés de menos de 2 años ${op('(opcional)')}</span>${stepper('bebes', b.bebes, 'bebés', 0)}</div>
+  return `<fieldset class="campo" aria-describedby="e-comp"><legend class="sr">¿Con quién viajas?</legend>${conocido('comp')}<div class="opts">${Object.entries(L.comp).map(([v, t]) => radio('comp', v, t, b.comp === v)).join('')}</div>${err('comp')}</fieldset>
+  <div class="campo"><span class="lbl"><span class="lk" lang="ja" aria-hidden="true">大人</span>Personas adultas</span>${conocido('adultos')}${stepper('adultos', b.adultos, 'personas adultas', 1)}${err('adultos')}</div>
+  <div class="campo"><span class="lbl"><span class="lk" lang="ja" aria-hidden="true">子</span>Menores de 2 a 17 años ${op('(opcional)')}</span>${stepper('menores', b.menores, 'menores de edad', 0)}</div>
+  <div class="campo"><span class="lbl"><span class="lk" lang="ja" aria-hidden="true">赤</span>Bebés de menos de 2 años ${op('(opcional)')}</span>${stepper('bebes', b.bebes, 'bebés', 0)}</div>
   ${b.menores + b.bebes > 0 ? '<p class="ayuda-t">Con menores, tu especialista ajusta la ruta y las condiciones. No multiplicamos tarifas de adulto por cada niño.</p>' : ''}`;
 }
 function sub1() {
