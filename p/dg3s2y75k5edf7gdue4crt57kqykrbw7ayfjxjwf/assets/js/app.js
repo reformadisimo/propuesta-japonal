@@ -507,7 +507,7 @@ export async function pintarRuta({ restaurar = false } = {}) {
   limpiarOverlays(); ctx.accion = null;
   const p = rutaActual(); const mi = ++tokenPintar;
   const necesarios = p === '' ? [] : p === 'disenad-vuestro-viaje' ? ['form'] : p === 'asi-preparamos-tu-viaje' ? ['muestra'] : p === 'descubre-tu-viaje' ? ['test'] : p === 'encuentra-tu-ruta' ? ['config'] : p === 'como-trabajamos' ? ['muestra'] : (p === 'japon-viajes' || FICHAS[p]) ? [] : ['redes', 'guias', 'aux'];
-  if (necesarios.length) { try { await Promise.all(necesarios.map(mod)); } catch (e) { log('error_modulo', { p }); } if (mi !== tokenPintar) return; }
+  if (necesarios.length && !necesarios.every((n) => M[n])) { document.body.classList.add('cargando'); try { await Promise.all(necesarios.map(mod)); } catch (e) { log('error_modulo', { p }); } if (mi !== tokenPintar) return; }
  document.body.classList.toggle('en-muestra', p === 'asi-preparamos-tu-viaje' || p === 'disenad-vuestro-viaje'); const main = $('#main'); let html, titulo = TITULOS[p]; let post = null;
   if (p === '') html = vistaHome(), post = () => { ligarAcordeones(); ligarHome(); rellenarHome(); };
   else if (p === 'japon-viajes') html = vistaExplorador(), post = ligarExplorador;
@@ -521,7 +521,7 @@ export async function pintarRuta({ restaurar = false } = {}) {
   else if (M.guias.vistaGuias(p)) { const v = M.guias.vistaGuias(p); html = v.html; titulo = v.titulo; post = v.post || null; }
   else if (M.aux.VISTAS_AUX[p]) { const v = M.aux.VISTAS_AUX[p]({ esc, href, art, icono, acordeon }); html = v.html; titulo = v.titulo + ' | Japonal'; post = v.post || null; }
   else html = vistaNoEncontrada(), titulo = 'Página no encontrada | Japonal';
-  main.innerHTML = html; ordenarTitulos(main); document.title = (titulo || 'Japonal') + (titulo && titulo.includes('Demo') ? '' : '');
+  main.innerHTML = html; document.body.classList.remove('cargando'); ordenarTitulos(main); document.title = (titulo || 'Japonal') + (titulo && titulo.includes('Demo') ? '' : '');
   $$('.nav a.nl').forEach((a) => { const r = a.dataset.r.replace(/\/$/, ''); if (p === r || p.startsWith(r + '/') && r !== '') a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (post) post(); ordenarTitulos(main); migasGlobales(main, p); alPintarRuta();
   const y = history.state && history.state.y;
