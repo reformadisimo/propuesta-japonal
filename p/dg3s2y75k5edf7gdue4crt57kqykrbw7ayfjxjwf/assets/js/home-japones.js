@@ -1,0 +1,57 @@
+/* Home: «Aprende a decir buenos días en japonés» (con voz) y acceso a las herramientas interactivas.
+   Voz: en móvil, MP3 de demostración (voz sintética); en ordenador con voz japonesa, la del dispositivo. */
+import { esc, href, $, $$ } from './util.js';
+
+const SALUDOS = [
+  { id: 'p01', es: 'Buenos días', jp: 'おはようございます。', ro: 'Ohayō gozaimasu.' },
+  { id: 'p02', es: 'Hola / buenas tardes', jp: 'こんにちは。', ro: 'Konnichiwa.' },
+  { id: 'p03', es: 'Buenas noches (al saludar)', jp: 'こんばんは。', ro: 'Konbanwa.' },
+  { id: 'p04', es: 'Muchas gracias', jp: 'ありがとうございます。', ro: 'Arigatō gozaimasu.' },
+];
+const HERR = [
+  ['Japonés y costumbres', 'Frases, carteles, cómo comportarte y práctica con escenas.', 'japones-y-costumbres/'],
+  ['Descubre Japón', 'Diez experiencias interactivas para entender el día a día.', 'descubre-japon/'],
+  ['Descubre tu Japón en 60 segundos', 'Seis preguntas y dos rutas posibles.', 'descubre-tu-viaje/'],
+  ['Cuántos días dedicar a una ciudad', 'Planificador para Tokio, Kioto y Osaka.', 'planificador-ciudad/'],
+  ['Qué época encaja contigo', 'Comparador estacional.', 'comparador-estacional/'],
+  ['Dónde comer según lo que te apetece', 'Explorador de comida por barrio.', 'explorador-comida/'],
+  ['Qué excursión te compensa', 'Revisor de excursiones desde Tokio, Kioto y Osaka.', 'revisor-excursion/'],
+  ['En qué zona de Tokio dormir', 'Selector de zona con fuentes oficiales.', 'orientador-zona/tokio/'],
+  ['Japón en el bolsillo', 'Quince problemas del viaje y la herramienta adecuada.', 'japon-en-el-bolsillo/'],
+];
+
+export function homeJapones() {
+  return `<section class="sec alt" id="aprende-japones"><div class="w">
+    <p class="ante">Pruébalo ahora</p><h2>Aprende a decir buenos días en japonés.</h2>
+    <p class="lead">Pulsa y escucha. Es una voz sintética de demostración; con Japonal practicas frases útiles antes de viajar.</p>
+    <ul class="hj-l">${SALUDOS.map((s) => `<li class="hj-f"><div><span class="hj-es">${esc(s.es)}</span><span class="hj-jp" lang="ja">${esc(s.jp)}</span><span class="hj-ro" lang="ja-Latn">${esc(s.ro)}</span></div>
+      <div class="hj-b"><button type="button" class="btn sec2" data-hj="${s.id}" data-t="${esc(s.jp)}" data-l="0" aria-label="Escuchar: ${esc(s.es)}">Escuchar</button><button type="button" class="btn sec2" data-hj="${s.id}" data-t="${esc(s.jp)}" data-l="1" aria-label="Escuchar más despacio: ${esc(s.es)}">Más despacio</button></div></li>`).join('')}</ul>
+    <p class="peq suave" id="hj-msg" role="status" aria-live="polite"></p>
+    <p style="margin-top:14px"><a class="btn" href="${href('japones-y-costumbres/')}">Ver todas las frases, carteles y costumbres</a></p>
+    <h3 style="margin-top:44px">Todas las herramientas para preparar tu viaje</h3>
+    <div class="rejilla" style="margin-top:16px">${HERR.map((h) => `<article class="tarj"><div class="cuerpo"><h3>${esc(h[0])}</h3><p class="suave" style="margin:0">${esc(h[1])}</p><div class="pie"><a class="enlace" href="${href(h[2])}">Probar<span class="sr">: ${esc(h[0])}</span></a></div></div></article>`).join('')}</div>
+  </div></section>`;
+}
+
+let rep = null; let tok = 0;
+const jaVoces = () => { try { return (window.speechSynthesis && speechSynthesis.getVoices().filter((v) => /^ja/i.test(v.lang))) || []; } catch (_) { return []; } };
+export function homeJaponesPost() {
+  const msg = (t) => { const m = $('#hj-msg'); if (m) m.textContent = t; };
+  $$('[data-hj]').forEach((b) => b.addEventListener('click', () => {
+    const lento = b.dataset.l === '1'; const my = ++tok;
+    try { if (rep) { rep.pause(); rep = null; } speechSynthesis.cancel(); } catch (_) { /* sin audio */ }
+    const movil = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform));
+    const v = jaVoces();
+    if (v.length && !movil) {
+      const u = new SpeechSynthesisUtterance(b.dataset.t); u.lang = 'ja-JP'; u.voice = v[0]; u.rate = lento ? 0.45 : 0.75;
+      u.onerror = () => my === tok && msg('No se ha podido reproducir el audio en este dispositivo.');
+      speechSynthesis.speak(u); msg(lento ? 'Voz de tu dispositivo, más despacio.' : 'Voz de tu dispositivo, velocidad normal.'); return;
+    }
+    try {
+      rep = new Audio(new URL(`../audio/mp3/${b.dataset.hj}-${lento ? 'lento' : 'normal'}.mp3?v=2`, import.meta.url).href);
+      rep.onplaying = () => my === tok && msg(lento ? 'Voz sintética de demostración, más despacio.' : 'Voz sintética de demostración, velocidad normal.');
+      rep.onerror = () => msg('No se ha podido reproducir el audio en este dispositivo. Lee la pronunciación escrita.');
+      const p = rep.play(); if (p && p.catch) p.catch(() => msg('No se ha podido reproducir el audio en este dispositivo. Lee la pronunciación escrita.'));
+    } catch (_) { msg('No se ha podido reproducir el audio en este dispositivo.'); }
+  }));
+}

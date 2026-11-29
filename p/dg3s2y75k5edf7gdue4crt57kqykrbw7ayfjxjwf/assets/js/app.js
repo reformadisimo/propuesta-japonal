@@ -12,6 +12,7 @@ import { vistaTest } from './test-viaje.js';
 import { iniciarGlobales, alPintarRuta, pintarDock, cerrarCapas, restaurarRetorno, abrirBusqueda, CANALES, ic } from './globales.js';
 
 import './dlg-x.js';
+import { homeJapones, homeJaponesPost } from './home-japones.js';
 import { BASE, esc, href, $, $$, REGISTRO, log } from './util.js';
 export { BASE, esc, href, $, $$, REGISTRO, log };
 
@@ -202,6 +203,7 @@ function vistaHome() {
     </div>
     <p style="margin-top:18px"><a class="btn sec2" href="${href('descubre-japon/')}">Ver las diez experiencias</a></p>
   </div></section>
+  ${homeJapones()}
   <section class="sec alt" id="lugares"><div class="w">
     <h2>Los lugares que ya sueñas pisar.</h2><p class="lead">Por aquí empieza casi todo viaje a Japón. Dinos cuáles te llaman y construimos la ruta alrededor.</p>
     <div class="lugares">
@@ -466,7 +468,7 @@ function migasGlobales(main, p) {
 export function pintarRuta({ restaurar = false } = {}) {
   limpiarOverlays(); ctx.accion = null;
   const p = rutaActual(); document.body.classList.toggle('en-muestra', p === 'asi-preparamos-tu-viaje' || p === 'disenad-vuestro-viaje'); const main = $('#main'); let html, titulo = TITULOS[p]; let post = null;
-  if (p === '') html = vistaHome(), post = () => { ligarAcordeones(); ligarHome(); };
+  if (p === '') html = vistaHome(), post = () => { ligarAcordeones(); ligarHome(); homeJaponesPost(); };
   else if (p === 'japon-viajes') html = vistaExplorador(), post = ligarExplorador;
   else if (FICHAS[p]) { html = vistaFicha(FICHAS[p]); { const F = resolverFicha(FICHAS[p]); titulo = F.desconocida ? 'Variante no encontrada | Japonal' : (F.alpes ? 'Japón por los Alpes, en 15 días' : F.r.titulo) + ' | Japonal'; } post = () => { ligarAcordeones(); ligarTabs(); log('trip_opened', { ruta: FICHAS[p] }); }; }
   else if (p === 'como-trabajamos') html = vistaProceso(), post = () => ligarAcordeones();

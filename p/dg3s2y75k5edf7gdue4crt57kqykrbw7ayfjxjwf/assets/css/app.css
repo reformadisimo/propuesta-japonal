@@ -1262,3 +1262,9 @@ article.fr{display:block;padding:0;border:0;gap:0}article.fr>.fr-h{width:100%}
 .fr-gal img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
 .fr-gal figcaption{margin-top:8px;font-size:14px;color:var(--suave,#5E5249)}
 @media(max-width:560px){.fr-gal>div{grid-template-columns:1fr 1fr;gap:8px}.fr-gal img:nth-child(3){display:none}}
+/* Home: aprende a decir buenos días (js/home-japones.js) */
+.hj-l{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px;grid-template-columns:1fr}
+.hj-f{display:flex;flex-direction:column;gap:12px;padding:16px 18px;border:1.5px solid var(--linea);border-radius:var(--r,14px);background:var(--card,#fff)}
+.hj-es{display:block;font-weight:700}.hj-jp{display:block;font-size:1.5rem;margin-top:4px}.hj-ro{display:block;color:var(--suave,#6b625e);margin-top:2px}
+.hj-b{display:flex;flex-wrap:wrap;gap:8px}
+@media(min-width:760px){.hj-l{grid-template-columns:1fr 1fr}}
