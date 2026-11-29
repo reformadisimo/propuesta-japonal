@@ -15,7 +15,7 @@ const NAV = [
   { t: 'Guía de Japón', h: 'guia-de-japon/' },
   { t: 'Conócenos', h: 'sobre-nosotros/' },
 ];
-const LOGO = (c = '') => `<img class="${c}" src="${href('assets/img/logo.png')}" width="280" height="90" alt="Japonal">`;
+const LOGO = (c = '') => `<img class="${c}" src="${href('assets/img/logo.png')}" width="280" height="81" alt="Japonal">`;
 
 function pintarShell() {
   $('#shell').innerHTML = `

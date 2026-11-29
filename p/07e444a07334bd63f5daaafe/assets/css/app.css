@@ -42,7 +42,7 @@ a:hover{color:var(--accion-h)}
 .cab{position:sticky;top:0;z-index:40;background:rgba(251,246,238,.97);border-bottom:1px solid var(--linea);min-height:var(--cab)}
 .cab .w{display:flex;align-items:center;gap:16px;min-height:var(--cab)}
 .marca{display:flex;align-items:center;flex:none}
-.marca img{display:block;height:40px;width:auto}
+.marca img{display:block;height:48px;width:auto}
 .nav{display:none;margin-left:auto}
 .nav ul{display:flex;align-items:center;gap:6px;list-style:none;margin:0;padding:0}
 .nav li{position:relative}
@@ -72,7 +72,7 @@ a:hover{color:var(--accion-h)}
 .mpanel{position:fixed;inset:0;z-index:90;height:100dvh;background:var(--paper);display:flex;flex-direction:column}
 .mpanel[hidden]{display:none}
 .mpanel .mcab{display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);min-height:var(--cab);border-bottom:1px solid var(--linea);flex:none}
-.mpanel .mcab img{height:36px;width:auto;display:block}
+.mpanel .mcab img{height:42px;width:auto;display:block}
 .mpanel .cierra{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--linea);border-radius:999px;background:var(--card);font:700 15px var(--f-txt);cursor:pointer;color:var(--ink)}
 .mpanel .cuerpo{flex:1;overflow:auto;overscroll-behavior:contain;padding:12px var(--pad) 28px}
 .mpanel nav ul{list-style:none;margin:0;padding:0}
@@ -260,7 +260,7 @@ thead th{background:var(--beige)}
 .pie-sitio .cols{display:grid;gap:24px}
 .pie-sitio ul{list-style:none;padding:0;margin:0}
 .pie-sitio li{padding:4px 0}
-.pie-sitio img{height:38px;width:auto;filter:brightness(0) invert(1);opacity:.92}
+.pie-sitio img{height:44px;width:auto;background:#FBF6EE;padding:8px 12px;border-radius:10px;box-sizing:content-box}
 .pie-sitio h2{font-size:16px;font-family:var(--f-txt);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;color:#D9C9B6}
 
 dialog.reg{max-width:min(720px,calc(100vw - 24px));width:100%;border:1px solid var(--linea);border-radius:var(--r);padding:20px;background:var(--card);color:var(--ink)}
