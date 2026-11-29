@@ -7,6 +7,7 @@ import { ctx } from './ctx.js';
 import { art } from './art.js';
 import { vistaSeleccion } from './coleccion.js';
 import { vistaFrases } from './frases.js';
+import { vistaJaponesCostumbres } from './japones.js';
 
 const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const demoUrl = (a) => href(a.slug + '/');
@@ -194,6 +195,7 @@ export function vistaGuias(p) {
   if (p === 'viajar-a-japon') return hub();
   if (p === 'blog-viajes-japon') return archivo(1);
   const m = p.match(/^blog-viajes-japon\/pagina\/(\d+)$/); if (m) return Number(m[1]) === 1 ? null : archivo(Number(m[1]));
+  if (p === 'japones-y-costumbres') return vistaJaponesCostumbres();
   if (p === 'frases-en-japones') return vistaFrases();
   const sel = vistaSeleccion(p); if (sel) return sel;
   if (p === 'l/comer-en-japon') return comer();

@@ -1,0 +1,441 @@
+{
+ "_nota": "Registro de audio de Japonal Japonés y costumbres. NINGUN archivo existe todavia: todas las rutas estan vacias a proposito hasta producir y revisar los MP3. Fuente del texto a locutar: audio_text_ja (lectura en kana). Voz: sintetica, identificada como tal.",
+ "version": 1,
+ "modelo_previsto": "eleven_multilingual_v2",
+ "voz": null,
+ "permiso_comercial": null,
+ "audios": [
+  {
+   "id": "p01",
+   "audio_text_ja": "おはようございます。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p02",
+   "audio_text_ja": "こんにちは。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p03",
+   "audio_text_ja": "こんばんは。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p04",
+   "audio_text_ja": "ありがとうございます。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p05",
+   "audio_text_ja": "すみません。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p06",
+   "audio_text_ja": "はい、おねがいします。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p07",
+   "audio_text_ja": "メニューをおねがいします。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p08",
+   "audio_text_ja": "これをください。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p09",
+   "audio_text_ja": "おみず、ください。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p10",
+   "audio_text_ja": "おかいけい、おねがいします。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p11",
+   "audio_text_ja": "ふたりです。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p12",
+   "audio_text_ja": "えいごのメニューはありますか。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p13",
+   "audio_text_ja": "おいしいです。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p14",
+   "audio_text_ja": "ごちそうさまでした。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p15",
+   "audio_text_ja": "えきはどこですか。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p16",
+   "audio_text_ja": "トイレはどこですか。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p17",
+   "audio_text_ja": "このバスはくうこうにいきますか。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p18",
+   "audio_text_ja": "ここまでおねがいします。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p19",
+   "audio_text_ja": "きっぷはどこでかえますか。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p20",
+   "audio_text_ja": "つぎのでんしゃはなんじですか。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p21",
+   "audio_text_ja": "どのくらいかかりますか。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p22",
+   "audio_text_ja": "このきっぷでのれますか。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p23",
+   "audio_text_ja": "ろせんずをください。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p24",
+   "audio_text_ja": "はい、よやくがあります。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p25",
+   "audio_text_ja": "チェックインをおねがいします。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p26",
+   "audio_text_ja": "チェックアウトはなんじですか。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p27",
+   "audio_text_ja": "にもつをあずかってください。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p28",
+   "audio_text_ja": "タクシーをよんでもらえますか。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p29",
+   "audio_text_ja": "ワイファイはつかえますか。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p30",
+   "audio_text_ja": "これはいくらですか。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p31",
+   "audio_text_ja": "クレジットカードでしはらえますか。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p32",
+   "audio_text_ja": "これをみせてください。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p33",
+   "audio_text_ja": "いえ、けっこうです。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p34",
+   "audio_text_ja": "これをしちゃくできますか。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p35",
+   "audio_text_ja": "よくわかりません。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p36",
+   "audio_text_ja": "もういちど、おねがいします。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p37",
+   "audio_text_ja": "もうすこし、ゆっくりいってください。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p38",
+   "audio_text_ja": "ここにかいてください。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p39",
+   "audio_text_ja": "えいごがはなせますか。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "p40",
+   "audio_text_ja": "スペインごをはなすひとはいますか。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "r01",
+   "audio_text_ja": "いらっしゃいませ。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "r02",
+   "audio_text_ja": "なんめいさまですか。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "r03",
+   "audio_text_ja": "しょうしょうおまちください。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "r04",
+   "audio_text_ja": "おなまえをおねがいします。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "r05",
+   "audio_text_ja": "ふくろは、どうしますか。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "r06",
+   "audio_text_ja": "おかいけいはこちらです。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "r07",
+   "audio_text_ja": "ええ、いきますよ。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  },
+  {
+   "id": "r08",
+   "audio_text_ja": "いいえ、いきません。",
+   "normal": "",
+   "lento": "",
+   "revisor": null,
+   "fecha": null,
+   "estado": "pendiente"
+  }
+ ]
+}
