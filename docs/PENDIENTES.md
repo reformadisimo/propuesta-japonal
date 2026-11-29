@@ -201,3 +201,6 @@ Estado, un punto por línea. Ningún P0 se da por cerrado hasta tener el informe
 - P0-07 Inventario de 224 URL, 11 experiencias, 10 parques: sin hacer.
 - P0-08 Informe QA Q01 a Q08: sin hacer. Dispositivos reales (iOS Safari, Android Chrome): pendiente de Ig.
 - P1-01 Pulido visual y CTA final: sin hacer.
+- P0-06 (actualización): verificado. Son 15 fichas, únicas, con la misma cifra en la descripción, la introducción y el documento de verificación; sin desbordes a 390 y 1280 px; la ficha de seguridad solo enlaza a fuentes oficiales, sin CTA comercial. Pendiente de Japonal: SmartEX con tarjeta española, enlace oficial de Yamato y si se mantienen siete categorías.
+- P0-07 (parcial): `docs/REGISTRO-URLS-224.csv` recoge 194 URL (65 principales y 129 guías /l/ sin página en la demo), comprobadas una a una en la demo: 44 existen y 150 no. Coincide con el inventario previo (32 OK más 12 en demo, 21 sin página). No se ha borrado ninguna; las que faltan quedan para que Japonal decida si se hacen, se redirigen o se descartan. Faltan por registrar las 30 guías /l/ que sí existen. Experiencias (11) y parques (10) sin cruzar todavía.
+- Kumano: la ficha del viaje sí existe en la demo y el artículo ya la enlaza; la guía /l/guia-kumano-kodo/ no existe en la demo y solo se cita.
