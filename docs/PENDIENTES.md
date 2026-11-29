@@ -31,6 +31,10 @@ Regla de Ig: todo lo que envía se apunta aquí. Cuando pregunte qué falta, se 
 - [ ] En la propuesta: ofrecerlo como servicio de subir visitas de esos artículos, tras análisis previo
 - [ ] Aclarar con Ig la cifra: ¿59 de los 159, o 159 en total? (el sitemap da 159 artículos /l/)
 
+## B3. Nuevos PDFs (29-nov, 14:25, «esto para luego»)
+- [ ] Apartado «¿Viajar por tu cuenta o con Japonal?» (PDF «Nuevo apartado Viajar por libre vs Japonal»): URL sugerida /viajar-a-japon/por-libre-o-con-japonal/ (comprobar que no exista), 6 bloques (hero, coste real, comparador de dos columnas con importes que mete el viajero, lo que aporta Japonal, cómo trabajamos, FAQ y CTA), enlazado desde el menú, presupuesto, itinerarios, configurador y «Cómo trabajamos». Reglas: nada de «más barato», «ahorras X %», tarifas exclusivas ni cifras inventadas; demo privada
+- [ ] Lote 1 de cinco guías interactivas (PDF «Lote 1 cinco guías interactivas, prompt maestro»): E18 dónde alojarse en Tokio, E19 dónde comer en Tokio, E20 viajar con niños, E43 aeropuerto Narita a Tokio, E44 aeropuerto Haneda a Tokio; todo BORRADOR; enlace del configurador /disenad-vuestro-viaje/ NO abría el 29-nov: no incrustarlo, usar contacto o el enlace real que dé Japonal; sin datos inventados (precios, horarios, distancias); fuentes oficiales y fecha de revisión; 3 a 5 enlaces a guías relacionadas
+
 ## C. Otros pedidos de Ig
 - [ ] Incluir las experiencias de Descubre Japón en el CRM y en los correos de seguimiento (decir al otro chat)
 - [ ] Voz en iPhone real: confirmar MP3 móvil (ElevenLabs después de la propuesta)
