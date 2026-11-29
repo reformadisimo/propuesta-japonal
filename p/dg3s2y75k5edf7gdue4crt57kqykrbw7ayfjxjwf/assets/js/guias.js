@@ -8,6 +8,7 @@ import { art } from './art.js';
 import { vistaSeleccion } from './coleccion.js';
 import { vistaFrases } from './frases.js';
 import { vistaTelefonos } from './telefonos.js';
+import { vistaIdioma, vistaDinero, vistaPreguntas } from './viajar-info.js';
 import { vistaTransporte } from './transporte.js';
 import { vistaJaponesCostumbres } from './japones.js';
 import { vistaDescubre } from './descubre.js';
@@ -221,6 +222,9 @@ export function vistaGuias(p) {
   if (p === 'experiencias-japon' || p.startsWith('experiencias-japon/')) return vistaExperiencias(p);
   if (p === 'descubre-japon') return vistaDescubre();
   if (p === 'telefonos-utiles-japon') return vistaTelefonos();
+  if (p === 'viajar-a-japon/que-idioma-se-habla-en-japon') return vistaIdioma();
+  if (p === 'viajar-a-japon/dinero-japon') return vistaDinero();
+  if (p === 'viajar-a-japon/preguntas-frecuentes') return vistaPreguntas();
   if (p === 'como-moverte-por-japon') return vistaTransporte();
   if (p === 'frases-en-japones') { try { history.replaceState(null, '', location.pathname + location.search + '#frases'); } catch (_) { /* sin historial */ } const v = vistaJaponesCostumbres(); return { ...v, titulo: 'Frases en japonés para tu viaje | Japonal' }; }
   const sel = vistaSeleccion(p); if (sel) return sel;

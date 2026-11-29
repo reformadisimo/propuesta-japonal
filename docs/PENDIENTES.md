@@ -186,7 +186,7 @@ Pendiente de Japonal: validar cada ficha, quién revisa y con qué calendario; r
 - [x] Construidas como vistas de la demo, con las URL originales: combinados (hub, Maldivas, Okinawa, Tailandia, Bali), luna de miel Maldivas, manga y anime, Kumano Kodo, México, financiación, trabaja con Japonal y condiciones (`assets/js/aux-extra.js`). Contenido parafraseado de japonal.com (consultado 29-11-2026), sin fotos, sin promoción de Black Friday, precios «desde» por validar.
 - [ ] Japonal debe unificar: Okinawa (listado 21 d y 4.300 €, ficha 20 d y 3.500 €), Tailandia (listado 4.200 €, ficha 3.500 €), manga y anime (10 u 8 días), Kumano Kodo sin precio, «Japón al completo» 3.500 € frente a 3.200 € citado en la propuesta, seguro de Tailandia (incluido y a la vez recomendado aparte).
 - [ ] Financiación (TIN 18 %, TAE 19,56 %) y condiciones: validar con la entidad y con un abogado de Japonal antes de publicar.
-- [ ] Siguen sin página: combinado Dubái, Navidad, lujo, dinero (3), preguntas frecuentes, idioma, temporadas y landings.
+- [ ] Siguen sin página: combinado Dubái, Navidad, lujo, temporadas, opiniones, luna de miel desde México y Kumano a tu aire (son fichas de producto: necesitan datos de Japonal, no se inventan). Creadas el 29-nov: preguntas frecuentes, idioma y dinero (con guía-revolut y dónde cambiar integradas como apartados).
 
 ## I. Revisión final 9 a 9,5 (mandato de cierre, 29-nov)
 
@@ -198,9 +198,33 @@ Estado, un punto por línea. Ningún P0 se da por cerrado hasta tener el informe
 - P0-04 Escenario de tráfico y comparador de costes: aplicado; sin estimación de leads ni reservas, sin ahorro si falta el precio.
 - P0-05 Artículo del Kumano Kodō: aplicado. UNESCO como inscripciones independientes (Camino 1993, ampliado en 2015; montes Kii 2004); los 100 km solo como requisito de la Oficina del Peregrino, en el apartado «La Compostela»; subtítulos «Programa Dual Pilgrim» y «La Compostela»; registro tras completar los dos caminos; chapa en persona; certificado del sacerdote en los dos centros japoneses sin darlo por hecho si el registro es en Santiago; distancias marcadas como orientativas; dos fuentes oficiales separadas (Tanabe City Kumano Tourism Bureau y Oficina del Peregrino) más dos fuentes UNESCO. Texto de `#muestra-kumano` actualizado. Enlaces a la guía (/l/guia-kumano-kodo/) y a la ficha (/japon-viajes/kumano-kodo/) de Japonal: la demo no tiene esas páginas, van citadas en un recuadro, sin enlace. Pendiente: validación con el equipo de Japonal antes de publicar.
 - P0-06 Japón en el bolsillo (14 o 15 fichas): sin verificar de nuevo.
-- P0-07 Inventario de 224 URL, 11 experiencias, 10 parques: sin hacer.
-- P0-08 Informe QA Q01 a Q08: sin hacer. Dispositivos reales (iOS Safari, Android Chrome): pendiente de Ig.
+- P0-07 Inventario de 224 URL, 11 experiencias, 10 parques: aplicado como registro (ver informe QA, Q02).
+- P0-08 Informe QA Q01 a Q08: hecho en Chromium (ver abajo). Dispositivos reales (iOS Safari, Android Chrome): PENDIENTE de Ig.
 - P1-01 Pulido visual y CTA final: sin hacer.
 - P0-06 (actualización): verificado. Son 15 fichas, únicas, con la misma cifra en la descripción, la introducción y el documento de verificación; sin desbordes a 390 y 1280 px; la ficha de seguridad solo enlaza a fuentes oficiales, sin CTA comercial. Pendiente de Japonal: SmartEX con tarjeta española, enlace oficial de Yamato y si se mantienen siete categorías.
 - P0-07 (parcial): `docs/REGISTRO-URLS-224.csv` recoge 194 URL (65 principales y 129 guías /l/ sin página en la demo), comprobadas una a una en la demo: 44 existen y 150 no. Coincide con el inventario previo (32 OK más 12 en demo, 21 sin página). No se ha borrado ninguna; las que faltan quedan para que Japonal decida si se hacen, se redirigen o se descartan. Faltan por registrar las 30 guías /l/ que sí existen. Experiencias (11) y parques (10) sin cruzar todavía.
 - Kumano: la ficha del viaje sí existe en la demo y el artículo ya la enlaza; la guía /l/guia-kumano-kodo/ no existe en la demo y solo se cita.
+
+
+## Informe QA Q01 a Q08 (29-nov, Chromium con Playwright, servidor local de la rama preview)
+
+Alcance: navegador de escritorio emulado (1280 y 1440 px) y móvil emulado (390 px, iPhone 13). NO se ha probado en iOS Safari ni en Android Chrome reales: PENDIENTE de Ig (owner). Producción no se ha tocado.
+
+| Q | Resultado | Qué se comprobó y evidencia |
+|---|---|---|
+| Q01 Menú y retorno | PASS en emulación; PENDIENTE en dispositivos reales | Menú de la propuesta (Japonal, Muestras, Oportunidad, Cómo trabajaríamos, Casiopea 360, Hablemos): cada ancla lleva a su sección tras el desplazamiento suave (medido a los 2,6 s). «Hablemos» apuntaba a `#preguntas` y ahora a `#hablemos`. Volver a la propuesta desde una muestra recuerda la sección de origen (sessionStorage `jp-prop-origen`). Sin solapes a 390 y 1280. |
+| Q02 Inventario | PARCIAL | `docs/REGISTRO-URLS-224.csv`, 194 filas. Existen o están creadas: 32 OK + 3 creadas el 29-nov + 12 en demo con datos por validar + 2 integradas. Descartadas por obsoletas (decisión de Ig): 20. Faltan 118 guías /l/ (casi todas artículos del blog: no cuentan para la navegación, decisión de Ig) y 7 fichas de producto (Dubái, Navidad, lujo, temporadas, opiniones, luna de miel México, Kumano a tu aire). Nada borrado ni redirigido. 11 experiencias y 10 parques: contados en la demo. |
+| Q03 Muestras | PASS | Rastreo de 20 páginas de la demo: 0 enlaces rotos. Orientadores Narita, Haneda y zona Tokio, estacional, ciudad, comida y excursión, `/popups/` y `/porque/` abren. En la propuesta había dos enlaces a orientadores que daban 404; ahora apuntan a `orientador-traslado/narita/`, `orientador-traslado/haneda/` y `orientador-zona/tokio/`. |
+| Q04 Test y configurador | PASS | El estado del test persiste al ir y volver y al recargar; el configurador lee `dur`, `con`, `ritmo` de la URL sin duplicar. `japonal.lead.v1` solo en memoria, sin envío. (Prueba hecha antes en este turno de trabajo; no repetida tras los últimos cambios, que no tocan esos ficheros.) |
+| Q05 Contenido interactivo | PASS | 10 experiencias en Descubre Japón; Japón en el bolsillo: 15 fichas únicas con la misma cifra en descripción, introducción y `docs/BOLSILLO-VERIFICACION.md`, sin desbordes a 390 y 1280. Voz del japonés: no se probó con altavoz real. |
+| Q06 Cifras y control | PASS | Escenario 0, 50 y 100 % y reset; campo vacío restaura el valor al salir; comparador con campos vacíos, inválidos y cuota 0 («a consultar», sin ahorro inventado). Mesa y CRM rotulados como caso ficticio y cohorte sintética. |
+| Q07 Protección y claridad | PASS con salvedad | Cabecera `X-Robots-Tag: noindex, nofollow, noarchive, nosnippet` en `vercel.json`. Único `fetch` de la demo: el chat (`/api/chat`). Sin analítica ni integraciones nuevas. Salvedad: noindex y URL larga NO protegen el acceso; la protección acordada es decisión de Ig y no se ha comprobado desde aquí. |
+| Q08 Cierre y calidad | PASS | Antes, durante y después (`#recorrido`) y ocho frentes (`#frentes`) visibles. A 390 px la tabla de frentes quedaba cortada (tercera columna ilegible): arreglado, cada frente es ahora una tarjeta. Destinos de FAQ, CTA, correo y WhatsApp revisados sin contactar. |
+
+Páginas nuevas del 29-nov: `/viajar-a-japon/preguntas-frecuentes/`, `/viajar-a-japon/que-idioma-se-habla-en-japon/` y `/viajar-a-japon/dinero-japon/` (módulo `assets/js/viajar-info.js`). Cargan sin errores ni desbordes a 390 y 1280, sus enlaces internos no dan 404 y están en el menú «Guías y blog» y en el buscador. Solo afirman lo que dicen las fuentes del pie (JNTO, Seven Bank, Japan Post Bank); sin cotizaciones, comisiones ni límites de cajero. Owner de validar el texto: Japonal.
+
+Abierto antes de poder hablar de 9,5 (ningún P0 se declara cerrado sin esto):
+- Dispositivos reales iOS Safari y Android Chrome (owner: Ig).
+- 7 fichas de producto sin página y datos por validar (precios «desde», condiciones, fecha del Black Friday): owner Japonal.
+- P1-01 pulido visual y CTA final: sin hacer.
+- Autor «Claude» en el commit b232b75: lo corrige Ig con `git commit --amend --reset-author` y `git push --force-with-lease`; no lo hago yo.

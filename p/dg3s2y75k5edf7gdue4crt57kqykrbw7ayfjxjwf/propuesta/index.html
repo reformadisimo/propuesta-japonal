@@ -128,6 +128,7 @@ section.alt{background:var(--beige)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .grid2>.panel{margin-top:22px;min-width:0}
 .tw{overflow-x:auto}
+@media(max-width:700px){table.frs,table.frs tbody,table.frs tr,table.frs th,table.frs td{display:block;width:100%}table.frs thead{position:absolute;left:-9999px}table.frs tr{border:1px solid var(--linea);border-radius:10px;margin-bottom:12px;overflow:hidden}table.frs tbody th{background:var(--beige)}table.frs td{border-bottom:0}table.frs td+td::before{content:"Dependencia o límite: ";font-weight:700;display:block;font-size:13px;color:var(--suave)}}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
 th{font-weight:700;background:var(--beige)}
@@ -494,7 +495,7 @@ footer a{color:#FFD9BF}
 <details class="capa"><summary>Ver los ocho frentes, el plan de 90 días y el equipo</summary><div class="capa-in">
 <div class="panel" id="frentes"><h3>Ocho frentes, entregables y dependencias</h3>
 <p class="fuente">Casiopea se presenta como apoyo coordinado al equipo de Japonal, no como sustituto del director de Marketing. Nada de esto implica contratación aprobada ni presupuesto cerrado.</p>
-<div class="tw"><table><thead><tr><th>Frente</th><th>Qué entregamos y demostramos</th><th>Dependencia o límite</th></tr></thead><tbody>
+<div class="tw"><table class="frs"><thead><tr><th>Frente</th><th>Qué entregamos y demostramos</th><th>Dependencia o límite</th></tr></thead><tbody>
 <tr><th scope="row">01 · Web y conversión</th><td>Arquitectura, mejoras de recorrido, fichas, landings, comparador antes/después y ayudas contextuales. <a href="../">Web</a> · <a href="../landing/japon-15-dias/">Landings</a> · <a href="../revision/">Antes y después</a></td><td>Oferta, inclusiones y condiciones validadas. Ninguna idea es alcance aprobado.</td></tr>
 <tr><th scope="row">02 · Google y buscadores con IA</th><td>Diagnóstico de pérdidas, SEO técnico, contenidos verificables y estructura accesible. <a href="#evidencias">Ver el diagnóstico</a></td><td>Sin garantizar citas ni posiciones en IA. Search Console y Analytics de Japonal.</td></tr>
 <tr><th scope="row">03 · Contenido y autoridad</th><td>5 piezas por semana durante 12 semanas: 3 actualizaciones y 2 nuevas condicionadas al inventario (36 + 24 = 60 actuaciones). Dos artículos de muestra, enlaces y mantenimiento. <a href="#contenido">Ver el plan editorial</a></td><td>Edición, fuentes y revisor real asignado. Las 24 creaciones, sujetas a validar necesidades sin cubrir.</td></tr>

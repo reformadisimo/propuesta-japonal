@@ -8,16 +8,16 @@
 /luna-de-miel-en-japon/;principal;si;OK;Luna de miel en Japón;Mantener
 /luna-de-miel-en-japon/maldivas/;principal;si;EN DEMO (29-nov, datos por validar con Japonal);Luna de miel en Japón y Maldivas;Mantener
 /viajar-a-japon/;principal;si;OK;Guías para viajar a Japón;Mantener
-/viajar-a-japon/preguntas-frecuentes/;principal;no;NO EXISTE;Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
+/viajar-a-japon/preguntas-frecuentes/;principal;si;OK (demo);Esta página no existe en la demo.;"Creada en la demo (29-11-2026); pendiente de validar por Japonal"
 /viajar-a-japon/cuando-viajar-a-japon/;principal;si;OK;Cuándo viajar a Japón: elegir época según tu viaje;Mantener
 /viajar-a-japon/que-ver-en-japon/;principal;si;OK;Qué ver en Japón en un primer viaje: cómo elegir destinos;Mantener
 /viajar-a-japon/como-moverse-por-japon/;principal;si;OK;Cómo moverse por Japón: elegir transporte según tu ruta;Mantener
-/viajar-a-japon/que-idioma-se-habla-en-japon/;principal;no;NO EXISTE;Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
+/viajar-a-japon/que-idioma-se-habla-en-japon/;principal;si;OK (demo);Esta página no existe en la demo.;"Creada en la demo (29-11-2026); pendiente de validar por Japonal"
 /viajar-a-japon/comida-japon/;principal;si;OK;Qué comer en Japón: platos y experiencias para tu viaje;Mantener
-/viajar-a-japon/dinero-japon/;principal;no;NO EXISTE;Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
+/viajar-a-japon/dinero-japon/;principal;si;OK (demo);Esta página no existe en la demo.;"Creada en la demo (29-11-2026); pendiente de validar por Japonal"
 /viajar-a-japon/cual-es-el-precio-de-un-viaje-a-japon/;principal;si;OK;Cuánto cuesta viajar a Japón: presupuestos y decisiones que cambian el;Mantener
-/viajar-a-japon/dinero-japon/guia-revolut/;principal;no;NO EXISTE;Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
-/viajar-a-japon/dinero-japon/donde-cambiar-euros-a-yenes/;principal;no;NO EXISTE;Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
+/viajar-a-japon/dinero-japon/guia-revolut/;principal;integrada;INTEGRADA;Esta página no existe en la demo.;"Integrada como apartado «Tarjetas de viaje y neobancos» de dinero-japon; sin entidad concreta"
+/viajar-a-japon/dinero-japon/donde-cambiar-euros-a-yenes/;principal;integrada;INTEGRADA;Esta página no existe en la demo.;Integrada como apartado «Cambiar euros a yenes» de dinero-japon
 /japon-viajes/;principal;si;OK;Encuentra tu forma de viajar a Japón.;Mantener
 /japon-viajes/japon-al-completo/;principal;si;OK;Tu primer Japón, en 15 días.;Mantener
 /japon-viajes/esencias-de-japon/;principal;si;OK;Esencias de Japón · 10 días;Mantener
@@ -34,7 +34,7 @@
 /japon-viajes/familia/;principal;si;OK;Una ruta que tenga en cuenta a quienes viajáis.;Mantener
 /blog-viajes-japon/;principal;si;OK;Todos los artículos;Mantener
 /viajes-a-japon/a-tu-aire/kumano-kodo/;principal;no;NO EXISTE;Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
-/coronavirus-informacion-de-viajes-a-japon-covid-19/;principal;no;NO EXISTE;Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
+/coronavirus-informacion-de-viajes-a-japon-covid-19/;principal;no;DESCARTADA (obsoleta);Esta página no existe en la demo.;"Descartada por Ig (29-11-2026): obsoleta; sin borrar en la web real, decide Japonal"
 /sobre-nosotros/;principal;si;OK;Personas que conocen Japón y escuchan tu idea.;Mantener
 /viajes-japon-temporada/;principal;no;NO EXISTE;Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
 /trabaja-con-japonal/;principal;si;EN DEMO (29-nov, datos por validar con Japonal);Trabaja con nosotros en Japonal.;Mantener
@@ -52,14 +52,14 @@
 /experiencias-japon/kyudo-tiro-con-arco/;principal;si;OK;Kyūdō: tiro con arco japonés en Tokio;Mantener
 /opiniones-viajes-japon/;principal;no;NO EXISTE;Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
 /como-trabajamos/;principal;si;OK;Tú imaginas el viaje. Lo preparamos contigo.;Mantener
-/gracias/;principal;no;NO EXISTE;Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
-/otono-landing/;principal;no;NO EXISTE;Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
-/invierno-landing/;principal;no;NO EXISTE;Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
-/primavera-landing/;principal;no;NO EXISTE;Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
-/experiencia-fuji/;principal;no;NO EXISTE;Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
-/black-friday-viaje-a-japon/;principal;no;NO EXISTE;Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
-/black-november-japonal/;principal;no;NO EXISTE;Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
-/recomienda-japonal/;principal;no;NO EXISTE;Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
+/gracias/;principal;no;DESCARTADA (obsoleta);Esta página no existe en la demo.;"Descartada por Ig (29-11-2026): obsoleta; sin borrar en la web real, decide Japonal"
+/otono-landing/;principal;no;DESCARTADA (obsoleta);Esta página no existe en la demo.;"Descartada por Ig (29-11-2026): obsoleta; sin borrar en la web real, decide Japonal"
+/invierno-landing/;principal;no;DESCARTADA (obsoleta);Esta página no existe en la demo.;"Descartada por Ig (29-11-2026): obsoleta; sin borrar en la web real, decide Japonal"
+/primavera-landing/;principal;no;DESCARTADA (obsoleta);Esta página no existe en la demo.;"Descartada por Ig (29-11-2026): obsoleta; sin borrar en la web real, decide Japonal"
+/experiencia-fuji/;principal;no;DESCARTADA (obsoleta);Esta página no existe en la demo.;"Descartada por Ig (29-11-2026): obsoleta; sin borrar en la web real, decide Japonal"
+/black-friday-viaje-a-japon/;principal;no;DESCARTADA (obsoleta);Esta página no existe en la demo.;"Descartada por Ig (29-11-2026): obsoleta; sin borrar en la web real, decide Japonal"
+/black-november-japonal/;principal;no;DESCARTADA (obsoleta);Esta página no existe en la demo.;"Descartada por Ig (29-11-2026): obsoleta; sin borrar en la web real, decide Japonal"
+/recomienda-japonal/;principal;no;DESCARTADA (obsoleta);Esta página no existe en la demo.;"Descartada por Ig (29-11-2026): obsoleta; sin borrar en la web real, decide Japonal"
 /viaje-a-japon-de-12-dias/;principal;si;OK;Japón imprescindible · 12 días;Mantener
 /luna-de-miel-en-japon-desde-mexico/;principal;no;NO EXISTE;Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
 /viajes-a-japon-desde-mexico/;principal;si;EN DEMO (29-nov, datos por validar con Japonal);Viajes a Japón desde México, a tu medida.;Mantener
@@ -87,7 +87,7 @@
 /l/como-comportarse-japon-modales/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
 /l/japonal-fitur-2024/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
 /l/lugares-desconocidos-japon/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
-/l/setsubun-fin-invierno-japon/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
+/l/setsubun-fin-invierno-japon/;guia-l;no;DESCARTADA (obsoleta);Esta página no existe en la demo.;"Descartada por Ig (29-11-2026): obsoleta; sin borrar en la web real, decide Japonal"
 /l/hanami-2026/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
 /l/san-valentin-white-day-japon/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
 /l/fushimi-inari-taisha/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
@@ -126,7 +126,7 @@
 /l/kamakura-y-enoshima/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
 /l/yokohama/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
 /l/nikko-en-un-dia-templos-cascadas-y-naturaleza-cerca-de-tokio/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
-/l/setsubun-y-primavera/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
+/l/setsubun-y-primavera/;guia-l;no;DESCARTADA (obsoleta);Esta página no existe en la demo.;"Descartada por Ig (29-11-2026): obsoleta; sin borrar en la web real, decide Japonal"
 /l/festival-nieve-sapporo/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
 /l/san-valentin-en-japon-citas/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
 /l/excursion-a-kobe/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
@@ -136,18 +136,18 @@
 /l/koyasan-alojate-en-un-templo-budista-en-japon/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
 /l/libros-sobre-japon/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
 /l/tsuyu/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
-/l/invierno-en-japon/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
+/l/invierno-en-japon/;guia-l;no;DESCARTADA (obsoleta);Esta página no existe en la demo.;"Descartada por Ig (29-11-2026): obsoleta; sin borrar en la web real, decide Japonal"
 /l/tokio-cuando-llueve/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
 /l/hanabi/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
 /l/guia-matsuri/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
-/l/8-cosas-que-hacer-en-otono/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
+/l/8-cosas-que-hacer-en-otono/;guia-l;no;DESCARTADA (obsoleta);Esta página no existe en la demo.;"Descartada por Ig (29-11-2026): obsoleta; sin borrar en la web real, decide Japonal"
 /l/ikigai/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
-/l/comer-en-otono/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
-/l/itinerario-japon-en-otono/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
+/l/comer-en-otono/;guia-l;no;DESCARTADA (obsoleta);Esta página no existe en la demo.;"Descartada por Ig (29-11-2026): obsoleta; sin borrar en la web real, decide Japonal"
+/l/itinerario-japon-en-otono/;guia-l;no;DESCARTADA (obsoleta);Esta página no existe en la demo.;"Descartada por Ig (29-11-2026): obsoleta; sin borrar en la web real, decide Japonal"
 /l/diciembre/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
 /l/japon-en-octubre/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
-/l/9-cosas-que-hacer-en-primavera/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
-/l/alpes-japoneses-en-otono/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
+/l/9-cosas-que-hacer-en-primavera/;guia-l;no;DESCARTADA (obsoleta);Esta página no existe en la demo.;"Descartada por Ig (29-11-2026): obsoleta; sin borrar en la web real, decide Japonal"
+/l/alpes-japoneses-en-otono/;guia-l;no;DESCARTADA (obsoleta);Esta página no existe en la demo.;"Descartada por Ig (29-11-2026): obsoleta; sin borrar en la web real, decide Japonal"
 /l/japon-ahorrando/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
 /l/ruta-japon-sin-multitudes/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
 /l/mono-no-aware/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
@@ -155,7 +155,7 @@
 /l/que-hacer-en-japon/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
 /l/cuando-viajar-a-japon-temporada-alta-vs-temporada-baja/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
 /l/bonsai/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
-/l/itinerario-japon-en-invierno/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
+/l/itinerario-japon-en-invierno/;guia-l;no;DESCARTADA (obsoleta);Esta página no existe en la demo.;"Descartada por Ig (29-11-2026): obsoleta; sin borrar en la web real, decide Japonal"
 /l/okinawa/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
 /l/sakura-en-japon/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
 /l/daruma/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
@@ -165,9 +165,9 @@
 /l/temaki/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
 /l/kimono/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
 /l/kaizen/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
-/l/festivales-de-primavera-en-japon/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
+/l/festivales-de-primavera-en-japon/;guia-l;no;DESCARTADA (obsoleta);Esta página no existe en la demo.;"Descartada por Ig (29-11-2026): obsoleta; sin borrar en la web real, decide Japonal"
 /l/kintsugi/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
-/l/itinerario-primavera/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
+/l/itinerario-primavera/;guia-l;no;DESCARTADA (obsoleta);Esta página no existe en la demo.;"Descartada por Ig (29-11-2026): obsoleta; sin borrar en la web real, decide Japonal"
 /l/takoyaki/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
 /l/bushido/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
 /l/mochi/;guia-l;no;FALTA (inventario);Esta página no existe en la demo.;Sin borrar: Japonal decide si se hace, se redirige o se descarta
