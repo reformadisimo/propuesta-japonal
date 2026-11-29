@@ -186,7 +186,7 @@ footer a{color:#FFD9BF}
 <section id="mercado" class="alt"><div class="w">
 <span class="eyebrow">Mercado</span>
 <h2>Cada vez más españoles viajan a Japón.</h2>
-<p class="lead">Antes de hablar de vuestra web, el terreno. La demanda de viajes de españoles a Japón lleva tres años en máximos, y crece más despacio que antes. Son datos oficiales de JNTO, la oficina nacional de turismo de Japón.</p>
+<p class="lead">Antes de hablar de vuestra web, el terreno. La demanda de viajes de españoles a Japón lleva tres años en máximos, y crece más despacio que antes. Son datos oficiales de JNTO, la oficina nacional de turismo de Japón. Mientras esa demanda sube, las visitas orgánicas estimadas de vuestra web bajan un <span data-k="perdidoPct">92,1 %</span>. No decimos que una cosa explique la otra. Decimos que la distancia entre las dos es la oportunidad que queremos estudiar con vosotros.</p>
 <div class="cifras">
 <div class="cifra"><b>245.576</b><span><strong>2025.</strong> Españoles que viajaron a Japón, un 34,7 % más que en 2024. En 2024 fueron unos 182.300, un 57,3 % más que en 2023.</span></div>
 <div class="cifra"><b>+9,6 %</b><span><strong>Enero a julio de 2026.</strong> 134.000 españoles frente a 122.317 del mismo periodo de 2025. Enero a junio fue +7,9 %. El crecimiento continúa, más moderado.</span></div>
@@ -314,6 +314,7 @@ footer a{color:#FFD9BF}
 <h2>Explorad toda la muestra.</h2>
 <div class="cards" style="margin-top:26px">
 <div class="card"><h3>La web de muestra</h3><p>Portada, rutas, Alpes, calculadora de yenes y guías.</p><a class="go" href="../">Abrir la web</a></div>
+<div class="card"><h3>La landing de Japón en 15 días</h3><p>Cómo una búsqueda concreta acaba en una solicitud con contexto. Muestra sin envío.</p><a class="go" href="../landing/japon-15-dias/">Ver la landing de ejemplo</a></div>
 <div class="card"><h3>El configurador</h3><p>Ocho preguntas para ordenar la primera conversación. Solo simulación.</p><a class="go" href="../disenad-vuestro-viaje/">Diseñar un viaje de ejemplo</a></div>
 <div class="card"><h3>El CRM de Japonal</h3><p>Cada solicitud, de la consulta a la reserva, con datos ficticios.</p><a class="go" href="../crm/">Probar el CRM</a></div>
 <div class="card"><h3>Los correos</h3><p>Siete correos, con tres perfiles de viajero y vista de móvil.</p><a class="go" href="../crm/correos/">Ver los correos de ejemplo</a></div>
@@ -473,20 +474,6 @@ function mer(){const g=id=>{const v=$(id).value;return v===''?null:+v};const b=g
 ['#m-base','#m-cuota','#m-tkt','#s-rec','#s-conv','#s-cie'].forEach(s=>$(s).addEventListener('input',mer));
 chart1();fecha();sim();mer();
 window.__P__={mer,S,V1,V2,DIF,PERD,MULT,chart1,fecha,sim,show};
-</script>
-<script>
-/* Vuelta a la web de muestra: solo acepta una ruta de esta misma demo (empieza por su base, sin esquema ni dominio). */
-(function(){
-  var base=location.pathname.replace(/propuesta\/?$/,''); var q=new URLSearchParams(location.search);
-  var v=q.get('volver')||''; var y=parseInt(q.get('y'),10)||0;
-  var ok=v.indexOf(base)===0 && !/^[a-z]+:/i.test(v) && v.indexOf('//')<0;
-  var dest=base; if(ok){ var u=new URL(v,location.origin); u.searchParams.set('_y',String(y)); dest=u.pathname+u.search+u.hash; }
-  var bar=document.createElement('div'); bar.setAttribute('role','navigation'); bar.setAttribute('aria-label','Volver a la web de muestra');
-  bar.style.cssText='position:sticky;top:0;z-index:99;background:#2A2422;padding:6px 16px;text-align:center';
-  bar.innerHTML='<a href="'+dest.replace(/"/g,'&quot;')+'" style="color:#fff;font:700 15px sans-serif;display:inline-flex;align-items:center;min-height:44px;text-decoration:underline">Volver a la web de muestra</a>';
-  document.body.insertBefore(bar,document.body.firstChild);
-  document.querySelectorAll('a[href="../"]').forEach(function(a){a.setAttribute('href',dest);});
-})();
 </script>
 </body>
 </html>
