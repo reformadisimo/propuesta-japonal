@@ -1406,3 +1406,28 @@ html.aa-on .stepper{flex-wrap:wrap;gap:6px}html.aa-on .stepper button{width:44px
 .aa-dlg{font-family:var(--f-txt);font-size:16px}
 .m-mv{margin:14px 0 4px}.m-mv .link-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:700 16px var(--f-txt)}
 .hero-foto h1 .hanko{display:inline-block;width:.6em;height:.6em;margin-left:.1em;vertical-align:-.02em;transform:rotate(5deg);filter:drop-shadow(0 1px 2px rgba(0,0,0,.4));pointer-events:none;opacity:.94}
+
+/* ===== Mobile first 9,5 · portada compacta (≤759 px) ===== */
+.lead-m{display:none}
+@media(max-width:759px){
+  .lead-d{display:none}.lead-m{display:inline}
+  .hero-video{aspect-ratio:16/11}
+  .hero-vel{height:70vw}
+  .hero-foto .hero-txt{margin-top:-70px;display:flex;flex-direction:column;gap:0;padding-bottom:20px}
+  .hero-foto .ante{order:0;margin:0 0 4px;font-size:12px}
+  .hero-foto h1{order:1;font-size:34px;line-height:1.08;margin:0 0 6px;max-width:none}
+  .hero-foto .lead{order:2;font-size:17px;line-height:1.4;margin:0 0 12px}
+  .hero-foto .precio-hero{order:3;margin:0 0 10px;gap:0}
+  .hero-foto .precio-hero strong{font-size:1.375rem}
+  .hero-foto .acciones{order:4;margin:0 0 14px}
+  .hero-foto .acciones .btn.ghost{display:none}
+  .hero-foto .acciones .btn{width:100%;justify-content:center;min-height:52px}
+  .hero-foto .hs{order:5;display:inline-flex;flex-wrap:nowrap;align-self:flex-start;gap:4px 10px;margin:0 0 12px;padding:4px 6px 4px 14px;border-radius:999px}
+  .hero-foto .hs .hs-jp{font-size:22px}
+  .hero-foto .hs .hs-t{flex-direction:row;align-items:baseline;gap:6px}
+  .hero-foto .hs .hs-es{font-size:13px;opacity:.85;order:2}
+  .hero-foto .hs .hs-ro{font-size:20px;order:1}
+  .hero-foto .hs-b{font-size:0;gap:0;width:44px;padding:0;justify-content:center}
+  .hero-foto .hero-nota{order:6;font-size:13px}
+  .hero-foto .credito{order:7;margin:6px 0 0}
+}
