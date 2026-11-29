@@ -1508,7 +1508,7 @@ html.vd-quieto .vd:hover{transform:none}
 @media(prefers-reduced-motion:reduce){html:not(.mov) .vd:hover{transform:none}}
 
 /* ===== Kanji gigante, números y sello de fin ===== */
-.gk-host{position:relative;overflow:hidden}
+.gk-host{position:relative;overflow:clip}
 .gk-host>.w,.gk-host>.hero-txt>*{position:relative;z-index:1}
 .gk{position:absolute;right:-1%;top:50%;font:700 min(60vw,520px)/1 "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color:var(--accion);opacity:.06;pointer-events:none;user-select:none;transform:translateY(calc(-50% + var(--gy,0px)));z-index:0;will-change:transform}
 .gk-hero{color:#fff;opacity:.09;right:2%}
@@ -1537,3 +1537,15 @@ html.vd-quieto .sub a.mn,html.vd-quieto .mn-k{animation:none!important;transitio
 @media(prefers-reduced-motion:reduce){html:not(.mov) .sub:not([hidden]) a.mn,html:not(.mov) .sub:not([hidden]) a.mn .mn-k{animation:none}}
 nav[aria-label="Principal (móvil)"] a.mn{display:block;position:relative;padding-left:52px;min-height:46px;display:flex;align-items:center}
 nav[aria-label="Principal (móvil)"] .mn-k{left:8px;margin-top:-15px;width:30px;height:30px;font-size:17px}
+
+.vd-hd{padding-right:64px}
+@media(max-width:560px){.vd-hd{padding-right:54px}}
+.vd{min-height:76px}
+
+/* Ajustes de la detección general */
+.vd{overflow:visible}
+.vd::before{border-radius:14px 14px 0 0}
+.vd-k{font-size:var(--ks,68px)}
+.vd.vd-c .vd-k{left:50%;right:auto;top:50%;translate:-50% -50%;font-size:min(130px,60%);font-size:clamp(70px,60%,130px);opacity:.1}
+.vd.vd-c.vd-pre.vd-on .vd-k{opacity:.1}
+@media(hover:hover){.vd.vd-c:hover .vd-k{opacity:.2}}
