@@ -36,6 +36,7 @@ Regla de Ig: todo lo que envía se apunta aquí. Cuando pregunte qué falta, se 
 - [ ] Lote 1 de cinco guías interactivas (PDF «Lote 1 cinco guías interactivas, prompt maestro»): E18 dónde alojarse en Tokio, E19 dónde comer en Tokio, E20 viajar con niños, E43 aeropuerto Narita a Tokio, E44 aeropuerto Haneda a Tokio; todo BORRADOR; enlace del configurador /disenad-vuestro-viaje/ NO abría el 29-nov: no incrustarlo, usar contacto o el enlace real que dé Japonal; sin datos inventados (precios, horarios, distancias); fuentes oficiales y fecha de revisión; 3 a 5 enlaces a guías relacionadas
 
 ## C. Otros pedidos de Ig
+- [ ] AVISO del chat de popups (commit af29482): app.html lleva 2 líneas suyas (assets/nudge/nudge.css y nudge.js): CONSERVARLAS si se reescribe app.html; no cambiar history.pushState; avisarles si se renombra una de estas rutas: l/donde-alojarse-en-tokio, l/barrios-tokio, l/aeropuerto-narita-a-tokio, l/aeropuerto-haneda-a-tokio, viajar-a-japon/cual-es-el-precio-de-un-viaje-a-japon, asi-preparamos-tu-viaje, encuentra-tu-ruta, como-moverte-por-japon. Ver con ?nudge=ya; catálogo en /popups/.
 - [ ] Incluir las experiencias de Descubre Japón en el CRM y en los correos de seguimiento (decir al otro chat)
 - [ ] Voz en iPhone real: confirmar MP3 móvil (ElevenLabs después de la propuesta)
 - [ ] Página «Japón en datos» y página del dinero (efectivo, cajeros, propinas)
