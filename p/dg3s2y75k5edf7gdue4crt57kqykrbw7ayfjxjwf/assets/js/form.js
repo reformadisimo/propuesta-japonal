@@ -357,8 +357,8 @@ export function initForm() {
     if (b.dataset.edit !== undefined) { S.volver = true; S.sub = Number(b.dataset.edit); pintarPaso(true); }
   });
   $('#estado').addEventListener('click', (e) => { if (e.target.id === 'reintentar') preparar(); });
-  $('#bn-ruta').addEventListener('click', (e) => { if (e.target.id === 'elegir-ruta') { S.mostrarSelector = true; pintarRuta(); $('#cambia-ruta').focus(); } });
-  $('#bn-ruta').addEventListener('change', (e) => { if (e.target.id === 'cambia-ruta') { brief.ruta = e.target.value; S.rutaDesconocida = false; const u = href('disenad-vuestro-viaje/') + (brief.ruta ? '?ruta=' + brief.ruta : ''); history.replaceState(history.state, '', u); pintarRuta(); pintarMini(); $('#cambia-ruta').focus(); } });
+  $('#bn-ruta').addEventListener('click', (e) => { if (e.target.id === 'elegir-ruta') { S.mostrarSelector = true; pintarRuta(); const f = $('#cambia-ruta'); if (f) f.focus(); } });
+  $('#bn-ruta').addEventListener('change', (e) => { if (e.target.id === 'cambia-ruta') { brief.ruta = e.target.value; S.rutaDesconocida = false; const u = href('disenad-vuestro-viaje/') + (brief.ruta ? '?ruta=' + brief.ruta : ''); history.replaceState(history.state, '', u); pintarRuta(); pintarMini(); const f = $('#cambia-ruta') || $('#elegir-ruta'); if (f) f.focus(); } });
   $('#ejemplo').addEventListener('click', rellenarEjemplo);
   $('#simerr').addEventListener('change', (e) => { S.simError = e.target.checked; });
   $('#cierre').addEventListener('click', (e) => {

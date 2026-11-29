@@ -231,7 +231,7 @@ input[aria-invalid=true],select[aria-invalid=true],textarea[aria-invalid=true]{b
 .resu .g h4{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:0 0 6px;font-size:17px}
 .resu dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:15px}
 .resu dt{color:var(--suave)}.resu dd{margin:0;font-weight:600}
-.link-btn{background:none;border:0;color:var(--accion);font:700 15px var(--f-txt);text-decoration:underline;cursor:pointer;min-height:36px;padding:0 4px}
+.link-btn{background:none;border:0;color:var(--accion);font:700 15px var(--f-txt);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 6px}
 .cierre{background:#EAF3EC;border:2px solid var(--ok);border-radius:var(--r);padding:22px;margin-bottom:20px}
 .cierre h2{font-size:clamp(24px,4vw,32px)}
 .aviso-demo{background:var(--aviso);border:1px solid #E8CC8C;border-radius:12px;padding:12px 16px;font-size:15px;margin:12px 0}
@@ -395,3 +395,4 @@ dialog.reg pre{white-space:pre-wrap;font:14px/1.5 ui-monospace,monospace;backgro
 }
 
 .pendiente{border:1px dashed var(--linea);border-radius:12px;padding:14px 16px;margin:20px 0;background:var(--card)}.pendiente ul{margin:6px 0 0;padding-left:20px}
+.sol-top .enlace{display:inline-flex;align-items:center;min-height:44px}
