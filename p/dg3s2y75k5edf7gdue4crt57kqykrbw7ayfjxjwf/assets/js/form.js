@@ -5,11 +5,12 @@ import { ctx, instantanea, consumirRetorno } from './ctx.js';
 import { aplicarTest, resumenEquipo } from './test-viaje.js';
 import { estado as muEstado, incluido as muIncluido, excluir as muExcluir, resumenIncluido, resumenTexto, filasPreferencias, almacenamientoDisponible } from './muestra-estado.js';
 
-/* Contrato japonal.lead.v1 (simulación local). Los datos personales viven solo en memoria: nunca van a la URL, a localStorage, a sessionStorage ni al registro. */
+/* Contrato japonal.lead.v1 (simulación local). Los datos personales viven solo en memoria: nunca van a la URL, a localStorage ni al registro. Solo las preferencias no personales (NO_PERSONAL) se guardan en sessionStorage para sobrevivir a una recarga. */
 const VACIO = () => ({ comp: '', adultos: 2, menores: 0, bebes: 0, intereses: [], ritmo: '', precision: '', salida: '', regreso: '', mes: '', anio: '', estacion: '', flexible: false, durModo: '', durN: '', vuelos: '', ciudad: '', pres: '', notas: '', nombre: '', apellido: '', correo: '', canal: '', telefono: '', privacidad: false, marketing: false, ruta: '', alt: '', ejemplo: false });
 export let brief = VACIO();
+const CLAVE_SS = 'jp-solicitud-v1';
 const S = { sub: 0, fase: 'form', volver: false, simError: false, preparando: false, conocidos: {}, avisoVuelos: false, recibo: null, payload: null };
-export function resetBrief() { ctx.ideas = []; brief = VACIO(); Object.assign(S, { sub: 0, fase: 'form', volver: false, simError: false, preparando: false, conocidos: {}, avisoVuelos: false, recibo: null, payload: null }); ctx.conf = {}; ctx.confAplicado = false; }
+export function resetBrief() { ctx.ideas = []; brief = VACIO(); Object.assign(S, { sub: 0, fase: 'form', volver: false, simError: false, preparando: false, conocidos: {}, avisoVuelos: false, recibo: null, payload: null }); ctx.conf = {}; ctx.confAplicado = false; try { sessionStorage.removeItem(CLAVE_SS); } catch (e) { /* sin almacenamiento */ } }
 
 const SECC = ['Tu idea', 'Fechas y duración', 'Preferencias y presupuesto', 'Contacto y resumen'];
 const L = {
@@ -265,7 +266,7 @@ function pintarRuta() {
   const b = $('#bn-ruta'); if (!b) return;
   if (S.rutaDesconocida && !brief.ruta && !S.mostrarSelector) { b.innerHTML = '<p class="peq" role="status" style="margin:0 0 14px"><b>No encontramos esa ruta.</b> Puedes empezar sin ruta o <button type="button" class="link-btn" id="elegir-ruta">elegir una de las disponibles</button>.</p>'; return; }
   if (!brief.ruta && !S.mostrarSelector) { b.innerHTML = `<p class="peq" style="margin:0 0 14px">No hace falta tener una ruta para empezar. <button type="button" class="link-btn" id="elegir-ruta">Elegir una ruta</button></p>`; return; }
-  b.innerHTML = `<div class="banner-ruta"><span>${brief.ruta ? `Ruta elegida: <b>${esc(nombreRuta(brief.ruta))}</b>` : 'Elige una ruta de partida'}</span><span><label class="sr" for="cambia-ruta">Cambiar la ruta elegida</label><select id="cambia-ruta" style="min-height:44px"><option value="">Sin ruta elegida</option>${idsRuta().map((id) => `<option value="${id}" ${brief.ruta === id ? 'selected' : ''}>${esc(nombreRuta(id))}</option>`).join('')}</select></span></div>`;
+  b.innerHTML = `<div class="banner-ruta"><span>${brief.ruta ? `Partimos de: <b>${esc(nombreRuta(brief.ruta))}</b>` : 'Elige una ruta de partida'}</span><span><label class="sr" for="cambia-ruta">Cambiar la ruta elegida</label><select id="cambia-ruta" style="min-height:44px"><option value="">Sin ruta elegida</option>${idsRuta().map((id) => `<option value="${id}" ${brief.ruta === id ? 'selected' : ''}>${esc(nombreRuta(id))}</option>`).join('')}</select></span></div>`;
 }
 function pintarMini() { const m = $('#mini-cuerpo'); if (m) m.innerHTML = resumenHtml(false); }
 function pintarPaso(foco) {
@@ -292,7 +293,7 @@ function preparar() {
   const btn = $('#siguiente'); btn.disabled = true; btn.setAttribute('aria-disabled', 'true'); $('#estado').textContent = 'Preparando tu resumen…';
   if (S.simError) { setTimeout(() => { S.preparando = false; S.simError = false; $('#simerr').checked = false; S.fase = 'error'; btn.disabled = false; btn.removeAttribute('aria-disabled'); $('#estado').innerHTML = `<span class="err" style="display:block">No se ha podido preparar el resumen. Inténtalo de nuevo.</span><button type="button" class="btn sec2" id="reintentar" style="margin-top:8px">Reintentar</button>`; $('#reintentar').focus(); }, 500); return; }
   const p = buildPayload();
-  submitInquiry(p).then((rec) => { S.preparando = false; S.fase = 'cierre'; S.payload = p; S.recibo = rec; pintarCierre(); });
+  submitInquiry(p).then((rec) => { S.preparando = false; S.fase = 'cierre'; try { sessionStorage.removeItem(CLAVE_SS); } catch (e) { /* sin almacenamiento */ } S.payload = p; S.recibo = rec; pintarCierre(); });
 }
 function seleccionLocal() {
   const p = S.payload || buildPayload();
@@ -343,8 +344,16 @@ window.addEventListener('jp:antes-de-salir', () => {
   if (!document.getElementById('panel-form') || brief.ejemplo || S.fase !== 'form') return;
   const d = {}; NO_PERSONAL.forEach((k) => { d[k] = Array.isArray(brief[k]) ? [...brief[k]] : brief[k]; }); instantanea.form = { brief: d, sub: S.sub, conocidos: { ...S.conocidos } };
 });
+function guardarSesion() {
+  try {
+    if (!document.getElementById('panel-form') || brief.ejemplo || S.fase !== 'form') { sessionStorage.removeItem(CLAVE_SS); return; }
+    const d = {}; NO_PERSONAL.forEach((k) => { d[k] = Array.isArray(brief[k]) ? [...brief[k]] : brief[k]; });
+    sessionStorage.setItem(CLAVE_SS, JSON.stringify({ brief: d, sub: S.sub, conocidos: { ...S.conocidos } }));
+  } catch (e) { /* sin almacenamiento: la solicitud sigue funcionando */ }
+}
 export function initForm() {
-  const rf = consumirRetorno('form', location.pathname);
+  let rf = consumirRetorno('form', location.pathname);
+  if (!rf) { try { const g = JSON.parse(sessionStorage.getItem(CLAVE_SS) || 'null'); if (g && g.brief) rf = g; } catch (e) { rf = null; } }
   if (rf && rf.brief) { NO_PERSONAL.forEach((k) => { if (k in rf.brief) brief[k] = rf.brief[k]; }); S.sub = Math.max(0, Math.min(+rf.sub || 0, 6)); S.conocidos = rf.conocidos || {}; S.restaurado = true; }
   const q = new URLSearchParams(location.search); const r0 = q.get('ruta');
   const r = r0 && ({ 'alpes-japoneses': 'alpes', 'japon-al-completo': 'completo', 'esencias-de-japon': 'esencias' }[r0] || r0);
@@ -372,6 +381,7 @@ export function initForm() {
     if (S.volver) { S.sub = 6; S.volver = false; } else S.sub++;
     pintarPaso(true);
   });
+  ['input', 'change', 'click'].forEach((t) => f.addEventListener(t, () => setTimeout(guardarSesion, 0)));
   f.addEventListener('input', (e) => {
     const t = e.target; if (!t.name) return; const n = t.name;
     if (n === 'altNinguna') { brief.alt = t.checked ? 'ninguna' : ''; if (t.checked) $$('[name=alt]').forEach((i) => (i.checked = false)); return; }
