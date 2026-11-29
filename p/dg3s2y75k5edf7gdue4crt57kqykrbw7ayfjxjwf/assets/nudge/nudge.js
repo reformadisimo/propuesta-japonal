@@ -123,6 +123,14 @@ function cerrar(razon) {
   if (teniaFoco) { const t = previo && previo.isConnected && previo.getClientRects().length ? previo : document.getElementById('main'); if (t && t.focus) t.focus({ preventScroll: true }); }
 }
 
+/* Destinos estáticos (fuera de la SPA): navegación completa, antes de que la demo intercepte el enlace */
+document.addEventListener('click', (e) => {
+  if (!el || !actual || !e.target.closest) return;
+  const cta = e.target.closest('[data-nj-cta]'); if (!cta || !el.contains(cta)) return;
+  const clave = cta.dataset.njCta === '2' ? actual.destino2 : actual.destino;
+  if (DESTINOS[clave] && DESTINOS[clave].estatico) { e.preventDefault(); e.stopPropagation(); estado = 'clicked'; evento('nudge_click', { destino: clave }); location.assign(hrefDe(clave)); }
+}, true);
+
 /* Eventos de la tarjeta (delegados, la tarjeta se crea y destruye) */
 document.addEventListener('click', (e) => {
   if (!el || !el.contains(e.target)) return;

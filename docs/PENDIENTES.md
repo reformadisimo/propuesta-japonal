@@ -66,7 +66,7 @@ Muestra interactiva viaje (prompt y cierre 9,5), Remate final 8,8 a 9,5, Element
 
 ## E. Ayudas contextuales (pop-ups) y herramientas que faltan (Ig 29-nov 15:35: sin prisa, poco a poco, todas)
 Hecho: motor, diseños, catálogo `/popups/`, sección `#ayudas` de la propuesta, cuatro escenarios piloto (commits af29482, d6f5fe9). Hoy cada botón lleva a contenido real porque estas herramientas no existen. Cuando exista una, se cambia `destino` y se quita `pendiente` en `assets/nudge/config.js`.
-- [ ] 1. Orientador de traslado de Narita (E43): qué conexión llega mejor a la zona y con equipaje. Datos oficiales de trenes y autobuses por verificar
+- [x] 1. Orientador de traslado de Narita (E43): HECHO 29-nov, página /orientador-traslado/narita/ (datos en assets/orientador/datos-narita.js, motor reutilizable). Sin tarifas a propósito (fuentes oficiales no las dan y las de terceros discrepan). Pendiente: enlazarlo desde la guía real E43 (lo toca el otro chat); probar en Safari/Firefox/lector de pantalla
 - [ ] 2. Orientador de traslado de Haneda (E44): tren, monorraíl o autobús. Mismas condiciones
 - [ ] 3. Selector de zona para dormir en Tokio (E18): Shinjuku, Ueno, Asakusa según lo que se quiere visitar
 - [ ] 4. Comparador de factores del presupuesto (E01): días, alojamiento, experiencias. Sin precios de Casiopea; solo orientación con fuentes

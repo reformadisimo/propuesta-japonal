@@ -39,6 +39,7 @@ export const DESTINOS = {
   E38:           { ruta: 'l/primavera-en-japon/',              real: true,  nota: 'Guía E38' },
   COMER:         { ruta: 'seleccion/comer-japon/',             real: true,  nota: 'Colección real de comida' },
   MOVER_TREN:    { ruta: 'como-moverte-por-japon/#tren',       real: true,  nota: 'Herramienta «Cómo moverte», pestaña tren y metro' },
+  ORIENT_NARITA: { ruta: 'orientador-traslado/narita/',       real: true,  estatico: true, nota: 'Orientador de Narita (E43), página estática de la muestra' },
   MOVER_SHIN:    { ruta: 'como-moverte-por-japon/#shin',       real: true,  nota: 'Herramienta «Cómo moverte», pestaña Shinkansen' },
 };
 
@@ -83,8 +84,8 @@ export const MENSAJES = [
     pendiente: 'Revisor de ruta: no existe; se enlaza a la herramienta de transporte.' },
 
   { id: 'narita', familia: 'E', prioridad: 40, piloto: true, match: ['l/aeropuerto-narita-a-tokio'],
-    titulo: '¿Qué traslado llega mejor a tu zona?', texto: 'Compara conexiones con tu alojamiento y equipaje.', cta: 'Cómo moverte en Tokio', destino: 'MOVER_TREN',
-    pendiente: 'Orientador de Narita (E43): no existe; se enlaza a «Cómo moverte».' },
+    titulo: '¿Qué traslado llega mejor a tu zona?', texto: 'Compara conexiones con tu alojamiento y equipaje.', cta: 'Orientar mi traslado', destino: 'ORIENT_NARITA',
+    pendiente: 'Orientador de Narita (E43): existe como página de muestra; falta enlazarlo desde la guía real (otro chat).' },
 
   { id: 'haneda', familia: 'E', prioridad: 40, piloto: true, match: ['l/aeropuerto-haneda-a-tokio'],
     titulo: '¿Tren, monorraíl o autobús?', texto: 'Encuentra qué alternativa conviene investigar primero.', cta: 'Cómo moverte en Tokio', destino: 'MOVER_TREN',
