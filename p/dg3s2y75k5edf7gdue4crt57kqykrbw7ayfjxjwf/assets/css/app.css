@@ -1099,3 +1099,10 @@ p:has(>.btn+.btn)>.btn{margin:0}
 }
 /* UX-02: los paneles de los submenús no se salen por abajo (la banda de demo de arriba también ocupa altura) ni quedan tras la barra inferior. */
 @media(min-width:1000px){.cab .sub{max-height:calc(100dvh - var(--cab) - 60px - 96px);overscroll-behavior:contain}}
+
+/* Mega menú de Viajes (UX-02) */
+.cab .sub.mega{width:min(820px,calc(100vw - 48px));padding:14px}
+.mega-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 18px}
+.mega-h{margin:0 0 6px;padding:0 10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--suave,#6b625e)}
+.mega-c a{display:block}
+.mega-todo{display:block;margin-top:10px;padding:10px;border-top:1px solid var(--linea);font-weight:700}

@@ -13,8 +13,12 @@ import { BASE, esc, href, $, $$, REGISTRO, log } from './util.js';
 export { BASE, esc, href, $, $$, REGISTRO, log };
 
 /* ---------- Cabecera, menús y pie ---------- */
-const NAV = [
-  { t: 'Viajes', h: 'japon-viajes/', sub: [['Explora las rutas', 'japon-viajes/', 'Compara duración y estilo'], ['Luna de miel', 'luna-de-miel-en-japon/', 'A vuestro ritmo'], ['Japón en familia', 'japon-viajes/familia/', 'Rutas pensadas para quienes viajáis'], ['Encuentra tu ruta', 'encuentra-tu-ruta/', 'Dos opciones para decidir']] },
+const NAV0 = [
+  { t: 'Viajes', h: 'japon-viajes/', cols: [
+      ['Viajes clásicos', [['Esencias de Japón', 'japon-viajes/esencias-de-japon/', '10 días: Osaka, Kioto y Tokio'], ['Japón imprescindible', 'viaje-a-japon-de-12-dias/', '12 días, con noche en ryokan'], ['Japón al completo', 'japon-viajes/japon-al-completo/', '15 días para un primer Japón'], ['Japón por los Alpes', 'japon-viajes/japon-al-completo/?variante=alpes', '15 días, con naturaleza']]],
+      ['Según quién viaja', [['Luna de miel', 'luna-de-miel-en-japon/', 'A vuestro ritmo'], ['Japón en familia', 'japon-viajes/familia/', 'Rutas pensadas para quienes viajáis']]],
+      ['Te ayudamos a decidir', [['Encuentra tu ruta', 'encuentra-tu-ruta/', 'Dos opciones para decidir'], ['Así preparamos tu viaje', 'asi-preparamos-tu-viaje/', 'Una muestra paso a paso'], ['Diseña tu viaje', 'disenad-vuestro-viaje/', 'Cuéntanos tu idea']]],
+    ], verTodo: ['Ver todos los viajes', 'japon-viajes/'] },
   { t: 'Experiencias', h: 'experiencias-japon/', sub: [['Todas las experiencias', 'experiencias-japon/', 'Actividades que se añaden a tu ruta'], ['Alquiler de kimono', 'experiencias-japon/alquiler-kimono/', 'Con sesión de fotos'], ['Ceremonia del té en Kioto', 'experiencias-japon/ceremonia-te-kioto/', 'Armonía y tranquilidad'], ['Experiencia samurái', 'experiencias-japon/samurai/', 'Katana, té y zen'], ['Entrenamiento de sumo', 'experiencias-japon/entrenamiento-sumo/', 'En un establo de Tokio'], ['Taller de kintsugi', 'experiencias-japon/taller-kintsugi/', 'Tokio y Kioto'], ['Buceo en Okinawa', 'experiencias-japon/buceo-okinawa/', 'Con tortugas marinas'], ['Esquiar en Japón', 'experiencias-japon/esquiar/', 'Todos los niveles'], ['Excursión al monte Fuji', 'experiencias-japon/excursion-monte-fuji/', 'Cinco Lagos o cima'], ['Dormir en un templo budista', 'experiencias-japon/dormir-templo-budista/', 'Shukubō'], ['Kyūdō, tiro con arco', 'experiencias-japon/kyudo-tiro-con-arco/', 'En Tokio'], ['Parques de atracciones', 'experiencias-japon/parques-atracciones-tematicos/', 'Diez parques']] },
   { t: 'Guías y blog', h: 'viajar-a-japon/', sub: [['Todas las guías', 'viajar-a-japon/', 'Por tema: ciudades, rutas, comer, cuándo ir'], ['Qué ver en Tokio', 'l/que-ver-en-tokio/', 'Barrios sin cruzar la ciudad'], ['Comer en Japón', 'l/comer-en-japon/', 'Zonas, presupuesto y reservas'], ['Cuándo viajar', 'viajar-a-japon/cuando-viajar-a-japon/', 'Elegir época'], ['Tokio, a tu gusto', 'seleccion/tokio-a-tu-gusto/', 'Mapa para elegir barrio'], ['Japonés y costumbres', 'japones-y-costumbres/', 'Frases, carteles, costumbres y práctica'], ['Cómo moverte por Japón', 'como-moverte-por-japon/', 'Tarjeta IC, tren, bus, taxi y Shinkansen'], ['Teléfonos útiles en Japón', 'telefonos-utiles-japon/', 'Urgencias, llamar a España y WhatsApp'], ['Frases en japonés', 'frases-en-japones/', 'Vocabulario básico por situaciones'], ['Todos los artículos', 'blog-viajes-japon/', 'El archivo completo']] },
   { t: 'Descubre Japón', h: 'descubre-japon/' },
@@ -22,6 +26,7 @@ const NAV = [
   { t: 'Opiniones', h: 'opiniones/' },
   { t: 'Conócenos', h: 'sobre-nosotros/' },
 ];
+const NAV = NAV0.map((n) => n.cols ? { ...n, sub: [[n.verTodo[0], n.verTodo[1], 'Compara duración y estilo'], ...n.cols.flatMap((c) => c[1])] } : n);
 const LOGO = (c = '') => `<img class="${c}" src="${href('assets/img/logo.png')}" width="280" height="81" alt="Japonal">`;
 
 function pintarShell() {
@@ -30,7 +35,7 @@ function pintarShell() {
     <a class="marca" href="${href()}" aria-label="Japonal, ir a la portada">${LOGO()}</a>
     <nav class="nav" aria-label="Principal"><ul>
       ${NAV.map((n, i) => n.sub ? `<li class="par-li"><div class="par"><a class="nl" href="${href(n.h)}" data-r="${n.h}">${n.t}</a><button type="button" class="sub-btn" aria-expanded="false" aria-controls="sub-${i}" aria-label="Mostrar opciones de ${n.t}">${icono('chevron')}</button></div>
-        <div class="sub" id="sub-${i}" hidden>${n.sub.map(([t, h, d]) => `<a href="${href(h)}">${t}<small>${d}</small></a>`).join('')}</div></li>`
+        <div class="sub${n.cols ? ' mega' : ''}" id="sub-${i}" hidden>${n.cols ? `<div class="mega-g">${n.cols.map(([ct, l]) => `<div class="mega-c"><p class="mega-h">${ct}</p>${l.map(([t, h, d]) => `<a href="${href(h)}">${t}<small>${d}</small></a>`).join('')}</div>`).join('')}</div><a class="mega-todo" href="${href(n.verTodo[1])}">${n.verTodo[0]} →</a>` : n.sub.map(([t, h, d]) => `<a href="${href(h)}">${t}<small>${d}</small></a>`).join('')}</div></li>`
         : `<li><a class="nl" href="${href(n.h)}" data-r="${n.h}">${n.t}</a></li>`).join('')}
       <li><a class="btn cab-cta" href="${href('disenad-vuestro-viaje/')}">Diseña tu viaje</a></li>
     </ul></nav>
