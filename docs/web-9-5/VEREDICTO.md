@@ -3,7 +3,7 @@
 No se declara 9,5. Compuertas:
 - A (contenido): PARCIAL. Itinerarios hechos; falta comparar originales completos, experiencias, combinados y transporte.
 - B (funcional): mayormente PASS (rastreo, buscador, filtros, menu, configurador).
-- C (calidad y rendimiento): PARCIAL. Lighthouse y dispositivos reales sin probar.
+- C (calidad y rendimiento): PARCIAL. Lighthouse local movil: rendimiento 73-75 (LCP 8,6-10,7 s simulado, la app carga muchos modulos JS), accesibilidad 97-100, buenas practicas 100. Falta medir la web publicada y dispositivos reales.
 - D (dependencias de Japonal): abiertas. Datos a confirmar y fotos con licencia.
 - E (evidencias): PARCIAL. Este QA es honesto; "no probado" nunca cuenta como PASS.
 

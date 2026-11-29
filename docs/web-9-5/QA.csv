@@ -13,10 +13,10 @@ T11,Configurador y persistencia al recargar,PASS,t11b.js; solo simulacion; datos
 T12,Pop-ups,PARCIAL,t13b.js; solo rutas piloto por diseno
 T13,Sin desborde horizontal,PASS,Rastreo 375 y 1280: DESBORDE vacio
 T14,Accesibilidad automatica (axe),PARCIAL,Sin fallos reales; lector de pantalla y teclado completo no probados
-T15,Imagenes y licencias,FAIL,Fotos de archivo sin autorizacion; falta asset-manifest.csv
+T15,Imagenes y licencias,FAIL,Fotos de archivo (ArtGrid/Artlist de Casiopea 360 segun el codigo); falta asset-manifest.csv con licencia por foto
 T16,Paginas legales,NO PROBADO,
 T17,Demo no indexable y sin datos enviados,PASS,SIN ROBOTS 0 en rastreo (noindex en todas); sin cookies
-T18,Lighthouse y Web Vitals,NO PROBADO,
+T18,Lighthouse y Web Vitals,PARCIAL,Local en movil simulado: rendimiento 73-75 (LCP 8.6-10.7 s) accesibilidad 97-100 buenas practicas 100 CLS 0; servidor local sin compresion; web publicada sin medir (acceso bloqueado desde el entorno)
 T19,Dispositivos reales Safari Firefox Android,NO PROBADO,
 T20,Modulo del tiempo y /tiempo-en-japon/,BLOCKED,Requiere datos reales; sin construir
 T21,Articulo JR Pass,PASS,Contenido en iframe articulo/japan-rail-pass (2590 palabras); el aviso de poco texto del rastreo es falso positivo
