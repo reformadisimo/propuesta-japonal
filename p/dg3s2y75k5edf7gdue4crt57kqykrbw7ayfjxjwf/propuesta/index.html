@@ -628,5 +628,19 @@ $('#sim-on').onclick=()=>setSim(true);$('#sim-off').onclick=()=>setSim(false);
 chart1();fecha();sim();
 window.__P__={S,V1,V2,DIF,PERD,MULT,chart1,fecha,sim,show};
 </script>
+<script>
+/* Vuelta a la web de muestra: solo acepta una ruta de esta misma demo (empieza por su base, sin esquema ni dominio). */
+(function(){
+  var base=location.pathname.replace(/propuesta\/?$/,''); var q=new URLSearchParams(location.search);
+  var v=q.get('volver')||''; var y=parseInt(q.get('y'),10)||0;
+  var ok=v.indexOf(base)===0 && !/^[a-z]+:/i.test(v) && v.indexOf('//')<0;
+  var dest=base; if(ok){ var u=new URL(v,location.origin); u.searchParams.set('_y',String(y)); dest=u.pathname+u.search+u.hash; }
+  var bar=document.createElement('div'); bar.setAttribute('role','navigation'); bar.setAttribute('aria-label','Volver a la web de muestra');
+  bar.style.cssText='position:sticky;top:0;z-index:99;background:#2A2422;padding:6px 16px;text-align:center';
+  bar.innerHTML='<a href="'+dest.replace(/"/g,'&quot;')+'" style="color:#fff;font:700 15px sans-serif;display:inline-flex;align-items:center;min-height:44px;text-decoration:underline">Volver a la web de muestra</a>';
+  document.body.insertBefore(bar,document.body.firstChild);
+  document.querySelectorAll('a[href="../"]').forEach(function(a){a.setAttribute('href',dest);});
+})();
+</script>
 </body>
 </html>

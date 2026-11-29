@@ -183,3 +183,16 @@ export function vistaGuias(p) {
   const a = porSlug(p); if (a) return articulo(a);
   return null;
 }
+
+
+/* ---------- Bloque «Blog» de la portada ---------- */
+export function blogHome() {
+  const dest = [...EMPIEZA.map((s) => porSlug(s)), ...['cuando', 'exp', 'ciudades'].map((f) => ARTICULOS.find((a) => a.fam === f && !EMPIEZA.includes(a.slug)))].filter(Boolean).slice(0, 6);
+  return `<section class="sec blog-home" id="blog" style="border-top:1px solid var(--linea)"><div class="w">
+    <p class="ante">Blog</p><h2>Guías para preparar tu viaje a Japón</h2>
+    <p class="lead">${ARTICULOS.length} guías para decidir mejor: qué ver, cuándo ir, cómo comer y cómo moverte.</p>
+    <ul class="gfam" style="margin-top:20px">${FAMILIAS.map((x) => `<li><a class="gfam-a" href="${href('viajar-a-japon/')}#fam-${x.id}"><b>${x.t}</b><small>${x.sub}</small></a></li>`).join('')}</ul>
+    <ul class="gl gl3">${dest.map((a) => tarjeta(a)).join('')}</ul>
+    <p class="acciones"><a class="btn" href="${href('viajar-a-japon/')}">Ver todas las guías</a><a class="btn sec2" href="${href('blog-viajes-japon/')}">Todos los artículos</a></p>
+  </div></section>`;
+}

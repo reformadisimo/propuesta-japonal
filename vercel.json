@@ -21,6 +21,10 @@
   ],
   "rewrites": [
     {
+      "source": "/p/dg3s2y75k5edf7gdue4crt57kqykrbw7ayfjxjwf/api/chat",
+      "destination": "/api/chat"
+    },
+    {
       "source": "/p/dg3s2y75k5edf7gdue4crt57kqykrbw7ayfjxjwf",
       "destination": "/p/dg3s2y75k5edf7gdue4crt57kqykrbw7ayfjxjwf/app"
     },

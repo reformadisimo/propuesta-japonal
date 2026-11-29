@@ -315,7 +315,7 @@ dialog.reg pre{white-space:pre-wrap;font:14px/1.5 ui-monospace,monospace;backgro
   .mpanel nav a{min-height:44px;font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-@media print{.cab,.demo-banner,.pie-sitio,.dock,.lectura,.gpanel,.pildora,.no-print{display:none!important}}
+@media print{.cab,.demo-banner,.pie-sitio,.dock,.lectura,.gpanel,.pildora,.evf,.no-print{display:none!important}}
 
 .lugares{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin-top:24px}
 .lug{position:relative;display:block;border-radius:14px;overflow:hidden;aspect-ratio:4/5;color:#fff;text-decoration:none}
@@ -633,3 +633,73 @@ dialog.gp-centro{inset:0;width:100%;height:100dvh;margin:0}
 @media(prefers-reduced-motion:reduce){.rv-on .rv{opacity:1;transform:none}}
 @media print{.rv-on .rv{opacity:1;transform:none}}
 .lectura{height:4px}
+
+/* ---- menú móvil (hoja a pantalla completa, como Klinik) ---- */
+.mpanel .m-cards{list-style:none;margin:6px 0 4px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mpanel .mc{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:104px;padding:14px;border:0;border-radius:18px;color:var(--ink);text-decoration:none;font:inherit;text-align:left;width:100%;cursor:pointer}
+.mpanel .mc b{font:700 18px/1.15 var(--f-tit)}.mpanel .mc small{font-size:14px;color:var(--suave)}.mpanel .mc .ico{color:var(--accion);margin-bottom:4px}
+.mpanel .c1{background:#F8E1DA}.mpanel .c2{background:#F3EADD}.mpanel .c3{background:#E6EDE3}.mpanel .c4{background:#EFE3F0}
+.mpanel .m-sep{margin:20px 0 4px;font:700 13px/1 var(--f-txt);letter-spacing:.1em;text-transform:uppercase;color:var(--accion)}
+.mpanel .m-busca{background:var(--ink);border-color:var(--ink);color:#fff}
+.mpanel .m-busca:hover{background:#000;border-color:#000}
+/* ---- buscador (como Klinik: pantalla completa con fondo difuminado) ---- */
+dialog.gp-busca{inset:0;width:100%;height:100dvh;margin:0;border-radius:0;background:linear-gradient(180deg,#F8E9E2 0,var(--card) 160px)}
+dialog.gp-busca::backdrop{background:rgba(42,36,34,.72);backdrop-filter:blur(5px)}
+.sk-b{height:100%;overflow:auto;overscroll-behavior:contain;padding:14px;font-family:var(--f-txt)}
+.sk-top{display:flex;align-items:center;gap:12px}
+.sk-logo{height:34px;width:auto;flex:none}
+.sk-in{position:relative;flex:1;min-width:0}.sk-in .ico{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--accion);pointer-events:none}
+.sk-in input{width:100%;min-height:54px;border-radius:28px;border:2.5px solid var(--accion);padding:0 18px 0 48px;font:600 17px var(--f-txt);background:#fff;color:var(--ink);margin:0}
+.sk-in input:focus{outline:3px solid var(--ink);outline-offset:2px}
+.sk-x{width:46px;height:46px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.14);display:grid;place-items:center;cursor:pointer;color:var(--ink);flex:none;transition:transform .15s}
+.sk-x:hover{transform:rotate(90deg)}
+.sk-tabs{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 6px;scrollbar-width:none}.sk-tabs::-webkit-scrollbar{display:none}
+.sk-tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:24px;border:1.5px solid var(--linea);background:#fff;color:var(--ink);font:700 15px var(--f-txt);cursor:pointer}
+.sk-tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.sk-main{display:grid;grid-template-columns:1fr;gap:16px;margin-top:12px}
+.sk-side{background:linear-gradient(180deg,#F8E1DA,#F3EADD);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.sk-side h3{font-size:20px;margin:0}.sk-side p{margin:4px 0 0;color:var(--suave);font-size:15px}
+.sk-grande{width:56px;height:56px}
+.sk-h{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:18px}.sk-h:before{content:"";width:8px;height:22px;border-radius:4px;background:var(--accion)}
+.sk-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.sk-c{display:flex;align-items:center;gap:12px;min-height:72px;padding:10px 14px;border-radius:16px;background:#fff;border:1.5px solid var(--linea);text-decoration:none;color:var(--ink);animation:skc .3s both}
+.sk-c:hover,.sk-c:focus-visible{border-color:var(--accion);transform:translateY(-2px)}.sk-c b{display:block;font-size:16px;line-height:1.2}.sk-c small{display:block;color:var(--suave);font-size:14px;line-height:1.3;margin-top:2px}
+@keyframes skc{from{opacity:0;transform:translateY(6px)}}
+.sk-i{flex:none;width:44px;height:44px;border-radius:14px;background:#F8E1DA;color:var(--accion);display:grid;place-items:center}
+.sk-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--linea);font-size:14px}
+.sk-foot strong{font-size:14px;margin-right:2px}
+.sk-t{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--linea);background:#fff;color:var(--ink);font:600 14px var(--f-txt);cursor:pointer}.sk-t:hover{border-color:var(--accion)}
+.sk-todo{margin-left:auto;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+@media(min-width:1000px){
+  dialog.gp-busca{inset:4vh auto auto 50%;transform:translateX(-50%);width:min(900px,94vw);height:auto;max-height:92vh;border-radius:26px;box-shadow:0 24px 70px rgba(0,0,0,.4)}
+  .sk-b{padding:20px 22px 18px;max-height:92vh}
+  .sk-main{grid-template-columns:230px 1fr}
+}
+@media(prefers-reduced-motion:reduce){.sk-c{animation:none;transition:none}.sk-x{transition:none}}
+/* ---- chat con el asistente ---- */
+.gp-ia{border-color:var(--accion);background:#FBEDE8}.gp-ia .gp-ico{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accion);color:#fff;flex:none}
+.gp-ia>span:nth-child(2){flex:1}
+.klog{display:flex;flex-direction:column;gap:8px;margin:6px 0 0}
+.kbub{background:#fff;border:1px solid var(--linea);border-radius:18px 18px 18px 5px;padding:11px 14px;font-size:15px;line-height:1.5;max-width:92%;white-space:pre-wrap}
+.kus{align-self:flex-end;background:var(--accion);color:#fff;border-radius:18px 18px 5px 18px;padding:11px 14px;font-size:15px;line-height:1.45;max-width:88%;white-space:pre-wrap}
+.ksug{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ksg{min-height:44px;padding:8px 14px;border-radius:22px;border:1.5px solid var(--linea);background:#fff;color:var(--ink);font:600 14px var(--f-txt);cursor:pointer;text-align:left}.ksg:hover{border-color:var(--accion)}
+.kf{display:flex;align-items:center;gap:6px;margin:14px 0 0;border:1.5px solid var(--linea);background:#fff;border-radius:999px;padding:5px 5px 5px 18px}
+.kf:focus-within{border-color:var(--accion)}
+.kf input{flex:1;min-width:0;border:0;background:none;font:500 16px var(--f-txt);color:var(--ink);padding:9px 0;outline:0}
+.kf button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:var(--accion);color:#fff;cursor:pointer}.kf button[disabled]{opacity:.55;cursor:wait}
+.kav{margin:12px 0 0;font-size:12.5px;line-height:1.45;color:var(--suave);text-align:center}
+/* ---- pastilla «Ver la propuesta» (como Klinik) ---- */
+.evf{position:fixed;left:20px;bottom:22px;z-index:35;display:inline-flex;align-items:center;gap:8px;background:var(--accion);color:#fff;font:700 16px/1 var(--f-txt);text-decoration:none;padding:15px 24px;border-radius:999px;box-shadow:0 8px 26px rgba(0,0,0,.28);border:2px solid #fff;transition:left .7s cubic-bezier(.2,.8,.2,1),bottom .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1),padding .4s}
+.evf:hover,.evf:focus-visible{background:var(--accion-h);color:#fff;outline:3px solid var(--ink);outline-offset:2px}
+.evf.up{left:50%;bottom:36vh;transform:translateX(-50%) scale(1.12);z-index:70;padding:17px 28px;box-shadow:0 14px 40px rgba(0,0,0,.34);white-space:nowrap}
+.evf.up:before{content:"";position:absolute;inset:-9px;border-radius:999px;border:3px solid var(--accion);opacity:.7;animation:evp 1.5s ease-out infinite;pointer-events:none}
+@keyframes evp{0%{transform:scale(.92);opacity:.8}100%{transform:scale(1.18);opacity:0}}
+.evf.dk{animation:evs .9s ease .75s 1}
+@keyframes evs{0%,100%{transform:none}20%{transform:translateX(7px)}40%{transform:translateX(-5px)}60%{transform:translateX(4px)}80%{transform:translateX(-2px)}}
+.evf-x{position:fixed;z-index:71;width:40px;height:40px;border-radius:50%;border:2px solid #fff;background:var(--ink);color:#fff;font:700 22px/1 var(--f-txt);cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.evf-x:focus-visible{outline:3px solid var(--accion);outline-offset:2px}
+@media(max-width:999px){.evf{left:12px;bottom:calc(var(--dock-h,0px) + 14px);padding:12px 18px;font-size:14px}.evf.up{bottom:34vh}}
+body:has(dialog[open]) .evf,body:has(dialog[open]) .evf-x,body:has(.mpanel:not([hidden])) .evf,body:has(.mpanel:not([hidden])) .evf-x{display:none!important}
+@media(prefers-reduced-motion:reduce){.evf,.evf.up:before,.evf.dk{transition:none;animation:none}}
+@media print{.evf,.evf-x{display:none!important}}

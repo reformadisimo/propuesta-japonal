@@ -1,7 +1,7 @@
 /* Capa común de la demo: canales, dock, ayuda, búsqueda, lectura, volver arriba y puente a la propuesta de Casiopea.
    Una sola configuración de canales, una sola capa modal abierta, nada en localStorage ni cookies. */
 import { RUTAS } from './data.js';
-import { ARTICULOS, SINONIMOS } from './guias-datos.js';
+import { ARTICULOS, SINONIMOS, FAMILIAS, EMPIEZA } from './guias-datos.js';
 import { BASE, esc, href, $, $$, log } from './util.js';
 import { ctx } from './ctx.js';
 
@@ -26,6 +26,12 @@ const P = {
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
   cierra: '<path d="M6 6l12 12M18 6L6 18"/>',
   flecha: '<path d="M9 5l7 7-7 7"/>',
+  chat: '<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/>',
+  enviar: '<path d="M4 12 20 4l-5 16-3-6.5z"/>',
+  ruta: '<path d="M5 19c0-5 5-3 7-7s-2-6 2-7M5 19h.01M19 5h.01"/>',
+  pagina: '<rect x="6" y="3.5" width="12" height="17" rx="2"/><path d="M9 8.5h6M9 12h6M9 15.5h4"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  brujula: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5z"/>',
 };
 export const ic = (n, s = 22) => `<svg class="ico" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${P[n]}</svg>`;
 
@@ -55,7 +61,7 @@ export function pintarDock() {
     <button type="button" class="dk dk-wa" data-g="canal" data-canal="whatsapp">${ic('wa')}<span>WhatsApp</span></button>
     <a class="btn dk-main" href="${a.url || href(a.h)}">${esc(a.t)}</a>
     <button type="button" class="dk dk-tel" data-g="canal" data-canal="telefono">${ic('tel')}<span>Llamar</span></button>
-    <button type="button" class="dk dk-ayuda" id="dk-ayuda" data-g="ayuda" aria-haspopup="dialog">${ic('ayuda')}<span>Ayuda</span></button>
+    <button type="button" class="dk dk-ayuda" id="dk-ayuda" data-g="ayuda" aria-haspopup="dialog">${ic('chat')}<span>Chat</span></button>
     <button type="button" class="dk dk-up" id="dk-up" data-g="subir" aria-label="Volver arriba" hidden>${ic('up')}</button>
   </div>`;
   actualizarDock();
@@ -107,9 +113,43 @@ function canalesHTML() {
   <p class="canal-msg" role="status" aria-live="polite"></p>
   <div class="horario"><b>Horario</b><ul>${CANALES.horario.map((h) => `<li>${h}</li>`).join('')}</ul></div>`;
 }
+/* ---------- Chat con el asistente de ejemplo (IA, función de servidor propia; la clave vive solo en Vercel) ---------- */
+let histChat = []; let chatOcupado = false;
+const TXT_BIENVENIDA = 'Hola. Soy un asistente de ejemplo con inteligencia artificial. Puedo orientarte sobre las rutas, las guías y cómo trabaja Japonal. No doy presupuestos ni reservo.';
+const SUGERENCIAS = ['¿Qué incluyen las rutas?', '¿Cuántos días necesito en Japón?', '¿Cómo empiezo a preparar mi viaje?'];
+function chatHTML() {
+  const log = histChat.map((m) => `<div class="${m.role === 'user' ? 'kus' : 'kbub'}">${esc(m.content)}</div>`).join('');
+  return `<div class="klog" id="klog" aria-live="polite"><div class="kbub">${TXT_BIENVENIDA}</div>${log}</div>
+    ${histChat.length ? '' : `<ul class="ksug">${SUGERENCIAS.map((q) => `<li><button type="button" class="ksg" data-q="${esc(q)}">${esc(q)}</button></li>`).join('')}</ul>`}
+    <form class="kf" id="kf" autocomplete="off"><label class="sr" for="kq">Escribe tu pregunta</label><input id="kq" type="text" maxlength="300" placeholder="Escribe tu pregunta..."><button type="submit" aria-label="Enviar">${ic('enviar', 20)}</button></form>
+    <p class="kav">Asistente de ejemplo con inteligencia artificial: puede equivocarse y no da presupuestos. No escribas datos personales. Para hablar con una persona: ${CANALES.telefono} o ${CANALES.correo}.</p>`;
+}
+function iniciarChat(d) {
+  const f = $('#kf', d), i = $('#kq', d), log = $('#klog', d); if (!f) return;
+  const API = BASE + 'api/chat';
+  const add = (cls, t) => { const n = document.createElement('div'); n.className = cls; n.textContent = t; log.appendChild(n); n.scrollIntoView({ block: 'nearest' }); return n; };
+  const enviar = (q) => {
+    if (chatOcupado || !q) return; chatOcupado = true; i.value = ''; $('button[type=submit]', f).disabled = true;
+    const sg = $('.ksug', d); if (sg) sg.remove();
+    add('kus', q); histChat.push({ role: 'user', content: q });
+    log_('chat_msg'); const w = add('kbub', 'Escribiendo...');
+    const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 25000);
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mensajes: histChat.slice(-10) }), signal: ctl.signal })
+      .then((r) => r.json().then((x) => ({ ok: r.ok, d: x })).catch(() => ({ ok: false, d: {} })))
+      .then((x) => { const t = x.ok && x.d.texto ? x.d.texto : (x.d && x.d.error) || 'Ahora mismo no puedo responder. Puedes llamar al ' + CANALES.telefono + ' o escribir a ' + CANALES.correo + '.'; w.textContent = t; if (x.ok && x.d.texto) histChat.push({ role: 'assistant', content: t }); else histChat.pop(); })
+      .catch(() => { w.textContent = 'Ahora mismo no puedo responder. Puedes llamar al ' + CANALES.telefono + ' o escribir a ' + CANALES.correo + '.'; histChat.pop(); })
+      .then(() => { clearTimeout(to); chatOcupado = false; const b = $('button[type=submit]', f); if (b) b.disabled = false; i.focus(); });
+  };
+  f.addEventListener('submit', (e) => { e.preventDefault(); enviar(i.value.trim()); });
+  $$('.ksg', d).forEach((b) => b.addEventListener('click', () => enviar(b.dataset.q)));
+  i.focus();
+}
+const log_ = (a) => log(a, { componente: 'chat', plantilla: plantilla() });
 const VISTAS_AYUDA = {
+  chat: () => chatHTML(),
   inicio: () => `<p class="gp-lead">Elige lo que necesitas. Puedes seguir explorando sin dejar tus datos.</p>
     <ul class="gp-lista">
+      <li><button type="button" class="gp-int gp-ia" data-g="ayuda-vista" data-v="chat"><span class="gp-ico">${ic('chat', 22)}</span><span><b>Pregunta al asistente</b><small>Respuestas con inteligencia artificial</small></span>${ic('flecha', 18)}</button></li>
       <li><button type="button" class="gp-int" data-g="ayuda-vista" data-v="preparar"><span><b>Quiero preparar mi viaje</b><small>Rutas y solicitud a medida</small></span>${ic('flecha', 18)}</button></li>
       <li><button type="button" class="gp-int" data-g="ayuda-vista" data-v="duda"><span><b>Tengo una duda</b><small>Información práctica y guías</small></span>${ic('flecha', 18)}</button></li>
       <li><button type="button" class="gp-int" data-g="ayuda-vista" data-v="equipo"><span><b>Quiero hablar con el equipo</b><small>WhatsApp, teléfono y correo</small></span>${ic('flecha', 18)}</button></li>
@@ -123,15 +163,15 @@ const VISTAS_AYUDA = {
   reservado: () => `<p>Usa el contacto que aparece en la documentación de tu viaje y en la app. Esta demo no tiene acceso a datos de viajes ni muestra un canal de asistencia durante el viaje: ese canal, su horario y su alcance están pendientes de confirmar con Japonal.</p>
     <ul class="gp-enl"><li><a class="btn sec2" href="${href('guia-de-japon/')}">Tu Kit Japonal</a></li><li><button type="button" class="btn sec2" data-g="ayuda-vista" data-v="equipo">Ver canales y horario</button></li></ul>`,
 };
-const TIT_AYUDA = { inicio: '¿Cómo podemos ayudarte?', preparar: 'Preparar mi viaje', duda: 'Tengo una duda', equipo: 'Hablar con el equipo', reservado: 'Ya tengo un viaje reservado' };
+const TIT_AYUDA = { chat: 'Pregunta al asistente', inicio: '¿Cómo podemos ayudarte?', preparar: 'Preparar mi viaje', duda: 'Tengo una duda', equipo: 'Hablar con el equipo', reservado: 'Ya tengo un viaje reservado' };
 export function abrirAyuda(vista = 'inicio', origen = '') {
   const d = dialogo('ayuda', 'gp-lado');
   const pintar = (v) => { d.innerHTML = `<div class="gp-c">${cabPanel('ayuda', TIT_AYUDA[v], v !== 'inicio')}<div class="gp-cuerpo">${VISTAS_AYUDA[v]()}</div></div>`; };
-  d._pintar = pintar; pintar(vista);
+  d._pintar = (v) => { pintar(v); if (v === 'chat') iniciarChat(d); }; pintar(vista); if (vista === 'chat') iniciarChat(d);
   if (!d.open) log('help_open', { componente: 'ayuda', origen: origen || 'dock', plantilla: plantilla() });
   abrir(d);
-  (vista === 'inicio' ? $('.gp-int', d) : $('.gp-t', d)).focus?.();
-  if (vista !== 'inicio') { const t = $('.gp-t', d); t.tabIndex = -1; t.focus(); }
+  if (vista === 'inicio') { $('.gp-int', d)?.focus?.(); }
+  else if (vista !== 'chat') { const t = $('.gp-t', d); t.tabIndex = -1; t.focus(); }
 }
 function plantilla() { const p = rutaDe(); return p === '' ? 'portada' : p === 'japon-viajes' ? 'catalogo' : p === 'disenad-vuestro-viaje' ? 'solicitud' : p.startsWith('l/') ? 'articulo' : p === 'viajar-a-japon' ? 'hub-guias' : p.startsWith('japon-viajes/') ? 'ficha' : 'otra'; }
 
@@ -175,24 +215,42 @@ function pintarBanner() {
   const b = $('#demo-banner'); if (!b || $('.db-links', b)) return;
   b.insertAdjacentHTML('beforeend', ` <span class="db-links"><a class="db-l" data-puente="1" href="${href(CANALES.propuestaUrl)}">Ver propuesta de Casiopea</a><button type="button" class="db-l" data-g="indice">Índice de la demo</button></span>`);
 }
-let pildoraMostrada = false;
-function pildora() {
-  if (pildoraMostrada || !mqEsc.matches || sinMov.matches || rutaDe() !== '') return;
-  let t = null; const reiniciar = () => { clearTimeout(t); t = setTimeout(mostrar, 2000); };
-  const ok = () => !pildoraMostrada && mqEsc.matches && !document.querySelector('dialog[open]') && !editable(document.activeElement) && rutaDe() === '' && window.scrollY > window.innerHeight * 0.6;
-  const mostrar = () => {
-    if (!ok()) { if (!pildoraMostrada) reiniciar(); return; }
-    pildoraMostrada = true; ['pointermove', 'keydown', 'scroll', 'pointerdown'].forEach((e) => window.removeEventListener(e, cancelar));
-    const el = document.createElement('div'); el.className = 'pildora'; el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = `<a href="${href(CANALES.propuestaUrl)}" data-puente="1" tabindex="-1">Ver propuesta de Casiopea</a><button type="button" tabindex="-1" data-g="pildora-x">${ic('cierra', 16)}</button>`;
-    document.body.appendChild(el); requestAnimationFrame(() => el.classList.add('on'));
-    const quitar = () => { el.classList.remove('on'); setTimeout(() => el.remove(), 300); };
-    setTimeout(quitar, 4000); el.addEventListener('click', quitar);
+/* ---------- Pastilla «Ver la propuesta» (como en la muestra de Klinik): fija abajo a la izquierda; a los 3 s sube al centro con una X; al cerrarla vuelve a su sitio ---------- */
+let pildoraEl = null;
+function iniciarPildora() {
+  if (pildoraEl) return;
+  const p = document.createElement('a'); p.className = 'evf'; p.href = href(CANALES.propuestaUrl); p.dataset.puente = '1'; p.innerHTML = 'Ver la propuesta de Casiopea <span aria-hidden="true">&rarr;</span>';
+  const x = document.createElement('button'); x.type = 'button'; x.className = 'evf-x'; x.setAttribute('aria-label', 'Cerrar el aviso y dejar el botón abajo'); x.innerHTML = '&times;';
+  document.body.append(p, x); pildoraEl = p;
+  let sube = false, tmo = 0, tdock = 0, hecho = false;
+  const libre = () => !document.hidden && !document.querySelector('dialog[open]') && $('#mpanel').hidden;
+  const colocarX = () => { const r = p.getBoundingClientRect(); x.style.left = (r.right - 14) + 'px'; x.style.top = (r.top - 18) + 'px'; };
+  const baja = () => {
+    if (!sube) return; sube = false; clearTimeout(tdock); x.style.display = 'none'; p.classList.remove('up'); p.classList.add('dk');
+    setTimeout(() => p.classList.remove('dk'), 2200);
   };
-  const cancelar = () => { if (!pildoraMostrada) reiniciar(); };
-  ['pointermove', 'keydown', 'scroll', 'pointerdown'].forEach((e) => window.addEventListener(e, cancelar, { passive: true }));
-  reiniciar();
+  const hero = () => {
+    if (hecho) return;
+    if (!libre() || editable(document.activeElement)) { tmo = setTimeout(hero, 2000); return; }
+    hecho = true; sube = true; p.classList.add('up');
+    setTimeout(() => {
+      if (!sube) return;
+      const w = p.offsetWidth, rx = Math.max(0, Math.min(150, (innerWidth - w * 1.12) / 2 - 16)), ry = Math.min(150, innerHeight * 0.2), k = [];
+      for (let i = 0; i <= 28; i++) { const a = i / 28 * Math.PI * 2; k.push({ transform: `translateX(-50%) translate(${(rx * Math.sin(a)).toFixed(1)}px,${(-ry * (1 - Math.cos(a)) / 2).toFixed(1)}px) scale(1.12)` }); }
+      const an = p.animate(k, { duration: 1700, easing: 'ease-in-out' });
+      an.onfinish = () => { if (sube) { colocarX(); x.style.display = 'flex'; } };
+    }, 720);
+    tdock = setTimeout(baja, 12000);
+  };
+  x.addEventListener('click', baja);
+  p.addEventListener('click', () => { sube = false; clearTimeout(tdock); x.style.display = 'none'; });
+  window.addEventListener('resize', () => { if (sube) colocarX(); });
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') baja(); });
+  if (sinMov.matches) return; /* con «reducir movimiento» se queda fija abajo, sin animar */
+  setInterval(() => { if (sube || !libre() || p.classList.contains('up')) return; p.classList.add('dk'); setTimeout(() => p.classList.remove('dk'), 1400); }, 12000);
+  tmo = setTimeout(hero, 3000);
 }
+function pildora() { iniciarPildora(); }
 
 /* ---------- Búsqueda global (reutiliza rutas y guías existentes) ---------- */
 const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -204,7 +262,7 @@ const INFO = [
   ['Conócenos', 'Las personas que preparan tu viaje.', 'sobre-nosotros/', 'equipo quienes somos japonal'],
   ['Contacto', 'Canales y horario.', 'contacto/', 'telefono correo horario whatsapp hablar'],
   ['Japón en familia', 'Rutas pensadas para quienes viajáis con niños.', 'japon-viajes/familia/', 'familia ninos hijos'],
-  ['Guías de Japón', 'Todas las guías para preparar el viaje.', 'viajar-a-japon/', 'guias blog articulos informacion practica'],
+  ['Blog: guías de Japón', 'Todas las guías para preparar el viaje.', 'viajar-a-japon/', 'guias blog articulos informacion practica'],
 ];
 let indiceBusq = null;
 function indiceDatos() {
@@ -231,23 +289,49 @@ function pintarResultados(q) {
   if (r === null) { out.innerHTML = `<p class="gp-nota">Prueba con una ciudad, una ruta o una duda: Tokio, viajar en otoño, Japón en familia.</p>`; msg.textContent = ''; return; }
   if (!r.length) { out.innerHTML = `<p class="bus-vacio"><b>No encontramos resultados para esta búsqueda.</b> Prueba con una ciudad o cuéntanos qué necesitas.</p><ul class="gp-enl"><li><button type="button" class="btn sec2" data-g="ayuda" data-origen="busqueda">Pedir ayuda</button></li></ul>`; msg.textContent = 'Sin resultados.'; return; }
   const gr = ['Viajes', 'Guías', 'Información'];
-  out.innerHTML = gr.map((g) => { const l = r.filter((x) => x.g === g).slice(0, 8); return l.length ? `<h3 class="gp-h">${g}</h3><ul class="bus-l">${l.map((x) => `<li><a href="${href(x.h)}" data-g="resultado" data-grupo="${g}"><b>${esc(x.t)}</b>${x.d ? `<small>${esc(x.d)}</small>` : ''}</a></li>`).join('')}</ul>` : ''; }).join('');
+  out.innerHTML = gr.map((g) => { const l = r.filter((x) => x.g === g).slice(0, 8); return l.length ? `<h3 class="sk-h" style="margin-top:14px">${g}</h3><ul class="sk-g">${l.map((x, i) => tarjetaBus(g, x.t, x.d, x.h, i)).join('')}</ul>` : ''; }).join('');
   msg.textContent = r.length === 1 ? '1 resultado.' : r.length + ' resultados.';
 }
+const TEMAS = [['Tokio', 'tokio'], ['Kioto', 'kioto'], ['Comer', 'comer'], ['Onsen', 'onsen'], ['Cuándo ir', 'cuando'], ['Presupuesto', 'precio']];
+const ICB = { Viajes: 'ruta', Guías: 'pagina', Información: 'info' };
+const tarjetaBus = (g, t, d, h, i = 0) => `<li><a class="sk-c" href="${href(h)}" data-g="resultado" data-grupo="${g}" style="animation-delay:${i * 35}ms"><span class="sk-i">${ic(ICB[g] || 'pagina', 24)}</span><span><b>${esc(t)}</b>${d ? `<small>${esc(d)}</small>` : ''}</span></a></li>`;
+let pestBus = 'Viajes';
+function pintarInicioBus() {
+  const pop = {
+    Viajes: RUTAS.map((r) => [r.titulo + (r.dias ? ' · ' + r.dias + ' días' : ''), r.resumen || '', r.slug]),
+    Guías: [...EMPIEZA.map((sl) => ARTICULOS.find((a) => a.slug === sl)).filter(Boolean), ...ARTICULOS.filter((a) => !EMPIEZA.includes(a.slug)).slice(0, 5)].map((a) => [a.t, a.ciudad, a.slug + '/']),
+    Información: INFO.map(([t, d, h]) => [t, d, h]),
+  };
+  const tabs = ['Viajes', 'Guías', 'Información'].map((t) => `<button type="button" data-tab="${t}" aria-pressed="${pestBus === t}">${t}</button>`).join('');
+  return `<div class="sk-tabs" role="group" aria-label="Qué buscas">${tabs}</div>
+    <div class="sk-main"><aside class="sk-side"><span class="sk-i sk-grande">${ic('brujula', 30)}</span><div><h3>¿No sabes por dónde empezar?</h3><p>Te ayudamos a encontrar la ruta que encaja contigo.</p></div><a class="btn" href="${href('encuentra-tu-ruta/')}" data-g="resultado" data-grupo="Información">Encuentra tu ruta</a></aside>
+    <div><h3 class="sk-h">${pestBus === 'Viajes' ? 'Rutas de referencia' : pestBus === 'Guías' ? 'Guías más consultadas' : 'Lo esencial'}</h3><ul class="sk-g">${pop[pestBus].map(([t, d, h], i) => tarjetaBus(pestBus, t, d, h, i)).join('')}</ul></div></div>
+    <div class="sk-foot"><strong>Explora por temas</strong>${TEMAS.map(([t, q]) => `<button type="button" class="sk-t" data-q="${q}">${t}</button>`).join('')}<a class="sk-todo" href="${href('viajar-a-japon/')}" data-g="resultado" data-grupo="Guías">Ver todo el blog</a></div>`;
+}
 export function abrirBusqueda() {
-  const d = dialogo('buscar', 'gp-centro');
-  d.innerHTML = `<div class="gp-c">${cabPanel('buscar', 'Buscar', false)}<div class="gp-cuerpo">
-    <label class="sr" for="bus-q">Busca una ruta, una ciudad o una duda</label>
-    <input id="bus-q" type="search" class="bus-q" placeholder="Busca una ruta, una ciudad o una duda" autocomplete="off" value="${esc(ctx.busq || '')}">
-    <p id="bus-msg" class="sr" role="status" aria-live="polite"></p><div id="bus-res"></div></div></div>`;
+  const d = dialogo('buscar', 'gp-busca');
+  d.innerHTML = `<div class="sk-b"><div class="sk-top"><img class="sk-logo" src="${href('assets/img/logo.png')}" alt="Japonal" width="140" height="40">
+    <div class="sk-in">${ic('buscar', 22)}<label class="sr" for="bus-q">Busca una ruta, una ciudad o una duda</label><input id="bus-q" type="search" class="bus-q" placeholder="Busca una ruta, una ciudad o una duda" autocomplete="off" value="${esc(ctx.busq || '')}"></div>
+    <button type="button" class="sk-x" data-g="cerrar" aria-label="Cerrar la búsqueda">${ic('cierra', 22)}</button></div>
+    <p id="bus-msg" class="sr" role="status" aria-live="polite"></p><div id="bus-home"></div><div id="bus-res"></div></div>`;
   log('search_open', { componente: 'buscar', plantilla: plantilla() });
-  abrir(d); pintarResultados(ctx.busq || ''); const i = $('#bus-q'); i.focus(); i.select();
-  i.addEventListener('input', () => { ctx.busq = i.value; pintarResultados(i.value); });
-  i.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); d.close(); return; } if (e.key === 'ArrowDown') { const a = $('#bus-res a'); if (a) { e.preventDefault(); a.focus(); } } });
-  $('#bus-res').addEventListener('keydown', (e) => {
-    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; const l = $$('#bus-res a'); const k = l.indexOf(document.activeElement); if (k < 0) return;
-    e.preventDefault(); const n = e.key === 'ArrowDown' ? Math.min(l.length - 1, k + 1) : k - 1; if (n < 0) i.focus(); else l[n].focus();
-  });
+  abrir(d);
+  const i = $('#bus-q'), home = $('#bus-home'), res = $('#bus-res');
+  const pintar = () => { const q = i.value; ctx.busq = q; const activa = buscar(q) !== null; home.hidden = activa; res.hidden = !activa; if (activa) { home.innerHTML = ''; pintarResultados(q); } else { res.innerHTML = ''; home.innerHTML = pintarInicioBus(); } };
+  pintar(); i.focus(); i.select();
+  i.addEventListener('input', pintar);
+  if (!d._busListo) { d._busListo = true; /* los escuchadores del diálogo se ponen una sola vez: el diálogo se reutiliza */
+    d.addEventListener('click', (e) => {
+      const hm = $('#bus-home', d), inp = $('#bus-q', d);
+      const t = e.target.closest('[data-tab]'); if (t) { pestBus = t.dataset.tab; hm.innerHTML = pintarInicioBus(); $('[data-tab="' + pestBus + '"]', hm)?.focus(); return; }
+      const q = e.target.closest('[data-q]'); if (q) { inp.value = q.dataset.q; inp.dispatchEvent(new Event('input')); inp.focus(); }
+    });
+    d.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; const l = $$('#bus-res a, #bus-home a.sk-c', d); const k = l.indexOf(document.activeElement); if (k < 0) return;
+      e.preventDefault(); const n = e.key === 'ArrowDown' ? Math.min(l.length - 1, k + 1) : k - 1; if (n < 0) $('#bus-q', d).focus(); else l[n].focus();
+    });
+  }
+  i.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); d.close(); return; } if (e.key === 'ArrowDown') { const a = $('#bus-res a, #bus-home a.sk-c', d); if (a) { e.preventDefault(); a.focus(); } } });
 }
 
 /* ---------- Progreso de lectura (3 px, solo contenido largo) ---------- */
@@ -277,7 +361,8 @@ export function iniciarGlobales() {
     if (pu && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) { e.preventDefault(); e.stopPropagation(); irPuente(pu); return; }
     if (!g) return; const k = g.dataset.g;
     if (k === 'ayuda') { abrirAyuda('inicio', g.dataset.origen || 'dock'); }
-    else if (k === 'ayuda-vista') { const d = $('#ayuda'); if (d && d._pintar) { d._pintar(g.dataset.v); const t = $('.gp-t', d); t.tabIndex = -1; t.focus(); } }
+    else if (k === 'chat') { abrirAyuda('chat', g.dataset.origen || 'menu'); }
+    else if (k === 'ayuda-vista') { const d = $('#ayuda'); if (d && d._pintar) { d._pintar(g.dataset.v); if (g.dataset.v !== 'chat') { const t = $('.gp-t', d); t.tabIndex = -1; t.focus(); } } }
     else if (k === 'canal') simular(g.dataset.canal, g.closest('.dock') ? 'dock' : g.closest('#ayuda') ? 'ayuda' : g.closest('.contacto-g') ? 'contacto' : 'otro');
     else if (k === 'cerrar') { const d = g.closest('dialog'); if (d) d.close(); }
     else if (k === 'buscar') abrirBusqueda();
