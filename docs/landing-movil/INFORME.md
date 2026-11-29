@@ -1,0 +1,23 @@
+# Tercera landing: `landing/japon-15-dias-movil/` (29-nov)
+
+Las dos landings existentes (`japon-15-dias`, `ya-tengo-vuelos`) NO se han tocado. Esta es una tercera, hecha desde móvil, en un solo archivo, noindex, sin cookies ni red.
+
+## Qué lleva (según el PDF)
+Hero (H1, subtítulo, tres beneficios, CTA, microcopy), confianza, ruta con día a día completo plegable, qué incluye / qué se concreta, cómo trabaja Japonal, mini lección de japonés (6 expresiones, inline), formulario progresivo en tres pantallas con resumen sin envío, FAQ, cierre y botón fijo móvil. Enlaza a `ya-tengo-vuelos`.
+
+## Bloqueos (no resueltos, sin inventar)
+- Precio e inclusión de vuelos: sin validar. La página muestra «Desde [precio por validar]», no una cifra.
+- Ruta: es la de la demo (Osaka 2, Kioto 4, Hakone 1, Tokio 5), NO «Japón al completo» (3.500 €, Alpes/Kaga Onsen). Producto exacto por decidir (`variant` en el script).
+- Valoración, testimonios, fotos de viajeros, canal y horario de Tokio: marcados «Pendiente de Japonal».
+- Día a día: texto de muestra escrito sobre las paradas de la demo; el real lo valida Japonal.
+- Fotos: archivo de Casiopea 360, rotuladas.
+
+## Pruebas (Playwright, Chromium emulado): 64 de 64 pasan
+Sin scroll horizontal ni dianas menores de 44 px en 320, 360, 375, 390, 414, 430, 768, 1024 y 1440; un H1; sticky solo tras el hero y oculto con formulario o teclado; CTA al mismo formulario con foco; volver conserva datos; validación bloquea; resumen sin red; origen UTM sin texto técnico; lección sin sonido hasta tocar; con voz ja-JP simulada usa texto japonés y ja-JP; «Más despacio» baja velocidad con la misma frase; 10 pulsaciones de Repetir no superponen voces; sin voz, estado accesible; Escape cierra y devuelve el foco.
+
+## Pendiente / no probado
+- Audio real en iPhone y Android: solo con voz simulada. Pronuncia la lectura en kana de señales (いりぐち, でぐち, みぎ, ひだり) para evitar lecturas erróneas del kanji. Revisión por hablante japonés pendiente.
+- Safari iOS, Chrome Android, Firefox: sin probar. Zoom 200 %, lector de pantalla, red lenta: sin probar.
+- PageSpeed/Lighthouse de esta página: sin medir.
+- Analítica: eventos solo en memoria y `dataLayer` si existe; `lead_submit_success` nunca se emite en demo. HubSpot sin conectar.
+- Texto de privacidad y consentimiento: provisional, pendiente de Japonal y abogados.
