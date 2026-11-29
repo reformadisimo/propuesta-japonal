@@ -1234,3 +1234,4 @@ dialog.jc-dlg[open],dialog.fr-dlg[open],dialog.reg[open]{overflow:auto}
 @media(max-width:999px){.sk-top{position:sticky;top:-14px;z-index:5;margin:-14px -14px 0;padding:14px;background:#F8E9E2;box-shadow:0 6px 14px -10px rgba(42,36,34,.5)}
 dialog.gp-busca{position:fixed}}
 dialog.gp-busca .dlg-xw{display:none}
+article.fr{display:block;padding:0;border:0;gap:0}article.fr>.fr-h{width:100%}
