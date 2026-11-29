@@ -231,3 +231,8 @@ Abierto antes de poder hablar de 9,5 (ningún P0 se declara cerrado sin esto):
 
 - 29-nov (tarde): Parques: hub con fotos de archivo y 10 URL propias (`experiencias-japon/parques-atracciones-tematicos/<slug>/`); cada experiencia con ficha de héroe fotográfico. Contenido solo de la ficha pública; sin horarios ni precios. Pendiente: 7 productos y 118 guías /l/.
 - 29-nov: Desarrolladas las 7 URL de producto que faltaban (Dubái, Navidad, lujo, Kumano a tu aire, temporadas, opiniones, luna de miel desde México). Sin precios ni opiniones inventadas; fotos de archivo. Pendiente: 118 guías /l/.
+
+
+## Japón a la carta (29 nov)
+- Hecho: Hito 1 navegable (7 candidatos), cargador Overture probado solo con fixture sintético, bloque en la propuesta.
+- Pendiente: ampliar a 50 locales revisados en fuente oficial; verificar licencias (Overture, Gurunavi, Google Places, Hot Pepper); acordar costes y derechos antes de activar conexiones; ficha de alergias con datos de fuente; pruebas en dispositivo real. Ver docs/gastronomia/CUENTAS-LICENCIAS-PRESUPUESTO.md.
