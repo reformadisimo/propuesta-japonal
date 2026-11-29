@@ -225,7 +225,7 @@ function fichaHtml(x) {
     cuerpo = `<p class="ante">Cartel · ${esc(x.catT)}</p><div class="jc-d-cartel">${jp(x.jp, 'jc-d-jp')}</div><h2 id="jc-dlg-t" class="jc-d-es" tabindex="-1">${esc(x.es)}</h2>${roGrande(x.ro)}${acciones}
       <dl class="jc-dl"><dt>Dónde lo verás</dt><dd>${esc(x.donde)}</dd><dt>Qué significa</dt><dd>${esc(x.significa)}</dd><dt>Qué hacer</dt><dd>${esc(x.accion)}</dd>
       ${x.variantes ? `<dt>Otras formas de escribirlo</dt><dd lang="ja">${esc(x.variantes)}</dd>` : ''}${grupoTerm(x.terminos, 'equivalentes', 'También puedes verlo como')}${grupoTerm(x.terminos, 'relacionados', 'Palabras relacionadas')}${con ? `<dt>No lo confundas con</dt><dd>${con}</dd>` : ''}</dl>
-      <p class="peq suave">Texto didáctico: no es una fotografía ni una señal oficial. Lo que lee la voz: <span lang="ja">${esc(x.loc)}</span></p>`;
+      ${x.foto ? `<figure class="jc-amb"><img src="${esc(new URL("../img/f/"+x.foto.src, import.meta.url).href)}" alt="${esc(x.foto.alt)}" loading="lazy" width="720"><figcaption class="peq suave">Imagen de ambientación (vídeo de archivo): no muestra el cartel real. Foto real pendiente.</figcaption></figure>` : ''}<p class="peq suave">Texto didáctico: no es una fotografía ni una señal oficial. Lo que lee la voz: <span lang="ja">${esc(x.loc)}</span></p>`;
   } else {
     cuerpo = `<p class="ante">${esc(x.cat)}</p><h2 id="jc-dlg-t" class="jc-d-es" tabindex="-1">${esc(x.titulo)}</h2>
       <dl class="jc-dl"><dt>Qué hacer</dt><dd>${esc(x.que)}</dd><dt>Por qué</dt><dd>${esc(x.porque)}</dd><dt>Ten en cuenta</dt><dd>${esc(x.matiz)}</dd></dl>`;
