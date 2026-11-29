@@ -85,7 +85,7 @@ export function vistaFrases() {
     <nav class="gindice" aria-label="Situaciones"><ol>${SITUACIONES.map((s) => `<li><a href="#${s.id}">${esc(s.t)}</a></li>`).join('')}</ol></nav>
     <div id="fr-lista">${SITUACIONES.map((s) => `<h2 id="${s.id}" style="scroll-margin-top:90px">${esc(s.t)}</h2><ul class="fr-ul">${TODAS.filter((f) => f.sit === s.id).map(fila).join('')}</ul>`).join('')}</div>
     <p id="fr-vacio" class="suave" hidden>No hay ninguna frase con esa búsqueda.</p>
-    <div class="gantes"><h2>En una urgencia</h2><p class="suave">En Japón, la policía es el 110 y la ambulancia y los bomberos, el 119.</p></div>
+    <div class="gantes"><h2>En una urgencia</h2><p class="suave">En Japón, la policía es el 110 y la ambulancia y los bomberos, el 119. <a href="${href('telefonos-utiles-japon/')}">Más teléfonos y cómo llamar</a>.</p></div>
     <p class="peq suave">Puedes seguir con <a href="${href('seleccion/comer-japon/')}">Comer Japón</a> o mirar <a href="${href('seleccion/tokio-a-tu-gusto/')}">Tokio, a tu gusto</a>.</p>
     <dialog id="fr-dlg" class="fr-dlg" aria-labelledby="fr-dlg-es"><p id="fr-dlg-es" class="fr-dlg-es"></p><p id="fr-dlg-jp" class="fr-dlg-jp" lang="ja"></p><p id="fr-dlg-ro" class="fr-dlg-ro"></p><form method="dialog"><button class="btn" autofocus>Cerrar</button></form></dialog>
     </div></section>`;
