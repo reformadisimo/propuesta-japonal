@@ -126,6 +126,7 @@ footer a{color:#FFD9BF}
 .ecasos tr.on td,#ecasos tr.on th{background:var(--aviso)}
 @media(max-width:860px){.idxb{display:inline-block}header.nv ul{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--linea);flex-direction:column;padding:8px 20px;overflow:visible}header.nv ul.open{display:flex}header.nv li{width:100%}header.nv a{white-space:normal}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*{animation:none!important;transition:none!important}}
+.vm{flex:0 0 auto;font:700 14px/1.2 var(--f-txt);color:var(--nav);text-decoration:none;border:2px solid var(--nav);border-radius:999px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}.vm[hidden]{display:none}.vm:hover{background:var(--beige)}@media(max-width:560px){.vm{padding:8px 10px;font-size:13px}header.nv .w{gap:8px}}
 </style>
 </head>
 <body>
@@ -134,7 +135,7 @@ footer a{color:#FFD9BF}
 <img src="../assets/img/logo.png" alt="Japonal" width="152" height="44">
 <nav aria-label="Apartados" style="flex:1;min-width:0"><button type="button" class="idxb" id="idxb" aria-expanded="false" aria-controls="idx">Índice<span id="idxl"> · Japonal</span></button><ul id="idx">
 <li><a href="#resumen" data-g="japonal">Japonal</a></li><li><a href="#preparado" data-g="preparado">Lo que hemos preparado</a></li><li><a href="#evidencias" data-g="oportunidad">La oportunidad</a></li><li><a href="#plan" data-g="trabajo">Cómo trabajaríamos</a></li><li><a href="#quienes" data-g="casiopea">Casiopea 360</a></li><li><a href="#preguntas" data-g="hablemos">Hablemos</a></li>
-</ul></nav></div></header>
+</ul></nav><a id="vm" class="vm" href="../" hidden>&larr; Volver a la muestra</a></div></header>
 
 <main id="top">
 <section id="resumen" class="hero" style="padding-top:34px"><div class="w">
@@ -616,6 +617,8 @@ function setP(v){let p=Math.round(+v);if(!isFinite(p))p=0;p=Math.min(100,Math.ma
 $('#e-pct').addEventListener('input',e=>{if(e.target.value!=='')setP(e.target.value)});
 $('#e-rg').addEventListener('input',e=>setP(e.target.value));
 $('#e-reset').addEventListener('click',()=>setP(50));
+/* volver a la muestra (solo ruta de la propia demo; nunca datos personales) */
+{const q=new URLSearchParams(location.search),v=q.get('volver');if(v&&/^\/p\/[A-Za-z0-9_-]+\//.test(v)&&!v.startsWith('//')&&!/[\\<>"']/.test(v)){const y=parseInt(q.get('y'),10);const a=$('#vm');a.href=v+(isFinite(y)&&y>0?(v.includes('?')?'&':'?')+'_y='+y:'');a.hidden=false}}
 /* navegación */
 const subir=$('#subir');const upd=()=>subir.classList.toggle('on',window.scrollY>400);addEventListener('scroll',upd,{passive:true});upd();
 subir.addEventListener('click',()=>{window.scrollTo({top:0});const m=document.getElementById('top');m.setAttribute('tabindex','-1');m.focus({preventScroll:true})});
