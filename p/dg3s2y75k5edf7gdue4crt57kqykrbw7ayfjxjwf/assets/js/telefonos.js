@@ -60,7 +60,7 @@ export function vistaTelefonos() {
     </div>
     <h2 id="fuentes" style="scroll-margin-top:90px">Fuentes</h2>
     <ul class="peq suave">${FUENTES.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
-    <p class="peq suave">Siguiente: <a href="${href('frases-en-japones/')}">frases en japonés</a> y <a href="${href('japones-y-costumbres/')}">japonés y costumbres</a>. ¿Un viaje pensado con calma? <a href="${href('viajar-a-japon/')}">Más guías</a>.</p>
+    <p class="peq suave">Siguiente: <a href="${href('como-moverte-por-japon/')}">cómo moverte por Japón</a>, <a href="${href('frases-en-japones/')}">frases en japonés</a> y <a href="${href('japones-y-costumbres/')}">japonés y costumbres</a>. ¿Un viaje pensado con calma? <a href="${href('viajar-a-japon/')}">Más guías</a>.</p>
   </div></section>`;
   return { titulo: 'Teléfonos útiles en Japón y cómo comunicarte | Japonal', html, post: () => {} };
 }
