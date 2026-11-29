@@ -1435,3 +1435,23 @@ html.aa-on .stepper{flex-wrap:wrap;gap:6px}html.aa-on .stepper button{width:44px
 .hs-c{display:inline-block;animation:hs-vuela var(--t,2.4s) cubic-bezier(.2,1.1,.3,1) var(--d,0s) both}
 @keyframes hs-vuela{0%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.4);filter:blur(5px)}55%{opacity:1;filter:blur(0)}80%{transform:translate(0,4px) rotate(0) scale(1.12)}100%{opacity:1;transform:none;filter:none}}
 @media (prefers-reduced-motion:reduce){html:not(.mov) .hs-c{animation:none}}
+
+/* Efectos japoneses pausados (efectos-jp.js) */
+.cab .marca{position:relative}
+.cab .marca.sello-on img{animation:sello-logo .9s cubic-bezier(.3,1.5,.5,1) both}
+.cab .marca.sello-on::after{content:"";position:absolute;inset:-4px;border:2px solid #b03a2e;border-radius:8px;opacity:0;pointer-events:none;animation:sello-aro 1.2s ease-out .55s both}
+@keyframes sello-logo{0%{opacity:0;transform:translateY(-26px) scale(1.5) rotate(-6deg)}70%{opacity:1;transform:scale(.96) rotate(1deg)}100%{opacity:1;transform:none}}
+@keyframes sello-aro{0%{opacity:.75;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
+.petalos{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.petalo{position:absolute;top:-16px;width:12px;height:9px;background:#f4c0d1;border-radius:80% 0 80% 0;opacity:0;animation:petalo var(--t,12s) linear var(--d,3s) forwards}
+@keyframes petalo{0%{opacity:0;transform:translate(0,0) rotate(0)}8%{opacity:.9}50%{transform:translate(calc(var(--x)*.5),38vh) rotate(180deg)}100%{opacity:.9;transform:translate(var(--x),calc(100% + 76vh)) rotate(380deg)}}
+h2.pin::after{content:"";display:block;width:132px;max-width:60%;height:12px;margin-top:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 12'%3E%3Cpath d='M3 7 C20 2 40 10 66 6 S110 3 129 7' fill='none' stroke='%23b03a2e' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M16 10 C50 7 90 10 118 8' fill='none' stroke='%23b03a2e' stroke-width='1.6' stroke-linecap='round' opacity='.6'/%3E%3C/svg%3E") no-repeat left center/100% 100%;clip-path:inset(0 100% 0 0)}
+h2.pin.pin-on::after{animation:pincel 1.8s cubic-bezier(.5,0,.3,1) .4s forwards}
+@keyframes pincel{to{clip-path:inset(0 0 0 0)}}
+.rt .rt-l{clip-path:inset(0 100% 0 0)}
+.rt.rt-on .rt-l{animation:pincel 4s ease-in-out .3s forwards}
+.rt .rt-p,.rt .rt-t{opacity:0}
+.rt.rt-on .rt-p{animation:rt-pop .5s ease-out var(--dl,.3s) forwards;transform-box:fill-box;transform-origin:center}
+.rt.rt-on .rt-t{animation:rt-ap .6s ease-out var(--dl,.5s) forwards}
+@keyframes rt-pop{0%{opacity:0;transform:scale(0)}100%{opacity:1;transform:scale(1)}}
+@keyframes rt-ap{to{opacity:1}}

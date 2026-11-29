@@ -132,3 +132,12 @@ Clasificación: PRESENTABLE CON RESERVAS.
 ## Letras de los tres valores (おもてなし, 改善, 生き甲斐)
 
 Al llegar cada tarjeta a la pantalla, sus letras caen desde arriba y desde los lados y se juntan, igual que el saludo de la portada (2,4 s de vuelo, 0,3 s entre letra y letra). Sin audio. Con "reducir movimiento" se ven quietas, salvo con `?mov=1`. Probado a 320, 390, 760 y 1440 px: sin desbordes ni errores. Las letras se ven bien al final de la caída (una línea por palabra).
+
+## Cuatro efectos japoneses pausados en la home (`assets/js/efectos-jp.js`, CSS al final de `app.css`)
+
+1. Sello en el logo: a los 1,4 s de cargar la portada, el logo cae con un golpe (0,9 s) y deja un aro rojo que se apaga.
+2. Pétalos: nueve en la portada, de 11 a 16 s de caída, escalonados desde los 3 s; se posan abajo y no se repiten.
+3. Pincelada: bajo cada título de sección (h2), un trazo grueso y otro fino que se dibujan de izquierda a derecha al verlos (1,8 s).
+4. Ruta: en los mapas de las fichas, la línea se traza en 4 s, cada ciudad aparece al llegar el trazo y abajo hay una ola (seigaiha) muy tenue.
+
+Con "reducir movimiento" no se anima (salvo `?mov=1`). Probado en Chromium a 1280 y 390 px: sin errores ni desbordes.

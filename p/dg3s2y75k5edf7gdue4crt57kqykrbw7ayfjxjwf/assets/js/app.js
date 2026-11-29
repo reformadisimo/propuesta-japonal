@@ -6,6 +6,7 @@ import { iniciarGlobales, alPintarRuta, pintarDock, cerrarCapas, restaurarRetorn
 
 import './dlg-x.js';
 import './aparece-jp.js';
+import './efectos-jp.js';
 import { homeJapones, homeJaponesPost, signoHero } from './home-japones.js';
 import { BASE, esc, href, $, $$, REGISTRO, log } from './util.js';
 export { BASE, esc, href, $, $$, REGISTRO, log };
