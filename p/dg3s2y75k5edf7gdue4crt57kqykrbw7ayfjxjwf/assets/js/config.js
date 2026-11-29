@@ -57,9 +57,12 @@ export function vistaConfigurador() {
       <fieldset class="campo"><legend>Lo que te apetece</legend><div style="display:grid;gap:8px">${INT.map(([v, t]) => `<label class="opt chk"><input type="checkbox" name="c-int" value="${v}"><span class="caja">${t}</span></label>`).join('')}</div></fieldset>
       <div class="campo"><label for="c-rit">Ritmo</label><select id="c-rit">${RIT.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></div>
       <button type="button" class="link-btn" id="c-reset">Cambiar respuestas</button></div></aside>
-    <div><p id="c-msg" role="status" aria-live="polite" class="sr"></p><div id="c-res"></div></div></div></div></section>`;
+    <div><div id="c-ctx"></div><p id="c-msg" role="status" aria-live="polite" class="sr"></p><div id="c-res"></div></div></div></div></section>`;
   const post = () => {
     let c = leer();
+    const desde = new URLSearchParams(location.search).get('desde');
+    const ctxTxt = { familia: 'Vienes de «Japón en familia». Hemos marcado «En familia» y un ritmo tranquilo, que pone primero la opción con menos cambios de alojamiento. Puedes cambiarlo a la izquierda.', kioto: 'Vienes de un lugar de Kioto. Hemos marcado «Cultura y templos»: la opción B suma una noche más en Kioto. Puedes cambiarlo a la izquierda.' }[desde];
+    if (ctxTxt) { const x = document.getElementById('c-ctx'); if (x) x.innerHTML = `<p class="aviso-demo" role="note" style="margin:0 0 16px">${ctxTxt}</p>`; }
     if (c.dur || c.con || c.int.length || c.ritmo || c.op) history.replaceState(history.state, '', url(c));
     window.addEventListener('jp:antes-de-salir', () => { if (document.getElementById('c-res')) instantanea.conf = { dur: c.dur, con: c.con, int: [...c.int], ritmo: c.ritmo, op: c.op }; });
     const sync = () => { $('#c-dur').value = c.dur; $('#c-con').value = c.con; $('#c-rit').value = c.ritmo; $$('[name=c-int]').forEach((i) => (i.checked = c.int.includes(i.value))); };

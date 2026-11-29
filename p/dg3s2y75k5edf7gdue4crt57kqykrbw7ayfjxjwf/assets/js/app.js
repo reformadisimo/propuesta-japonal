@@ -203,7 +203,7 @@ function vistaHome() {
   <section class="sec alt" id="lugares"><div class="w">
     <h2>Los lugares que ya sueñas pisar.</h2><p class="lead">Por aquí empieza casi todo viaje a Japón. Dinos cuáles te llaman y construimos la ruta alrededor.</p>
     <div class="lugares">
-      ${[['kiyomizu', 'Kiyomizudera', 'Kioto, entre templos y arces'], ['shinjuku', 'Tokio desde las alturas', 'Shinjuku al caer la tarde'], ['izakaya', 'Callejones y izakayas', 'Cenar como en Tokio'], ['torre', 'La Torre de Tokio', 'La ciudad de noche'], ['dotonbori', 'Dotonbori', 'Osaka, luces y comida'], ['kimono', 'Kamakura', 'Jardines y templos a una hora de Tokio']].map(([k, t, d]) => `<a class="lug" href="${href('encuentra-tu-ruta/')}">${art(k, '')}<span><b>${t}</b><small>${d}</small></span></a>`).join('')}
+      ${[['kiyomizu', 'Kiyomizudera', 'Kioto, entre templos y arces'], ['shinjuku', 'Tokio desde las alturas', 'Shinjuku al caer la tarde'], ['izakaya', 'Callejones y izakayas', 'Cenar como en Tokio'], ['torre', 'La Torre de Tokio', 'La ciudad de noche'], ['dotonbori', 'Dotonbori', 'Osaka, luces y comida'], ['kimono', 'Kamakura', 'Jardines y templos a una hora de Tokio']].map(([k, t, d]) => `<a class="lug" href="${href('encuentra-tu-ruta/' + ({ kiyomizu: '?desde=kioto&int=cultura', izakaya: '?int=gastronomia', dotonbori: '?int=gastronomia' }[k] || ''))}">${art(k, '')}<span><b>${t}</b><small>${d}</small></span></a>`).join('')}
     </div>
     <p class="credito">Fotos de archivo de Casiopea 360, no son de Japonal.</p>
   </div></section>
