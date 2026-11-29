@@ -200,7 +200,7 @@ export function vistaGuias(p) {
   if (p === 'japones-y-costumbres') return vistaJaponesCostumbres();
   if (p === 'telefonos-utiles-japon') return vistaTelefonos();
   if (p === 'como-moverte-por-japon') return vistaTransporte();
-  if (p === 'frases-en-japones') return vistaFrases();
+  if (p === 'frases-en-japones') { try { history.replaceState(null, '', location.pathname + location.search + '#frases'); } catch (_) { /* sin historial */ } return vistaJaponesCostumbres(); }
   const sel = vistaSeleccion(p); if (sel) return sel;
   if (p === 'l/comer-en-japon') return comer();
   const a = porSlug(p); if (a) return articulo(a);

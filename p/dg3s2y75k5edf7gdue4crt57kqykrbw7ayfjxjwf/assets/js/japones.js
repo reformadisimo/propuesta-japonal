@@ -47,7 +47,8 @@ const ALIAS = [
   ['aeropuerto', 'vuelo', 'avion', 'puerta'],
 ];
 const expandir = (t) => { const g = ALIAS.filter((a) => a.some((x) => x === t || (t.length >= 3 && x.startsWith(t)))); return [t, ...g.flat()]; };
-const blobP = (x) => norm([x.es, x.ro, x.jp, x.loc, x.catT, x.variantes, x.titulo, x.cat].filter(Boolean).join(' '));
+const termTxt = (x) => x.terminos ? Object.values(x.terminos).flat().map((t) => [t.jp, t.ro, t.es, t.nota].join(' ')).join(' ') : '';
+const blobP = (x) => norm([x.es, x.ro, x.jp, x.loc, x.catT, x.variantes, x.titulo, x.cat, termTxt(x)].filter(Boolean).join(' '));
 const blobS = (x) => norm([x.nota, x.donde, x.significa, x.accion, x.contrastes, x.que, x.porque, x.matiz].filter(Boolean).join(' '));
 for (const x of ITEMS) { x._p = blobP(x); x._s = blobS(x); }
 function buscar(q, lista) {
@@ -172,9 +173,10 @@ const vacio = () => `<div class="jc-vacio"><p><strong>No hay nada con esa búsqu
   <p class="jc-ej">${['baño', 'cuenta', 'tren', 'carta', 'recepción', 'fumar'].map((t) => `<button type="button" class="jc-chip" data-ej="${t}">${t}</button>`).join('')}</p>
   <p><button type="button" class="btn sec2" data-limpiar="1">Quitar filtros y búsqueda</button></p></div>`;
 
+const grupoTerm = (t, k, tit) => (t && t[k] && t[k].length) ? `<dt>${tit}</dt><dd><ul class="jc-con">${t[k].map((e) => `<li>${jp(e.jp)} <span class="jc-ro" lang="ja-Latn">${esc(e.ro)}</span> · <b>${esc(e.es)}</b>. <span class="suave">${esc(e.nota)}</span></li>`).join('')}</ul></dd>` : '';
 function esenciales() {
-  return `<section class="jc-ese" aria-labelledby="jc-ese-t"><h2 id="jc-ese-t">Empieza por lo esencial</h2><p class="suave">Quince fichas para tu primer día.</p>
-    <ul class="jc-ese-l">${ESENCIALES.map((id) => { const x = POR_ID[id]; const t = x.tipo === 'costumbre' ? x.titulo : x.es; return `<li><button type="button" class="jc-ese-b" data-ver="${id}"><span class="jc-ese-tipo">${TIPO_T[x.tipo]}</span>${x.tipo === 'costumbre' ? '' : jp(x.jp, 'jc-ese-jp')}<span class="jc-ese-es">${esc(t)}</span></button></li>`; }).join('')}</ul></section>`;
+  return `<details class="jc-ese jc-ese-d"><summary>Ver las 15 esenciales <span class="suave">para tu primer día</span></summary>
+    <ul class="jc-ese-l">${ESENCIALES.map((id) => { const x = POR_ID[id]; const t = x.tipo === 'costumbre' ? x.titulo : x.es; return `<li><button type="button" class="jc-ese-b" data-ver="${id}"><span class="jc-ese-tipo">${TIPO_T[x.tipo]}</span>${x.tipo === 'costumbre' ? '' : jp(x.jp, 'jc-ese-jp')}<span class="jc-ese-es">${esc(t)}</span></button></li>`; }).join('')}</ul></details>`;
 }
 
 function cuerpoPanel() {
@@ -222,7 +224,7 @@ function fichaHtml(x) {
     const con = x.contrastes ? `<ul class="jc-con">${x.contrastes.split('; ').map((c) => { const [a, b] = c.split(' = '); return `<li>${jp(a)} <span class="suave">significa</span> ${esc(b || '')}</li>`; }).join('')}</ul>` : '';
     cuerpo = `<p class="ante">Cartel · ${esc(x.catT)}</p><div class="jc-d-cartel">${jp(x.jp, 'jc-d-jp')}</div><h2 id="jc-dlg-t" class="jc-d-es" tabindex="-1">${esc(x.es)}</h2>${roGrande(x.ro)}${acciones}
       <dl class="jc-dl"><dt>Dónde lo verás</dt><dd>${esc(x.donde)}</dd><dt>Qué significa</dt><dd>${esc(x.significa)}</dd><dt>Qué hacer</dt><dd>${esc(x.accion)}</dd>
-      ${x.variantes ? `<dt>Otras formas de escribirlo</dt><dd lang="ja">${esc(x.variantes)}</dd>` : ''}${con ? `<dt>No lo confundas con</dt><dd>${con}</dd>` : ''}</dl>
+      ${x.variantes ? `<dt>Otras formas de escribirlo</dt><dd lang="ja">${esc(x.variantes)}</dd>` : ''}${grupoTerm(x.terminos, 'equivalentes', 'También puedes verlo como')}${grupoTerm(x.terminos, 'relacionados', 'Palabras relacionadas')}${con ? `<dt>No lo confundas con</dt><dd>${con}</dd>` : ''}</dl>
       <p class="peq suave">Texto didáctico: no es una fotografía ni una señal oficial. Lo que lee la voz: <span lang="ja">${esc(x.loc)}</span></p>`;
   } else {
     cuerpo = `<p class="ante">${esc(x.cat)}</p><h2 id="jc-dlg-t" class="jc-d-es" tabindex="-1">${esc(x.titulo)}</h2>
@@ -236,7 +238,7 @@ function fichaHtml(x) {
 let abierta = null;
 function abrirFicha(id) {
   const x = POR_ID[id]; if (!x) return;
-  abierta = x; parar();
+  abierta = x; ultimo = null; parar();
   const d = $('#jc-dlg'); d.innerHTML = fichaHtml(x);
   log('jp_ficha', { id });
   if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute('open', '');
