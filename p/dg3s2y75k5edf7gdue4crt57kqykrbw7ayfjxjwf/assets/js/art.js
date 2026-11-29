@@ -1,6 +1,7 @@
 /* Ilustraciones de ejemplo (SVG propios). Sustituyen a las fotografías hasta que haya imágenes autorizadas del equipo, el Kit y la app.
    No son fotos de un lugar ni de un servicio entregado. */
 
+const BASE_IMG = (document.querySelector('meta[name="base-demo"]')?.content || '/') + 'assets/img/f/';
 const U = (() => { let n = 0; return () => 'g' + (++n); })();
 
 const sakura = (cx, cy, s = 1) => {
@@ -60,7 +61,14 @@ const ESCENAS = {
   mapa: () => `<rect width="400" height="300" fill="#F3EADD"/><path d="M0 220 Q120 190 250 215 T400 205 L400 300 L0 300Z" fill="#CFE0E3"/>`,
 };
 
+/* Fotografías de archivo (Artlist / ArtGrid, licencia de Casiopea 360). No son de Japonal ni de sus viajes. */
+const FOTO = { kyoto: ['kioto-yasaka', 'Kioto, calle de madera con la pagoda de Yasaka'], fuji: ['fuji-chureito', 'El Fuji al amanecer junto a la pagoda de Chureito'], bamboo: ['bambu', 'Bosque de bambú de Arashiyama, Kioto'], temple: ['fushimi', 'Torii de Fushimi Inari, Kioto'], alpes: ['fuji-lago', 'El Fuji sobre el lago Kawaguchi'], garden: ['koto', 'Sala de tatami con jardín, Japón'], tokyo: ['tokio', 'Calle de Tokio con la Torre de Tokio al fondo'], onsen: ['onsen', 'Aguas termales con vapor, Japón'], osaka: ['osaka', 'El castillo de Osaka'], senso: ['sensoji', 'Templo Senso-ji, Asakusa, Tokio'], asakusa: ['asakusa', 'Calle de Asakusa con el Skytree'], noche: ['kioto-noche', 'Kioto de noche, cerezos junto al canal'] };
 export function art(kind, alt = '', cls = '') {
+  const ph = FOTO[kind];
+  if (ph) {
+    const a = alt ? `alt="${alt.replace(/"/g, '&quot;').replace(/^Ilustración de ejemplo:? ?/i, 'Foto de archivo: ')}"` : 'alt=""';
+    return `<img class="art foto ${cls}" src="${BASE_IMG}${ph[0]}-640.webp" srcset="${BASE_IMG}${ph[0]}-640.webp 640w, ${BASE_IMG}${ph[0]}.webp 1280w" sizes="(min-width:760px) 600px, 100vw" loading="lazy" decoding="async" ${a}>`;
+  }
   const f = ESCENAS[kind] || ESCENAS.kyoto;
   const a = alt ? `role="img" aria-label="${alt.replace(/"/g, '&quot;')}"` : 'aria-hidden="true" focusable="false"';
   return `<svg class="art ${cls}" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" ${a}>${f().replace(/id="(\w+)"/g, (m, id) => m).trim()}</svg>`;

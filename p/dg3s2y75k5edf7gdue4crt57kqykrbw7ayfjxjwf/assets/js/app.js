@@ -134,17 +134,18 @@ const ITEM = (t) => `<li>${icono('check')}<span>${t}</span></li>`;
 /* ---------- Vistas ---------- */
 function vistaHome() {
   return `
-  <section class="hero"><div class="w">
-    <div>
+  <section class="hero hero-foto">
+    <video class="hero-video" id="hv" muted loop playsinline preload="none" poster="${BASE}assets/img/f/fuji-chureito.webp" aria-hidden="true" tabindex="-1"><source src="${BASE}assets/img/f/hero.mp4" type="video/mp4"></video>
+    <div class="hero-vel"></div>
+    <div class="w hero-txt">
       <p class="ante">Viajes a Japón a medida</p>
       <h1>Tu Japón, a tu manera.</h1>
-      <p class="lead" style="font-weight:700;color:var(--ink);margin-bottom:8px">Con un equipo a tu lado.</p>
-      <p class="lead">Diseñamos tu ruta contigo. Viajas a tu ritmo, con apoyo en español.</p>
-      <div class="acciones"><a class="btn" href="${href('disenad-vuestro-viaje/')}">Diseña tu viaje</a><a class="enlace" href="${href('japon-viajes/')}">Explora las rutas</a></div>
-      <p class="peq suave" style="margin:0">Desde 3.000 € por persona, con vuelos. Precio orientativo: el importe final depende de las fechas, los alojamientos y los servicios de tu propuesta.</p>
+      <p class="lead">Diseñamos tu ruta contigo. Viajas a tu ritmo, con un equipo en español a tu lado, antes y durante el viaje.</p>
+      <div class="acciones"><a class="btn" href="${href('disenad-vuestro-viaje/')}">Diseña tu viaje</a><a class="btn ghost" href="${href('japon-viajes/')}">Explora las rutas</a></div>
+      <p class="peq" style="margin:0;opacity:.85">Desde 3.000 € por persona, con vuelos. Precio orientativo: el importe final depende de las fechas, los alojamientos y los servicios de tu propuesta.</p>
+      <p class="credito">Imagen de archivo, no es de Japonal.</p>
     </div>
-    <div class="hero-img">${art('kyoto', 'Ilustración de ejemplo: calle de madera con pagoda y cerezos en flor')}</div>
-  </div></section>
+  </section>
   <div class="franja"><div class="w"><ul><li>${icono('ruta')}Ruta a medida</li><li>${icono('kit')}Kit de viaje</li><li>${icono('tokio')}Equipo en Tokio</li></ul></div></div>
   <section class="sec"><div class="w">
     <h2>¿Qué Japón te apetece vivir?</h2><p class="lead">Elige una idea de partida. Después la hacemos tuya.</p>
@@ -152,6 +153,22 @@ function vistaHome() {
       ${[['Tu primer Japón', 'Ciudades, templos y tiempo para descubrir lo que te gusta.', 'Explorar rutas', 'japon-viajes/', 'kyoto'], ['Luna de miel', 'Un viaje para compartir a vuestro ritmo.', 'Ver luna de miel', 'luna-de-miel-en-japon/', 'garden'], ['Japón en familia', 'Una ruta que tenga en cuenta a quienes viajáis.', 'Ver viajes en familia', 'japon-viajes/familia/', 'temple']].map(([t, d, c, h, a]) => `<article class="tarj idea"><a href="${href(h)}"><div class="img">${art(a)}</div><div class="cuerpo"><h3>${t}${icono('flecha')}</h3><p class="suave" style="margin:0">${d}</p><span class="enlace">${c}</span></div></a></article>`).join('')}
     </div>
     <p style="margin-top:20px">¿Todavía no lo tienes claro? <a class="enlace" href="${href('encuentra-tu-ruta/')}">Encuentra tu ruta</a></p>
+  </div></section>
+  <section class="sec" id="cuando"><div class="w">
+    <h2>Cuándo viajar a Japón.</h2><p class="lead">Cada estación tiene su Japón. Estas son orientaciones generales; tu especialista te ayuda a elegir según lo que quieras ver.</p>
+    <div class="rejilla cuatro" style="margin-top:24px">
+      ${[['Primavera', 'Finales de marzo a abril', 'Cerezos en flor y temperaturas suaves. Es la época más solicitada.', 'kyoto'], ['Verano', 'Junio a agosto', 'Calor y humedad; festivales y fuegos artificiales. Junio suele traer la temporada de lluvias.', 'bamboo'], ['Otoño', 'Octubre a noviembre', 'Hojas rojas y cielos limpios. Muy buen momento para templos y montaña.', 'fuji'], ['Invierno', 'Diciembre a febrero', 'Frío seco, menos gente y aguas termales. Nieve en el norte y los Alpes.', 'onsen']].map(([t, m, d, a]) => `<article class="tarj estac"><div class="img">${art(a)}</div><div class="cuerpo"><h3>${t}</h3><p class="peq"><strong>${m}</strong></p><p class="suave">${d}</p></div></article>`).join('')}
+    </div>
+    <p class="peq suave" style="margin-top:14px">Orientación general, sin garantía de clima ni de floración, que cambian cada año.</p>
+  </div></section>
+  <section class="sec alt" id="cambio"><div class="w dos">
+    <div><h2>De euros a yenes, al momento.</h2><p class="lead">Para hacerte una idea de lo que cuestan las cosas allí. Escribe el cambio del día; el de ejemplo no es una cotización.</p></div>
+    <form class="conv" id="conv" onsubmit="return false" aria-label="Convertidor de euros a yenes">
+      <div class="conv-f"><label for="cv-eur">Euros</label><input id="cv-eur" type="number" inputmode="decimal" min="0" step="any" value="100"></div>
+      <div class="conv-f"><label for="cv-tc">Yenes por 1 euro</label><input id="cv-tc" type="number" inputmode="decimal" min="0" step="any" value="170"></div>
+      <p class="conv-r" aria-live="polite"><span id="cv-out">17.000</span> yenes</p>
+      <p class="peq suave" style="margin:0">Cambio de ejemplo editable (170 ¥ por euro). Comprueba el cambio real antes de viajar; la comisión de tu banco o casa de cambio puede variarlo.</p>
+    </form>
   </div></section>
   <section class="sec alt"><div class="w">
     <h2>Libertad para explorar. Apoyo cuando lo necesitas.</h2>
@@ -166,7 +183,7 @@ function vistaHome() {
     <div><h2>Del primer tren a ese lugar que no quieres perderte.</h2><p class="lead">Tu viaje, bien organizado. La guía y la app reúnen la información que necesitas para seguir tu ruta y disfrutarla a tu manera.</p>
       <ul class="listado" style="margin:16px 0">${ITEM('Itinerario y documentación')}${ITEM('Mapas y recomendaciones')}${ITEM('Horarios y billetes de tu viaje')}</ul>
       <a class="btn sec2" href="${href('como-trabajamos/')}">Descubre cómo lo preparamos</a></div>
-    <div class="hero-img">${art('kit', 'Ilustración de ejemplo: cuaderno de viaje y móvil con el itinerario')}</div>
+    <div class="hero-img">${art('senso', 'Foto de archivo: templo Senso-ji, Asakusa')}</div>
   </div></section>
   <section class="sec alt"><div class="w dos">
     <div><h2>Personas que conocen Japón y escuchan tu idea.</h2><p class="lead">Cuéntanos qué te ilusiona, cuánto tiempo tienes y cómo te gusta viajar. Ahí empieza tu ruta.</p><p><a class="btn sec2" href="${href('sobre-nosotros/')}">Conoce Japonal</a></p></div>
@@ -313,7 +330,7 @@ function vistaProceso() {
   return `
   <section class="hero"><div class="w"><div><p class="ante">Así viajamos contigo</p><h1>Tú imaginas el viaje. Lo preparamos contigo.</h1><p class="lead">Una conversación, una ruta que encaja y la información que necesitas para disfrutar Japón a tu ritmo.</p>
     <div class="acciones"><a class="btn" href="${href('disenad-vuestro-viaje/')}">Cuéntanos tu idea</a><a class="enlace" href="#pasos">Ver el proceso</a></div></div>
-    <div class="hero-img">${art('kit', 'Ilustración de ejemplo: cuaderno de viaje, móvil y mapa')}</div></div></section>
+    <div class="hero-img">${art('senso', 'Foto de archivo: templo Senso-ji, Asakusa')}</div></div></section>
   <section class="sec ancla" id="pasos"><div class="w"><h2>De lo que te ilusiona a lo que vas a vivir.</h2>
     <ol class="pasos">${PASOS_PROCESO.map(([e, t, d]) => `<li><div><span class="peq suave">${e}</span><strong>${t}</strong><span class="suave">${d}</span></div></li>`).join('')}</ol>
     <div class="nota-fuerte"><strong>Cada viaje tiene su ritmo.</strong><span>Si tu itinerario requiere un diseño especial, te explicaremos las condiciones antes de empezar.</span></div></div></section>
@@ -323,6 +340,14 @@ function vistaProceso() {
     <div class="quien"><div><b>Tú</b><p style="margin:4px 0 10px">Nos cuentas cómo quieres viajar.</p><b>Japonal</b><p style="margin:4px 0 0">Te ayudamos a convertir la idea en una ruta.</p></div><div><b>Tú</b><p style="margin:4px 0 10px">Revisas la propuesta y decides.</p><b>Japonal</b><p style="margin:4px 0 0">Organizamos los servicios que has contratado.</p></div><div><b>Tú</b><p style="margin:4px 0 10px">Disfrutas Japón a tu ritmo.</p><b>Japonal</b><p style="margin:4px 0 0">Te acompañamos desde Tokio durante el viaje.</p></div></div></div></section>
   <section class="sec alt"><div class="w" style="max-width:860px"><h2>Preguntas frecuentes</h2>${acordeon(FAQ_PROCESO, 'fp')}
     <div class="nota-fuerte"><strong>Empecemos por tu idea.</strong><span>No necesitas tener decidido cada detalle.</span><a class="btn" style="justify-self:start;margin-top:8px" href="${href('disenad-vuestro-viaje/')}">Cuéntanos tu viaje</a></div></div></section>`;
+}
+
+function ligarHome() {
+  const e = $('#cv-eur'), t = $('#cv-tc'), o = $('#cv-out');
+  const calc = () => { const v = parseFloat(String(e.value).replace(',', '.')), r = parseFloat(String(t.value).replace(',', '.')); o.textContent = isFinite(v) && isFinite(r) && v >= 0 && r >= 0 ? new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0 }).format(v * r) : '—'; };
+  if (e && t) { e.addEventListener('input', calc); t.addEventListener('input', calc); calc(); }
+  const v = $('#hv'); const c = navigator.connection || {};
+  if (v && !matchMedia('(prefers-reduced-motion: reduce)').matches && !c.saveData && !/2g/.test(c.effectiveType || '')) { v.preload = 'auto'; v.play().catch(() => {}); }
 }
 
 function vistaNoEncontrada() {
@@ -339,7 +364,7 @@ function actualizarBarra() {
 export function pintarRuta({ restaurar = false } = {}) {
   limpiarOverlays(); ctx.barra = '';
   const p = rutaActual(); const main = $('#main'); let html, titulo = TITULOS[p]; let post = null;
-  if (p === '') html = vistaHome(), post = () => ligarAcordeones();
+  if (p === '') html = vistaHome(), post = () => { ligarAcordeones(); ligarHome(); };
   else if (p === 'japon-viajes') html = vistaExplorador(), post = ligarExplorador;
   else if (FICHAS[p]) { html = vistaFicha(FICHAS[p]); titulo = RUTAS.find((r) => r.id === FICHAS[p]).titulo + ' | Japonal'; post = () => { ligarAcordeones(); ligarTabs(); log('trip_opened', { ruta: FICHAS[p] }); }; }
   else if (p === 'como-trabajamos') html = vistaProceso(), post = () => ligarAcordeones();

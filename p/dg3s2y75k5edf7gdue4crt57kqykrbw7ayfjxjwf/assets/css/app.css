@@ -267,9 +267,30 @@ dialog.reg{max-width:min(720px,calc(100vw - 24px));width:100%;border:1px solid v
 dialog.reg::backdrop{background:rgba(42,36,34,.55)}
 dialog.reg pre{white-space:pre-wrap;font:14px/1.5 ui-monospace,monospace;background:var(--paper);padding:12px;border-radius:8px;max-height:50vh;overflow:auto}
 
+/* Premium: portada con foto */
+.hero-foto{position:relative;min-height:min(86vh,720px);display:flex;align-items:flex-end;padding:0;color:#fff;background:#141a2b;overflow:hidden}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-vel{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,18,32,.35) 0%,rgba(14,18,32,.15) 35%,rgba(14,18,32,.82) 100%)}
+.hero-foto .w{display:block}
+.hero-txt{position:relative;padding-top:80px;padding-bottom:clamp(32px,6vw,64px);max-width:var(--max)}
+.hero-foto h1{color:#fff;font-size:clamp(38px,8vw,76px);max-width:14ch;margin-bottom:.3em}
+.hero-foto .lead{color:#fff;max-width:46ch;font-size:clamp(18px,2.4vw,22px)}
+.hero-foto .ante{color:#F2D6C9;letter-spacing:.14em;text-transform:uppercase;font-size:13px;font-weight:700}
+.btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.85)}
+.btn.ghost:hover{background:rgba(255,255,255,.14);color:#fff}
+.credito{position:absolute;right:var(--pad);bottom:8px;margin:0;font-size:11px;opacity:.6}
+.foto{object-fit:cover}
+.rejilla.cuatro{grid-template-columns:1fr}
+.estac .img{aspect-ratio:3/2}
+.conv{background:var(--card);border:1px solid var(--linea);border-radius:var(--r);padding:20px;display:grid;gap:14px}
+.conv-f{display:grid;gap:4px}.conv label{font-weight:700;font-size:15px}
+.conv input{font:inherit;min-height:48px;padding:8px 12px;border:1.5px solid var(--linea);border-radius:10px;background:#fff;width:100%}
+.conv-r{font:700 clamp(30px,6vw,44px) var(--f-tit);margin:0;color:var(--accion)}
+@media(min-width:760px){.rejilla.cuatro{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){.hero-video{display:none}.hero-foto{background:#141a2b url(../img/f/fuji-chureito.webp) center/cover}}
 @media(min-width:760px){
   :root{--pad:24px}
-  .hero .w{grid-template-columns:1fr 1.15fr;align-items:center;gap:40px}
+  .hero:not(.hero-foto) .w{grid-template-columns:1fr 1.15fr;align-items:center;gap:40px}
   .dos{grid-template-columns:1fr 1fr;gap:40px}
   .quien{grid-template-columns:repeat(3,1fr)}
   .pasos{grid-template-columns:repeat(5,1fr)}
