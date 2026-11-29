@@ -286,22 +286,31 @@ function indiceDatos() {
   ];
   return indiceBusq;
 }
+const VACIAS = new Set(['con', 'los', 'las', 'del', 'por', 'una', 'uno', 'que', 'mis', 'mas', 'para', 'como', 'qué', 'sin', 'sus', 'hay', 'esta', 'este', 'viaje', 'viajar']);
+let busqParcial = false;
 function buscar(q) {
-  const toks = norm(q).split(/[^a-z0-9ñ]+/).filter((x) => x.length > 2); if (!toks.length) return null;
+  busqParcial = false;
+  const todos = norm(q).split(/[^a-z0-9ñ]+/).filter((x) => x.length > 2); if (!todos.length) return null;
+  const toks = todos.filter((x) => !VACIAS.has(x)); const base = toks.length ? toks : todos;
   const idx = indiceDatos();
-  return idx.map((it) => {
-    let pts = 0;
-    for (const tk of toks) { const alt = [tk, ...(SINONIMOS[tk] || []).map(norm)]; if (!alt.some((a) => it.k.includes(a))) return null; pts += norm(it.t).includes(tk) ? 3 : 1; }
-    return { it, pts };
-  }).filter(Boolean).sort((a, b) => b.pts - a.pts).map((x) => x.it);
+  const ext = { ninos: ['familia', 'hijos'], nino: ['familia', 'hijos'], hijos: ['familia', 'ninos'] };
+  const alts = (tk) => [tk, ...(SINONIMOS[tk] || []).map(norm), ...(ext[tk] || [])];
+  const puntuar = (it, exigeTodos) => {
+    let pts = 0, acierto = 0;
+    for (const tk of base) { if (alts(tk).some((a) => it.k.includes(a))) { acierto++; pts += norm(it.t).includes(tk) ? 3 : 1; } else if (exigeTodos) return null; }
+    return acierto ? { it, pts } : null;
+  };
+  let r = idx.map((it) => puntuar(it, true)).filter(Boolean);
+  if (!r.length && base.length > 1) { r = idx.map((it) => puntuar(it, false)).filter(Boolean); busqParcial = r.length > 0; }
+  return r.sort((a, b) => b.pts - a.pts).map((x) => x.it);
 }
 function pintarResultados(q) {
   const out = $('#bus-res'); const msg = $('#bus-msg'); if (!out) return;
   const r = buscar(q);
   if (r === null) { out.innerHTML = `<p class="gp-nota">Prueba con una ciudad, una ruta o una duda: Tokio, viajar en otoño, Japón en familia.</p>`; msg.textContent = ''; return; }
-  if (!r.length) { out.innerHTML = `<p class="bus-vacio"><b>No encontramos resultados para esta búsqueda.</b> Prueba con una ciudad o cuéntanos qué necesitas.</p><ul class="gp-enl"><li><button type="button" class="btn sec2" data-g="ayuda" data-origen="busqueda">Pedir ayuda</button></li></ul>`; msg.textContent = 'Sin resultados.'; return; }
+  if (!r.length) { out.innerHTML = `<p class="bus-vacio"><b>No encontramos resultados para esta búsqueda.</b> Prueba con una ciudad, con una sola palabra, o cuéntanos qué necesitas.</p><ul class="gp-enl"><li><a class="btn sec2" href="${href('viajar-a-japon/')}" data-g="resultado" data-grupo="Guías">Ver todas las guías</a></li><li><a class="btn sec2" href="${href('encuentra-tu-ruta/')}" data-g="resultado" data-grupo="Información">Encuentra tu ruta</a></li><li><button type="button" class="btn sec2" data-g="ayuda" data-origen="busqueda">Pedir ayuda</button></li></ul>`; msg.textContent = 'Sin resultados.'; return; }
   const gr = ['Viajes', 'Guías', 'Información'];
-  out.innerHTML = gr.map((g) => { const l = r.filter((x) => x.g === g).slice(0, 8); return l.length ? `<h3 class="sk-h" style="margin-top:14px">${g}</h3><ul class="sk-g">${l.map((x, i) => tarjetaBus(g, x.t, x.d, x.h, i)).join('')}</ul>` : ''; }).join('');
+  out.innerHTML = (busqParcial ? '<p class="gp-nota">No hay nada que contenga todas las palabras. Esto coincide con alguna de ellas:</p>' : '') + gr.map((g) => { const l = r.filter((x) => x.g === g).slice(0, 8); return l.length ? `<h3 class="sk-h" style="margin-top:14px">${g}</h3><ul class="sk-g">${l.map((x, i) => tarjetaBus(g, x.t, x.d, x.h, i)).join('')}</ul>` : ''; }).join('');
   msg.textContent = r.length === 1 ? '1 resultado.' : r.length + ' resultados.';
 }
 const TEMAS = [['Tokio', 'tokio'], ['Kioto', 'kioto'], ['Comer', 'comer'], ['Onsen', 'onsen'], ['Cuándo ir', 'cuando'], ['Presupuesto', 'precio']];
@@ -368,6 +377,7 @@ export function iniciarGlobales() {
   const cab = $('#cab');
   if (cab && !$('#lectura')) cab.insertAdjacentHTML('beforeend', '<div class="lectura" id="lectura" aria-hidden="true" hidden><span></span></div>');
   pintarBanner();
+  document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && !e.shiftKey && !e.altKey) { e.preventDefault(); if (!$('#bus-q')?.offsetParent) abrirBusqueda(); } });
   document.addEventListener('click', (e) => {
     const g = e.target.closest('[data-g]'); const pu = e.target.closest('a[data-puente]');
     if (pu && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) { e.preventDefault(); e.stopPropagation(); irPuente(pu); return; }
