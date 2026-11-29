@@ -365,5 +365,4 @@ export function initForm() {
     if (e.target.id === 'reiniciar') { resetBrief(); $('#cierre').hidden = true; $('#panel-form').hidden = false; $('#prog').hidden = false; $('#simerr').checked = false; pintarPaso(true); }
     if (e.target.id === 'guardar-sel') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([seleccionLocal()], { type: 'text/plain;charset=utf-8' })); a.download = 'japonal-mi-seleccion.txt'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 500); $('#msg-guardar').textContent = 'Selección guardada en tu dispositivo, sin datos personales.'; }
   });
-  $$('#acc-sol button').forEach((b) => b.addEventListener('click', () => { const a = b.getAttribute('aria-expanded') === 'true'; b.setAttribute('aria-expanded', String(!a)); $('#' + b.getAttribute('aria-controls')).hidden = a; }));
 }

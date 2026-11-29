@@ -1,5 +1,6 @@
 /* Vistas auxiliares: mantienen la navegación coherente (sin enlaces muertos ni saltos a producción).
    Solo contienen texto de la propuesta y datos públicos atribuidos; el contenido real de Japonal se conserva con su URL actual. */
+import { CANALES, ic } from './globales.js';
 const pag = (ante, h1, lead, cuerpo) => `<section class="sec"><div class="w" style="max-width:880px"><p class="ante">${ante}</p><h1>${h1}</h1><p class="lead">${lead}</p>${cuerpo}</div></section>`;
 const nota = (t) => `<p class="aviso-demo" role="note"><strong>Vista de demostración.</strong> ${t}</p>`;
 
@@ -12,8 +13,17 @@ export const VISTAS_AUX = {
   'sobre-nosotros': ({ href }) => ({ titulo: 'Conócenos', html: pag('Conócenos', 'Personas que conocen Japón y escuchan tu idea.', 'Cuéntanos qué te ilusiona, cuánto tiempo tienes y cómo te gusta viajar. Ahí empieza tu ruta.',
     `<p>Tu especialista prepara la ruta contigo y hay un equipo de apoyo durante el viaje.</p>
     <div class="pendiente" role="note"><strong>Material pendiente de Japonal.</strong><ul><li>Fotografías reales del equipo, con su permiso.</li><li>Nombres y funciones de las personas que atienden al viajero.</li><li>Cómo es el acompañamiento en Japón: canal, idioma y horario.</li><li>Opiniones verificables de viajeros, con su consentimiento.</li></ul><p class="peq suave" style="margin:6px 0 0">No inventamos personas, cifras, testimonios ni promesas de disponibilidad.</p></div><p><a class="btn" href="${href('disenad-vuestro-viaje/')}">Diseña tu viaje</a></p>`) }),
-  contacto: ({ href }) => ({ titulo: 'Contacto', html: pag('Contacto', 'Hablemos de tu viaje.', 'El contacto general de Japonal se conserva. Si ya tienes una idea, la solicitud te ayuda a contarla sin tenerlo todo cerrado.',
-    `${nota('En la demo, el acceso de contacto abre esta vista informativa y no inicia ninguna comunicación. En producción se publican los canales actuales de Japonal.')}<p>Si tu itinerario requiere un diseño especial, te explicaremos las condiciones antes de empezar. Esta redacción debe ser la misma en Contacto y en Cómo trabajamos.</p><p><a class="btn" href="${href('disenad-vuestro-viaje/')}">Cuéntanos tu viaje</a></p>`) }),
+  contacto: ({ href }) => ({ titulo: 'Contacto', html: pag('Contacto', 'Hablemos de tu viaje.', 'Cuéntanos qué necesitas y elige cómo continuar. Si ya tienes una idea, la solicitud te ayuda a contarla sin tenerlo todo cerrado.',
+    `${nota('Las acciones de esta página son una demostración. No se ha iniciado ninguna llamada ni enviado ningún mensaje.')}
+    <ul class="canales contacto-g">
+      <li><button type="button" class="gp-b" data-g="canal" data-canal="telefono">${ic('tel')}<span><b>Llamar</b><small>${CANALES.telefono}</small></span></button></li>
+      <li><button type="button" class="gp-b" data-g="canal" data-canal="correo">${ic('mail')}<span><b>Escribir un correo</b><small>${CANALES.correo}</small></span></button></li>
+      <li><button type="button" class="gp-b" data-g="canal" data-canal="whatsapp">${ic('wa')}<span><b>WhatsApp</b><small>Canal por confirmar con Japonal</small></span></button></li>
+    </ul>
+    <p class="canal-msg" role="status" aria-live="polite"></p>
+    <div class="horario"><b>Horario de atención</b><ul>${CANALES.horario.map((h) => `<li>${h}</li>`).join('')}</ul></div>
+    <p class="peq suave">Teléfono y correo son los datos publicados por Japonal, comprobados el 29-11-2026. El canal de WhatsApp y la asistencia durante el viaje están pendientes de confirmar con Japonal: no se muestran como disponibles.</p>
+    <p>Si tu itinerario requiere un diseño especial, te explicaremos las condiciones antes de empezar.</p><p><a class="btn" href="${href('disenad-vuestro-viaje/')}">Cuéntanos tu viaje</a></p>`) }),
   privacidad: ({ href }) => ({ titulo: 'Política de privacidad', html: pag('Legal', 'Política de privacidad', 'Se mantiene el texto vigente publicado por Japonal.',
     `${nota('Esta vista no sustituye el texto legal. El tratamiento de datos del nuevo flujo de solicitud debe revisarse con Japonal y su asesoría antes de producción. En la demo no se envía ningún dato.')}<p><a class="enlace" href="${href('disenad-vuestro-viaje/')}">Volver a la solicitud</a></p>`) }),
   'aviso-legal': ({ href }) => ({ titulo: 'Aviso legal', html: pag('Legal', 'Aviso legal', 'Se mantiene el texto vigente publicado por Japonal.',

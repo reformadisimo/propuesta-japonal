@@ -6,6 +6,7 @@ import { vistaRedes } from './redes.js';
 import { initForm, vistaSolicitud, resetBrief, brief } from './form.js';
 import { vistaConfigurador } from './config.js';
 import { ctx } from './ctx.js';
+import { iniciarGlobales, alPintarRuta, pintarDock, cerrarCapas, restaurarRetorno, abrirBusqueda, CANALES, ic } from './globales.js';
 
 import { BASE, esc, href, $, $$, REGISTRO, log } from './util.js';
 export { BASE, esc, href, $, $$, REGISTRO, log };
@@ -29,21 +30,22 @@ function pintarShell() {
         : `<li><a class="nl" href="${href(n.h)}" data-r="${n.h}">${n.t}</a></li>`).join('')}
       <li><a class="btn cab-cta" href="${href('disenad-vuestro-viaje/')}">Diseña tu viaje</a></li>
     </ul></nav>
+    <button type="button" class="busca" data-g="buscar" aria-haspopup="dialog">${ic('buscar', 20)}<span>Buscar</span></button>
     <button type="button" class="burger" id="burger" aria-haspopup="dialog" aria-controls="mpanel" aria-expanded="false">${icono('menu')}<span>Menú</span></button>
   </div></header>
   <div class="mpanel" id="mpanel" role="dialog" aria-modal="true" aria-label="Menú principal" hidden>
     <div class="mcab">${LOGO()}<button type="button" class="cierra" id="mcierra">${icono('cierra')}<span>Cerrar</span></button></div>
     <div class="cuerpo"><nav aria-label="Principal (móvil)"><ul>
       ${NAV.map((n) => `<li><a href="${href(n.h)}">${n.t}</a>${n.sub ? `<ul>${n.sub.map(([t, h]) => `<li><a href="${href(h)}">${t}</a></li>`).join('')}</ul>` : ''}</li>`).join('')}
-    </ul></nav><a class="btn" href="${href('disenad-vuestro-viaje/')}">Diseña tu viaje</a></div>
+    </ul></nav><button type="button" class="btn sec2 m-busca" data-g="buscar">${ic('buscar', 20)}<span>Buscar</span></button><a class="btn" href="${href('disenad-vuestro-viaje/')}">Diseña tu viaje</a><p class="m-demo peq"><a data-puente="1" href="${href(CANALES.propuestaUrl)}">Ver propuesta de Casiopea</a> · <button type="button" class="link-btn" data-g="indice">Índice de la demo</button></p><p class="m-contacto peq"><a href="tel:${CANALES.tel}" data-g="canal" data-canal="telefono">Llamar: ${CANALES.telefono}</a></p></div>
   </div>
   <main id="main" tabindex="-1"></main>
   <div class="barra-movil" id="barra-movil" hidden></div>
   <footer class="pie-sitio" id="pie"><div class="w"><div class="cols">
-    <div>${LOGO()}<p class="peq" style="margin-top:12px">Viajes a Japón a medida, siempre acompañados.</p><p class="peq">Demo de rediseño de Casiopea 360. Precios y condiciones: referencias públicas de Japonal verificadas el ${VERIFICADO}; se revalidan antes de publicar.</p></div>
+    <div>${LOGO()}<p class="peq" style="margin-top:12px">Viajes a Japón a medida, siempre acompañados.</p><p class="peq pie-contacto"><button type="button" class="link-btn" data-g="canal" data-canal="telefono">${CANALES.telefono}</button><br><button type="button" class="link-btn" data-g="canal" data-canal="correo">${CANALES.correo}</button><br>L-J 09-14 y 17-20 · V 09-14 (hora de Madrid)</p><p class="peq">Demo de rediseño de Casiopea 360. Precios y condiciones: referencias públicas de Japonal verificadas el ${VERIFICADO}; se revalidan antes de publicar.</p></div>
     <div><h2>Viajes</h2><ul><li><a href="${href('japon-viajes/')}">Explora las rutas</a></li><li><a href="${href('luna-de-miel-en-japon/')}">Luna de miel</a></li><li><a href="${href('japon-viajes/familia/')}">En familia</a></li><li><a href="${href('encuentra-tu-ruta/')}">Encuentra tu ruta</a></li></ul></div>
     <div><h2>Japonal</h2><ul><li><a href="${href('como-trabajamos/')}">Cómo trabajamos</a></li><li><a href="${href('viajar-a-japon/')}">Guías de Japón</a></li><li><a href="${href('guia-de-japon/')}">Tu Kit Japonal (guía y app)</a></li><li><a href="${href('sobre-nosotros/')}">Conócenos</a></li><li><a href="${href('contacto/')}">Contacto</a></li></ul></div>
-    <div><h2>Legal y demo</h2><ul><li><a href="${href('privacidad/')}">Política de privacidad</a></li><li><a href="${href('aviso-legal/')}">Aviso legal</a></li><li><a href="${href('redes/')}">Redes sociales (propuesta)</a></li><li><a href="${href('demo/')}">Acerca de esta demo</a></li><li><button type="button" class="link-btn" id="ver-registro" style="color:#F5EEE4">Registro local de la demo</button></li></ul></div>
+    <div><h2>Legal y demo</h2><ul><li><a href="${href('privacidad/')}">Política de privacidad</a></li><li><a href="${href('aviso-legal/')}">Aviso legal</a></li><li><a href="${href('redes/')}">Redes sociales (propuesta)</a></li><li><a data-puente="1" href="${href(CANALES.propuestaUrl)}">Ver propuesta de Casiopea</a></li><li><button type="button" class="link-btn" data-g="indice">Índice de la demo</button></li><li><a href="${href('demo/')}">Acerca de esta demo</a></li><li><button type="button" class="link-btn" id="ver-registro" style="color:#F5EEE4">Registro local de la demo</button></li></ul></div>
   </div></div></footer>
   <dialog class="reg" id="dlg-reg" aria-labelledby="dlg-reg-t"><h2 id="dlg-reg-t" style="font-size:22px">Registro local de la demo</h2><p class="peq suave">Solo identificadores y valores enumerados, en memoria. Nada se envía a ningún sitio y se borra al recargar.</p><pre id="reg-pre"></pre><button type="button" class="btn sec2" id="dlg-reg-c">Cerrar</button></dialog>`;
 }
@@ -68,7 +70,7 @@ export function cerrarMovil({ foco = true } = {}) {
   ['#cab', '#main', '#pie', '#barra-movil', '#demo-banner'].forEach((s) => { const e = $(s); if (e) e.inert = false; });
   if (foco && ultimoDisparador) ultimoDisparador.focus();
 }
-export function limpiarOverlays() { cerrarSub(); cerrarMovil({ foco: false }); document.documentElement.classList.remove('lock'); document.body.style.overflow = ''; }
+export function limpiarOverlays() { cerrarSub(); cerrarMovil({ foco: false }); cerrarCapas(); document.documentElement.classList.remove('lock'); document.body.style.overflow = ''; }
 
 function ligarMenus() {
   $('#burger').addEventListener('click', abrirMovil);
@@ -128,7 +130,7 @@ function filtrar(f) {
 
 const acordeon = (items, id) => `<div class="acc">${items.map(([q, a], i) => `<h3><button type="button" aria-expanded="false" aria-controls="${id}-${i}" id="${id}-b${i}">${esc(q)}${icono('chevron')}</button></h3><div class="pan" id="${id}-${i}" role="region" aria-labelledby="${id}-b${i}" hidden><p>${esc(a)}</p></div>`).join('')}</div>`;
 function ligarAcordeones(r = document) {
-  $$('.acc button', r).forEach((b) => b.addEventListener('click', () => { const a = b.getAttribute('aria-expanded') === 'true'; b.setAttribute('aria-expanded', String(!a)); $('#' + b.getAttribute('aria-controls')).hidden = a; }));
+  $$('.acc button', r).forEach((b) => { if (b.dataset.acc) return; b.dataset.acc = '1'; b.addEventListener('click', () => { const a = b.getAttribute('aria-expanded') === 'true'; b.setAttribute('aria-expanded', String(!a)); $('#' + b.getAttribute('aria-controls')).hidden = a; }); });
 }
 const precio = (r) => r.desde ? `<div class="precio">Desde ${FORMATO_EUR(r.desde)}<small>por persona, con vuelos</small></div>` : `<div class="precio">Consultar</div>`;
 const ITEM = (t) => `<li>${icono('check')}<span>${t}</span></li>`;
@@ -322,7 +324,7 @@ function vistaFicha(ruta) {
   const sub = alpes ? 'Una variante de montaña de Japón al completo: Kanazawa, Shirakawa-go y Takayama entre Kioto y Tokio.' : completa ? 'De Osaka a Tokio, con Nara, Kioto y una noche de ryokan en Hakone. Una ruta para hacer tuya.' : r.resumen;
   const linkRuta = href('disenad-vuestro-viaje/') + '?ruta=' + r.id;
   const mini = `${esc(r.titulo)} · ${r.dias ? r.dias + ' días' : 'a tu medida'} · Desde ${FORMATO_EUR(r.desde)} por persona, con vuelos`;
-  ctx.barra = `<p>${mini}</p><a class="btn" href="${linkRuta}">Adapta esta ruta</a>`;
+  ctx.accion = { t: 'Adapta esta ruta', url: linkRuta, mini };
   return `
   <section class="sec" style="padding-bottom:24px"><div class="w">
     <ol class="migas"><li><a href="${href('japon-viajes/')}">Viajes</a></li><li aria-current="page">${esc(r.titulo)}</li></ol>
@@ -388,13 +390,10 @@ function vistaNoEncontrada() {
 
 const FICHAS = { 'japon-viajes/japon-al-completo': 'completo', 'japon-viajes/esencias-de-japon': 'esencias', 'viaje-a-japon-de-12-dias': 'imprescindible', 'luna-de-miel-en-japon': 'luna' };
 
-function actualizarBarra() {
-  const b = $('#barra-movil'); const mostrar = ctx.barra && !mq.matches && $('#mpanel').hidden;
-  b.innerHTML = ctx.barra || ''; b.hidden = !mostrar; document.body.classList.toggle('con-barra', !!mostrar);
-}
+function actualizarBarra() { pintarDock(); }
 
 export function pintarRuta({ restaurar = false } = {}) {
-  limpiarOverlays(); ctx.barra = '';
+  limpiarOverlays(); ctx.accion = null;
   const p = rutaActual(); const main = $('#main'); let html, titulo = TITULOS[p]; let post = null;
   if (p === '') html = vistaHome(), post = () => { ligarAcordeones(); ligarHome(); };
   else if (p === 'japon-viajes') html = vistaExplorador(), post = ligarExplorador;
@@ -408,7 +407,7 @@ export function pintarRuta({ restaurar = false } = {}) {
   else html = vistaNoEncontrada(), titulo = 'Página no encontrada | Japonal';
   main.innerHTML = html; document.title = (titulo || 'Japonal') + (titulo && titulo.includes('Demo') ? '' : '');
   $$('.nav a.nl').forEach((a) => { const r = a.dataset.r.replace(/\/$/, ''); if (p === r || p.startsWith(r + '/') && r !== '') a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  if (post) post(); actualizarBarra();
+  if (post) post(); alPintarRuta();
   const y = history.state && history.state.y;
   if (restaurar) window.scrollTo(0, y || 0);
   else if (location.hash && $(location.hash)) { const t = $(location.hash); t.scrollIntoView(); if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }
@@ -428,6 +427,7 @@ function interceptar() {
     const u = new URL(a.href, location.href); if (u.origin !== location.origin) return;
     if (!u.pathname.startsWith(BASE)) { e.preventDefault(); return; } /* nunca saltar en silencio fuera de la demo */
     if (u.pathname === location.pathname && u.search === location.search && u.hash) return;
+    if (/^(propuesta|porque|crm|mesa|panel)(\/|$)/.test(u.pathname.slice(BASE.length))) return; /* módulos estáticos de la demo: navegación completa */
     e.preventDefault(); irA(u.pathname + u.search + u.hash);
   });
   window.addEventListener('popstate', () => pintarRuta({ restaurar: true }));
@@ -435,9 +435,9 @@ function interceptar() {
 
 export function reiniciarDemo() { resetBrief(); ctx.conf = {}; }
 
-ctx.ir = irA;
+ctx.ir = irA; ctx.cerrarMovil = cerrarMovil;
 history.scrollRestoration = 'manual';
 ctx.primera = true;
-pintarShell(); ligarMenus(); interceptar();
+pintarShell(); ligarMenus(); interceptar(); iniciarGlobales(); restaurarRetorno();
 if (!rutaActual().length && !location.pathname.startsWith(BASE)) history.replaceState({ y: 0 }, '', BASE);
 pintarRuta();
