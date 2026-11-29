@@ -87,8 +87,8 @@ function hablarVoz(texto, lento, msg) {
   try {
     const my = ++tok; finProg(); speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(texto); u.lang = 'ja-JP'; u.voice = v[0]; u.rate = lento ? 0.55 : 0.9;
-    u.onstart = () => { if (my !== tok) return; msg(lento ? 'Reproduciendo más despacio.' : 'Reproduciendo.'); clearInterval(raf); const t0 = Date.now(); const dur = texto.length * (lento ? 260 : 150); raf = setInterval(() => { if (my !== tok) { clearInterval(raf); return; } const f = (Date.now() - t0) / dur; progreso(f); if (f >= 1) finProg(); }, 80); };
-    u.onend = () => { if (my !== tok) return; msg(''); finProg(); }; u.onerror = () => { if (my !== tok) return; msg('No se ha podido reproducir el audio en este dispositivo.'); };
+    u.onstart = () => { if (my !== tok) return; msg(lento ? 'Voz de tu dispositivo, más despacio.' : 'Voz de tu dispositivo, velocidad normal.'); clearInterval(raf); const t0 = Date.now(); const dur = texto.length * (lento ? 260 : 150); raf = setInterval(() => { if (my !== tok) { clearInterval(raf); return; } const f = (Date.now() - t0) / dur; progreso(f); if (f >= 1) finProg(); }, 80); };
+    u.onend = () => { if (my !== tok) return; finProg(); }; u.onerror = () => { if (my !== tok) return; msg('No se ha podido reproducir el audio en este dispositivo.'); };
     speechSynthesis.speak(u);
   } catch (_) { msg('No se ha podido reproducir el audio en este dispositivo.'); }
 }
@@ -101,8 +101,8 @@ function hablar(texto, lento, msg) {
     parar(); const my = ++tok;
     const url = new URL(`../audio/mp3/${id}-${lento ? 'lento' : 'normal'}.mp3`, import.meta.url).href;
     reproductor = new Audio(url);
-    reproductor.onplaying = () => my === tok && msg(lento ? 'Reproduciendo más despacio (voz sintética de demostración).' : 'Reproduciendo (voz sintética de demostración).');
-    reproductor.onended = () => { if (my !== tok) return; msg(''); finProg(); };
+    reproductor.onplaying = () => my === tok && msg(lento ? 'Voz sintética de demostración, más despacio.' : 'Voz sintética de demostración, velocidad normal.');
+    reproductor.onended = () => { if (my !== tok) return; finProg(); };
     const tic = () => { if (!reproductor || my !== tok) return; const d = reproductor.duration; if (d > 0) progreso(reproductor.currentTime / d); raf = requestAnimationFrame(tic); };
     reproductor.addEventListener('playing', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(tic); });
     reproductor.onerror = () => msg('No se ha podido reproducir el audio en este dispositivo.');
