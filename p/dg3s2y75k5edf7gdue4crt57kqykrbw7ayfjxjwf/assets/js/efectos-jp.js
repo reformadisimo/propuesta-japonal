@@ -10,6 +10,9 @@ const iniciar = () => {
     setTimeout(() => m.classList.add('sello-on'), 1400);
   };
 
+  /* Pincelada bajo «Desde 3.000 € por persona»: se dibuja al cargar la portada. */
+  const precio = () => { const e = document.querySelector('.hero-foto .precio-hero'); if (!e || e.dataset.pin) return; e.dataset.pin = '1'; setTimeout(() => e.classList.add('pin-hero'), 2200); };
+
   /* 2) Pétalos: nueve, muy lentos, se posan abajo del primer pantallazo. */
   const petalos = () => {
     const h = document.querySelector('.hero-foto'); if (!h || h.dataset.pet) return; h.dataset.pet = '1';
@@ -43,9 +46,9 @@ const iniciar = () => {
       });
     };
     marcar(document.body);
-    new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) { marcar(n); sello(); petalos(); } }))).observe(document.body, { childList: true, subtree: true });
+    new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) { marcar(n); sello(); petalos(); precio(); } }))).observe(document.body, { childList: true, subtree: true });
   }
-  sello(); petalos();
+  sello(); petalos(); precio();
 };
 try { if (/[?&]mov=1/.test(location.search)) sessionStorage.setItem('jp-mov', '1'); if (/[?&]mov=0/.test(location.search)) sessionStorage.removeItem('jp-mov'); if (sessionStorage.getItem('jp-mov')) document.documentElement.classList.add('mov'); } catch (_) { /* sin almacenamiento */ }
 if (document.body) iniciar(); else document.addEventListener('DOMContentLoaded', iniciar);

@@ -141,3 +141,7 @@ Al llegar cada tarjeta a la pantalla, sus letras caen desde arriba y desde los l
 4. Ruta: en los mapas de las fichas, la línea se traza en 4 s, cada ciudad aparece al llegar el trazo y abajo hay una ola (seigaiha) muy tenue.
 
 Con "reducir movimiento" no se anima (salvo `?mov=1`). Probado en Chromium a 1280 y 390 px: sin errores ni desbordes.
+
+## Pincelada bajo «Desde 3.000 € por persona»
+
+En la portada de la home, a los 2,2 s se dibuja bajo el precio el mismo trazo de pincel que bajo los títulos (2 s, coral claro para que se vea sobre la foto). Sin "reducir movimiento" solo. Probado a 1280 y 390 px sin desbordes.
