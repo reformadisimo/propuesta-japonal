@@ -6,7 +6,6 @@ import { iniciarGlobales, alPintarRuta, pintarDock, cerrarCapas, restaurarRetorn
 
 import './dlg-x.js';
 import { homeJapones, homeJaponesPost, signoHero } from './home-japones.js';
-import { tokioAhora, tokioAhoraPost } from './home-tokio.js';
 import { BASE, esc, href, $, $$, REGISTRO, log } from './util.js';
 export { BASE, esc, href, $, $$, REGISTRO, log };
 
@@ -179,7 +178,7 @@ function vistaHome() {
   <div id="home-resto" style="min-height:1400px"></div>`;
 }
 
-function vistaHomeResto() {
+function vistaHomeResto(tk) {
   return `
   <section class="sec alt" id="video"><div class="w dos vid-dos">
     <div><p class="ante">Así es viajar con Japonal</p><h2>Tu viaje, hecho a tu medida.</h2><p class="lead">Cultura, sabores y sorpresas, con tu ruta diseñada contigo y un equipo a tu lado. Míralo en menos de medio minuto.</p>
@@ -211,7 +210,7 @@ function vistaHomeResto() {
     </div>
     <p style="margin-top:18px"><a class="btn sec2" href="${href('descubre-japon/')}">Ver las diez experiencias</a></p>
   </div></section>
-  ${tokioAhora()}
+  ${tk.tokioAhora()}
   ${homeJapones()}
   <section class="sec alt" id="lugares"><div class="w">
     <h2>Los lugares que ya sueñas pisar.</h2><p class="lead">Por aquí empieza casi todo viaje a Japón. Dinos cuáles te llaman y construimos la ruta alrededor.</p>
@@ -251,7 +250,7 @@ function vistaHomeResto() {
     <div><h2>Del primer tren a ese lugar que no quieres perderte.</h2><p class="lead">Tu viaje, bien organizado. La guía y la app reúnen la información que necesitas para seguir tu ruta y disfrutarla a tu manera.</p>
       <ul class="listado" style="margin:16px 0">${ITEM('Itinerario y documentación')}${ITEM('Mapas y recomendaciones')}${ITEM('Horarios y billetes de tu viaje')}</ul>
       <a class="btn sec2" href="${href('como-trabajamos/')}">Descubre cómo lo preparamos</a></div>
-    <div class="hero-img">${art('senso', 'Foto de archivo: templo Senso-ji, Asakusa', 'prio')}</div>
+    <div class="hero-img">${art('senso', 'Foto de archivo: templo Senso-ji, Asakusa')}</div>
   </div></section>
   <section class="sec alt"><div class="w dos">
     <div><h2>Personas que conocen Japón y escuchan tu idea.</h2><p class="lead">Cuéntanos qué te ilusiona, cuánto tiempo tienes y cómo te gusta viajar. Ahí empieza tu ruta.</p><p><a class="btn sec2" href="${href('sobre-nosotros/')}">Conoce Japonal</a></p></div>
@@ -389,7 +388,7 @@ function vistaFicha(ruta) {
     <ol class="migas"><li><a href="${href('japon-viajes/')}">Viajes</a></li><li aria-current="page">${esc(r.titulo)}</li></ol>
     <div class="ficha-top"><div>
       <p class="ante">${esc(alpes ? 'Variante · ' + base.titulo : r.titulo)}</p><h1>${esc(titulo)}</h1><p class="lead">${esc(sub)}</p>
-      <div class="galeria" style="margin-top:20px"><div class="img">${art(r.arte, 'Ilustración de ejemplo de ' + r.titulo)}</div><div class="img">${art('tokyo')}</div><div class="img">${art('jizo')}</div></div>
+      <div class="galeria" style="margin-top:20px"><div class="img">${art(r.arte, 'Ilustración de ejemplo de ' + r.titulo, 'prio')}</div><div class="img">${art('tokyo')}</div><div class="img">${art('jizo')}</div></div>
     </div>
     <aside class="reserva" aria-label="Resumen del viaje"><p class="ante">Tu viaje a medida</p><div class="gran">Desde ${FORMATO_EUR(r.desde)}</div><p class="suave" style="margin:2px 0">por persona, con vuelos</p>
       <ul><li>${icono('check')}${r.dias ? r.dias + ' días con vuelos' + (r.noches ? ' · ' + r.noches + ' noches en Japón' : '') : 'Duración a tu medida'}</li><li>${icono('check')}Ruta adaptable</li><li>${icono('check')}Apoyo en español</li></ul>
@@ -419,7 +418,7 @@ function vistaProceso() {
   return `
   <section class="hero"><div class="w"><div><p class="ante">Así viajamos contigo</p><h1>Tú imaginas el viaje. Lo preparamos contigo.</h1><p class="lead">Una conversación, una ruta que encaja y la información que necesitas para disfrutar Japón a tu ritmo.</p>
     <div class="acciones"><a class="btn" href="${href('disenad-vuestro-viaje/')}">Cuéntanos tu idea</a><a class="enlace" href="#pasos">Ver el proceso</a></div></div>
-    <div class="hero-img">${art('senso', 'Foto de archivo: templo Senso-ji, Asakusa', 'prio')}</div></div></section>
+    <div class="hero-img">${art('senso', 'Foto de archivo: templo Senso-ji, Asakusa')}</div></div></section>
   <section class="sec ancla" id="pasos"><div class="w"><h2>De lo que te ilusiona a lo que vas a vivir.</h2>
     <ol class="pasos">${PASOS_PROCESO.map(([e, t, d]) => `<li><div><span class="peq suave">${e}</span><strong>${t}</strong><span class="suave">${d}</span></div></li>`).join('')}</ol>
     <div class="nota-fuerte"><strong>Cada viaje tiene su ritmo.</strong><span>Si tu itinerario requiere un diseño especial, te explicaremos las condiciones antes de empezar.</span></div></div></section>
@@ -482,9 +481,10 @@ function migasGlobales(main, p) {
 function rellenarHome() {
   const ric = window.requestIdleCallback || ((f) => setTimeout(f, 200));
   /* 1) Resto de la portada (texto y rejillas, sin módulos pesados): al primer momento libre tras pintar el titular. */
-  ric(() => {
+  ric(async () => {
     const r = document.getElementById('home-resto'); if (!r || rutaActual() !== '') return;
-    r.outerHTML = vistaHomeResto(); ligarAcordeones(); ligarConversor(); homeJaponesPost(); tokioAhoraPost();
+    const tk = await import('./home-tokio.js'); if (!document.getElementById('home-resto')) return;
+    document.getElementById('home-resto').outerHTML = vistaHomeResto(tk); ligarAcordeones(); ligarConversor(); homeJaponesPost(); tk.tokioAhoraPost();
     const h = location.hash; if (h) { try { const t = document.querySelector(h); if (t) t.scrollIntoView(); } catch (e) { /* hash no válido */ } }
     /* 2) Opiniones, blog y tarjeta de muestra: módulos que se descargan después de la carga. */
     const hacer = async () => {

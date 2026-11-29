@@ -10,7 +10,11 @@
 <link rel="icon" type="image/png" href="/p/dg3s2y75k5edf7gdue4crt57kqykrbw7ayfjxjwf/assets/img/icono-japonal.png">
 <link rel="preload" href="/p/dg3s2y75k5edf7gdue4crt57kqykrbw7ayfjxjwf/assets/fonts/outfit-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>/* Portada: el póster del hero se pide ya, sin esperar a que arranque la app. */
-(function(){var b=document.querySelector('meta[name=base-demo]').content,p=location.pathname;if(p!==b&&p!==b.slice(0,-1))return;var l=document.createElement('link');l.rel='preload';l.as='image';l.href=b+'assets/img/f/fuji-chureito'+(innerWidth<760?'-640':'')+'.webp';l.fetchPriority='high';document.head.appendChild(l);})();
+(function(){var b=document.querySelector('meta[name=base-demo]').content,p=location.pathname,r=p.indexOf(b)===0?p.slice(b.length).replace(/\/+$/,''):null;if(r===null)return;var s=innerWidth<760?'-640':'';
+function img(n,g){var l=document.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';if(g){var u=b+'assets/img/f/'+n;l.href=u+'-640.webp';l.setAttribute('imagesrcset',u+'-640.webp 640w, '+u+'.webp 1280w');l.setAttribute('imagesizes','(min-width:760px) 600px, 100vw');}else l.href=b+'assets/img/f/'+n+s+'.webp';document.head.appendChild(l);}
+function mod(n){var l=document.createElement('link');l.rel='modulepreload';l.href=b+'assets/js/'+n+'.js';document.head.appendChild(l);}
+var I={'japon-viajes/esencias-de-japon':'kioto-yasaka','japon-viajes/japon-al-completo':'kioto-yasaka','viaje-a-japon-de-12-dias':'onsen','luna-de-miel-en-japon':'kimono'},M={'disenad-vuestro-viaje':['form','test-viaje','muestra-estado'],'descubre-tu-viaje':['test-viaje','experiencias'],'encuentra-tu-ruta':['config']};
+if(r==='')img('fuji-chureito');else if(I[r])img(I[r],1);if(M[r])M[r].forEach(mod);})();
 </script>
 <link rel="stylesheet" href="/p/dg3s2y75k5edf7gdue4crt57kqykrbw7ayfjxjwf/assets/css/app.css">
 <link rel="stylesheet" href="/p/dg3s2y75k5edf7gdue4crt57kqykrbw7ayfjxjwf/assets/nudge/nudge.css">
