@@ -59,6 +59,33 @@ section.alt{background:var(--beige)}
 .pts-c{text-align:center;font-size:14.5px;color:#C9D3DE;margin-top:14px;max-width:440px;margin-left:auto;margin-right:auto}
 .pts-c b{color:#fff}
 @media(max-width:860px){.dolor{grid-template-columns:1fr}}
+.cst{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;margin:28px 0 8px}
+.cst .l{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cst .c{background:var(--card);border:1px solid var(--linea);border-radius:var(--r);padding:22px}
+.cst .c b{display:block;font:700 clamp(30px,3.6vw,46px)/1 var(--f-tit);color:var(--rojo);margin-bottom:8px}
+.cst .c span{font-size:15.5px;color:var(--suave)}
+.cst .c.t{background:var(--rojo-bg);border-color:#E9B8B2}
+.cst .c.t span{color:var(--ink)}
+.cst .n2{background:var(--nav);color:#fff;border-radius:var(--r);padding:26px;display:flex;flex-direction:column;justify-content:center}
+.cst .n2 b{display:block;font:700 clamp(30px,3.6vw,46px)/1 var(--f-tit);color:#FFB48A;margin-bottom:10px}
+.cst .n2 span{font-size:16px;color:#E6ECF3}
+.tiempo{margin:14px 0 0;font-size:18px;color:var(--ink);max-width:80ch}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:34px 0 10px}
+.vs>div{border-radius:var(--r);padding:20px 18px 12px}
+.vs .a{background:#EEF0F2}.vs .b{background:#E4F2F8}
+.vs h4{font:700 19px/1.2 var(--f-tit);text-align:center;margin:0 0 6px;color:var(--nav)}
+.vs svg{display:block;width:100%;height:auto}
+.vs text{font-family:var(--f-txt);font-weight:700;fill:var(--nav)}
+@media(max-width:860px){.cst,.vs{grid-template-columns:1fr}.cst .l{grid-template-columns:1fr}}
+.hero h2.sub b{color:#FF8A57}
+.hb{margin:4px 0 14px}
+.hb .hr{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;margin:9px 0;font:700 15px/1 var(--f-txt);color:#C9D3DE}
+.hb .bar{height:26px;background:rgba(255,255,255,.09);border-radius:999px;overflow:hidden}
+.hb .bar i{display:block;height:100%;background:#8FA3B8;border-radius:999px}
+.hb .r{color:#fff}.hb .r .bar i{background:#FF6B3D}.hb .r b{color:#FF8A57;font-size:20px}
+.hb .hr b{font:700 17px/1 var(--f-tit);min-width:62px;text-align:right}
+.hero p.hb-t{font:700 clamp(26px,3vw,36px)/1.15 var(--f-tit);color:#fff;margin:14px 0 6px}
+.hero p.hb-t em{font-style:normal;color:#FF8A57}
 .hero-i{background:#14202f url(../assets/img/f/fushimi.webp) center/cover no-repeat;min-height:260px;position:relative}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
 .chip{padding:7px 13px;border-radius:999px;font:700 14px/1 var(--f-txt);background:#fff;color:var(--nav)}
@@ -165,8 +192,10 @@ footer a{color:#FFD9BF}
 <div class="hero-t">
 <span class="pill">Hecho para Japonal</span>
 <h1>Crecer sin dejar de ser Japonal.</h1>
-<h2 class="sub">Recuperar visibilidad y hacer más fácil elegir Japonal.</h2>
-<p>Semrush estima una caída del <span data-k="perdidoPct">92,1 %</span> en las visitas orgánicas mensuales entre octubre de 2025 (<span data-k="v1">25.254</span>) y octubre de 2026 (<span data-k="v2">1.988</span>). El diagnóstico empieza contrastando esa señal con vuestros datos. Son visitas estimadas, no viajeros.</p>
+<h2 class="sub">Y recuperar el <b data-k="perdidoPct">92,1 %</b> de visitas que ha perdido vuestra web.</h2>
+<div class="hb" role="img" aria-label="Visitas orgánicas mensuales estimadas por Semrush: 25.254 en octubre de 2025 y 1.988 en octubre de 2026."><div class="hr"><span>Oct 2025</span><div class="bar"><i style="width:100%"></i></div><b data-k="v1">25.254</b></div><div class="hr r"><span>Oct 2026</span><div class="bar"><i id="hb2"></i></div><b data-k="v2">1.988</b></div></div>
+<p class="hb-t">De cada 100 visitas, hoy llegan <em><span data-k="quedan">8</span></em>.</p>
+<p style="font-size:15.5px;color:#C9D3DE">Visitas orgánicas mensuales estimadas por Semrush, no viajeros. El diagnóstico empieza contrastándolo con vuestros datos.</p>
 <p style="font-weight:700;margin-bottom:8px">Vuestro equipo externo de marketing 360</p>
 <div class="chips"><span class="chip">Web</span><span class="chip">Posicionamiento</span><span class="chip">Redes sociales</span><span class="chip o">Anuncios</span><span class="chip o">Correos</span><span class="chip o">Seguimiento de cada solicitud</span></div>
 <p class="nota-h">No garantizamos resultados. El posicionamiento se mueve despacio y antes de seis meses es difícil ver muchos.</p>
@@ -223,7 +252,7 @@ footer a{color:#FFD9BF}
 
 <section id="evidencias" class="alt"><div class="w">
 <span class="eyebrow">Evidencias</span>
-<h2>Partís de una base muy sólida. Y hay una oportunidad grande.</h2>
+<h2>Tenéis una base muy sólida. Lo que se ha roto es la puerta de entrada.</h2>
 <p class="lead">Tres cosas que hemos visto desde fuera, cada una con su fuente y su fecha. Distinguimos lo que se mide de lo que suponemos.</p>
 <div class="cards" style="margin-top:26px">
 <div class="card"><span class="n">Evidencia 1</span><h3>Las visitas desde Google han bajado un <span data-k="perdidoPct">92,1 %</span> en un año</h3><p>De <span data-k="v1">25.254</span> a <span data-k="v2">1.988</span> visitas orgánicas mensuales estimadas, octubre contra octubre.</p><a class="go" href="#grafico">Ver el gráfico</a></div>
@@ -243,7 +272,7 @@ footer a{color:#FFD9BF}
 
 <section id="mercado"><div class="w">
 <span class="eyebrow">Mercado</span>
-<h2>Hay demanda. Falta recuperar presencia.</h2>
+<h2>Viajan más españoles a Japón. A vuestra web llegan muchos menos.</h2>
 <p class="lead">Tres piezas que conviene mirar juntas, cada una con su periodo y su fuente. Describen fenómenos distintos: una demanda que se observa, una visibilidad que se estima y un resultado de negocio que todavía no podemos medir.</p>
 <div class="cifras">
 <div class="cifra"><small class="ct">Demanda observada</small><b>+8,8 %</b><span>Entradas españolas en Japón, enero a octubre de 2026 frente al mismo periodo de 2025. Dato provisional de JNTO.</span></div>
@@ -334,7 +363,7 @@ footer a{color:#FFD9BF}
 
 <section id="recuperar"><div class="w">
 <span class="eyebrow">Recuperar</span>
-<h2>Lo que ha pasado con las visitas, y un escenario para explorar.</h2>
+<h2>Hoy llegan <span data-k="dif">23.266</span> visitas menos al mes que hace un año.</h2>
 <p class="lead">Todo lo que sigue son visitas estimadas por Semrush, nunca viajeros perdidos. El escenario es un ejercicio matemático sobre ese histórico, sin fecha de llegada.</p>
 <div class="cifras" id="cifras"></div>
 
@@ -462,10 +491,26 @@ footer a{color:#FFD9BF}
 
 <section id="alternativa"><div class="w">
 <span class="eyebrow">Una alternativa a contratar</span>
-<h2>Dos puestos nuevos, o un equipo ya montado.</h2>
+<h2>Dos puestos nuevos pueden superar los 200.000 € al año. Y empezarían de cero.</h2>
 <p class="lead">Por los anuncios públicos, Japonal busca una persona que lidere marketing y crecimiento y otra especialista en marketing digital y diseño. No sabemos si siguen abiertos. El anuncio del primer puesto ya contempla buscar partners a los que delegar Google Ads y Meta Ads: es decir, contratar personas para después contratar proveedores.</p>
+<div class="cst">
+<div class="l">
+<div class="c"><b>120.000 €</b><span>Dos puestos al año: 100.000 € brutos más un 20 % de cargas.</span></div>
+<div class="c"><b>+100.000 €</b><span>En proveedores que ese equipo tendrá que contratar: web, posicionamiento, anuncios, diseño, contenidos.</span></div>
+<div class="c t"><b>220.000 €</b><span><strong>Al año, antes de invertir un euro en publicidad.</strong> Y sin contar selección, formación ni herramientas.</span></div>
+</div>
+<div class="n2"><b>A consultar</b><span>Nuestro precio lo concretamos tras un diagnóstico. Os aseguramos que es mucho más económico y, por nuestra experiencia, nuestro conocimiento y un ecosistema 360 ya montado, probablemente más efectivo y más rápido.</span></div>
+</div>
+<p class="fuente">Estimación de Casiopea 360 con salarios de ejemplo, no datos de Japonal: se pueden cambiar en la cuenta de más abajo. Sin IVA.</p>
+<p class="tiempo"><strong>Y antes de producir, el tiempo:</strong> publicar la oferta, seleccionar, incorporar, que esa persona aprenda el negocio y elija y coordine proveedores. Son meses. Mientras tanto, la diferencia con hace un año sigue siendo de unas <strong><span data-k="dif">23.266</span></strong> visitas al mes.</p>
+<h3 style="margin-top:44px;text-align:center">Muchas especialidades. Un solo equipo.</h3>
+<p class="lead" style="text-align:center;margin:0 auto">No necesitáis coordinar siete proveedores. Necesitáis que siete disciplinas trabajen juntas.</p>
+<div class="vs">
+<div class="a"><h4>Dos puestos y proveedores independientes</h4><svg viewBox="0 0 480 390" role="img" aria-label="Siete proveedores independientes (SEO, SEM, diseño web, redes y contenido, CRM y correos, desarrollo y soporte, analítica e IA) que la empresa tiene que coordinar por su cuenta."><rect x="8" y="6" width="236" height="44" rx="10" fill="#fff" stroke="#D5D9DD"/><text x="126" y="34" text-anchor="middle" font-size="17">SEO</text><path d="M244 28H266" stroke="#8A949C" stroke-width="2" fill="none"/><rect x="8" y="60" width="236" height="44" rx="10" fill="#fff" stroke="#D5D9DD"/><text x="126" y="88" text-anchor="middle" font-size="17">SEM</text><path d="M244 82H266" stroke="#8A949C" stroke-width="2" fill="none"/><rect x="8" y="114" width="236" height="44" rx="10" fill="#fff" stroke="#D5D9DD"/><text x="126" y="142" text-anchor="middle" font-size="17">Diseño web</text><path d="M244 136H266" stroke="#8A949C" stroke-width="2" fill="none"/><rect x="8" y="168" width="236" height="44" rx="10" fill="#fff" stroke="#D5D9DD"/><text x="126" y="196" text-anchor="middle" font-size="17">Redes y contenido</text><path d="M244 190H266" stroke="#8A949C" stroke-width="2" fill="none"/><rect x="8" y="222" width="236" height="44" rx="10" fill="#fff" stroke="#D5D9DD"/><text x="126" y="250" text-anchor="middle" font-size="17">CRM y correos</text><path d="M244 244H266" stroke="#8A949C" stroke-width="2" fill="none"/><rect x="8" y="276" width="236" height="44" rx="10" fill="#fff" stroke="#D5D9DD"/><text x="126" y="304" text-anchor="middle" font-size="17">Desarrollo y soporte</text><path d="M244 298H266" stroke="#8A949C" stroke-width="2" fill="none"/><rect x="8" y="330" width="236" height="44" rx="10" fill="#fff" stroke="#D5D9DD"/><text x="126" y="358" text-anchor="middle" font-size="17">Analítica e IA</text><path d="M244 352H266" stroke="#8A949C" stroke-width="2" fill="none"/><path d="M266 28V352M266 190H290" stroke="#8A949C" stroke-width="2" fill="none"/><rect x="290" y="148" width="180" height="84" rx="12" fill="#DDE1E5"/><text x="380" y="186" text-anchor="middle" font-size="18" style="fill:#4A545C">Vuestra</text><text x="380" y="210" text-anchor="middle" font-size="18" style="fill:#4A545C">empresa</text></svg></div>
+<div class="b"><h4>Casiopea 360</h4><svg viewBox="0 0 520 400" role="img" aria-label="Casiopea 360 reúne SEO, SEM, web, redes, CRM, soporte, datos e IA en un solo equipo con un solo interlocutor para la empresa."><path d="M260 168L100 50" stroke="#E2682F" stroke-width="2" fill="none"/><path d="M260 168L420 50" stroke="#E2682F" stroke-width="2" fill="none"/><path d="M260 168L60 150" stroke="#E2682F" stroke-width="2" fill="none"/><path d="M260 168L460 150" stroke="#E2682F" stroke-width="2" fill="none"/><path d="M260 168L60 254" stroke="#E2682F" stroke-width="2" fill="none"/><path d="M260 168L460 254" stroke="#E2682F" stroke-width="2" fill="none"/><path d="M260 168L260 322" stroke="#E2682F" stroke-width="2" fill="none"/><rect x="61.0" y="28" width="78" height="44" rx="12" fill="#fff" stroke="#E2682F" stroke-width="2"/><text x="100" y="57" text-anchor="middle" font-size="18">SEO</text><rect x="381.0" y="28" width="78" height="44" rx="12" fill="#fff" stroke="#E2682F" stroke-width="2"/><text x="420" y="57" text-anchor="middle" font-size="18">SEM</text><rect x="21.0" y="128" width="78" height="44" rx="12" fill="#fff" stroke="#E2682F" stroke-width="2"/><text x="60" y="157" text-anchor="middle" font-size="18">Web</text><rect x="410.0" y="128" width="100" height="44" rx="12" fill="#fff" stroke="#E2682F" stroke-width="2"/><text x="460" y="157" text-anchor="middle" font-size="18">Redes</text><rect x="21.0" y="232" width="78" height="44" rx="12" fill="#fff" stroke="#E2682F" stroke-width="2"/><text x="60" y="261" text-anchor="middle" font-size="18">CRM</text><rect x="396.0" y="232" width="128" height="44" rx="12" fill="#fff" stroke="#E2682F" stroke-width="2"/><text x="460" y="261" text-anchor="middle" font-size="18">Soporte</text><rect x="175.0" y="300" width="170" height="44" rx="12" fill="#fff" stroke="#E2682F" stroke-width="2"/><text x="260" y="329" text-anchor="middle" font-size="18">Datos e IA</text><circle cx="260" cy="168" r="64" fill="#1F2F44"/><text x="260" y="162" text-anchor="middle" font-size="16" style="fill:#fff;letter-spacing:.1em">CASIOPEA</text><text x="260" y="198" text-anchor="middle" font-size="36" style="fill:#fff">360</text><path d="M260 344V356" stroke="#E2682F" stroke-width="2"/><rect x="170" y="356" width="180" height="38" rx="10" fill="#E2682F"/><text x="260" y="381" text-anchor="middle" font-size="17" style="fill:#fff">Vuestra empresa</text></svg></div>
+</div>
 <div class="cards" style="margin-top:26px">
-<div class="card"><span class="n">Camino 1</span><h3>Dos puestos internos</h3><p>Salario y cargas de dos personas. Selección, incorporación y meses hasta conocer el negocio y empezar a producir. Todo depende de acertar con la contratación.</p></div>
+<div class="card"><span class="n">Camino 1</span><h3>Dos puestos internos</h3><p>Salario y cargas de dos personas, selección, incorporación y meses hasta conocer el negocio. Todo depende de acertar con la contratación.</p></div>
 <div class="card"><span class="n">Camino 2</span><h3>Más proveedores</h3><p>Quien dirija marketing tendrá que coordinar web, posicionamiento, anuncios, diseño y contenidos: cada uno con su factura, sus accesos y su calendario.</p></div>
 <div class="card"><span class="n">Camino 3</span><h3>Un solo equipo externo</h3><p>Somos una agencia de marketing digital con un equipo de cinco especialistas (SEO, SEM, diseño, desarrollo y dirección) que trabaja como un solo departamento y con un solo interlocutor.</p></div>
 </div>
@@ -473,10 +518,10 @@ footer a{color:#FFD9BF}
 <h3>Hacer la cuenta con vuestros números</h3>
 <p class="fuente">Las cifras de partida son un ejemplo editable, no datos de Japonal: sustituidlas por las vuestras. Sin IVA. No incluyen selección, formación ni herramientas, que añadirían coste a la ruta interna.</p>
 <div class="fld"><div><label for="a-sal">Salarios brutos anuales de los dos puestos (€)</label><input id="a-sal" type="number" min="0" step="1000" value="100000" inputmode="numeric"></div>
-<div><label for="a-car">Cargas de empresa (%)</label><input id="a-car" type="number" min="0" max="100" step="1" value="30" inputmode="numeric"></div>
+<div><label for="a-car">Cargas de empresa (%)</label><input id="a-car" type="number" min="0" max="100" step="1" value="20" inputmode="numeric"></div>
 <div><label for="a-prov">Proveedores que contrataría ese equipo al año (€)</label><input id="a-prov" type="number" min="0" step="1000" value="100000" inputmode="numeric"></div></div>
-<div class="fld"><div><label for="a-imp">Con Casiopea: implementación inicial (€)</label><input id="a-imp" type="number" min="0" step="500" inputmode="numeric" placeholder="Se concreta tras el diagnóstico"></div>
-<div><label for="a-cuo">Con Casiopea: cuota mensual (€)</label><input id="a-cuo" type="number" min="0" step="100" inputmode="numeric" placeholder="Se concreta tras el diagnóstico"></div></div>
+<div class="fld"><div><label for="a-imp">Con Casiopea: implementación inicial (€)</label><input id="a-imp" type="number" min="0" step="500" inputmode="numeric" placeholder="A consultar"></div>
+<div><label for="a-cuo">Con Casiopea: cuota mensual (€)</label><input id="a-cuo" type="number" min="0" step="100" inputmode="numeric" placeholder="A consultar"></div></div>
 <div class="ctl"><button type="button" class="btn sec" id="a-reset" style="min-height:44px;padding:0 18px">Restablecer</button></div>
 <div class="res" id="a-res" role="status" aria-live="polite"></div>
 <div class="hip" role="note">Un puesto interno y un equipo externo no tienen el mismo alcance: el interno conoce el día a día y decide sobre producto, precio y operaciones. Si ya tenéis a alguien al frente, trabajamos con esa persona. La cuenta compara costes, no valía.</div>
@@ -636,6 +681,7 @@ const V1=S[iO25].v,V2=S[iO26].v,DIF=V1-V2,PERD=(V1-V2)/V1*100,MULT=V1/V2;
 const MAXI=S.reduce((a,s,i)=>s.v>S[a].v?i:a,0);
 const K={perdidoPct:pc0(PERD),mult:MULT.toFixed(1).replace('.',','),v1:fmt(V1),v2:fmt(V2),dif:fmt(DIF),quedan:Math.round(V2/V1*100),pierden:100-Math.round(V2/V1*100)};
 $$('[data-k]').forEach(e=>e.textContent=K[e.dataset.k]);
+$('#hb2').style.width=(V2/V1*100).toFixed(2)+'%';
 $('#pts').innerHTML=Array.from({length:100},(_,i)=>'<i class="'+(i<K.quedan?'v':'p')+'"></i>').join('');
 /* cifras */
 {const a=[['Un mes',S[iS26].v,V2,'de '+labL(iS26)+' a '+labL(iO26)],['Un año',V1,V2,'de '+labL(iO25)+' a '+labL(iO26)],['Dos años',S[iO24].v,V2,'de '+labL(iO24)+' a '+labL(iO26)]];
@@ -693,10 +739,10 @@ $('#tabla').innerHTML='<thead><tr><th>Mes</th><th class="num">Visitas</th><th cl
 function calc(){const sal=v('a-sal'),car=Math.min(v('a-car'),100),pro=v('a-prov');const interno=sal*(1+car/100)+pro;
 let h='<p><strong>Ruta interna, un año:</strong> '+fmt(sal*(1+car/100))+' € en salarios con cargas, más '+fmt(pro)+' € en proveedores: <strong>'+fmt(interno)+' €</strong>.</p>';
 if(has('a-cuo')){const cas=v('a-imp')+v('a-cuo')*12,d=interno-cas;h+='<p><strong>Con Casiopea, primer año:</strong> '+fmt(v('a-imp'))+' € de implementación y '+fmt(v('a-cuo')*12)+' € en cuotas: <strong>'+fmt(cas)+' €</strong>. '+(d>=0?'La diferencia a favor de esta ruta es de '+fmt(d)+' €.':'Con estas cifras la ruta interna cuesta '+fmt(-d)+' € menos.')+'</p>'}
-else h+='<p>Con Casiopea: escribid la implementación y la cuota que se acuerden y aquí aparecerá la comparación.</p>';
+else h+='<p><strong>Con Casiopea:</strong> a consultar tras el diagnóstico. Os aseguramos que es mucho más económico que esta ruta.</p>';
 g('a-res').innerHTML=h}
 ['a-sal','a-car','a-prov','a-imp','a-cuo'].forEach(i=>g(i).addEventListener('input',calc));
-g('a-reset').addEventListener('click',()=>{g('a-sal').value=100000;g('a-car').value=30;g('a-prov').value=100000;g('a-imp').value='';g('a-cuo').value='';calc()});calc()})();
+g('a-reset').addEventListener('click',()=>{g('a-sal').value=100000;g('a-car').value=20;g('a-prov').value=100000;g('a-imp').value='';g('a-cuo').value='';calc()});calc()})();
 /* escenario */
 const EP={p:50};
 const fnum=n=>Math.round(n).toLocaleString('es-ES').replace(/\u00a0/g,'.');
