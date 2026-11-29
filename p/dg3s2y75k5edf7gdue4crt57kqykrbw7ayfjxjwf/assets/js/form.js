@@ -54,21 +54,22 @@ function recomendar() {
 export function vistaSolicitud() {
   return `
   <section class="sec" style="padding-top:28px"><div class="w">
-    <p style="margin:0 0 16px"><a class="enlace" href="${href('japon-viajes/')}">← Volver a las rutas</a></p>
+    <p class="sol-top"><a class="enlace" href="${href('japon-viajes/')}">← Volver a las rutas</a><span class="peq suave">Vista de demostración: no se envía información.</span></p>
     <div class="form-grid"><div>
-      <p class="ante">Tu viaje empieza aquí</p><h1>Empecemos por lo que te ilusiona.</h1>
-      <p class="lead">Cuéntanos lo esencial. Le damos forma juntos. No hace falta tenerlo todo decidido.</p>
+      <h1 class="sol-h1">Empecemos por tu viaje</h1>
+      <p class="sol-lead">Cuéntanos lo esencial. Lo demás lo decidimos contigo.</p>
       <ol class="prog" id="prog" aria-label="Progreso de la solicitud"></ol>
       <div id="bn-ruta"></div>
-      <div class="aviso-demo" role="note"><strong>Vista de demostración.</strong> No se envía información. <button type="button" class="link-btn" id="ejemplo">Rellenar con datos de ejemplo</button>
-        <label style="display:block;margin-top:6px"><input type="checkbox" id="simerr"> Simular un fallo en el siguiente intento de preparar el resumen</label></div>
       <details class="mini-resu" id="mini-resu"><summary>Tu idea, a mano</summary><div id="mini-cuerpo"></div></details>
       <div class="panel" id="panel-form"><div class="resumen-err" id="resumen-err" role="alert" tabindex="-1" hidden>Revisa los campos marcados</div>
         <form id="solicitud" novalidate><div id="paso"></div><div class="nav-form" id="navform"></div></form>
         <p id="estado" role="status" aria-live="polite" style="margin:14px 0 0;font-weight:700"></p></div>
       <div id="cierre" hidden></div>
+      <details class="opc-demo" id="opc-demo"><summary>Opciones de demostración</summary><div class="opc-demo-c"><p class="peq suave" style="margin:0 0 8px">Solo para revisar la demo; no formarían parte de una versión de producción.</p>
+        <p style="margin:0 0 8px"><button type="button" class="link-btn" id="ejemplo">Rellenar con datos de ejemplo</button></p>
+        <label style="display:block"><input type="checkbox" id="simerr"> Simular un fallo en el siguiente intento de preparar el resumen</label></div></details>
     </div>
-    <aside class="lateral" aria-label="Qué esperar"><h2 style="font-size:22px">Tu viaje empieza aquí</h2><div class="img">${art('jizo', 'Foto de archivo: estatua con gorro rojo en un jardín de Kamakura')}</div>
+    <aside class="lateral" aria-label="Qué esperar"><h2 style="font-size:20px">Qué esperar</h2>
       <ul><li>${icono('pin')}Una ruta a tu medida</li><li>${icono('chat')}Apoyo en español</li><li>${icono('cal')}Sin reservar en este paso</li></ul></aside></div>
     <div style="max-width:860px;margin-top:40px"><h2>Dudas sobre la solicitud</h2><div class="acc" id="acc-sol">${FAQ_SOLICITUD.map(([q, a], i) => `<h3><button type="button" aria-expanded="false" aria-controls="fs-${i}" id="fs-b${i}">${esc(q)}${icono('chevron')}</button></h3><div class="pan" id="fs-${i}" role="region" aria-labelledby="fs-b${i}" hidden><p>${esc(a)}</p></div>`).join('')}</div>
     <p class="peq suave">Esta solicitud no confirma una reserva. Si tu itinerario requiere un diseño especial, te explicaremos las condiciones antes de empezar.</p></div>
@@ -238,7 +239,7 @@ export function buildPayload() {
     interests: [...b.intereses], pace: b.ritmo || 'unknown', notes: notasPayload(b),
     contact: null,
     consent: { privacy_acknowledged: null, privacy_notice_version: null, marketing_opt_in: false, marketing_notice_version: null, attribution_consent: false },
-    source: { origin: 'how_it_works', utm: null, referrer_domain: null },
+    source: { origin: S.desdeFicha ? 'trip_detail' : 'how_it_works', utm: null, referrer_domain: null },
     route_selection: { catalog_route_id: b.alt && !['ninguna', 'conf-b'].includes(b.alt) ? b.alt : b.ruta && b.ruta !== 'conf-b' ? b.ruta : null, recommendation_ids: recomendar().items.map((x) => x.id), is_quote: false },
   };
 }
@@ -259,6 +260,7 @@ function pintarProgreso() {
 }
 function pintarRuta() {
   const b = $('#bn-ruta'); if (!b) return;
+  if (S.rutaDesconocida && !brief.ruta && !S.mostrarSelector) { b.innerHTML = '<p class="peq" role="status" style="margin:0 0 14px"><b>No encontramos esa ruta.</b> Puedes empezar sin ruta o <button type="button" class="link-btn" id="elegir-ruta">elegir una de las disponibles</button>.</p>'; return; }
   if (!brief.ruta && !S.mostrarSelector) { b.innerHTML = `<p class="peq" style="margin:0 0 14px">No hace falta tener una ruta para empezar. <button type="button" class="link-btn" id="elegir-ruta">Elegir una ruta</button></p>`; return; }
   b.innerHTML = `<div class="banner-ruta"><span>${brief.ruta ? `Ruta elegida: <b>${esc(nombreRuta(brief.ruta))}</b>` : 'Elige una ruta de partida'}</span><span><label class="sr" for="cambia-ruta">Cambiar la ruta elegida</label><select id="cambia-ruta" style="min-height:44px"><option value="">Sin ruta elegida</option>${idsRuta().map((id) => `<option value="${id}" ${brief.ruta === id ? 'selected' : ''}>${esc(nombreRuta(id))}</option>`).join('')}</select></span></div>`;
 }
@@ -310,7 +312,10 @@ function rellenarEjemplo() {
 }
 
 export function initForm() {
-  const q = new URLSearchParams(location.search); const r = q.get('ruta'); if (r && idsRuta().includes(r)) brief.ruta = r;
+  const q = new URLSearchParams(location.search); const r0 = q.get('ruta');
+  const r = r0 && ({ 'alpes-japoneses': 'alpes', 'japon-al-completo': 'completo', 'esencias-de-japon': 'esencias' }[r0] || r0);
+  S.rutaDesconocida = !!(r0 && !idsRuta().includes(r));
+  if (r && idsRuta().includes(r)) { brief.ruta = r; S.desdeFicha = true; }
   if (ctx.conf && ctx.conf.dur !== undefined && !ctx.confAplicado) {
     const c = ctx.conf; ctx.confAplicado = true;
     if (['10', '12', '15'].includes(c.dur)) { brief.durModo = 'total'; brief.durN = c.dur; S.conocidos.dur = true; }
@@ -353,7 +358,7 @@ export function initForm() {
   });
   $('#estado').addEventListener('click', (e) => { if (e.target.id === 'reintentar') preparar(); });
   $('#bn-ruta').addEventListener('click', (e) => { if (e.target.id === 'elegir-ruta') { S.mostrarSelector = true; pintarRuta(); $('#cambia-ruta').focus(); } });
-  $('#bn-ruta').addEventListener('change', (e) => { if (e.target.id === 'cambia-ruta') { brief.ruta = e.target.value; const u = href('disenad-vuestro-viaje/') + (brief.ruta ? '?ruta=' + brief.ruta : ''); history.replaceState(history.state, '', u); pintarRuta(); pintarMini(); $('#cambia-ruta').focus(); } });
+  $('#bn-ruta').addEventListener('change', (e) => { if (e.target.id === 'cambia-ruta') { brief.ruta = e.target.value; S.rutaDesconocida = false; const u = href('disenad-vuestro-viaje/') + (brief.ruta ? '?ruta=' + brief.ruta : ''); history.replaceState(history.state, '', u); pintarRuta(); pintarMini(); $('#cambia-ruta').focus(); } });
   $('#ejemplo').addEventListener('click', rellenarEjemplo);
   $('#simerr').addEventListener('change', (e) => { S.simError = e.target.checked; });
   $('#cierre').addEventListener('click', (e) => {

@@ -52,10 +52,19 @@ export const RUTAS = [
   },
   {
     id: 'alpes', slug: 'japon-viajes/japon-al-completo/?variante=alpes', titulo: 'Japón por los Alpes',
-    dias: 15, noches: null, durKey: '15', desde: 3500, variante: 'alpes', base: 'completo',
+    dias: 15, noches: 12, durKey: '15', desde: 3500, variante: 'alpes', base: 'completo',
     resumen: 'Kanazawa, Shirakawa-go y Takayama entre Kioto y Tokio.',
-    chip: 'Pueblos de montaña', tipos: ['primera'], ints: ['montana'], arte: 'alpes',
-    etapas: [], fuente: 'Catálogo público de Japonal', ejemplo: true,
+    chip: '12 noches · pueblos de montaña', tipos: ['primera'], ints: ['montana'], arte: 'alpes',
+    /* Etapas propias de la variante (ficha pública de Japonal, contrastada el 29/11/2026): 2+3+1+2+4 = 12 noches. Shirakawa-go es visita sin pernoctación. No hereda nada de la base. */
+    etapas: [
+      { ciudad: 'Osaka', noches: 2, texto: 'Dos noches para empezar el viaje.', lat: 34.69, lon: 135.50 },
+      { ciudad: 'Kioto', noches: 3, texto: 'Tres noches para explorar con calma.', lat: 35.01, lon: 135.77 },
+      { ciudad: 'Kanazawa', noches: 1, texto: 'Una noche para conocer la ciudad.', lat: 36.56, lon: 136.66 },
+      { ciudad: 'Shirakawa-go', noches: 0, texto: 'Visita sin pernoctación.', lat: 36.26, lon: 136.91 },
+      { ciudad: 'Takayama', noches: 2, texto: 'Dos noches en la ciudad de montaña.', lat: 36.14, lon: 137.25 },
+      { ciudad: 'Tokio', noches: 4, texto: 'Cuatro noches para cerrar el viaje.', lat: 35.68, lon: 139.69 },
+    ],
+    fuente: 'Ficha pública de Japonal (revalidar vigencia antes de publicar)', ejemplo: false,
   },
   {
     id: 'luna', slug: 'luna-de-miel-en-japon/', titulo: 'Luna de miel en Japón',

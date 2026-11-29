@@ -41,7 +41,7 @@ function pintarShell() {
   <footer class="pie-sitio" id="pie"><div class="w"><div class="cols">
     <div>${LOGO()}<p class="peq" style="margin-top:12px">Viajes a Japón a medida, siempre acompañados.</p><p class="peq">Demo de rediseño de Casiopea 360. Precios y condiciones: referencias públicas de Japonal verificadas el ${VERIFICADO}; se revalidan antes de publicar.</p></div>
     <div><h2>Viajes</h2><ul><li><a href="${href('japon-viajes/')}">Explora las rutas</a></li><li><a href="${href('luna-de-miel-en-japon/')}">Luna de miel</a></li><li><a href="${href('japon-viajes/familia/')}">En familia</a></li><li><a href="${href('encuentra-tu-ruta/')}">Encuentra tu ruta</a></li></ul></div>
-    <div><h2>Japonal</h2><ul><li><a href="${href('como-trabajamos/')}">Cómo trabajamos</a></li><li><a href="${href('viajar-a-japon/')}">Guías de Japón</a></li><li><a href="${href('guia-de-japon/')}">Guía y app del viaje</a></li><li><a href="${href('sobre-nosotros/')}">Conócenos</a></li><li><a href="${href('contacto/')}">Contacto</a></li></ul></div>
+    <div><h2>Japonal</h2><ul><li><a href="${href('como-trabajamos/')}">Cómo trabajamos</a></li><li><a href="${href('viajar-a-japon/')}">Guías de Japón</a></li><li><a href="${href('guia-de-japon/')}">Tu Kit Japonal (guía y app)</a></li><li><a href="${href('sobre-nosotros/')}">Conócenos</a></li><li><a href="${href('contacto/')}">Contacto</a></li></ul></div>
     <div><h2>Legal y demo</h2><ul><li><a href="${href('privacidad/')}">Política de privacidad</a></li><li><a href="${href('aviso-legal/')}">Aviso legal</a></li><li><a href="${href('demo/')}">Acerca de esta demo</a></li><li><button type="button" class="link-btn" id="ver-registro" style="color:#F5EEE4">Registro local de la demo</button></li></ul></div>
   </div></div></footer>
   <dialog class="reg" id="dlg-reg" aria-labelledby="dlg-reg-t"><h2 id="dlg-reg-t" style="font-size:22px">Registro local de la demo</h2><p class="peq suave">Solo identificadores y valores enumerados, en memoria. Nada se envía a ningún sitio y se borra al recargar.</p><pre id="reg-pre"></pre><button type="button" class="btn sec2" id="dlg-reg-c">Cerrar</button></dialog>`;
@@ -170,12 +170,12 @@ function vistaHome() {
     <p class="peq suave" style="margin-top:14px">Orientación general, sin garantía de clima ni de floración, que cambian cada año.</p>
   </div></section>
   <section class="sec alt" id="cambio"><div class="w dos">
-    <div><h2>De euros a yenes, al momento.</h2><p class="lead">Para hacerte una idea de lo que cuestan las cosas allí. Escribe el cambio del día; el de ejemplo no es una cotización.</p></div>
-    <form class="conv" id="conv" onsubmit="return false" aria-label="Convertidor de euros a yenes">
-      <div class="conv-f"><label for="cv-eur">Euros</label><input id="cv-eur" type="number" inputmode="decimal" min="0" step="any" value="100"></div>
+    <div><h2>Calcula un importe en yenes</h2><p class="lead">Para hacerte una idea de lo que cuestan las cosas allí. Puedes editar el cambio.</p></div>
+    <form class="conv" id="conv" onsubmit="return false" aria-label="Calcula un importe en yenes">
+      <div class="conv-f"><label for="cv-eur">Importe en euros</label><input id="cv-eur" type="number" inputmode="decimal" min="0" step="any" value="100"></div>
       <div class="conv-f"><label for="cv-tc">Yenes por 1 euro</label><input id="cv-tc" type="number" inputmode="decimal" min="0" step="any" value="170"></div>
-      <p class="conv-r" aria-live="polite"><span id="cv-out">17.000</span> yenes</p>
-      <p class="peq suave" style="margin:0">Cambio de ejemplo editable (170 ¥ por euro). Comprueba el cambio real antes de viajar; la comisión de tu banco o casa de cambio puede variarlo.</p>
+      <p class="conv-r" aria-live="polite"><span id="cv-out">17.000</span> yenes</p><p class="peq" id="cv-err" role="alert" style="margin:0;color:var(--accion)" hidden></p>
+      <p class="peq suave" style="margin:0">Tipo de cambio de ejemplo. Puedes editarlo. El importe final depende del cambio aplicado y las comisiones.</p>
     </form>
   </div></section>
   <section class="sec alt"><div class="w">
@@ -183,7 +183,7 @@ function vistaHome() {
     <div class="rejilla" style="margin-top:20px">
       <div class="panel"><h3>Antes de salir</h3><p class="suave">Tu especialista ayuda a elegir la ruta y organiza los servicios de tu propuesta.</p></div>
       <div class="panel"><h3>Todo a mano</h3><p class="suave">Itinerario, documentación y recomendaciones en la guía y en la app.</p></div>
-      <div class="panel"><h3>Ya en Japón</h3><p class="suave">El equipo de Tokio te acompaña por WhatsApp, en español.</p></div>
+      <div class="panel"><h3>Ya en Japón</h3><p class="suave">Hay un equipo de apoyo durante el viaje.</p><p class="peq suave" style="margin:6px 0 0">Canal, idioma y horario: pendientes de confirmar con Japonal.</p></div>
     </div>
     <p style="margin-top:20px"><a class="btn" href="${href('como-trabajamos/')}">Así trabajamos contigo</a></p>
   </div></section>
@@ -274,8 +274,9 @@ function ligarExplorador() {
 
 /* Mapa esquemático del recorrido a partir de datos de paradas (no se extrae de ninguna imagen). */
 function mapaRuta(etapas) {
-  const W = 560, H = 230; const lon = (x) => 30 + (x - 135.2) / (140 - 135.2) * (W - 60); const lat = (y) => 24 + (35.95 - y) / (35.95 - 34.5) * (H - 60);
-  const off = { Osaka: [-10, 22, 'end'], Nara: [8, 24, 'start'], Kioto: [-10, -12, 'end'], Hakone: [0, 24, 'middle'], Tokio: [0, -14, 'middle'] };
+  const W = 560, H = 230; const xs = etapas.map((e) => e.lon), ys = etapas.map((e) => e.lat); const x0 = Math.min(...xs) - 0.25, x1 = Math.max(...xs) + 0.25, y0 = Math.min(...ys) - 0.2, y1 = Math.max(...ys) + 0.2;
+  const lon = (x) => 30 + (x - x0) / (x1 - x0) * (W - 60); const lat = (y) => 24 + (y1 - y) / (y1 - y0) * (H - 60);
+  const off = { Osaka: [-10, 22, 'end'], Nara: [8, 24, 'start'], Kioto: [-10, -12, 'end'], Hakone: [0, 24, 'middle'], Tokio: [0, -14, 'middle'], Kanazawa: [-10, -12, 'end'], 'Shirakawa-go': [0, -14, 'middle'], Takayama: [8, -12, 'start'] };
   const pts = etapas.map((e) => [lon(e.lon), lat(e.lat), e]);
   const linea = pts.map((p) => p.slice(0, 2).join(',')).join(' ');
   const resumen = 'Recorrido esquemático, sin escala: ' + etapas.map((e) => e.ciudad).join(', ') + '.';
@@ -284,15 +285,41 @@ function mapaRuta(etapas) {
     <p class="peq suave" style="margin:8px 0 0">${esc(resumen)} Las mismas etapas están listadas arriba como texto.</p></div>`;
 }
 
-function vistaFicha(ruta) {
-  const alpes = new URLSearchParams(location.search).get('variante') === 'alpes' && ruta === 'completo';
-  const r = RUTAS.find((x) => x.id === (alpes ? 'alpes' : ruta));
+function bloqueRuta(etapas, h2, lead, pie) {
+  const n = (e) => (e.noches ? e.noches + (e.noches === 1 ? ' noche' : ' noches') : 'Visita sin pernoctación');
+  return `<section class="sec alt ancla" id="ruta"><div class="w"><h2>${h2}</h2>
+    <p class="lead">${lead}</p>
+    <div class="dos" style="margin-top:20px"><div><h3>Tu ruta, ciudad a ciudad</h3>
+      <div class="tabs" role="tablist" aria-label="Ciudades de la ruta">${etapas.map((e, i) => `<button role="tab" type="button" id="tab-${i}" aria-selected="${i === 0}" aria-controls="pan-${i}" tabindex="${i === 0 ? 0 : -1}">${e.ciudad}</button>`).join('')}</div>
+      ${etapas.map((e, i) => `<div class="etapa-panel" role="tabpanel" id="pan-${i}" aria-labelledby="tab-${i}" ${i ? 'hidden' : ''}><h4 style="margin-bottom:4px">${e.ciudad} · ${n(e)}</h4><p class="suave" style="margin:0">${esc(e.texto)}</p></div>`).join('')}
+      <h3 style="margin-top:22px">Todas las etapas</h3><ol class="listado" style="padding-left:0">${etapas.map((e) => `<li><span><b>${e.ciudad}</b> · ${n(e).toLowerCase()}. ${esc(e.texto)}</span></li>`).join('')}</ol>
+      <p class="peq suave">${pie}</p></div>
+      <div>${mapaRuta(etapas)}</div></div></div></section>
+`;
+}
+
+/* Resuelve producto + variante de la URL ANTES de pintar nada. Todas las vistas (título, resumen, etapas, mapa, precio, CTA) salen de este modelo. */
+export function resolverFicha(ruta, search = location.search) {
+  const v = new URLSearchParams(search).get('variante');
   const base = RUTAS.find((x) => x.id === 'completo');
-  const completa = ruta === 'completo';
+  if (ruta === 'completo' && v) {
+    const r = RUTAS.find((x) => x.variante === v && x.base === 'completo');
+    if (!r) return { desconocida: v, r: base, base };
+    return { r, base, alpes: v === 'alpes', etapas: r.etapas };
+  }
+  const r = RUTAS.find((x) => x.id === ruta);
+  return { r, base, completa: ruta === 'completo', etapas: r.etapas || [] };
+}
+
+function vistaFicha(ruta) {
+  const F = resolverFicha(ruta); const { base } = F;
+  if (F.desconocida) return `<section class="sec"><div class="w" style="max-width:760px"><ol class="migas"><li><a href="${href('japon-viajes/')}">Viajes</a></li><li aria-current="page">Variante no encontrada</li></ol>
+    <h1>No encontramos esa variante.</h1><p class="lead">La ruta que buscas no está entre las variantes de esta demo. No mezclamos itinerarios: puedes volver a la ruta base o explorar el catálogo.</p>
+    <div class="acciones"><a class="btn" href="${href('japon-viajes/japon-al-completo/')}">Ver Japón al completo</a><a class="btn sec2" href="${href('japon-viajes/')}">Explorar las rutas</a></div></div></section>`;
+  const { r, alpes, completa, etapas } = F;
   const titulo = alpes ? 'Japón por los Alpes, en 15 días.' : completa ? 'Tu primer Japón, en 15 días.' : r.titulo + (r.dias ? ' · ' + r.dias + ' días' : '');
   const sub = alpes ? 'Una variante de montaña de Japón al completo: Kanazawa, Shirakawa-go y Takayama entre Kioto y Tokio.' : completa ? 'De Osaka a Tokio, con Nara, Kioto y una noche de ryokan en Hakone. Una ruta para hacer tuya.' : r.resumen;
   const linkRuta = href('disenad-vuestro-viaje/') + '?ruta=' + r.id;
-  const etapas = base.etapas;
   const mini = `${esc(r.titulo)} · ${r.dias ? r.dias + ' días' : 'a tu medida'} · Desde ${FORMATO_EUR(r.desde)} por persona, con vuelos`;
   ctx.barra = `<p>${mini}</p><a class="btn" href="${linkRuta}">Adapta esta ruta</a>`;
   return `
@@ -308,14 +335,7 @@ function vistaFicha(ruta) {
     ${completa || alpes ? `<nav class="subnav" aria-label="En esta ficha"><a href="#ruta">Ruta</a><a href="#incluye">Qué incluye</a><a href="#experiencias">Experiencias</a><a href="#preguntas">Preguntas</a></nav>` : ''}
   </div></section>
   ${completa ? `
-  <section class="sec alt ancla" id="ruta"><div class="w"><h2>Un recorrido, muchas formas de vivirlo.</h2>
-    <p class="lead">La propuesta de partida tiene 12 noches en Japón. El día de salida y el regreso forman parte de los 15 días.</p>
-    <div class="dos" style="margin-top:20px"><div><h3>Tu ruta, ciudad a ciudad</h3>
-      <div class="tabs" role="tablist" aria-label="Ciudades de la ruta">${etapas.map((e, i) => `<button role="tab" type="button" id="tab-${i}" aria-selected="${i === 0}" aria-controls="pan-${i}" tabindex="${i === 0 ? 0 : -1}">${e.ciudad}</button>`).join('')}</div>
-      ${etapas.map((e, i) => `<div class="etapa-panel" role="tabpanel" id="pan-${i}" aria-labelledby="tab-${i}" ${i ? 'hidden' : ''}><h4 style="margin-bottom:4px">${e.ciudad} · ${e.noches ? e.noches + (e.noches === 1 ? ' noche' : ' noches') : 'Visita de paso'}</h4><p class="suave" style="margin:0">${esc(e.texto)}</p></div>`).join('')}
-      <h3 style="margin-top:22px">Todas las etapas</h3><ol class="listado" style="padding-left:0">${etapas.map((e) => `<li><span><b>${e.ciudad}</b> · ${e.noches ? e.noches + ' ' + (e.noches === 1 ? 'noche' : 'noches') : 'visita de paso'}. ${esc(e.texto)}</span></li>`).join('')}</ol>
-      <p class="peq suave">El orden y las estancias se concretan al preparar tu propuesta.</p></div>
-      <div>${mapaRuta(etapas)}</div></div></div></section>
+  ${bloqueRuta(etapas, 'Un recorrido, muchas formas de vivirlo.', 'La propuesta de partida tiene 12 noches en Japón. El día de salida y el regreso forman parte de los 15 días.', 'El orden y las estancias se concretan al preparar tu propuesta.')}
   <section class="sec ancla" id="incluye"><div class="w dos"><div><h2>Qué contempla esta ruta</h2><h3 style="margin-top:12px">Incluido en la referencia publicada</h3><ul class="listado">${INCLUIDO.map(ITEM).join('')}</ul></div>
     <div><h3 style="margin-top:44px">No incluido salvo indicación</h3><ul class="listado no">${NO_INCLUIDO.map((t) => `<li>${icono('menos')}<span>${t}</span></li>`).join('')}</ul><p class="suave">Tu presupuesto identifica exactamente lo incluido y las condiciones de cada servicio.</p><p class="peq suave">Datos de la ficha pública verificados el ${VERIFICADO}; se revalidan servicios, póliza y condiciones antes de publicar.</p></div></div></section>
   <section class="sec alt ancla" id="experiencias"><div class="w dos"><div><h2>Haz espacio para lo que te ilusiona.</h2><p class="lead">Estas experiencias son opcionales. Se valoran y se añaden a tu propuesta según tu elección.</p>
@@ -324,9 +344,8 @@ function vistaFicha(ruta) {
       <h3 style="margin-top:22px">El viaje es tuyo. La preparación, compartida.</h3><p class="suave">Tu especialista prepara la ruta contigo. La guía y la app reúnen el itinerario, y el equipo de Tokio te acompaña por WhatsApp.</p><p><a class="enlace" href="${href('como-trabajamos/')}">Así trabajamos</a></p></div></div></section>
   <section class="sec ancla" id="preguntas"><div class="w" style="max-width:860px"><h2>Preguntas sobre esta ruta</h2>${acordeon(FAQ_FICHA, 'ff')}
     <div class="nota-fuerte"><strong>Hagamos que esta ruta encaje contigo.</strong><span>Cuéntanos tus fechas y qué te gustaría cambiar.</span><a class="btn" style="justify-self:start;margin-top:8px" href="${linkRuta}">Adapta esta ruta a ti</a></div></div></section>` : alpes ? `
-  <section class="sec alt ancla" id="ruta"><div class="w"><h2>Una variante de montaña.</h2><p class="lead">Kanazawa, Shirakawa-go y Takayama entre Kioto y Tokio. Las etapas y las noches de esta variante las concreta tu especialista; aquí no inventamos un reparto.</p>
-    <p><a class="enlace" href="${href('japon-viajes/japon-al-completo/')}">Ver la ruta base: Japón al completo</a></p></div></section>
-  <section class="sec ancla" id="incluye"><div class="w"><h2>Qué incluye</h2><p class="suave">Incluidos y condiciones: Consultar. Se verifican con Japonal antes de publicar.</p></div></section>
+  ${bloqueRuta(etapas, 'Una variante de montaña.', 'La variante tiene 12 noches en Japón, dentro de los 15 días con vuelos. Shirakawa-go se visita sin pasar la noche.', 'El orden y las estancias se concretan al preparar tu propuesta. <a class="enlace" href="' + href('japon-viajes/japon-al-completo/') + '">Ver la ruta base: Japón al completo</a>')}
+  <section class="sec ancla" id="incluye"><div class="w"><h2>Qué incluye</h2><p class="suave">Servicios incluidos y condiciones de esta variante: <b>pendientes de validar con Japonal</b>. No se copian los de la ruta base.</p></div></section>
   <section class="sec alt ancla" id="experiencias"><div class="w"><h2>Experiencias opcionales</h2><p class="suave">Las experiencias opcionales se presupuestan según tu selección.</p></div></section>
   <section class="sec ancla" id="preguntas"><div class="w" style="max-width:860px"><h2>Preguntas</h2>${acordeon(FAQ_FICHA.slice(0, 3), 'ff')}<p style="margin-top:20px"><a class="btn" href="${linkRuta}">Adapta esta ruta a ti</a></p></div></section>` : `
   <section class="sec alt"><div class="w" style="max-width:860px"><h2>Qué sabemos de esta ruta</h2><p class="lead">${esc(r.resumen)}</p>
@@ -343,7 +362,7 @@ function vistaProceso() {
     <ol class="pasos">${PASOS_PROCESO.map(([e, t, d]) => `<li><div><span class="peq suave">${e}</span><strong>${t}</strong><span class="suave">${d}</span></div></li>`).join('')}</ol>
     <div class="nota-fuerte"><strong>Cada viaje tiene su ritmo.</strong><span>Si tu itinerario requiere un diseño especial, te explicaremos las condiciones antes de empezar.</span></div></div></section>
   <section class="sec alt"><div class="w"><h2>La preparación también se puede ver.</h2><p class="lead">Así se organiza la información de tu viaje.</p>
-    <div class="rejilla" style="margin-top:20px"><div class="panel"><h3>Tu propuesta</h3><p class="suave">La ruta y los servicios que vais a acordar.</p></div><div class="panel"><h3>Tu Kit Japonal</h3><p class="suave">Guía y documentación para llevar contigo.</p></div><div class="panel"><h3>Tu app</h3><p class="suave">El itinerario y la información del recorrido en el móvil.</p></div></div></div></section>
+    <div class="rejilla" style="margin-top:20px"><div class="panel"><h3>Tu propuesta</h3><p class="suave">La ruta y los servicios que vais a acordar.</p></div><div class="panel"><h3>Tu Kit Japonal</h3><p class="suave">Guía y documentación para llevar contigo.</p><p style="margin:8px 0 0"><a class="enlace" href="${href('guia-de-japon/')}">Ver qué es el Kit</a></p></div><div class="panel"><h3>Tu app</h3><p class="suave">El itinerario y la información del recorrido en el móvil.</p></div></div></div></section>
   <section class="sec"><div class="w"><h2>Qué haces tú. Qué prepara Japonal.</h2>
     <div class="quien"><div><b>Tú</b><p style="margin:4px 0 10px">Nos cuentas cómo quieres viajar.</p><b>Japonal</b><p style="margin:4px 0 0">Te ayudamos a convertir la idea en una ruta.</p></div><div><b>Tú</b><p style="margin:4px 0 10px">Revisas la propuesta y decides.</p><b>Japonal</b><p style="margin:4px 0 0">Organizamos los servicios que has contratado.</p></div><div><b>Tú</b><p style="margin:4px 0 10px">Disfrutas Japón a tu ritmo.</p><b>Japonal</b><p style="margin:4px 0 0">Te acompañamos desde Tokio durante el viaje.</p></div></div></div></section>
   <section class="sec alt"><div class="w" style="max-width:860px"><h2>Preguntas frecuentes</h2>${acordeon(FAQ_PROCESO, 'fp')}
@@ -352,7 +371,11 @@ function vistaProceso() {
 
 function ligarHome() {
   const e = $('#cv-eur'), t = $('#cv-tc'), o = $('#cv-out');
-  const calc = () => { const v = parseFloat(String(e.value).replace(',', '.')), r = parseFloat(String(t.value).replace(',', '.')); o.textContent = isFinite(v) && isFinite(r) && v >= 0 && r >= 0 ? new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0 }).format(v * r) : '—'; };
+  const err = $('#cv-err'), num = (x) => { const s = String(x.value).trim().replace(',', '.'); return s === '' ? NaN : Number(s); };
+  const calc = () => { const v = num(e), r = num(t); let m = '';
+    if (!isFinite(v) || v < 0) m = 'Escribe un importe en euros (0 o más).'; else if (!isFinite(r) || r <= 0) m = 'Escribe cuántos yenes das por 1 euro (más de 0).';
+    e.setAttribute('aria-invalid', !isFinite(v) || v < 0 ? 'true' : 'false'); t.setAttribute('aria-invalid', !isFinite(r) || r <= 0 ? 'true' : 'false');
+    err.hidden = !m; err.textContent = m; o.textContent = m ? '—' : new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0 }).format(v * r); };
   if (e && t) { e.addEventListener('input', calc); t.addEventListener('input', calc); calc(); }
   const v = $('#hv'); const c = navigator.connection || {};
   if (v && !matchMedia('(prefers-reduced-motion: reduce)').matches && !c.saveData && !/2g/.test(c.effectiveType || '')) { v.preload = 'auto'; v.play().catch(() => {}); }
@@ -374,7 +397,7 @@ export function pintarRuta({ restaurar = false } = {}) {
   const p = rutaActual(); const main = $('#main'); let html, titulo = TITULOS[p]; let post = null;
   if (p === '') html = vistaHome(), post = () => { ligarAcordeones(); ligarHome(); };
   else if (p === 'japon-viajes') html = vistaExplorador(), post = ligarExplorador;
-  else if (FICHAS[p]) { html = vistaFicha(FICHAS[p]); titulo = RUTAS.find((r) => r.id === FICHAS[p]).titulo + ' | Japonal'; post = () => { ligarAcordeones(); ligarTabs(); log('trip_opened', { ruta: FICHAS[p] }); }; }
+  else if (FICHAS[p]) { html = vistaFicha(FICHAS[p]); { const F = resolverFicha(FICHAS[p]); titulo = F.desconocida ? 'Variante no encontrada | Japonal' : (F.alpes ? 'Japón por los Alpes, en 15 días' : F.r.titulo) + ' | Japonal'; } post = () => { ligarAcordeones(); ligarTabs(); log('trip_opened', { ruta: FICHAS[p] }); }; }
   else if (p === 'como-trabajamos') html = vistaProceso(), post = () => ligarAcordeones();
   else if (p === 'disenad-vuestro-viaje') { html = vistaSolicitud(); post = () => { initForm(); ligarAcordeones(); }; }
   else if (p === 'encuentra-tu-ruta') { const v = vistaConfigurador(); html = v.html; post = v.post; }

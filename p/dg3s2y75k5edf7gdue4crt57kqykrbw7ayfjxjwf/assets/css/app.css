@@ -381,3 +381,17 @@ dialog.reg pre{white-space:pre-wrap;font:14px/1.5 ui-monospace,monospace;backgro
 @media (min-width:760px){.gl{grid-template-columns:1fr 1fr}.gl3{grid-template-columns:repeat(3,1fr)}.gfam{grid-template-columns:repeat(3,1fr)}.gfiltros{grid-template-columns:2fr 1fr auto;align-items:end}.gfiltros-acc{align-self:end}}
 @media (min-width:1100px){.gl{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:759px){#gfiltrar{display:inline-flex}#gcerrar{display:inline-flex}.gfiltros{display:none}.gfiltros.abierto{display:grid;max-height:calc(100dvh - var(--cab) - 24px);overflow:auto}}
+
+/* ---------- Configurador compacto + opciones de demostración ---------- */
+.sol-top{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:center;margin:0 0 10px}
+.sol-h1{font-size:clamp(28px,4vw,38px);line-height:1.1;margin:0 0 6px}.sol-lead{margin:0 0 14px;color:var(--suave);font-size:17px}
+.opc-demo{margin-top:20px;border:1px dashed var(--linea);border-radius:12px;padding:0 14px;font-size:15px}.opc-demo summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--suave)}
+.opc-demo-c{padding:0 0 14px}
+@media(max-width:759px){
+  .sol-top .peq{display:none}.sol-top{margin-bottom:6px}.sol-lead{margin-bottom:10px;font-size:16px}.sol-h1{font-size:26px}
+  .prog{flex-wrap:nowrap;gap:6px;margin-bottom:12px}.prog li:not([aria-current=step]) span:last-child{display:none}
+  .prog li{gap:6px}.prog li[aria-current=step] span:last-child{white-space:nowrap}
+  #bn-ruta{margin-bottom:10px}#bn-ruta .peq{margin-bottom:6px!important}
+}
+
+.pendiente{border:1px dashed var(--linea);border-radius:12px;padding:14px 16px;margin:20px 0;background:var(--card)}.pendiente ul{margin:6px 0 0;padding-left:20px}
