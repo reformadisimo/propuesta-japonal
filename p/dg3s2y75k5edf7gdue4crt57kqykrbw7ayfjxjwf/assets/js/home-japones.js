@@ -47,8 +47,25 @@ const pintar = (frac) => {
 };
 const fin = () => { cancelAnimationFrame(raf); clearInterval(raf); pintar(null); activo = null; };
 const jaVoces = () => { try { return (window.speechSynthesis && speechSynthesis.getVoices().filter((v) => /^ja/i.test(v.lang))) || []; } catch (_) { return []; } };
+/* Saludo del hero: 3 s «Bienvenido / Yōkoso» y después el saludo de la hora en España (antes de las 12 buenos días, de 12 a 21 buenas tardes, el resto buenas noches), con su audio. */
+const saludoHora = () => {
+  let h = 12; try { h = Number(new Intl.DateTimeFormat('es-ES', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Europe/Madrid' }).format(new Date())); } catch (_) { h = new Date().getHours(); }
+  return h >= 6 && h < 12 ? SALUDOS[0] : h >= 12 && h < 21 ? SALUDOS[1] : SALUDOS[2];
+};
+const cambiarSigno = () => {
+  const hs = document.querySelector('.hs[data-hjc]'); if (!hs || hs.dataset.cambiado) return; hs.dataset.cambiado = '1';
+  const s = saludoHora(); const jp = hs.querySelector('.hs-jp'); const es = hs.querySelector('.hs-es'); const ro = hs.querySelector('.hs-ro'); const b = hs.querySelector('.hs-b');
+  const poner = () => {
+    jp.textContent = s.jp.replace('。', ''); jp.style.fontSize = s.jp.length > 6 ? 'clamp(20px,3.4vw,28px)' : '';
+    es.textContent = s.es.replace('Hola / b', 'B').replace(/ \(.*\)/, ''); ro.innerHTML = sil(s.ro.replace('.', '')); ro.setAttribute('aria-label', `Se pronuncia: ${s.ro}`);
+    b.dataset.hj = s.id; b.dataset.t = s.jp; b.setAttribute('aria-label', `Escuchar: ${s.jp}, ${s.es.toLowerCase()}`);
+  };
+  const quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (quieto) { poner(); return; }
+  hs.classList.add('hs-cae'); setTimeout(() => { poner(); hs.classList.remove('hs-cae'); hs.classList.add('hs-sube'); setTimeout(() => hs.classList.remove('hs-sube'), 600); }, 450);
+};
 export function homeJaponesPost() {
-  
+  setTimeout(cambiarSigno, 3000);
   $$('[data-hj]').forEach((b) => b.addEventListener('click', () => {
     const lento = b.dataset.l === '1'; const my = ++tok; const cont = b.closest('[data-hjc]'); const msg = (t) => { const m = (cont && cont.querySelector('.hj-m')) || $('#hj-msg'); if (m) m.textContent = t; };
     try { if (rep) { rep.pause(); rep = null; } speechSynthesis.cancel(); } catch (_) { /* sin audio */ }

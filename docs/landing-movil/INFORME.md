@@ -102,3 +102,7 @@ Clasificación: PRESENTABLE CON RESERVAS.
 - Iris y Hamid (Dotonbori, Osaka) y Cristina y Adrián (luna de miel, yukata en un ryokan) llevan ahora su foto arriba de la tarjeta, con texto alternativo descriptivo, carga diferida y proporción fija (sin saltos de maquetación).
 - Las fotos son recortes de 446 px de las capturas de japonal.com: se ven bien en móvil, pero con los originales saldrían más nítidas. El resto de opiniones (Héctor, Marc, Dani y María, María, Sara) no tienen foto disponible.
 - Sin desbordes a 320, 375, 390, 760 y 1440 px. Captura: `docs/landing-movil/390-opiniones-fotos.png`.
+
+## Saludo del hero de la web
+- A los 3 segundos, «ようこそ / Bienvenido / Yōkoso» cae y llega el saludo de la hora en España: antes de las 12 «Buenos días» (おはようございます), de 12 a 21 «Buenas tardes» (こんにちは), el resto «Buenas noches» (こんばんは). Con su pronunciación que se ilumina y el botón Escuchar con el audio correspondiente.
+- Con «reducir movimiento» el cambio es directo, sin animación. Probado a las 09:30, 15:00 y 22:30 y a 390 px, sin desbordes ni errores.

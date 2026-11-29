@@ -1416,3 +1416,10 @@ html.aa-on .stepper{flex-wrap:wrap;gap:6px}html.aa-on .stepper button{width:44px
 .mom-g .mom:first-child{border-left:5px solid #1f2a4d}
 .mom-g .mom:last-child{border-left:5px solid #2f5d4a}
 .vid .v-v{background:#000}
+
+/* Saludo del hero: las letras caen y llega el saludo de la hora */
+.hs .hs-jp,.hs .hs-t{transition:transform .45s ease,opacity .45s ease}
+.hs-cae .hs-jp,.hs-cae .hs-t{transform:translateY(22px);opacity:0}
+.hs-sube .hs-jp,.hs-sube .hs-t{animation:hs-llega .55s ease both}
+@keyframes hs-llega{from{transform:translateY(-22px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.hs .hs-jp,.hs .hs-t{transition:none}.hs-sube .hs-jp,.hs-sube .hs-t{animation:none}}
