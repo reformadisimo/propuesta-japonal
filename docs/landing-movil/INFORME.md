@@ -161,3 +161,11 @@ La pincelada del precio, las de los títulos y la ruta del mapa no aparecían en
 ## Landing: el sello 旅 de la portada cae junto con las letras
 
 El sello rojo de la esquina de la foto está oculto al cargar y, a los 2 s, cae a la vez que las letras (2,6 s: llega girado desde arriba, se pasa un poco y se asienta en su sitio). Con "reducir movimiento" se ve quieto desde el principio. Probado a 390 px: sin desbordes ni errores.
+
+## Tres gracias más
+
+1. Mapas de ruta (fichas): bajo o sobre cada ciudad aparece su nombre en japonés (東京, 京都, 大阪, 奈良, 箱根…) en rojo pequeño, a la vez que el punto. Es decoración (`aria-hidden`).
+2. Landing, opiniones: las cinco estrellas se encienden una a una (0,22 s entre ellas, con un pequeño giro) al verse la tarjeta. Quietas con "reducir movimiento".
+3. Landing, saludo de la portada: mientras suena el audio, las letras laten con un brillo suave y el icono del altavoz pulsa; se para al acabar. (El audio no se probó en el navegador de pruebas.)
+
+Probado a 1280 y 390 px sin desbordes ni errores.

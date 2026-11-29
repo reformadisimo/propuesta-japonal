@@ -39,7 +39,7 @@ const iniciar = () => {
         const l = s.querySelector('polyline'); if (l) l.classList.add('rt-l');
         const cs = s.querySelectorAll('circle'); const tt = (i) => `${(0.3 + (cs.length > 1 ? i / (cs.length - 1) : 0) * 3.5).toFixed(2)}s`;
         cs.forEach((c, i) => { c.classList.add('rt-p'); c.style.setProperty('--dl', tt(i)); });
-        s.querySelectorAll('text').forEach((t, i) => { t.classList.add('rt-t'); t.style.setProperty('--dl', tt(i)); });
+        let ci = -1; s.querySelectorAll('text').forEach((t) => { if (!t.hasAttribute('aria-hidden')) ci++; t.classList.add('rt-t'); t.style.setProperty('--dl', tt(Math.max(ci, 0))); });
         const g = document.createElementNS(NS, 'path'); const w = 560, H = 230; let d = '';
         for (let x = 0; x < w; x += 28) d += `M${x} ${H - 8} a14 14 0 0 1 28 0 `;
         g.setAttribute('d', d); g.setAttribute('fill', 'none'); g.setAttribute('stroke', '#A83A2A'); g.setAttribute('stroke-width', '1'); g.setAttribute('opacity', '.12'); s.appendChild(g);

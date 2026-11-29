@@ -336,6 +336,7 @@ function ligarExplorador() {
 }
 
 /* Mapa esquemático del recorrido a partir de datos de paradas (no se extrae de ninguna imagen). */
+const KANJI = { Tokio: '東京', Kioto: '京都', Osaka: '大阪', Nara: '奈良', Hakone: '箱根', Hiroshima: '広島', Kanazawa: '金沢', Takayama: '高山', 'Shirakawa-go': '白川郷' };
 function mapaRuta(etapas) {
   const W = 560, H = 230; const xs = etapas.map((e) => e.lon), ys = etapas.map((e) => e.lat); const x0 = Math.min(...xs) - 0.25, x1 = Math.max(...xs) + 0.25, y0 = Math.min(...ys) - 0.2, y1 = Math.max(...ys) + 0.2;
   const lon = (x) => 30 + (x - x0) / (x1 - x0) * (W - 60); const lat = (y) => 24 + (y1 - y) / (y1 - y0) * (H - 60);
@@ -344,7 +345,7 @@ function mapaRuta(etapas) {
   const linea = pts.map((p) => p.slice(0, 2).join(',')).join(' ');
   const resumen = 'Recorrido esquemático, sin escala: ' + etapas.map((e) => e.ciudad).join(', ') + '.';
   return `<div class="mapa"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(resumen)}"><rect width="${W}" height="${H}" rx="10" fill="#F3EADD"/><polyline points="${linea}" fill="none" stroke="#A83A2A" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>
-    ${pts.map(([x, y, e]) => { const o = off[e.ciudad] || [0, -12, 'middle']; return `<circle cx="${x}" cy="${y}" r="7" fill="#A83A2A" stroke="#fff" stroke-width="2"/><text x="${x + o[0]}" y="${y + o[1]}" text-anchor="${o[2]}" font-family="Mulish,sans-serif" font-weight="700" font-size="15" fill="#2A2422">${e.ciudad}</text>`; }).join('')}</svg>
+    ${pts.map(([x, y, e]) => { const o = off[e.ciudad] || [0, -12, 'middle']; return `<circle cx="${x}" cy="${y}" r="7" fill="#A83A2A" stroke="#fff" stroke-width="2"/><text x="${x + o[0]}" y="${y + o[1]}" text-anchor="${o[2]}" font-family="Mulish,sans-serif" font-weight="700" font-size="15" fill="#2A2422">${e.ciudad}</text>${KANJI[e.ciudad] ? `<text x="${x + o[0]}" y="${y + o[1] + (o[1] > 0 ? 17 : -18)}" text-anchor="${o[2]}" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif" font-size="13" fill="#A83A2A" aria-hidden="true">${KANJI[e.ciudad]}</text>` : ''}`; }).join('')}</svg>
     <p class="peq suave" style="margin:8px 0 0">${esc(resumen)} Las mismas etapas están listadas arriba como texto.</p></div>`;
 }
 

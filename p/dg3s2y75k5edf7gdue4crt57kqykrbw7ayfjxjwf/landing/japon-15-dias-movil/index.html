@@ -46,6 +46,12 @@ header.h a.c{display:inline-flex;align-items:center;min-height:44px;padding:0 4p
 .hero .im{position:relative;aspect-ratio:2/1;background:#22343b;overflow:hidden}
 .hero .im img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
 .hero .im:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.35))}
+.sal.sonando .sal-jp{animation:sal-late 1.1s ease-in-out infinite}.sal.sonando .sal-b svg{animation:sal-onda .8s ease-in-out infinite;transform-origin:left center}
+@keyframes sal-late{0%,100%{text-shadow:0 0 0 rgba(255,255,255,0)}50%{text-shadow:0 0 18px rgba(255,255,255,.85),0 0 4px rgba(255,255,255,.6)}}
+@keyframes sal-onda{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.es-e{display:inline-block;opacity:0}.st.st-on .es-e{animation:es-pop .5s cubic-bezier(.3,1.6,.5,1) var(--d,0s) forwards}
+@keyframes es-pop{0%{opacity:0;transform:scale(0) rotate(-40deg)}100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.es-e{opacity:1}}
 .hanko.hk-pre{opacity:0}.hanko.hk-go{animation:hk-cae 2.6s cubic-bezier(.2,1.1,.3,1) both}
 @keyframes hk-cae{0%{opacity:0;transform:translate(-70px,-230px) rotate(-48deg) scale(.45);filter:blur(5px)}55%{opacity:1;transform:translate(-12px,-20px) rotate(-18deg) scale(1);filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}80%{transform:translate(0,3px) rotate(-6deg) scale(1.15)}100%{opacity:1;transform:rotate(-6deg);filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}}
 .hanko{position:absolute;right:14px;bottom:14px;width:48px;height:48px;z-index:2;transform:rotate(-6deg);filter:drop-shadow(0 1px 2px rgba(0,0,0,.35));pointer-events:none}
@@ -715,8 +721,8 @@ let cur={id:'yokoso',jp:'ようこそ',es:'Bienvenido',ro:'Yōkoso'},au=null;
 const b=$('sal-b');
 b.addEventListener('click',()=>{try{if(au){au.pause();au=null}}catch(_){}
  const a=new Audio('../../assets/audio/mp3/'+cur.id+'-normal.mp3?v=3');au=a;
- a.onplaying=()=>{$('sal-st').textContent='Reproduciendo. Voz sintética de demostración.'};
- a.onerror=()=>{$('sal-st').textContent='No se ha podido reproducir el audio en este dispositivo.'};
+ a.onplaying=()=>{sal.classList.add('sonando');$('sal-st').textContent='Reproduciendo. Voz sintética de demostración.'};a.onended=a.onpause=()=>sal.classList.remove('sonando');
+ a.onerror=()=>{sal.classList.remove('sonando');$('sal-st').textContent='No se ha podido reproducir el audio en este dispositivo.'};
  const p=a.play();if(p&&p.catch)p.catch(()=>{$('sal-st').textContent='No se ha podido reproducir el audio en este dispositivo.'});
  try{window.dataLayer&&window.dataLayer.push({event:'audio_play',landing_id:'japon-15-dias-movil',expresion:cur.ro,via:'saludo_portada'})}catch(_){}});
 const poner=g=>{cur=g;const j=$('sal-jp');j.innerHTML=quieto?g.jp:letras(g.jp);$('sal-es').textContent=g.es;$('sal-ro').textContent=g.ro;b.dataset.id=g.id;b.setAttribute('aria-label','Escuchar: '+g.jp+', '+g.es.toLowerCase());$('sal-jp').setAttribute('aria-label',g.jp)};
@@ -746,6 +752,18 @@ l.forEach(el=>{const t=el.textContent,a=[...t];el.setAttribute('aria-label',t);
  el.innerHTML=a.map((c,i)=>{const d=i%2?1:-1;return '<span class="vl-c" aria-hidden="true" style="--x:'+d*(50+(i*47)%100)+'px;--y:'+-(120+(i*53)%80)+'px;--r:'+d*(20+(i*17)%25)+'deg;--d:'+(i*.3).toFixed(2)+'s">'+c+'</span>'}).join('');io.observe(el)});
 })();
 </script>
+<script>
+/* Estrellas de las opiniones: se encienden una a una al verse. */
+(()=>{'use strict';
+let mov=false;try{mov=!!sessionStorage.getItem('jp-mov')||/[?&]mov=1/.test(location.search)}catch(_){}
+if(!mov&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+if(!('IntersectionObserver' in window))return;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('st-on');io.unobserve(e.target)}}),{threshold:.8});
+document.querySelectorAll('.st > span[aria-hidden="true"]').forEach(sp=>{const t=sp.textContent;if(!/^★+$/.test(t.trim()))return;
+ sp.innerHTML=[...t.trim()].map((c,i)=>'<span class="es-e" style="--d:'+(i*.22).toFixed(2)+'s">'+c+'</span>').join('');io.observe(sp.parentNode)});
+})();
+</script>
+
 
 
 </body>
