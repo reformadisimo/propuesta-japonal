@@ -14,7 +14,11 @@ export const RUTAS = {
 export const ENTORNO = { lively: 'Un entorno animado', calm: 'Un entorno tranquilo' };
 export const noches = (r) => r.tramos.reduce((s, t) => s + t[1], 0);
 
-const selValida = (s) => ({ route: s && RUTAS[s.route] ? s.route : null, environment: s && ENTORNO[s.environment] ? s.environment : null });
+/* Validación estricta: solo claves propias de las tablas (nunca constructor, toString, __proto__…) y solo cadenas. */
+const isRecord = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+const tiene = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const enumValue = (map, v) => (typeof v === 'string' && tiene(map, v) ? v : null);
+const selValida = (s) => { const x = isRecord(s) ? s : {}; return { route: enumValue(RUTAS, x.route), environment: enumValue(ENTORNO, x.environment) }; };
 const hayAlgo = (s) => !!(s && (s.route || s.environment));
 let almacenOk = null;
 
@@ -25,21 +29,29 @@ function probarAlmacen() {
 }
 export const almacenamientoDisponible = () => probarAlmacen();
 
+/* v2: versión, estructura e identidad de la muestra. Si algo falla se descarta el registro entero (no se rescata nada). */
+function validarV2(j) {
+  if (!isRecord(j) || j.v !== 2 || j.sample_id !== SAMPLE_ID) return null;
+  const h = isRecord(j.handoff) ? j.handoff : {};
+  const status = ['idle', 'included', 'excluded'].includes(h.status) ? h.status : 'idle';
+  const snapshot = status === 'included' ? selValida(h.selection) : null;
+  const handoff = status === 'included' && hayAlgo(snapshot)
+    ? { status: 'included', selection: snapshot }
+    : { status: status === 'excluded' ? 'excluded' : 'idle', selection: null };
+  return { selection: selValida(j.selection), handoff };
+}
 function leerAlmacen() {
-  const vacio = { selection: selValida(null), handoff: { status: 'idle', selection: null } };
-  if (!probarAlmacen()) return vacio;
+  const vacio = () => ({ selection: selValida(null), handoff: { status: 'idle', selection: null } });
+  if (!probarAlmacen()) return vacio();
   try {
-    const j = JSON.parse(sessionStorage.getItem(KEY) || 'null');
-    if (j && j.v === 2) {
-      const st = ['idle', 'included', 'excluded'].includes(j.handoff && j.handoff.status) ? j.handoff.status : 'idle';
-      const hs = st === 'included' ? selValida(j.handoff.selection) : null;
-      return { selection: selValida(j.selection), handoff: hayAlgo(hs) || st === 'excluded' ? { status: st, selection: hs } : { status: 'idle', selection: null } };
-    }
-    /* Migración de v1: se conservan las selecciones válidas, sin inventar que quisieran continuar. */
-    const v1 = JSON.parse(sessionStorage.getItem(KEY_V1) || 'null');
-    if (v1 && v1.v === 1) return { selection: selValida({ route: v1.r, environment: v1.e }), handoff: { status: 'idle', selection: null } };
-  } catch (_) { /* JSON o versión inválidos: se descartan */ }
-  return vacio;
+    /* Un v2 presente pero inválido (JSON roto, versión, estructura o identidad) devuelve estado vacío: no se mira v1. */
+    const raw2 = sessionStorage.getItem(KEY);
+    if (raw2 !== null) return validarV2(JSON.parse(raw2)) || vacio();
+    /* Migración de v1 solo si no existe la clave v2: se conservan las selecciones válidas, nunca una exclusión ni un handoff. */
+    const raw1 = sessionStorage.getItem(KEY_V1);
+    if (raw1 !== null) { const v1 = JSON.parse(raw1); if (isRecord(v1) && v1.v === 1) return { selection: selValida({ route: v1.r, environment: v1.e }), handoff: { status: 'idle', selection: null } }; }
+  } catch (_) { /* JSON roto: se descarta */ }
+  return vacio();
 }
 function escribir() {
   if (!probarAlmacen()) return;
@@ -53,8 +65,9 @@ export function estado() {
 /* Recarga completa o llegada desde otra página: vuelve a leer lo guardado (si hay almacenamiento). */
 export function recargarEstado() { ctx.muestraEstado = null; return estado(); }
 
-export function elegir(campo, valor) {
-  const e = estado(); e.selection = { ...e.selection, [campo]: valor || null }; escribir(); return e;
+export function elegir(campo, valor) { /* solo route y environment; normaliza la selección y no toca el handoff */
+  const e = estado(); if (campo !== 'route' && campo !== 'environment') return e;
+  e.selection = selValida({ ...e.selection, [campo]: valor }); escribir(); return e;
 }
 export function incluir() { /* un nuevo CTA sustituye la copia y reincorpora las preferencias */
   const e = estado(); const s = { ...e.selection };
@@ -68,7 +81,8 @@ export const incluido = () => { const h = estado().handoff; return h.status === 
 const ENT_CORTO = { lively: 'entorno animado', calm: 'entorno tranquilo' };
 const RUTA_CORTO = { with_hakone: 'mantener Hakone', more_kyoto: 'más tiempo en Kioto' };
 /* Resumen humano, compuesto una sola vez y sin tocar las notas de la persona. No lleva identificadores ni fija fechas ni duración. */
-export function resumenTexto(sel) {
+export function resumenTexto(entrada) {
+  const sel = selValida(entrada);
   if (!hayAlgo(sel)) return '';
   const p = [];
   if (sel.route) { const r = RUTAS[sel.route]; p.push('Ruta: ' + RUTA_CORTO[sel.route] + ' (' + r.tramos.map((t) => t[0] + ' ' + t[1]).join(' · ') + ')'); }
@@ -76,7 +90,7 @@ export function resumenTexto(sel) {
   return 'Preferencias del viaje de ejemplo (contexto, no fijan fechas, viajeros ni duración). ' + p.join('. ') + '.';
 }
 export const resumenIncluido = () => resumenTexto(incluido());
-export const filasPreferencias = (sel) => [
+export const filasPreferencias = (entrada) => { const sel = selValida(entrada); return [
   sel.route ? 'Ruta: ' + RUTA_CORTO[sel.route] : '',
   sel.environment ? 'Alojamiento: ' + ENT_CORTO[sel.environment] : '',
-].filter(Boolean);
+].filter(Boolean); };

@@ -224,7 +224,7 @@ function iniciarPildora() {
   const x = document.createElement('button'); x.type = 'button'; x.className = 'evf-x'; x.setAttribute('aria-label', 'Cerrar el aviso y dejar el botón abajo'); x.innerHTML = '&times;';
   document.body.append(p, x); pildoraEl = p;
   let sube = false, tmo = 0, tdock = 0, hecho = false;
-  const libre = () => !document.hidden && !document.querySelector('dialog[open]') && $('#mpanel').hidden;
+  const libre = () => !document.body.classList.contains('en-muestra') && !document.hidden && !document.querySelector('dialog[open]') && $('#mpanel').hidden;
   const colocarX = () => { const r = p.getBoundingClientRect(); x.style.left = (r.right - 14) + 'px'; x.style.top = (r.top - 18) + 'px'; };
   const baja = () => {
     if (!sube) return; sube = false; clearTimeout(tdock); x.style.display = 'none'; p.classList.remove('up'); p.classList.add('dk');

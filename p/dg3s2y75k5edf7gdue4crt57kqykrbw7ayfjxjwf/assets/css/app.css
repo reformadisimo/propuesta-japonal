@@ -850,3 +850,25 @@ ul.falta{padding-left:20px}ul.falta li{margin:6px 0}
 .fr-acc{display:flex;gap:8px}.fr[hidden],.fr-ul[hidden]{display:none}
 .fr-dlg{border:0;border-radius:20px;padding:28px;max-width:min(96vw,900px);width:100%;text-align:center}.fr-dlg::backdrop{background:rgba(0,0,0,.6)}
 .fr-dlg-es{font-size:20px;margin:0 0 8px}.fr-dlg-jp{font-size:clamp(34px,9vw,84px);line-height:1.2;margin:0 0 8px;font-weight:700}.fr-dlg-ro{font-size:20px;color:var(--suave);margin:0 0 20px}
+
+/* Remate 9,5: comparación breve, resumen visual y sin promoción central */
+body.en-muestra .evf,body.en-muestra .evf-x{display:none!important}
+.mu-h4{margin:0 0 4px;font:700 20px/1.25 var(--f-tit)}
+#mu-root .mu-campo{scroll-margin-top:calc(var(--cab) + 16px)}
+.mu-card .mu-ct{gap:8px}
+.mu-ciud-c{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));margin:0 0 12px}
+.mu-ciud li{padding:10px 12px}
+#mu-reparto{margin:0 0 10px}
+.mu-resu{display:grid;gap:18px}
+.mu-res-foto .mu-fig img,.mu-res-foto .mu-fig svg{aspect-ratio:16/10}
+.mu-res-foto .mu-gran{margin:0 0 10px}
+.mu-por{margin:0 0 12px;font-weight:700}
+.mu-resu .mu-lista li{padding:12px 14px}
+.mu-resu .link-btn{text-decoration:underline;font-weight:700;color:var(--ink);background:transparent;border:0;cursor:pointer;padding:0}
+@media(min-width:760px){.mu-resu{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}.mu-res-cuerpo{display:block}}
+@media(max-width:999px){.mu-cta-pag{display:none}}
+
+/* Portada en móvil: el recorte vertical deja fuera la pagoda; se desplaza el encuadre para que entren el Fuji y la pagoda */
+@media(max-width:759px){.hero-video{object-position:62% 50%}.hero-foto{background-position:62% 50%}}
+@media(max-width:759px) and (prefers-reduced-motion:reduce){.hero-foto{background:#141a2b url(../img/f/fuji-chureito.webp) 62% 50%/cover}}
+@media(max-width:759px){.evf,.evf-x{display:none!important}}

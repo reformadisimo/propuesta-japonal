@@ -406,7 +406,7 @@ function actualizarBarra() { pintarDock(); }
 
 export function pintarRuta({ restaurar = false } = {}) {
   limpiarOverlays(); ctx.accion = null;
-  const p = rutaActual(); document.body.classList.toggle('en-muestra', p === 'asi-preparamos-tu-viaje'); const main = $('#main'); let html, titulo = TITULOS[p]; let post = null;
+  const p = rutaActual(); document.body.classList.toggle('en-muestra', p === 'asi-preparamos-tu-viaje' || p === 'disenad-vuestro-viaje'); const main = $('#main'); let html, titulo = TITULOS[p]; let post = null;
   if (p === '') html = vistaHome(), post = () => { ligarAcordeones(); ligarHome(); };
   else if (p === 'japon-viajes') html = vistaExplorador(), post = ligarExplorador;
   else if (FICHAS[p]) { html = vistaFicha(FICHAS[p]); { const F = resolverFicha(FICHAS[p]); titulo = F.desconocida ? 'Variante no encontrada | Japonal' : (F.alpes ? 'Japón por los Alpes, en 15 días' : F.r.titulo) + ' | Japonal'; } post = () => { ligarAcordeones(); ligarTabs(); log('trip_opened', { ruta: FICHAS[p] }); }; }
