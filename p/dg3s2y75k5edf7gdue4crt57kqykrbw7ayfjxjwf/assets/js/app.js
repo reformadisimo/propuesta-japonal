@@ -168,10 +168,12 @@ function vistaHome() {
       <h1>Tu Japón, a tu manera.</h1>
       <p class="lead">Diseñamos tu ruta contigo. Viajas a tu ritmo, con un equipo en español a tu lado, antes y durante el viaje.</p>
       <div class="acciones"><a class="btn" href="${href('disenad-vuestro-viaje/')}">Diseña tu viaje</a><a class="btn ghost" href="${href('asi-preparamos-tu-viaje/')}">Así preparamos tu viaje</a></div>
-      <p class="peq" style="margin:0;opacity:.85">Desde 3.000 € por persona, con vuelos. Precio orientativo: el importe final depende de las fechas, los alojamientos y los servicios de tu propuesta.</p>
+      <p class="precio-hero"><strong>Desde 3.000 € por persona</strong><span>Con vuelos · precio orientativo</span></p>
+      <p class="peq" style="margin:0;opacity:.85">El importe final depende de las fechas, los alojamientos y los servicios de tu propuesta.</p>
       <p class="credito">Imagen de archivo, no es de Japonal.</p>
     </div>
   </section>
+  <section class="momento" aria-labelledby="mom-t"><div class="w"><h2 id="mom-t">¿En qué momento estás?</h2><div class="mom-g"><a class="mom" href="${href('descubre-tu-viaje/')}"><strong>Voy a viajar</strong><span>Test, rutas y guías.</span></a><a class="mom" href="${href('japon-en-el-bolsillo/')}"><strong>Ya estoy en Japón</strong><span>Comer, moverte y pedir ayuda.</span></a></div></div></section>
   <div class="franja"><div class="w"><ul><li>${icono('ruta')}Ruta a medida</li><li>${icono('kit')}Kit de viaje</li><li>${icono('tokio')}Equipo en Tokio</li></ul></div></div>
   <section class="sec alt" id="video"><div class="w dos vid-dos">
     <div><p class="ante">Así es viajar con Japonal</p><h2>Tu viaje, hecho a tu medida.</h2><p class="lead">Cultura, sabores y sorpresas, con tu ruta diseñada contigo y un equipo a tu lado. Míralo en menos de medio minuto.</p>

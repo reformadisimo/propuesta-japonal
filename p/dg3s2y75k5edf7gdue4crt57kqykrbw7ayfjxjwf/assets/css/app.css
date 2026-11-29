@@ -1278,3 +1278,28 @@ article.fr{display:block;padding:0;border:0;gap:0}article.fr>.fr-h{width:100%}
 .hj-ro{font:700 1.15rem/1.3 var(--f-tit);color:var(--ink)}
 .hj-ro.oyendo .jc-sil{color:#cdbfae;transition:color .12s}.hj-ro.oyendo .jc-sil.on{color:var(--accion)}
 @media(prefers-reduced-motion:reduce){.hj-ro.oyendo .jc-sil{transition:none}}
+/* ---- móvil primero (29-nov): sistema común ---- */
+.precio-hero{margin:0 0 6px;display:flex;flex-direction:column;gap:2px}
+.precio-hero strong{font-size:1.25rem;line-height:1.2}
+.precio-hero span{font-size:.875rem;opacity:.85}
+.momento{padding:20px 0 8px}
+.momento h2{font-size:1.375rem;margin:0 0 12px}
+.mom-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mom{display:flex;flex-direction:column;gap:4px;padding:16px;min-height:88px;border:1px solid var(--linea);border-radius:16px;background:var(--card);text-decoration:none;color:inherit}
+.mom strong{font-size:1.0625rem}
+.mom span{font-size:.9375rem;color:var(--suave,#5b5149)}
+.mom:hover,.mom:focus-visible{border-color:var(--rojo,#a8392a)}
+@media(max-width:380px){.mom-g{grid-template-columns:1fr}}
+@media(max-width:640px){
+ .demo-banner{font-size:12px;line-height:1.35;padding:6px var(--pad)}
+ .mega-c a,p.rv a.enlace,.or-nav a,ol>li>a:only-child,.pie-sitio ul a{display:inline-flex;align-items:center;min-height:44px}
+ .or-nav{gap:0 18px}
+}
+@media(max-width:640px){
+ p.fr-r a,.crumb a,.migas a,nav[aria-label*="migas" i] a,nav[aria-label*="Ruta" i] a,.or-nav a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+ .bs-sos a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;justify-content:center}
+}
+@media(max-width:640px){
+ .or-hd a,.bs-hd a,.gc-hd a{display:inline-flex;align-items:center;min-height:44px}
+ .acciones a.enlace,.panel.rv a.enlace{display:inline-flex;align-items:center;min-height:44px}
+}
