@@ -872,3 +872,10 @@ body.en-muestra .evf,body.en-muestra .evf-x{display:none!important}
 @media(max-width:759px){.hero-video{object-position:62% 50%}.hero-foto{background-position:62% 50%}}
 @media(max-width:759px) and (prefers-reduced-motion:reduce){.hero-foto{background:#141a2b url(../img/f/fuji-chureito.webp) 62% 50%/cover}}
 @media(max-width:759px){.evf,.evf-x{display:none!important}}
+
+/* Cabecera móvil: las etiquetas no se parten y el logo cede sitio */
+.busca,.burger{white-space:nowrap;flex:none}
+@media(max-width:480px){.cab .w{gap:8px}.marca img{height:40px}.busca span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.busca{padding:0 12px}}
+/* Botones seguidos con aire entre ellos, también al partirse en dos líneas */
+.btn-fila{display:flex;flex-wrap:wrap;gap:14px}
+.btn-fila .btn{margin:0}
