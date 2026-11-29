@@ -19,9 +19,9 @@ export const INTERESES = {
   naturaleza: { t: 'Naturaleza y senderismo', img: 'fuji-lago', form: 'nature' },
   anime: { t: 'Anime y videojuegos', img: 'shinjuku', form: 'anime' },
   arquitectura: { t: 'Arquitectura y diseño', img: 'torre', form: 'culture' },
-  barrios: { t: 'Barrios y compras', img: 'dotonbori', form: 'shopping' },
+  barrios: { t: 'Barrios y compras', img: 'tokio', form: 'shopping' },
   onsen: { t: 'Onsen y descanso', img: 'onsen', form: 'wellness' },
-  parques: { t: 'Parques temáticos', img: '', form: 'theme_parks' },
+  parques: { t: 'Parques temáticos', img: 'dotonbori', form: 'theme_parks' },
 };
 const COMP = { pareja: ['En pareja', 'couple', 2], familia: ['Con niños o en familia', 'family', null], amigos: ['Con amigos', 'friends', null], solo: ['Solo/a', 'solo', 1], otro: ['Otro, o aún no lo sé', 'unknown', null] };
 const RITMO = { tranquilo: ['Tranquilo', 'relaxed', 'Más días libres y menos prisa.'], equilibrado: ['Equilibrado', 'balanced', 'Una mezcla de planes y de tiempo propio.'], intenso: ['Intenso', 'intensive', 'Ver todo lo posible.'] };
@@ -113,7 +113,7 @@ const PREGUNTAS = [
   null,
   { t: '¿Cuánto tiempo tienes?', ayuda: 'Al elegir, pasamos a la siguiente. Cuenta los días en total, incluidos los de vuelo. Después ajustamos las noches con cada ruta.', r: (t) => `<div class="opts">${[['10', '10 días'], ['12', '12 días'], ['15', '15 días'], ['20', '20 días o más'], ['otra', 'Otra duración'], ['nose', 'No lo sé todavía']].map(([v, x]) => opcion('radio', 'dur', v, x, t.dur === v)).join('')}</div>
     <div class="campo" id="tv-otra" ${t.dur === 'otra' ? '' : 'hidden'}><label for="tv-durn">Días en total</label><input type="number" id="tv-durn" name="durN" min="5" max="60" inputmode="numeric" value="${esc(t.durN)}"></div>` },
-  { t: '¿Qué te gustaría vivir?', ayuda: 'Elige hasta tres. El orden en que los marques cuenta: el primero pesa más.', r: (t) => `<div class="tv-ints">${Object.keys(INTERESES).map((k) => tarjetaInt(k, t.ints.includes(k), t.ints.indexOf(k) + 1)).join('')}</div>
+  { t: '¿Qué te gustaría vivir?', ayuda: 'Elige hasta tres: al marcar la tercera pasamos a la siguiente pregunta. El orden cuenta: el primero pesa más. Con menos de tres, pulsa Continuar.', r: (t) => `<div class="tv-ints">${Object.keys(INTERESES).map((k) => tarjetaInt(k, t.ints.includes(k), t.ints.indexOf(k) + 1)).join('')}</div>
     <p style="margin:12px 0 0"><button type="button" class="link-btn" id="tv-int-no">No lo sé todavía</button></p><p class="tv-aviso" id="tv-max" role="status" hidden>Puedes elegir hasta tres. Quita una para elegir otra.</p>
     <p class="peq suave">Fotos de archivo, no son de Japonal.</p>` },
   { t: '¿Con quién viajas?', ayuda: 'No preguntamos edades aquí. Si hace falta, las pedimos después en la solicitud.', r: (t) => `<div class="opts">${Object.entries(COMP).map(([v, [x]]) => opcion('radio', 'comp', v, x, t.comp === v)).join('')}</div>` },
@@ -239,7 +239,7 @@ export function vistaTest() {
         if (t.name === 'ints') {
           const k = t.value; const on = t.checked; const i = T.ints.indexOf(k);
           if (on && i < 0) { if (T.ints.length >= 3) { t.checked = false; const m = $('#tv-max'); m.hidden = false; $('#tv-estado').textContent = m.textContent; return; } T.ints.push(k); } else if (!on && i >= 0) T.ints.splice(i, 1);
-          $('#tv-max').hidden = true; $('#tv-cuerpo').innerHTML = PREGUNTAS[2].r(T); guardar();
+          $('#tv-max').hidden = true; $('#tv-cuerpo').innerHTML = PREGUNTAS[2].r(T); guardar(); if (T.ints.length === 3 && ev.isTrusted) { setTimeout(() => { if (T.paso === 2 && T.ints.length === 3) ir(3); }, 450); return; }
           const el = $(`[name=ints][value="${k}"]`); if (el) el.focus(); return;
         }
         if (t.name === 'dur') $('#tv-otra').hidden = t.value !== 'otra';
