@@ -435,6 +435,30 @@ footer a{color:#FFD9BF}
 
 </div></section>
 
+<section id="alternativa"><div class="w">
+<span class="eyebrow">Una alternativa a contratar</span>
+<h2>Dos puestos nuevos, o un equipo ya montado.</h2>
+<p class="lead">Por los anuncios públicos, Japonal busca una persona que lidere marketing y crecimiento y otra especialista en marketing digital y diseño. No sabemos si siguen abiertos. El anuncio del primer puesto ya contempla buscar partners a los que delegar Google Ads y Meta Ads: es decir, contratar personas para después contratar proveedores.</p>
+<div class="cards" style="margin-top:26px">
+<div class="card"><span class="n">Camino 1</span><h3>Dos puestos internos</h3><p>Salario y cargas de dos personas. Selección, incorporación y meses hasta conocer el negocio y empezar a producir. Todo depende de acertar con la contratación.</p></div>
+<div class="card"><span class="n">Camino 2</span><h3>Más proveedores</h3><p>Quien dirija marketing tendrá que coordinar web, posicionamiento, anuncios, diseño y contenidos: cada uno con su factura, sus accesos y su calendario.</p></div>
+<div class="card"><span class="n">Camino 3</span><h3>Un solo equipo externo</h3><p>Somos una agencia de marketing digital con un equipo de cinco especialistas (SEO, SEM, diseño, desarrollo y dirección) que trabaja como un solo departamento y con un solo interlocutor.</p></div>
+</div>
+<div class="panel" id="cuenta">
+<h3>Hacer la cuenta con vuestros números</h3>
+<p class="fuente">Las cifras de partida son un ejemplo editable, no datos de Japonal: sustituidlas por las vuestras. Sin IVA. No incluyen selección, formación ni herramientas, que añadirían coste a la ruta interna.</p>
+<div class="fld"><div><label for="a-sal">Salarios brutos anuales de los dos puestos (€)</label><input id="a-sal" type="number" min="0" step="1000" value="100000" inputmode="numeric"></div>
+<div><label for="a-car">Cargas de empresa (%)</label><input id="a-car" type="number" min="0" max="100" step="1" value="30" inputmode="numeric"></div>
+<div><label for="a-prov">Proveedores que contrataría ese equipo al año (€)</label><input id="a-prov" type="number" min="0" step="1000" value="100000" inputmode="numeric"></div></div>
+<div class="fld"><div><label for="a-imp">Con Casiopea: implementación inicial (€)</label><input id="a-imp" type="number" min="0" step="500" inputmode="numeric" placeholder="Se concreta tras el diagnóstico"></div>
+<div><label for="a-cuo">Con Casiopea: cuota mensual (€)</label><input id="a-cuo" type="number" min="0" step="100" inputmode="numeric" placeholder="Se concreta tras el diagnóstico"></div></div>
+<div class="ctl"><button type="button" class="btn sec" id="a-reset" style="min-height:44px;padding:0 18px">Restablecer</button></div>
+<div class="res" id="a-res" role="status" aria-live="polite"></div>
+<div class="hip" role="note">Un puesto interno y un equipo externo no tienen el mismo alcance: el interno conoce el día a día y decide sobre producto, precio y operaciones. Si ya tenéis a alguien al frente, trabajamos con esa persona. La cuenta compara costes, no valía.</div>
+</div>
+<p class="fuente" style="margin-top:12px">Fuente de los puestos: anuncios públicos de Japonal en Talent, Jooble y LinkedIn, consultados el 29/11/2026. Sin fecha de publicación ni de cierre.</p>
+</div></section>
+
 <section id="captacion" class="alt"><div class="w">
 <span class="eyebrow">Captación</span>
 <h2>Primero recuperar, después escalar.</h2>
@@ -638,6 +662,15 @@ $$('[data-r]').forEach(b=>b.addEventListener('click',()=>{st.r=+b.dataset.r;$$('
  [0,6,12,18,24].forEach(j=>{const t=el('text',{x:L+j*bw+bw/2,y:H-10,'text-anchor':'middle'},svg);t.textContent=lab(j+1)})}
 /* tabla */
 $('#tabla').innerHTML='<thead><tr><th>Mes</th><th class="num">Visitas</th><th class="num">Cambio</th><th class="num">Palabras clave</th><th class="num">Palabras de pago</th></tr></thead><tbody>'+S.slice().reverse().map((s,j)=>{const i=S.length-1-j,p=i?S[i-1].v:null;return'<tr><td>'+labL(i)+'</td><td class="num">'+fmt(s.v)+'</td><td class="num">'+(p?pc((s.v-p)/p*100):'—')+'</td><td class="num">'+fmt(s.k)+'</td><td class="num">'+s.p+'</td></tr>'}).join('')+'</tbody>';
+/* alternativa */
+(function(){const g=id=>document.getElementById(id),v=id=>{const x=parseFloat(g(id).value);return isFinite(x)&&x>=0?x:0},has=id=>g(id).value!==''&&isFinite(parseFloat(g(id).value));
+function calc(){const sal=v('a-sal'),car=Math.min(v('a-car'),100),pro=v('a-prov');const interno=sal*(1+car/100)+pro;
+let h='<p><strong>Ruta interna, un año:</strong> '+fmt(sal*(1+car/100))+' € en salarios con cargas, más '+fmt(pro)+' € en proveedores: <strong>'+fmt(interno)+' €</strong>.</p>';
+if(has('a-cuo')){const cas=v('a-imp')+v('a-cuo')*12,d=interno-cas;h+='<p><strong>Con Casiopea, primer año:</strong> '+fmt(v('a-imp'))+' € de implementación y '+fmt(v('a-cuo')*12)+' € en cuotas: <strong>'+fmt(cas)+' €</strong>. '+(d>=0?'La diferencia a favor de esta ruta es de '+fmt(d)+' €.':'Con estas cifras la ruta interna cuesta '+fmt(-d)+' € menos.')+'</p>'}
+else h+='<p>Con Casiopea: escribid la implementación y la cuota que se acuerden y aquí aparecerá la comparación.</p>';
+g('a-res').innerHTML=h}
+['a-sal','a-car','a-prov','a-imp','a-cuo'].forEach(i=>g(i).addEventListener('input',calc));
+g('a-reset').addEventListener('click',()=>{g('a-sal').value=100000;g('a-car').value=30;g('a-prov').value=100000;g('a-imp').value='';g('a-cuo').value='';calc()});calc()})();
 /* escenario */
 const EP={p:50};
 const fnum=n=>Math.round(n).toLocaleString('es-ES').replace(/\u00a0/g,'.');
@@ -654,8 +687,8 @@ $('#e-reset').addEventListener('click',()=>setP(50));
 const subir=$('#subir');const upd=()=>subir.classList.toggle('on',window.scrollY>400);addEventListener('scroll',upd,{passive:true});upd();
 subir.addEventListener('click',()=>{window.scrollTo({top:0});const m=document.getElementById('top');m.setAttribute('tabindex','-1');m.focus({preventScroll:true})});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;let p=t;while(p){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement}});
-const secs=['resumen','entendido','preparado','evidencias','mercado','competencia','recuperar','cuota','plan','captacion','contenido','quienes','preguntas','hablemos'];
-const GR={resumen:'japonal',entendido:'japonal',preparado:'preparado',evidencias:'oportunidad',mercado:'oportunidad',competencia:'oportunidad',recuperar:'oportunidad',cuota:'oportunidad',plan:'trabajo',captacion:'trabajo',contenido:'trabajo',quienes:'casiopea',preguntas:'hablemos',hablemos:'hablemos'};
+const secs=['resumen','entendido','preparado','evidencias','mercado','competencia','recuperar','cuota','plan','alternativa','captacion','contenido','quienes','preguntas','hablemos'];
+const GR={resumen:'japonal',entendido:'japonal',preparado:'preparado',evidencias:'oportunidad',mercado:'oportunidad',competencia:'oportunidad',recuperar:'oportunidad',cuota:'oportunidad',plan:'trabajo',alternativa:'trabajo',captacion:'trabajo',contenido:'trabajo',quienes:'casiopea',preguntas:'hablemos',hablemos:'hablemos'};
 function spy(){let cur=secs[0];secs.forEach(id=>{const e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<140)cur=id});const g=GR[cur];let nm='';$$('#idx a').forEach(a=>{const on=a.dataset.g===g;if(on){a.setAttribute('aria-current','true');nm=a.textContent}else a.removeAttribute('aria-current')});$('#idxl').textContent=' · '+nm}
 const ib=$('#idxb'),iu=$('#idx');const cl=(f)=>{iu.classList.remove('open');ib.setAttribute('aria-expanded','false');if(f)ib.focus()};
 ib.addEventListener('click',()=>{const o=iu.classList.toggle('open');ib.setAttribute('aria-expanded',o)});
