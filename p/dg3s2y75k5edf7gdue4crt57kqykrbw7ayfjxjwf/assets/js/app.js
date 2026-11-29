@@ -177,8 +177,8 @@ function vistaHome() {
       <p><a class="btn sec2" href="${href('japon-viajes/')}">Explora las rutas</a></p>
       <p class="peq suave">Vídeo de demostración de Casiopea 360 con imágenes de archivo, que no son de Japonal, y música provisional. Pendiente de la voz y del material propio de Japonal.</p></div>
     <div class="vid">
-      <video class="v-v" controls playsinline preload="none" poster="${BASE}assets/video/poster-vertical.webp" aria-label="Vídeo de 45 segundos: así es viajar a Japón con Japonal"><source src="${BASE}assets/video/japonal-vertical.mp4" type="video/mp4"></video>
-      <video class="v-h" controls playsinline preload="none" poster="${BASE}assets/video/poster-horizontal.webp" aria-label="Vídeo de 45 segundos: así es viajar a Japón con Japonal"><source src="${BASE}assets/video/japonal-horizontal.mp4" type="video/mp4"></video>
+      <video class="v-v" controls playsinline preload="none" poster="${BASE}assets/video/poster-vertical.webp?v=2" aria-label="Vídeo de 23 segundos: así es viajar a Japón con Japonal"><source src="${BASE}assets/video/japonal-vertical.mp4?v=2" type="video/mp4"></video>
+      <video class="v-h" controls playsinline preload="none" poster="${BASE}assets/video/poster-horizontal.webp?v=2" aria-label="Vídeo de 23 segundos: así es viajar a Japón con Japonal"><source src="${BASE}assets/video/japonal-horizontal.mp4?v=2" type="video/mp4"></video>
     </div>
   </div></section>
   <section class="sec"><div class="w">
