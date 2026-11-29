@@ -1404,3 +1404,4 @@ html.aa-lectura p,html.aa-lectura li{max-width:70ch}
 html.aa-on .stepper{flex-wrap:wrap;gap:6px}html.aa-on .stepper button{width:44px;height:44px}
 @media(max-width:400px){html.aa-on .panel{padding:14px}}
 .aa-dlg{font-family:var(--f-txt);font-size:16px}
+.m-mv{margin:14px 0 4px}.m-mv .link-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:700 16px var(--f-txt)}

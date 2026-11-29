@@ -69,7 +69,7 @@ function pintarTabs(d, p) {
     <li><a class="ni" href="${href()}" ${act === 'inicio' ? 'aria-current="page"' : ''}><span class="ni-i">${ic('casa', 24)}</span><span class="ni-t">Inicio</span></a></li>
     <li><button type="button" class="ni" data-g="tab-buscar" aria-haspopup="dialog"><span class="ni-i">${ic('buscar', 24)}</span><span class="ni-t">Buscar</span></button></li>
     <li><a class="ni" href="${href('japon-viajes/')}" ${act === 'explorar' ? 'aria-current="page"' : ''}><span class="ni-i">${ic('brujula', 24)}</span><span class="ni-t">Explorar</span></a></li>
-    <li><button type="button" class="ni" data-g="tab-viaje" aria-haspopup="dialog"><span class="ni-i">${ic('corazon', 24)}</span><span class="ni-t">Mi viaje</span></button></li></ul>`;
+    <li><button type="button" class="ni" data-g="canal" data-canal="telefono" aria-label="Llamar a Japonal"><span class="ni-i">${ic('tel', 24)}</span><span class="ni-t">Llamar</span></button></li></ul>`;
   actualizarDock();
 }
 movilMQ.addEventListener('change', () => pintarDock());

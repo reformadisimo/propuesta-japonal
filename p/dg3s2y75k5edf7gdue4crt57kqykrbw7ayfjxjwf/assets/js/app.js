@@ -47,7 +47,7 @@ function pintarShell() {
       <li><a class="mc c2" href="${href('encuentra-tu-ruta/')}">${ic('brujula', 26)}<b>Encuentra tu ruta</b><small>Compara dos caminos</small></a></li>
       <li><a class="mc c3" href="${href('viajar-a-japon/')}">${ic('pagina', 26)}<b>Blog y guías</b><small>Guías para tu viaje</small></a></li>
       <li><button type="button" class="mc c4" data-g="chat" data-origen="menu-movil">${ic('chat', 26)}<b>Chat</b><small>Pregunta a la IA</small></button></li>
-    </ul><p class="m-sep">Menú</p><nav aria-label="Principal (móvil)"><ul>
+    </ul><p class="m-mv"><button type="button" class="link-btn" data-g="tab-viaje" aria-haspopup="dialog">${ic('corazon', 20)}<span>Mi viaje: ideas y rutas guardadas</span></button></p><p class="m-sep">Menú</p><nav aria-label="Principal (móvil)"><ul>
       ${NAV.map((n) => `<li><a href="${href(n.h)}">${n.t}</a>${n.sub ? `<ul>${n.sub.map(([t, h]) => `<li><a href="${href(h)}">${t}</a></li>`).join('')}</ul>` : ''}</li>`).join('')}
     </ul></nav><button type="button" class="btn m-busca" data-g="buscar">${ic('buscar', 20)}<span>Buscar en la web</span></button><p class="m-sep">Demo</p><p class="m-demo peq"><a data-puente="1" href="${href(CANALES.propuestaUrl)}">Ver propuesta de Casiopea</a> · <button type="button" class="link-btn" data-g="indice">Índice de la demo</button></p><p class="m-contacto peq"><a href="tel:${CANALES.tel}" data-g="canal" data-canal="telefono">Llamar: ${CANALES.telefono}</a></p></div>
   </div>

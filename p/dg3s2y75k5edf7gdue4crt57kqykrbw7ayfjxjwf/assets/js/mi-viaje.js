@@ -20,7 +20,7 @@ export function abrirMiViaje(disparador) {
     const bor = b ? `<h3 class="mv-h">Borrador de tu viaje</h3><p class="mv-p">Tienes una solicitud empezada${rutaTxt ? ' (' + esc(rutaTxt) + ')' : ''}. No se ha enviado nada.</p><a class="btn mv-b" href="${href('disenad-vuestro-viaje/')}">Continuar mi solicitud</a>` : '';
     const vacio = hay ? '' : `<p class="mv-p">Aún no has guardado nada. Cuando marques ideas en las guías o empieces tu solicitud, aparecerán aquí.</p><a class="btn mv-b" href="${href('japon-viajes/')}">Explorar rutas</a>`;
     const borrar = hay ? (confirmar ? `<div class="mv-conf" role="alert"><p class="mv-p">¿Borrar las ideas y el borrador de este navegador?</p><button type="button" class="aa-b" data-mv="si">Sí, borrar</button> <button type="button" class="aa-b" data-mv="no">Cancelar</button></div>` : `<button type="button" class="aa-reset" data-mv="borrar">Borrar lo guardado</button>`) : '';
-    d.innerHTML = `<div class="aa-in"><div class="aa-cab"><h2 id="mv-t">Mi viaje</h2><button type="button" class="aa-x" data-mv="cerrar" aria-label="Cerrar Mi viaje">×</button></div>${vacio}${lista}${bor}${borrar}<p class="aa-nota">Se guarda solo en este navegador mientras navegas.</p></div>`;
+    d.innerHTML = `<div class="aa-in"><div class="aa-cab"><h2 id="mv-t">Mi viaje</h2></div>${vacio}${lista}${bor}${borrar}<p class="aa-nota">Se guarda solo en este navegador mientras navegas.</p></div>`;
   };
   d.onclick = (e) => {
     if (e.target === d) { d.close(); return; }
