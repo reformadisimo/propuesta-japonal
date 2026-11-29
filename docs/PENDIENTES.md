@@ -187,3 +187,17 @@ Pendiente de Japonal: validar cada ficha, quién revisa y con qué calendario; r
 - [ ] Japonal debe unificar: Okinawa (listado 21 d y 4.300 €, ficha 20 d y 3.500 €), Tailandia (listado 4.200 €, ficha 3.500 €), manga y anime (10 u 8 días), Kumano Kodo sin precio, «Japón al completo» 3.500 € frente a 3.200 € citado en la propuesta, seguro de Tailandia (incluido y a la vez recomendado aparte).
 - [ ] Financiación (TIN 18 %, TAE 19,56 %) y condiciones: validar con la entidad y con un abogado de Japonal antes de publicar.
 - [ ] Siguen sin página: combinado Dubái, Navidad, lujo, dinero (3), preguntas frecuentes, idioma, temporadas y landings.
+
+## I. Revisión final 9 a 9,5 (mandato de cierre, 29-nov)
+
+Estado, un punto por línea. Ningún P0 se da por cerrado hasta tener el informe QA con evidencias.
+
+- P0-01 Titulares ordenados y suavizados en la propuesta: aplicado (53579cd).
+- P0-02 Antes, durante y después con las mejores herramientas a la vista (`#recorrido`): aplicado.
+- P0-03 Ocho frentes visibles (`#frentes`): aplicado.
+- P0-04 Escenario de tráfico y comparador de costes: aplicado; sin estimación de leads ni reservas, sin ahorro si falta el precio.
+- P0-05 Artículo del Kumano Kodō: aplicado. UNESCO como inscripciones independientes (Camino 1993, ampliado en 2015; montes Kii 2004); los 100 km solo como requisito de la Oficina del Peregrino, en el apartado «La Compostela»; subtítulos «Programa Dual Pilgrim» y «La Compostela»; registro tras completar los dos caminos; chapa en persona; certificado del sacerdote en los dos centros japoneses sin darlo por hecho si el registro es en Santiago; distancias marcadas como orientativas; dos fuentes oficiales separadas (Tanabe City Kumano Tourism Bureau y Oficina del Peregrino) más dos fuentes UNESCO. Texto de `#muestra-kumano` actualizado. Enlaces a la guía (/l/guia-kumano-kodo/) y a la ficha (/japon-viajes/kumano-kodo/) de Japonal: la demo no tiene esas páginas, van citadas en un recuadro, sin enlace. Pendiente: validación con el equipo de Japonal antes de publicar.
+- P0-06 Japón en el bolsillo (14 o 15 fichas): sin verificar de nuevo.
+- P0-07 Inventario de 224 URL, 11 experiencias, 10 parques: sin hacer.
+- P0-08 Informe QA Q01 a Q08: sin hacer. Dispositivos reales (iOS Safari, Android Chrome): pendiente de Ig.
+- P1-01 Pulido visual y CTA final: sin hacer.
