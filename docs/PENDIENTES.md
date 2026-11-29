@@ -114,3 +114,51 @@ A confirmar por Japonal antes de presentar (si falta, el PDF dice qué hacer):
 - [ ] Black Friday con vencimiento 30/11/2026 (retirar al vencer o si no se valida; no dejarlo permanente), experiencia regalo y letra pequeña
 - [ ] Precios «desde», contratación (antelación, depósitos, cancelación, seguros), atención en Tokio (no afirmar 24/7), alojamiento y logística «según propuesta», prueba social con permisos, oferta secundaria (combinados, manga y anime, Kumano Kodo, México, financiación), canales de contacto exactos
 Ya cubierto en parte por otros apartados: popups y orientadores (E), muestra, elementos globales, configurador (D 1-5, comprobar A01-A11 aquí), menú con Experiencias (B).
+
+## H. PDF «Japón en el bolsillo, 15 fichas y propuesta» (22 págs, recibido 29-nov 15:53; Ig: «ya sé que son muchas cosas, no te olvides de nada»)
+Reparto decidido por mí (Ig puede cambiarlo): YO construyo la guía como página estática `japon-en-el-bolsillo/` (como los orientadores), con datos en `assets/bolsillo/`, y el bloque de la propuesta. EL OTRO CHAT solo enlaza desde la navegación y añade la ruta estática. JAPONAL valida enlaces, teléfonos y textos. Sin tocar producción, sin enviar datos, noindex.
+Inventario (estado: todo [ ] salvo que diga lo contrario):
+H1 Decisión estratégica (p.2)
+- [ ] Reflejar los cuatro principios en la web: ayudar en el momento exacto; no apropiarse de viajeros ajenos (no pedir datos de reserva, no fingir asistencia, no interrumpir una emergencia con publicidad); utilidad que lleva a recuerdo de marca (posibilidad a medir, no venta asegurada); separar lo contratado (aviso: la guía no da asistencia personalizada a quien no ha contratado)
+H2 Arquitectura (p.3)
+- [ ] Ruta `/japon-en-el-bolsillo/` bajo el prefijo de la demo, sin redirigir a producción
+- [ ] Puerta de entrada: buscador «¿Qué necesitas hacer?» y categorías Moverme, Comer, Entender, Pagar, Equipaje, Entradas, Seguridad (SIETE; el prompt final del PDF dice «seis»: aviso, uso siete porque es la lista que da el PDF), seis opciones visibles en móvil, sin portada enorme
+- [ ] Ficha compartible con ancla permanente (`#tren-bala`); subpáginas solo si aportan contenido indexable (la demo es noindex)
+- [ ] Tres botones por ficha: abrir herramienta oficial, copiar o compartir enlace, ver alternativa; enlaces a apps solo con compatibilidad confirmada, si no la web
+- [ ] Frase visible «Guía gratuita de Japonal. Para cualquier viajero, viaje con quien viaje»; CTA «Diseña tu próximo viaje» DESPUÉS del contenido de bajo riesgo y nunca en seguridad
+- [ ] OTRO CHAT: entrada secundaria desde «Descubre Japón», enlace desde «Guías de Japón», ayuda en «Cómo trabajamos», bloques contextuales desde transporte y gastronomía, mención ligera en el pie; ruta estática en la expresión regular de app.js
+H3 Mockups (p.4-5): usar como guía visual, no rígida; botones grandes, texto legible al sol, sin diez niveles de menú
+- [ ] Buscador por sinónimos en español, sin servidor de IA: «perdí el tren» lleva a la ficha del último tren y taxi; «enviar maleta» a Yamato; «sin datos» a conectividad
+H4 Las 15 fichas (p.6-13), cada una con situación, recomendación, alternativa, tres pasos, «Ojo», conexión Japonal y fuente. A VERIFICAR antes de publicar cada afirmación:
+- [ ] 01 Conectividad: guía JNTO (eSIM, SIM, Wi-Fi portátil); enlaza a /l/internet-en-japon/ y al Kit
+- [ ] 02 Aeropuerto al hotel: Google Maps; alternativa NAVITIME; sin ruta ni precio fijo; enlaza guías de transporte (y mis orientadores Narita/Haneda)
+- [ ] 03 Perdido en una estación: Google Maps sin conexión NO da rutas a pie ni de transporte público (comprobar en Google); enlaza a /japones-y-costumbres/#senales
+- [ ] 04 Pagar transporte: Welcome Suica Mobile solo iPhone compatible, restricciones por país, sin reembolso asegurado; tarjeta IC física
+- [ ] 05 Tokio a Kioto: SmartEX WEB (la app no está en España; comprobar); no cubre todos los trenes; enlaza al artículo JR Pass
+- [ ] 06 Taxi: GO Taxi (SMS de verificación, cobertura variable); sin CTA comercial por la noche
+- [ ] 07 Comer ahora: Tabelog; alternativa Google Maps y mapa editorial de Japonal; enlaza «Comer Japón»
+- [ ] 08 Reservar restaurante: TableCheck solo participantes; prepago, tarjeta y penalización
+- [ ] 09 Cartel o carta: Google Translate/Lens; alérgenos y seguridad siempre con confirmación humana; enlaza señales
+- [ ] 10 Conversación: módulo de frases y audio de Japonal (NO cambiar la voz, NO ElevenLabs)
+- [ ] 11 Efectivo: cajeros Seven Bank; comparar yenes frente a conversión del banco; sin garantía por tarjeta; enlaza guías de yenes
+- [ ] 12 Consignas: taquillas de estación y ecbo cloak; enlaza futura guía «Equipaje en Japón»
+- [ ] 13 Enviar maleta: Yamato TA-Q-BIN; plazo de 2 a 3 días; no prometer día siguiente
+- [ ] 14 Parques: app OFICIAL de Disney o USJ; USJ puede exigir app, conectividad y e-ticket; enlaza el inventario de parques existente
+- [ ] 15 Seguridad: 110, 119, JNTO Safety tips, hotline JNTO +81 50 3816 2787, Embajada de España, urgencias consulares +81 80 4368 2817 (COMPROBAR cada teléfono con fecha); cero CTA, cero formulario, no pedir ubicación; enlaza «¿Sabrías reaccionar?»
+H5 Conversión sin presión (p.14)
+- [ ] Compartir: «¿Te ha servido? Compártelo con quien viaje a Japón» con compartir nativo o copiar enlace con ancla; cierre «¿Te han quedado ganas de volver?» solo en fichas NO urgentes, sin pop-up; nunca «lo usan miles de viajeros»
+H6 Medición (p.15): separar descubrimiento, utilidad, recomendación, interés comercial y calidad
+- [ ] Documentar el plan de medición en la propuesta; la demo NO envía analítica (Q14); sin porcentajes supuestos
+H7 Texto para dirección (p.16)
+- [ ] Incorporar el texto tal cual y la frase «Estás en Japón. ¿Qué necesitas resolver?…»; decir qué NO prometemos
+H8 Integración en la propuesta (p.17)
+- [ ] Bloque «Útiles incluso para quien ya está en Japón» (subtítulo «15 problemas cotidianos; la herramienta adecuada en español; un enlace que se comparte»; botón «Explorar Japón en el bolsillo») tras «Lo que creemos haber entendido» o en «Herramientas que podéis probar»; incluir el texto de la oportunidad de recomendación («debemos comprobarlo, no darlo por hecho»)
+H9 Mantenimiento (p.18)
+- [ ] Un solo modelo de datos editable (id, slug, categoría, situación, herramientas, pasos, advertencias, links, fecha de revisión, relacionadas, disponibilidad, prioridad, estado); calendario: revisión mensual de seguridad y teléfonos, trimestral de SmartEX, Suica, parques y taxi, semestral del resto; ficha caducada con aviso visible o recomendación despublicada
+H10 Condiciones (p.19)
+- [ ] No tocar producción; conservar las 224 URLs y 11 experiencias (cifras del PDF, no verificadas por mí); no tocar el audio de Japonés y costumbres; sin app nativa, comunidad, login, chat comercial en emergencia ni feeds inventados; buscador por situación; separar marketing de utilidad; enlaces externos seguros (noopener) con costes, restricciones, idiomas y compatibilidad; anclas, copiar/compartir, estados vacíos, filtros accesibles, controles grandes; accesibilidad AA (contraste, teclado, lector, foco, no solo color); SEO honesto (noindex en demo); sin ejemplos ficticios; en demo sin envíos
+H11 Pruebas Q01-Q14 (p.20): todas con pasa/falla/pendiente y evidencia (listado en el doc del proyecto)
+H12 Fuentes 01-16 (p.21): revalidar cada enlace con fecha al publicar (incluye AEPD sobre consentimiento comercial)
+H13 Entrega (p.22)
+- [ ] URL revisable, lista de archivos, Q01-Q14, enlaces pendientes de validar, capturas escritorio y móvil, texto comercial incorporado; no declarar completado lo no comprobado
+Pendiente de Japonal: validar cada ficha, quién revisa y con qué calendario; responsable de teléfonos; aprobar el aviso legal de la guía abierta; decidir si se enlaza desde la web real
