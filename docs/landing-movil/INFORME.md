@@ -6,7 +6,7 @@ Las dos landings existentes (`japon-15-dias`, `ya-tengo-vuelos`) NO se han tocad
 Hero (H1, subtítulo, tres beneficios, CTA, microcopy), confianza, ruta con día a día completo plegable, qué incluye / qué se concreta, cómo trabaja Japonal, mini lección de japonés (6 expresiones, inline), formulario progresivo en tres pantallas con resumen sin envío, FAQ, cierre y botón fijo móvil. Enlaza a `ya-tengo-vuelos`.
 
 ## Bloqueos (no resueltos, sin inventar)
-- Precio e inclusión de vuelos: sin validar. La página muestra «Desde [precio por validar]», no una cifra.
+- Precio: «Desde 3.000 € por persona, con vuelos», el que Japonal publica (captura de Ig, 29-nov). No se menciona Black Friday. OJO: la ruta de muestra y la guía de Japonal citan 3.200 € para 15 días; decidir cuál se anuncia.
 - Ruta: es la de la demo (Osaka 2, Kioto 4, Hakone 1, Tokio 5), NO «Japón al completo» (3.500 €, Alpes/Kaga Onsen). Producto exacto por decidir (`variant` en el script).
 - Valoración, testimonios, fotos de viajeros, canal y horario de Tokio: marcados «Pendiente de Japonal».
 - Día a día: texto de muestra escrito sobre las paradas de la demo; el real lo valida Japonal.
