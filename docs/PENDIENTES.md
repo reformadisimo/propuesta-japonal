@@ -279,3 +279,8 @@ Abierto antes de poder hablar de 9,5 (ningún P0 se declara cerrado sin esto):
 ### Experiencias: maquetación (29-nov, tarde)
 - HECHO: tarjetas editoriales en el índice (con tarjeta final "Diseña tu viaje"), portada de ficha a tamaño completo, galería de fotos de archivo (etiquetada) en cada ficha salvo buceo, favicon en `app.html` (`popups/index.html` sigue sin él).
 - PENDIENTE: comparar cada experiencia con su original de japonal.com (estructura, foto, contenido).
+## Búsqueda de marca «japonal» (29-nov)
+- Bloque `#marca` en la propuesta con cinco capturas de iPhone (PANGEA, Exoticca, Logitravel, anuncio de Japonal, reseñas). Recortadas sin barra de estado ni avatar.
+- Propone campaña de marca defensiva. El patrón "la marca propia paga menos" se presenta como general, no garantizado. No se afirma que Japonal pague menos que la competencia: su anuncio sale tras tres competidores.
+- Sin cifras de CPC ni de anunciantes: Semrush sin unidades de API (29-nov). Medir en Google Ads (términos de búsqueda, estadísticas de subasta, cuota de impresión) y Search Console (consultas de marca).
+- Pendiente de revisión jurídica por Japonal: uso de «Japonal» en el titular de Exoticca (política de marcas de Google).
