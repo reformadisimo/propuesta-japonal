@@ -1459,3 +1459,6 @@ h2.pin.pin-on::after{animation:pincel 1.8s cubic-bezier(.5,0,.3,1) .4s forwards}
 .hero-foto .precio-hero strong{position:relative;align-self:flex-start;padding-bottom:9px}
 .hero-foto .precio-hero strong::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:11px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 12' preserveAspectRatio='none'%3E%3Cpath d='M3 7 C20 2 40 10 66 6 S110 3 129 7' fill='none' stroke='%23f08a7a' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M16 10 C50 7 90 10 118 8' fill='none' stroke='%23f08a7a' stroke-width='1.6' stroke-linecap='round' opacity='.6'/%3E%3C/svg%3E") no-repeat left center/100% 100%;clip-path:inset(0 100% 0 0)}
 .hero-foto .precio-hero.pin-hero strong::after{animation:pincel 2s cubic-bezier(.5,0,.3,1) forwards}
+
+html.ef-quieto h2.pin::after,html.ef-quieto .hero-foto .precio-hero strong::after,html.ef-quieto .rt .rt-l{clip-path:none;animation:none}
+html.ef-quieto .rt .rt-p,html.ef-quieto .rt .rt-t{opacity:1;animation:none}

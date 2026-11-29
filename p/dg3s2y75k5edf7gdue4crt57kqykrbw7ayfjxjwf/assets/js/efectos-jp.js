@@ -2,19 +2,20 @@
 const quieto = () => !document.documentElement.classList.contains('mov') && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NS = 'http://www.w3.org/2000/svg';
 const iniciar = () => {
-  if (quieto()) return;
+  const q = quieto(); if (q) document.documentElement.classList.add('ef-quieto');
 
   /* 1) Sello: el logo cae con un golpe y deja un aro rojo (solo en la portada). */
   const sello = () => {
     const m = document.querySelector('.cab .marca'); if (!m || !document.querySelector('.hero-foto') || m.dataset.sello) return; m.dataset.sello = '1';
-    setTimeout(() => m.classList.add('sello-on'), 1400);
+    if (!q) setTimeout(() => m.classList.add('sello-on'), 1400);
   };
 
   /* Pincelada bajo «Desde 3.000 € por persona»: se dibuja al cargar la portada. */
-  const precio = () => { const e = document.querySelector('.hero-foto .precio-hero'); if (!e || e.dataset.pin) return; e.dataset.pin = '1'; setTimeout(() => e.classList.add('pin-hero'), 2200); };
+  const precio = () => { const e = document.querySelector('.hero-foto .precio-hero'); if (!e || e.dataset.pin) return; e.dataset.pin = '1'; setTimeout(() => e.classList.add('pin-hero'), q ? 0 : 2200); };
 
   /* 2) Pétalos: nueve, muy lentos, se posan abajo del primer pantallazo. */
   const petalos = () => {
+    if (q) return;
     const h = document.querySelector('.hero-foto'); if (!h || h.dataset.pet) return; h.dataset.pet = '1';
     const c = document.createElement('div'); c.className = 'petalos'; c.setAttribute('aria-hidden', 'true');
     for (let i = 0; i < 9; i++) {

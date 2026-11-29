@@ -149,3 +149,7 @@ En la portada de la home, a los 2,2 s se dibuja bajo el precio el mismo trazo de
 ## Signos de «Japonés y costumbres» y de toda la web: caen letra a letra
 
 `assets/js/aparece-jp.js` trocea cada texto japonés en letras que salen desde arriba o desde un lado y se colocan en su sitio (2,6 s de vuelo, cada letra 0,14 s después de la anterior; las frases de 4 letras o menos, 0,3 s). Entre signos de un mismo grupo hay 0,45 s. Sustituye al «pum» de escala y desenfoque, que casi no se notaba. Con "reducir movimiento" se ven quietos (salvo `?mov=1`). Probado a 390 y 1280 px: las letras acaban todas visibles, sin desbordes ni errores.
+
+## Con «reducir movimiento» las líneas se ven quietas
+
+La pincelada del precio, las de los títulos y la ruta del mapa no aparecían en dispositivos con «reducir movimiento» (solo con `?mov=1` dentro de la misma sesión). Ahora en ese caso se ven ya dibujadas, sin animar. El sello del logo y los pétalos siguen sin salir (son puro movimiento).
