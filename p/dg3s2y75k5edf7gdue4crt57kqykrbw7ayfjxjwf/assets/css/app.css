@@ -868,9 +868,20 @@ body.en-muestra .evf,body.en-muestra .evf-x{display:none!important}
 @media(min-width:760px){.mu-resu{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}.mu-res-cuerpo{display:block}}
 @media(max-width:999px){.mu-cta-pag{display:none}}
 
-/* Portada en móvil: el recorte vertical deja fuera la pagoda; se desplaza el encuadre para que entren el Fuji y la pagoda */
-@media(max-width:759px){.hero-video{object-position:62% 50%}.hero-foto{background-position:62% 50%}}
-@media(max-width:759px) and (prefers-reduced-motion:reduce){.hero-foto{background:#141a2b url(../img/f/fuji-chureito.webp) 62% 50%/cover}}
+/* Portada en móvil: el vídeo va en un bloque cuadrado, encuadrado a la derecha para que entren el Fuji y la pagoda; el texto queda debajo, sobre el mismo azul */
+@media(max-width:759px){
+  .hero-foto{display:block;min-height:0}
+  .hero-video{position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:20/17;object-position:100% 50%}
+  .hero-vel{bottom:auto;height:85vw;background:linear-gradient(180deg,rgba(14,18,32,.25) 0%,rgba(14,18,32,0) 30%,rgba(20,26,43,.55) 78%,#141a2b 100%)}
+  .hero-txt{margin-top:-56px;padding-top:0}
+  .hero-foto .credito{position:static;display:block;margin:10px 0 0}
+}
+@media(max-width:759px) and (prefers-reduced-motion:reduce){.hero-foto{background:#141a2b url(../img/f/fuji-chureito.webp) 100% 0/auto 85vw no-repeat}}
+/* Vídeo de la propuesta en la portada */
+.vid{border-radius:20px;overflow:hidden;background:#141a2b;border:1px solid var(--linea);max-width:340px;width:100%;margin-inline:auto}
+.vid video{display:block;width:100%;height:auto}
+.vid .v-h{display:none}
+@media(min-width:760px){.vid{max-width:none}.vid .v-v{display:none}.vid .v-h{display:block}}
 @media(max-width:759px){.evf,.evf-x{display:none!important}}
 
 /* Cabecera móvil: las etiquetas no se parten y el logo cede sitio */

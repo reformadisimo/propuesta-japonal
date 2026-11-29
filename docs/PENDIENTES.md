@@ -41,6 +41,7 @@ Regla de Ig: todo lo que envía se apunta aquí. Cuando pregunte qué falta, se 
 - [ ] Página «Japón en datos» y página del dinero (efectivo, cajeros, propinas)
 - [ ] Revisión por hablante nativo del japonés
 - [ ] Pruebas en móvil real
+- [ ] Vídeo de la home: sustituir música provisional por pista con licencia, añadir voz y material propio de Japonal cuando lo aprueben (el vídeo está en assets/video; no publicar en redes hasta la aprobación)
 - [ ] Documentación al proyecto de Claude
 - [ ] Auditoría UX completa
 - [ ] Texto real de las guías nuevas (E18-E20, E43, E44 primero) si Ig lo pide

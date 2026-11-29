@@ -160,6 +160,15 @@ function vistaHome() {
     </div>
   </section>
   <div class="franja"><div class="w"><ul><li>${icono('ruta')}Ruta a medida</li><li>${icono('kit')}Kit de viaje</li><li>${icono('tokio')}Equipo en Tokio</li></ul></div></div>
+  <section class="sec alt" id="video"><div class="w dos vid-dos">
+    <div><p class="ante">Así es viajar con Japonal</p><h2>Tu viaje, hecho a tu medida.</h2><p class="lead">Cultura, sabores y sorpresas, con tu ruta diseñada contigo y un equipo a tu lado. Míralo en 45 segundos.</p>
+      <p><a class="btn" href="${href('disenad-vuestro-viaje/')}">Diseña tu viaje</a></p>
+      <p class="peq suave">Vídeo de demostración de Casiopea 360 con imágenes de archivo, que no son de Japonal, y música provisional. Pendiente de la voz y del material propio de Japonal.</p></div>
+    <div class="vid">
+      <video class="v-v" controls playsinline preload="none" poster="${BASE}assets/video/poster-vertical.webp" aria-label="Vídeo de 45 segundos: así es viajar a Japón con Japonal"><source src="${BASE}assets/video/japonal-vertical.mp4" type="video/mp4"></video>
+      <video class="v-h" controls playsinline preload="none" poster="${BASE}assets/video/poster-horizontal.webp" aria-label="Vídeo de 45 segundos: así es viajar a Japón con Japonal"><source src="${BASE}assets/video/japonal-horizontal.mp4" type="video/mp4"></video>
+    </div>
+  </div></section>
   <section class="sec"><div class="w">
     <h2>¿Qué Japón te apetece vivir?</h2><p class="lead">Elige una idea de partida. Después la hacemos tuya.</p>
     <div class="rejilla" style="margin-top:24px">
