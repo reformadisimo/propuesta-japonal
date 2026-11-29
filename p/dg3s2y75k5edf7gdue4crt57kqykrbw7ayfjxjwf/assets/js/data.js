@@ -79,10 +79,16 @@ export const RUTAS = [
   },
   {
     id: 'luna', slug: 'luna-de-miel-en-japon/', titulo: 'Luna de miel en Japón',
-    dias: null, noches: null, durKey: 'otra', desde: 3200,
+    dias: null, noches: 12, durKey: 'otra', desde: 3200,
     resumen: 'Una ruta para compartir Japón y celebrar el viaje a vuestra manera.',
     chip: 'A tu medida', tipos: ['luna'], ints: ['ciudades'], arte: 'kimono',
-    etapas: [], fuente: 'Landing pública de luna de miel', ejemplo: true,
+    etapas: [
+      { ciudad: 'Osaka', noches: 2, texto: 'Llegada con traslado privado, Dotonbori, castillo de Osaka, Shinsekai y el mirador de Umeda Sky. Universal Studios Japan, como opción.', lat: 34.69, lon: 135.50 },
+      { ciudad: 'Kioto', noches: 3, texto: 'Fushimi Inari, Kiyomizu-dera y Gion, Kinkaku-ji y Arashiyama; kimono o ceremonia del té, como opción. Nara, de paso en un día: ciervos y Gran Buda de Todai-ji.', lat: 35.01, lon: 135.77 },
+      { ciudad: 'Hakone', noches: 1, texto: 'Una noche en ryokan con onsen privado, el torii del lago Ashi y el valle de Owakudani.', lat: 35.23, lon: 139.02 },
+      { ciudad: 'Tokio', noches: 4, texto: 'Asakusa, Shibuya, Harajuku, Shinjuku, Ueno y Akihabara, con excursiones de un día (monte Fuji) y teamLab como opción.', lat: 35.68, lon: 139.69 },
+    ],
+    full: { lead: 'La ruta más elegida por las parejas: Osaka, Nara, Kioto, una noche de ryokan en Hakone y Tokio. La variante de 16 días suma Kanazawa, Shirakawa-go, Takayama y Gero Onsen.', incluye: ['Vuelos de ida y vuelta.', 'Hoteles céntricos con desayuno; se avisa a los hoteles de que es una luna de miel.', 'Una noche en ryokan con onsen privado.', 'Traslados privados con meet and greet al llegar y al salir.', 'Trenes entre ciudades.', 'Dos tarjetas SIM con internet.', 'Seguro de viaje con cancelación.', 'Un especialista que diseña el viaje con vosotros y asistencia por WhatsApp en español con el equipo de Tokio.', 'Itinerario en la app de viaje y Kit Japonal: guía, documentación ordenada y listas de mapas con sitios para comer.', 'Un detalle para la pareja y un álbum de fotos al volver.'], noIncluye: ['Transportes fuera del pase de trenes.', 'Comidas que no figuren en el presupuesto.', 'Otros traslados privados no indicados.', 'Check-in y asiento en los vuelos.', 'Entradas, salvo las indicadas expresamente.'], exp: [['Kimono o yukata', 'Un paseo por Kioto con ropa tradicional.'], ['Ceremonia del té', 'En una casa de té de Kioto.'], ['Excursión al monte Fuji', 'Un día completo desde Tokio.'], ['teamLab en Tokio', 'Museo de arte digital inmersivo.'], ['Ryokan con onsen privado', 'Al menos una noche; más si la pareja quiere desconectar.'], ['Universal Studios Japan', 'Opcional, en Osaka.']], faq: [['¿Cuántos días conviene dedicar a una luna de miel en Japón?', 'La ruta más elegida dura 15 días, con una noche en ryokan. Hay una variante de 16 por los Alpes japoneses.'], ['¿Cuál es la mejor época?', 'Primavera y otoño son las más agradecidas; el equipo te orienta según tus fechas y lo que busquéis.'], ['¿Puedo añadir playa?', 'Sí: Maldivas, Okinawa, Tailandia, Bali o Dubái se combinan con Japón, con los vuelos incluidos.'], ['¿Un ryokan admite tatuajes?', 'Muchos onsen públicos los limitan; con onsen privado no hay problema. Se explica al preparar el viaje.'], ['¿Se avisa a los hoteles de que es una luna de miel?', 'Sí, y el Kit Japonal lleva un detalle para la pareja.'], ['¿Con cuánta antelación conviene reservar?', 'Cuanto antes, sobre todo para fechas de flor del cerezo y otoño. La elección de experiencias se cierra unos 70 días antes.'], ['¿Hay asistencia durante el viaje?', 'Sí: el equipo de Tokio atiende en español por WhatsApp.']] }, fuente: 'Landing pública de luna de miel', ejemplo: true,
   },
 ];
 
