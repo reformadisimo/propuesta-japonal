@@ -71,6 +71,14 @@ const esGuard = (id) => leerGuard().includes(id);
 const voces = () => { try { return (window.speechSynthesis && speechSynthesis.getVoices().filter((v) => /^ja/i.test(v.lang))) || []; } catch (_) { return []; } };
 let ultimo = null; let reproductor = null;
 const idPorTexto = (t) => { const x = Object.values(POR_ID).find((y) => y.loc === t); return x ? x.id : null; };
+function progreso(frac) {
+  const el = document.getElementById('jc-d-ro'); if (!el) return;
+  const sp = el.querySelectorAll('.jc-sil');
+  if (frac === null) { el.classList.remove('oyendo'); sp.forEach((e) => e.classList.remove('on')); return; }
+  el.classList.add('oyendo'); const n = Math.ceil(Math.min(1, frac) * sp.length);
+  sp.forEach((e, i) => e.classList.toggle('on', i < n));
+}
+let raf = 0; const finProg = () => { cancelAnimationFrame(raf); clearInterval(raf); progreso(null); };
 function hablarVoz(texto, lento, msg) {
   if (!('speechSynthesis' in window)) { msg('Este navegador no puede reproducir audio. Lee la frase y su pronunciación escrita.'); return; }
   const v = voces();
@@ -78,8 +86,8 @@ function hablarVoz(texto, lento, msg) {
   try {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(texto); u.lang = 'ja-JP'; u.voice = v[0]; u.rate = lento ? 0.55 : 0.9;
-    u.onstart = () => msg(lento ? 'Reproduciendo más despacio.' : 'Reproduciendo.');
-    u.onend = () => msg(''); u.onerror = () => msg('No se ha podido reproducir el audio en este dispositivo.');
+    u.onstart = () => { msg(lento ? 'Reproduciendo más despacio.' : 'Reproduciendo.'); const t0 = Date.now(); const dur = texto.length * (lento ? 260 : 150); raf = setInterval(() => { const f = (Date.now() - t0) / dur; progreso(f); if (f >= 1) finProg(); }, 80); };
+    u.onend = () => { msg(''); finProg(); }; u.onerror = () => msg('No se ha podido reproducir el audio en este dispositivo.');
     speechSynthesis.speak(u);
   } catch (_) { msg('No se ha podido reproducir el audio en este dispositivo.'); }
 }
@@ -93,15 +101,19 @@ function hablar(texto, lento, msg) {
     const url = new URL(`../audio/mp3/${id}-${lento ? 'lento' : 'normal'}.mp3`, import.meta.url).href;
     reproductor = new Audio(url);
     reproductor.onplaying = () => msg(lento ? 'Reproduciendo más despacio (voz sintética de demostración).' : 'Reproduciendo (voz sintética de demostración).');
-    reproductor.onended = () => msg('');
+    reproductor.onended = () => { msg(''); finProg(); };
+    const tic = () => { if (!reproductor) return; const d = reproductor.duration; if (d > 0) progreso(reproductor.currentTime / d); raf = requestAnimationFrame(tic); };
+    reproductor.addEventListener('playing', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(tic); });
     reproductor.onerror = () => hablarVoz(texto, lento, msg);
     const pr = reproductor.play(); if (pr && pr.catch) pr.catch(() => hablarVoz(texto, lento, msg));
   } catch (_) { hablarVoz(texto, lento, msg); }
 }
-const parar = () => { try { if (reproductor) { reproductor.pause(); reproductor = null; } } catch (_) { /* sin audio */ } try { speechSynthesis.cancel(); } catch (_) { /* sin síntesis */ } };
+const parar = () => { finProg(); try { if (reproductor) { reproductor.pause(); reproductor = null; } } catch (_) { /* sin audio */ } try { speechSynthesis.cancel(); } catch (_) { /* sin síntesis */ } };
 
 /* ---------- Piezas de pantalla ---------- */
 const jp = (s, c = '') => `<span class="jc-jp ${c}" lang="ja">${esc(s)}</span>`;
+const SIL = /(?:ch|sh|ts|[bcdfghjklmnprstwyz])*[aeiouāēīōū](?:n(?![aeiouāēīōū]))?|n|\s+|./gi;
+const roGrande = (s) => `<p class="jc-ro-g" id="jc-d-ro" lang="ja-Latn" aria-label="Se pronuncia: ${esc(s)}">${(String(s).match(SIL) || []).map((t) => (/^\s+$/.test(t) ? ' ' : `<span class="jc-sil" aria-hidden="true">${esc(t)}</span>`)).join('')}</p>`;
 const ro = (s) => `<span class="jc-ro" lang="ja-Latn">${esc(s)}</span>`;
 const fuentesHtml = (lista) => `<ul class="jc-fuentes">${String(lista || '').split(', ').map((c) => { const k = c.split(' ·')[0].trim(); const adap = /adaptación/.test(c) ? ' (adaptada)' : ''; return `<li>${esc(FUENTES[k] || k)}${adap}</li>`; }).join('')}</ul>`;
 
@@ -203,11 +215,11 @@ function fichaHtml(x) {
   const guardar = `<button type="button" class="btn sec2" data-acc="guardar" aria-pressed="${g ? 'true' : 'false'}">${g ? 'Guardada' : 'Guardar'}</button>`;
   let cuerpo = '';
   if (x.tipo === 'frase' || x.tipo === 'respuesta') {
-    cuerpo = `<p class="ante">${x.tipo === 'respuesta' ? 'Lo que te pueden decir' : esc(x.catT)}</p><h2 id="jc-dlg-t" class="jc-d-es" tabindex="-1">${esc(x.es)}</h2>${jp(x.jp, 'jc-d-jp')}${ro(x.ro)}
+    cuerpo = `<p class="ante">${x.tipo === 'respuesta' ? 'Lo que te pueden decir' : esc(x.catT)}</p><h2 id="jc-dlg-t" class="jc-d-es" tabindex="-1">${esc(x.es)}</h2>${jp(x.jp, 'jc-d-jp')}${roGrande(x.ro)}
       <p class="jc-d-nota">${esc(x.nota)}</p><p class="peq suave">Texto que lee la voz: <span lang="ja">${esc(x.loc)}</span></p>`;
   } else if (x.tipo === 'senal') {
     const con = x.contrastes ? `<ul class="jc-con">${x.contrastes.split('; ').map((c) => { const [a, b] = c.split(' = '); return `<li>${jp(a)} <span class="suave">significa</span> ${esc(b || '')}</li>`; }).join('')}</ul>` : '';
-    cuerpo = `<p class="ante">Cartel · ${esc(x.catT)}</p><div class="jc-d-cartel">${jp(x.jp, 'jc-d-jp')}</div><h2 id="jc-dlg-t" class="jc-d-es" tabindex="-1">${esc(x.es)}</h2>${ro(x.ro)}
+    cuerpo = `<p class="ante">Cartel · ${esc(x.catT)}</p><div class="jc-d-cartel">${jp(x.jp, 'jc-d-jp')}</div><h2 id="jc-dlg-t" class="jc-d-es" tabindex="-1">${esc(x.es)}</h2>${roGrande(x.ro)}
       <dl class="jc-dl"><dt>Dónde lo verás</dt><dd>${esc(x.donde)}</dd><dt>Qué significa</dt><dd>${esc(x.significa)}</dd><dt>Qué hacer</dt><dd>${esc(x.accion)}</dd>
       ${x.variantes ? `<dt>Otras formas de escribirlo</dt><dd lang="ja">${esc(x.variantes)}</dd>` : ''}${con ? `<dt>No lo confundas con</dt><dd>${con}</dd>` : ''}</dl>
       <p class="peq suave">Texto didáctico: no es una fotografía ni una señal oficial.</p>`;

@@ -974,3 +974,10 @@ p:has(>.btn+.btn)>.btn{margin:0}
 
 #jc-panel{scroll-margin-top:96px}
 .jc-ro::before{content:'Se pronuncia: ';font-weight:600}
+
+.jc-ro::before{content:none}
+.jc-ro-g{margin:6px 0 14px;font:800 clamp(34px,9vw,52px)/1.15 var(--f-tit);color:var(--ink);letter-spacing:.01em;overflow-wrap:anywhere}
+.jc-ro-g::before{content:'Se pronuncia';display:block;font:700 13px/1.2 var(--f-txt);letter-spacing:.06em;text-transform:uppercase;color:var(--accion);margin-bottom:4px}
+.jc-ro-g.oyendo .jc-sil{color:#cdbfae;transition:color .12s}
+.jc-ro-g.oyendo .jc-sil.on{color:var(--accion)}
+@media(prefers-reduced-motion:reduce){.jc-ro-g.oyendo .jc-sil{transition:none}}
