@@ -188,3 +188,10 @@ Probado a 1280 y 390 px sin desbordes ni errores.
 ## Menús con kanji (30-nov)
 
 - Cada enlace de los submenús (escritorio y móvil) lleva una insignia redonda con su kanji (和 esencias, 愛 luna de miel, 家 familia, 道 ruta, 備 preparamos, 描 diseña, 茶 ceremonia del té…), de colores rotativos. Al abrir el menú entran escalonados; al pasar el ratón, la insignia gira y se rellena. Quieto con «Reducir movimiento». Sin desbordes a 390 px ni errores.
+
+## Vidilla general por sistema (30-nov)
+
+- `assets/js/vidilla-jp.js` detecta por estilo (borde, esquina redondeada, texto, tamaño) cualquier caja de toda la SPA y le pone franja de color, kanji tenue, aparición y elevación al pasar; no hay lista de URL. Cada `section.sec` con titular lleva un kanji gigante con parallax suave.
+- Excluidos formularios, tablas, desplegables, menús, cabecera, pie y avisos. Con "reducir movimiento" todo queda quieto.
+- Corregido: las filas de barras de Opiniones se estrechaban por el relleno del kanji (ahora solo se reserva hueco en titulares y párrafos, no en filas flex/grid).
+- Sin verificar: dispositivo iOS real; /conocenos no tiene cajas con borde (solo kanji gigante).
