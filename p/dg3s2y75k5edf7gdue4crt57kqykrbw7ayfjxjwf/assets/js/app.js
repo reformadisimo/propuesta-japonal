@@ -2,6 +2,7 @@ import { FILTROS, ORDEN_FILTROS, RUTAS, OPCIONES_CONFIGURADOR, INCLUIDO, NO_INCL
 import { art, icono } from './art.js';
 import { VISTAS_AUX } from './aux.js';
 import { vistaGuias } from './guias.js';
+import { vistaRedes } from './redes.js';
 import { initForm, vistaSolicitud, resetBrief, brief } from './form.js';
 import { vistaConfigurador } from './config.js';
 import { ctx } from './ctx.js';
@@ -42,7 +43,7 @@ function pintarShell() {
     <div>${LOGO()}<p class="peq" style="margin-top:12px">Viajes a Japón a medida, siempre acompañados.</p><p class="peq">Demo de rediseño de Casiopea 360. Precios y condiciones: referencias públicas de Japonal verificadas el ${VERIFICADO}; se revalidan antes de publicar.</p></div>
     <div><h2>Viajes</h2><ul><li><a href="${href('japon-viajes/')}">Explora las rutas</a></li><li><a href="${href('luna-de-miel-en-japon/')}">Luna de miel</a></li><li><a href="${href('japon-viajes/familia/')}">En familia</a></li><li><a href="${href('encuentra-tu-ruta/')}">Encuentra tu ruta</a></li></ul></div>
     <div><h2>Japonal</h2><ul><li><a href="${href('como-trabajamos/')}">Cómo trabajamos</a></li><li><a href="${href('viajar-a-japon/')}">Guías de Japón</a></li><li><a href="${href('guia-de-japon/')}">Tu Kit Japonal (guía y app)</a></li><li><a href="${href('sobre-nosotros/')}">Conócenos</a></li><li><a href="${href('contacto/')}">Contacto</a></li></ul></div>
-    <div><h2>Legal y demo</h2><ul><li><a href="${href('privacidad/')}">Política de privacidad</a></li><li><a href="${href('aviso-legal/')}">Aviso legal</a></li><li><a href="${href('demo/')}">Acerca de esta demo</a></li><li><button type="button" class="link-btn" id="ver-registro" style="color:#F5EEE4">Registro local de la demo</button></li></ul></div>
+    <div><h2>Legal y demo</h2><ul><li><a href="${href('privacidad/')}">Política de privacidad</a></li><li><a href="${href('aviso-legal/')}">Aviso legal</a></li><li><a href="${href('redes/')}">Redes sociales (propuesta)</a></li><li><a href="${href('demo/')}">Acerca de esta demo</a></li><li><button type="button" class="link-btn" id="ver-registro" style="color:#F5EEE4">Registro local de la demo</button></li></ul></div>
   </div></div></footer>
   <dialog class="reg" id="dlg-reg" aria-labelledby="dlg-reg-t"><h2 id="dlg-reg-t" style="font-size:22px">Registro local de la demo</h2><p class="peq suave">Solo identificadores y valores enumerados, en memoria. Nada se envía a ningún sitio y se borra al recargar.</p><pre id="reg-pre"></pre><button type="button" class="btn sec2" id="dlg-reg-c">Cerrar</button></dialog>`;
 }
@@ -401,6 +402,7 @@ export function pintarRuta({ restaurar = false } = {}) {
   else if (p === 'como-trabajamos') html = vistaProceso(), post = () => ligarAcordeones();
   else if (p === 'disenad-vuestro-viaje') { html = vistaSolicitud(); post = () => { initForm(); ligarAcordeones(); }; }
   else if (p === 'encuentra-tu-ruta') { const v = vistaConfigurador(); html = v.html; post = v.post; }
+  else if (vistaRedes(p)) { const v = vistaRedes(p); html = v.html; titulo = v.titulo; post = v.post || null; }
   else if (vistaGuias(p)) { const v = vistaGuias(p); html = v.html; titulo = v.titulo; post = v.post || null; }
   else if (VISTAS_AUX[p]) { const v = VISTAS_AUX[p]({ esc, href, art, icono, acordeon }); html = v.html; titulo = v.titulo + ' | Japonal'; post = v.post || null; }
   else html = vistaNoEncontrada(), titulo = 'Página no encontrada | Japonal';
