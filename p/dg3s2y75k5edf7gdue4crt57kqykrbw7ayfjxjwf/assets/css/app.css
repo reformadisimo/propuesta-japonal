@@ -1351,3 +1351,11 @@ article.fr{display:block;padding:0;border:0;gap:0}article.fr>.fr-h{width:100%}
 /* Mientras se descargan los módulos de la vista, el pie no se pinta: así no salta cuando llega el contenido. */
 body.cargando #pie{visibility:hidden}
 body.cargando #main{min-height:60vh}
+
+/* Signo de portada, ajuste: Bienvenido + Yokoso grande que se pone en rojo + Escuchar */
+.hs{gap:6px 16px}
+.hs-es{font-size:15px;font-weight:700}
+.hs .hs-ro{font:800 clamp(30px,5.2vw,44px)/1 var(--f-tit);color:#fff;letter-spacing:.01em}
+.hs .hj-ro.oyendo .jc-sil{color:#fff}
+.hs .hj-ro.oyendo .jc-sil.on{color:#ff5a4a;text-shadow:0 0 18px rgba(255,90,74,.45)}
+.hs .jc-sil{transition:color .12s}
