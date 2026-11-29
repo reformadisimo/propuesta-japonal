@@ -122,7 +122,6 @@ function pintar(t) {
       <p class="tk-temp"><b>${d.T}</b><span>°C</span></p>
       <p class="tk-cond">${cond(d.ll, d.mom !== 'dia')}</p>
       <p class="tk-dif">${esc(dif)} más que en España</p>
-      <p class="tk-res"><span>Amanece <b>${hm(d.s.sr)}</b> · Anochece <b>${hm(d.s.ss)}</b></span><span>${esc(ropa(d.T, d.ll))}</span></p>
       <p class="tk-estl"><span lang="ja">${d.est[0]}</span> ${esc(d.est[2])}, <span lang="ja-Latn" class="tk-ro">${d.est[1]}</span></p>
     </div>
     <div class="tk-der">
@@ -145,8 +144,6 @@ export function tokioAhora() {
     <p class="ante">Allí, ahora mismo</p><h2 id="tk-h">Ahora en Tokio.</h2>
     <p class="lead" data-tk-lead>Mientras lees esto, en Tokio son las ${d.hh}:${d.mm}, ${esc(dif)} más que en España.</p>
     <div class="tk" data-tk>${pintar(t)}</div>
-    <p class="tk-ver"><button type="button" class="btn sec2" data-tk-ver aria-expanded="false">Ver previsión completa</button></p>
-    <p class="tk-fuente peq suave">Hora, amanecer, atardecer y luna: reales. Temperatura, lluvia, humedad y viento: valores de ejemplo de la demo, no meteorología en directo.</p>
   </div></section>`;
 }
 
@@ -154,8 +151,6 @@ export function tokioAhoraPost() {
   const raiz = document.querySelector('[data-tk]');
   if (!raiz) return;
   let minuto = -1;
-  const bt = document.querySelector('[data-tk-ver]');
-  if (bt) bt.addEventListener('click', () => { const ab = raiz.classList.toggle('tk-ab'); bt.setAttribute('aria-expanded', String(ab)); bt.textContent = ab ? 'Ver menos' : 'Ver previsión completa'; });
   const id = setInterval(() => {
     if (!document.body.contains(raiz)) { clearInterval(id); return; }
     const t = Date.now(), m = Math.floor(t / 6e4);

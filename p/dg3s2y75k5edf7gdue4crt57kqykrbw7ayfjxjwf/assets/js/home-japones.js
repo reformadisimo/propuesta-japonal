@@ -29,13 +29,13 @@ export function signoHero() {
 export function homeJapones() {
   return `<section class="sec alt" id="aprende-japones"><div class="w">
     <p class="ante">Pruébalo ahora</p><h2>Aprende a decir buenos días en japonés.</h2>
-    <p class="lead">Pulsa y escucha. Voz sintética de demostración.</p>
+    <p class="lead">Pulsa y escucha. Es una voz sintética de demostración; con Japonal practicas frases útiles antes de viajar.</p>
     <ul class="hj-l">${SALUDOS.map((s) => `<li class="hj-f" data-hjc><div><span class="hj-es">${esc(s.es)}</span><span class="hj-jp" lang="ja">${esc(s.jp)}</span><span class="hj-ro" lang="ja-Latn" aria-label="Se pronuncia: ${esc(s.ro)}">${sil(s.ro)}</span></div>
       <div class="hj-b"><button type="button" class="btn sec2" data-hj="${s.id}" data-t="${esc(s.jp)}" data-l="0" aria-label="Escuchar: ${esc(s.es)}">Escuchar</button><button type="button" class="btn sec2" data-hj="${s.id}" data-t="${esc(s.jp)}" data-l="1" aria-label="Escuchar más despacio: ${esc(s.es)}">Más despacio</button></div></li>`).join('')}</ul>
     <p class="peq suave hj-m" id="hj-msg" role="status" aria-live="polite"></p>
-    <p style="margin-top:14px"><a class="btn" href="${href('japones-y-costumbres/')}">Aprende japonés para tu viaje</a> <span class="peq suave hj-mas">Frases, carteles, costumbres y ejercicios.</span></p>
-    <details class="hj-her" ${innerWidth >= 760 ? 'open' : ''}><summary>Todas las herramientas para preparar tu viaje</summary>
-    <div class="rejilla" style="margin-top:16px">${HERR.map((h) => `<article class="tarj"><div class="cuerpo"><h3>${esc(h[0])}</h3><p class="suave" style="margin:0">${esc(h[1])}</p><div class="pie"><a class="enlace" href="${href(h[2])}">Probar<span class="sr">: ${esc(h[0])}</span></a></div></div></article>`).join('')}</div></details>
+    <p style="margin-top:14px"><a class="btn" href="${href('japones-y-costumbres/')}">Ver todas las frases, carteles y costumbres</a></p>
+    <h3 style="margin-top:44px">Todas las herramientas para preparar tu viaje</h3>
+    <div class="rejilla" style="margin-top:16px">${HERR.map((h) => `<article class="tarj"><div class="cuerpo"><h3>${esc(h[0])}</h3><p class="suave" style="margin:0">${esc(h[1])}</p><div class="pie"><a class="enlace" href="${href(h[2])}">Probar<span class="sr">: ${esc(h[0])}</span></a></div></div></article>`).join('')}</div>
   </div></section>`;
 }
 

@@ -166,69 +166,50 @@ function vistaHome() {
     <div class="w hero-txt">
       <p class="ante">Viajes a Japón a medida</p>
       <h1>Tu Japón, a tu manera. <svg class="hanko" viewBox="0 0 54 54" aria-hidden="true" focusable="false"><defs><filter id="hk-t" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter></defs><g filter="url(#hk-t)"><rect x="3" y="3" width="48" height="48" rx="4" fill="#b8392b"/><rect x="7" y="7" width="40" height="40" rx="2" fill="none" stroke="#f6e3dd" stroke-width="1.5" opacity=".75"/><text x="27" y="38" text-anchor="middle" font-size="30" fill="#fbeee9" lang="ja" font-family="'Hiragino Mincho ProN','Noto Serif JP','Yu Mincho',serif">旅</text></g></svg></h1>
-      <p class="lead"><span class="lead-d">Diseñamos tu ruta contigo. Viajas a tu ritmo, con un equipo en español a tu lado, antes y durante el viaje.</span><span class="lead-m">Viajes a medida. Con un equipo en español a tu lado.</span></p>
-      ${signoHero()}
-      <div class="acciones"><a class="btn" href="${href('disenad-vuestro-viaje/')}">Diseña tu viaje</a><a class="btn ghost" href="${href('asi-preparamos-tu-viaje/')}">Así preparamos tu viaje</a></div>
+      <p class="lead">Diseñamos tu ruta contigo. Viajas a tu ritmo, con un equipo en español a tu lado, antes y durante el viaje.</p>
       <p class="precio-hero"><strong>Desde 3.000 € por persona</strong><span>Con vuelos · precio orientativo</span></p>
+      <div class="acciones"><a class="btn" href="${href('disenad-vuestro-viaje/')}">Diseña tu viaje</a><a class="btn ghost" href="${href('asi-preparamos-tu-viaje/')}">Así preparamos tu viaje</a></div>
+      ${signoHero()}
       <p class="peq hero-nota" style="margin:0;opacity:.85">El importe final depende de las fechas, los alojamientos y los servicios de tu propuesta.</p>
       <p class="credito">Imagen de archivo, no es de Japonal.</p>
     </div>
   </section>
-  <section class="momento" aria-labelledby="mom-t"><div class="w"><h2 id="mom-t">¿En qué momento estás?</h2><div class="mom-g">
-    <a class="mom mom-v" href="${href('descubre-tu-viaje/')}"><span class="mom-img"><img src="${IMGF('fushimi-640.webp')}" width="640" height="360" loading="lazy" decoding="async" alt=""></span><span class="mom-ic">${icono('ruta')}</span><strong>Voy a viajar</strong><span>Rutas, test, experiencias y planificación.</span></a>
-    <a class="mom mom-j" href="${href('japon-en-el-bolsillo/')}"><span class="mom-img"><img src="${IMGF('asakusa-640.webp')}" width="640" height="360" loading="lazy" decoding="async" alt=""></span><span class="mom-ic">${icono('tokio')}</span><strong>Estoy en Japón</strong><span>Restaurantes, transporte, idioma y ayuda práctica.</span></a>
-  </div></div></section>
+  <section class="momento" aria-labelledby="mom-t"><div class="w"><h2 id="mom-t">¿En qué momento estás?</h2><div class="mom-g"><a class="mom" href="${href('descubre-tu-viaje/')}"><strong>Voy a viajar</strong><span>Test, rutas y guías.</span></a><a class="mom" href="${href('japon-en-el-bolsillo/')}"><strong>Ya estoy en Japón</strong><span>Comer, moverte y pedir ayuda.</span></a></div></div></section>
   <div class="franja"><div class="w"><ul><li>${icono('ruta')}Ruta a medida</li><li>${icono('kit')}Kit de viaje</li><li>${icono('tokio')}Equipo en Tokio</li></ul></div></div>
   <div id="home-resto" style="min-height:1400px"></div>`;
-}
-
-
-/* Ficha fotográfica compacta (carruseles y museo visual de la portada). Toda la tarjeta es el enlace. */
-const IMGF = (n) => `${BASE}assets/img/f/${n}`;
-const fichaFoto = ({ h, img, t, d, etq = '', alt = '' }) => `<li class="ff"><a href="${h}"><span class="ff-img"><img src="${IMGF(img + '-640.webp')}" srcset="${IMGF(img + '-640.webp')} 640w, ${IMGF(img + '.webp')} 1280w" sizes="(min-width:760px) 33vw, 72vw" width="640" height="360" loading="lazy" decoding="async" alt="${esc(alt)}">${etq ? `<em class="ff-e">${esc(etq)}</em>` : ''}</span><span class="ff-c"><strong>${esc(t)}</strong><span>${esc(d)}</span></span></a></li>`;
-function ligarVideo() {
-  document.querySelectorAll('.vid-play').forEach((b) => b.addEventListener('click', () => {
-    const v = document.createElement('video'); v.controls = true; v.playsInline = true; v.autoplay = true; v.preload = 'auto';
-    v.setAttribute('aria-label', 'Vídeo de 23 segundos: así es viajar a Japón con Japonal');
-    v.innerHTML = `<source src="${BASE}assets/video/japonal-horizontal.mp4?v=2" type="video/mp4">`;
-    b.replaceWith(v); const q = v.play(); if (q && q.catch) q.catch(() => {}); v.focus();
-  }, { once: true }));
 }
 
 function vistaHomeResto(tk) {
   return `
   <section class="sec alt" id="video"><div class="w dos vid-dos">
-    <div><p class="ante">Así es viajar con Japonal</p><h2>Tu viaje, hecho a tu medida.</h2><p class="lead">Cultura, sabores y sorpresas, con la ruta diseñada contigo. Menos de medio minuto.</p>
-      <p class="vid-lnk"><a class="enlace" href="${href('japon-viajes/')}">Explora las rutas</a></p>
-      <p class="peq suave vid-nota">Imágenes de archivo que no son de Japonal, música provisional, y pendiente de la voz y del material propio de Japonal. Vídeo de demostración de Casiopea 360.</p></div>
+    <div><p class="ante">Así es viajar con Japonal</p><h2>Tu viaje, hecho a tu medida.</h2><p class="lead">Cultura, sabores y sorpresas, con tu ruta diseñada contigo y un equipo a tu lado. Míralo en menos de medio minuto.</p>
+      <p><a class="btn sec2" href="${href('japon-viajes/')}">Explora las rutas</a></p>
+      <p class="peq suave">Vídeo de demostración de Casiopea 360 con imágenes de archivo, que no son de Japonal, y música provisional. Pendiente de la voz y del material propio de Japonal.</p></div>
     <div class="vid">
-      <button type="button" class="vid-play vid-m" aria-label="Reproducir el vídeo: así es viajar a Japón con Japonal, 23 segundos"><img src="${BASE}assets/video/poster-horizontal.webp?v=2" width="1280" height="720" loading="lazy" decoding="async" alt=""><span class="vid-b" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="vid-t">23 s</span></button>
+      <video class="v-v" controls playsinline preload="none" ${innerWidth < 760 ? 'poster="' + BASE + 'assets/video/poster-vertical.webp?v=2"' : ''} aria-label="Vídeo de 23 segundos: así es viajar a Japón con Japonal"><source src="${BASE}assets/video/japonal-vertical.mp4?v=2" type="video/mp4"></video>
       <video class="v-h" controls playsinline preload="none" ${innerWidth >= 760 ? 'poster="' + BASE + 'assets/video/poster-horizontal.webp?v=2"' : ''} aria-label="Vídeo de 23 segundos: así es viajar a Japón con Japonal"><source src="${BASE}assets/video/japonal-horizontal.mp4?v=2" type="video/mp4"></video>
     </div>
   </div></section>
   <section class="sec"><div class="w">
     <h2>¿Qué Japón te apetece vivir?</h2><p class="lead">Elige una idea de partida. Después la hacemos tuya.</p>
-    <ul class="carr" role="list" tabindex="0" aria-label="Ideas de viaje: desliza para ver más">
-      ${fichaFoto({ h: href('japon-viajes/'), img: 'kiyomizu', t: 'Tu primer Japón', d: 'Ciudades, templos y tiempo para descubrir lo que te gusta.', etq: 'Explorar rutas', alt: 'Pagoda roja de Kiyomizu-dera, Kioto' })}
-      ${fichaFoto({ h: href('luna-de-miel-en-japon/'), img: 'kioto-noche', t: 'Luna de miel', d: 'Un viaje para compartir a vuestro ritmo.', etq: 'Ver luna de miel', alt: 'Canal de Kioto de noche con cerezos' })}
-      ${fichaFoto({ h: href('japon-viajes/familia/'), img: 'dotonbori', t: 'Japón en familia', d: 'Una ruta que tenga en cuenta a quienes viajáis.', etq: 'Ver viajes en familia', alt: 'Calle iluminada de Dotonbori, Osaka' })}
-    </ul>
-    <p class="peq suave ff-cr">Fotos de archivo de Casiopea 360, no son de Japonal.</p>
-    <p class="ff-ayu">¿Todavía no lo tienes claro? <a class="enlace" href="${href('descubre-tu-viaje/')}">Descubre tu Japón en 60 segundos</a> o <a class="enlace" href="${href('encuentra-tu-ruta/')}">encuentra tu ruta</a></p>
+    <div class="rejilla" style="margin-top:24px">
+      ${[['Tu primer Japón', 'Ciudades, templos y tiempo para descubrir lo que te gusta.', 'Explorar rutas', 'japon-viajes/', 'kyoto'], ['Luna de miel', 'Un viaje para compartir a vuestro ritmo.', 'Ver luna de miel', 'luna-de-miel-en-japon/', 'garden'], ['Japón en familia', 'Una ruta que tenga en cuenta a quienes viajáis.', 'Ver viajes en familia', 'japon-viajes/familia/', 'temple']].map(([t, d, c, h, a]) => `<article class="tarj idea"><a href="${href(h)}"><div class="img">${art(a)}</div><div class="cuerpo"><h3>${t}${icono('flecha')}</h3><p class="suave" style="margin:0">${d}</p><span class="enlace">${c}</span></div></a></article>`).join('')}
+    </div>
+    <p style="margin-top:20px">¿Todavía no lo tienes claro? <a class="enlace" href="${href('descubre-tu-viaje/')}">Descubre tu Japón en 60 segundos</a> o <a class="enlace" href="${href('encuentra-tu-ruta/')}">encuentra tu ruta</a></p>
   </div></section>
   <section class="sec alt" id="experiencias-home"><div class="w">
-    <p class="ante">Actividades para tu ruta</p><h2>Experiencias que se añaden a tu viaje.</h2>
-    <ul class="carr" role="list" tabindex="0" aria-label="Experiencias: desliza para ver más">
-      ${[['Alquiler de kimono', 'Con sesión de fotos en lugares conocidos.', 'alquiler-kimono', 'kimono', 'Paseo con kimono por un jardín japonés'], ['Excursión al monte Fuji', 'Desde los Cinco Lagos o hasta la cima.', 'excursion-monte-fuji', 'fuji-lago', 'Monte Fuji al atardecer sobre un lago'], ['Dormir en un templo budista', 'Oraciones de la mañana y comida monástica.', 'dormir-templo-budista', 'koto', 'Interior de madera de un templo']].map(([t, d, sl, im, al]) => fichaFoto({ h: href('experiencias-japon/' + sl + '/'), img: im, t, d, alt: al })).join('')}
-    </ul>
-    <p class="ff-ver"><a class="enlace" href="${href('experiencias-japon/')}">Ver todas las experiencias</a> <span class="peq suave">Kimono, té, sumo, kintsugi, el Fuji y más.</span></p>
+    <p class="ante">Actividades para tu ruta</p><h2>Experiencias que se añaden a tu viaje.</h2><p class="lead">Kimono, ceremonia del té, sumo, kintsugi, el Fuji y más: actividades que puedes sumar a la ruta.</p>
+    <div class="rejilla" style="margin-top:24px">
+      ${[['Alquiler de kimono', 'Con sesión de fotos en lugares conocidos.', 'alquiler-kimono'], ['Excursión al monte Fuji', 'Desde los Cinco Lagos o hasta la cima.', 'excursion-monte-fuji'], ['Dormir en un templo budista', 'Oraciones de la mañana y comida monástica.', 'dormir-templo-budista']].map(([t, d, s]) => `<article class="tarj"><div class="cuerpo"><h3>${t}</h3><p class="suave" style="margin:0">${d}</p><div class="pie"><a class="enlace" href="${href('experiencias-japon/' + s + '/')}">Ver la experiencia<span class="sr">: ${t}</span></a></div></div></article>`).join('')}
+    </div>
+    <p style="margin-top:18px"><a class="btn sec2" href="${href('experiencias-japon/')}">Ver todas las experiencias</a></p>
   </div></section>
   <section class="sec" id="descubre-home"><div class="w">
-    <p class="ante">Cultura y vida cotidiana</p><h2>Descubre Japón antes de viajar.</h2>
-    <ul class="carr" role="list" tabindex="0" aria-label="Experiencias interactivas: desliza para ver más">
-      ${[['Un día en Japón', 'Sigue las horas de un día corriente.', 'un-dia', 'shinjuku', 'Tokio desde las alturas al caer la tarde'], ['¿Templo o santuario?', 'Aprende a distinguirlos con pistas.', 'templo-santuario', 'kioto-yasaka', 'Calle antigua de Kioto con pagoda'], ['Japón en 20 objetos', 'Un museo en miniatura de lo cotidiano.', 'veinte-objetos', 'izakaya', 'Farolillo de un izakaya']].map(([t, d, sl, im, al]) => fichaFoto({ h: href('descubre-japon/') + '#' + sl, img: im, t, d, etq: 'Probar', alt: al })).join('')}
-    </ul>
-    <p class="ff-ver"><a class="enlace" href="${href('descubre-japon/')}">Ver las diez experiencias</a> <span class="peq suave">Sin registro y sin enviar datos.</span></p>
+    <p class="ante">Cultura y vida cotidiana</p><h2>Descubre Japón antes de viajar.</h2><p class="lead">Diez experiencias interactivas para entender cómo vive, come y celebra el país. Sin registro y sin enviar datos.</p>
+    <div class="rejilla" style="margin-top:24px">
+      ${[['Un día en Japón', 'Sigue las horas de un día corriente y compara tres perfiles.', 'un-dia'], ['¿Templo o santuario?', 'Aprende a distinguirlos con pistas y sin puntuación.', 'templo-santuario'], ['Japón en 20 objetos', 'Un museo en miniatura de la vida cotidiana.', 'veinte-objetos']].map((c) => `<article class="tarj"><div class="cuerpo"><h3>${esc(c[0])}</h3><p class="suave" style="margin:0">${esc(c[1])}</p><div class="pie"><a class="enlace" href="${href('descubre-japon/')}#${c[2]}">Probar<span class="sr">: ${esc(c[0])}</span></a></div></div></article>`).join('')}
+    </div>
+    <p style="margin-top:18px"><a class="btn sec2" href="${href('descubre-japon/')}">Ver las diez experiencias</a></p>
   </div></section>
   ${tk.tokioAhora()}
   ${homeJapones()}
@@ -505,7 +486,7 @@ function rellenarHome() {
   ric(async () => {
     const r = document.getElementById('home-resto'); if (!r || rutaActual() !== '') return;
     const tk = await import('./home-tokio.js'); if (!document.getElementById('home-resto')) return;
-    document.getElementById('home-resto').outerHTML = vistaHomeResto(tk); ligarAcordeones(); ligarConversor(); ligarVideo(); homeJaponesPost(); tk.tokioAhoraPost();
+    document.getElementById('home-resto').outerHTML = vistaHomeResto(tk); ligarAcordeones(); ligarConversor(); homeJaponesPost(); tk.tokioAhoraPost();
     const h = location.hash; if (h) { try { const t = document.querySelector(h); if (t) t.scrollIntoView(); } catch (e) { /* hash no válido */ } }
     /* 2) Opiniones, blog y tarjeta de muestra: módulos que se descargan después de la carga. */
     const hacer = async () => {
