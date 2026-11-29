@@ -12,7 +12,7 @@ import { vistaTest } from './test-viaje.js';
 import { iniciarGlobales, alPintarRuta, pintarDock, cerrarCapas, restaurarRetorno, abrirBusqueda, CANALES, ic } from './globales.js';
 
 import './dlg-x.js';
-import { homeJapones, homeJaponesPost } from './home-japones.js';
+import { homeJapones, homeJaponesPost, signoHero } from './home-japones.js';
 import { BASE, esc, href, $, $$, REGISTRO, log } from './util.js';
 export { BASE, esc, href, $, $$, REGISTRO, log };
 
@@ -167,6 +167,7 @@ function vistaHome() {
       <p class="ante">Viajes a Japón a medida</p>
       <h1>Tu Japón, a tu manera.</h1>
       <p class="lead">Diseñamos tu ruta contigo. Viajas a tu ritmo, con un equipo en español a tu lado, antes y durante el viaje.</p>
+      ${signoHero()}
       <div class="acciones"><a class="btn" href="${href('disenad-vuestro-viaje/')}">Diseña tu viaje</a><a class="btn ghost" href="${href('asi-preparamos-tu-viaje/')}">Así preparamos tu viaje</a></div>
       <p class="precio-hero"><strong>Desde 3.000 € por persona</strong><span>Con vuelos · precio orientativo</span></p>
       <p class="peq" style="margin:0;opacity:.85">El importe final depende de las fechas, los alojamientos y los servicios de tu propuesta.</p>

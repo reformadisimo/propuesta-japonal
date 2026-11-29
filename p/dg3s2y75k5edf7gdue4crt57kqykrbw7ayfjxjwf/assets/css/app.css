@@ -1303,3 +1303,10 @@ article.fr{display:block;padding:0;border:0;gap:0}article.fr>.fr-h{width:100%}
  .or-hd a,.bs-hd a,.gc-hd a{display:inline-flex;align-items:center;min-height:44px}
  .acciones a.enlace,.panel.rv a.enlace{display:inline-flex;align-items:center;min-height:44px}
 }
+/* Signo de bienvenida en la portada (js/home-japones.js) */
+.hs{display:inline-flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin:6px 0 18px;padding:10px 14px;border-radius:16px;background:rgba(20,26,43,.55);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px);color:#fff}
+.hs-jp{font-size:clamp(28px,5vw,40px);line-height:1;font-weight:700}
+.hs-t{display:flex;flex-direction:column;line-height:1.25}.hs-es{font-weight:700}.hs-ro{font-size:1rem;color:#fff}
+.hs .hj-ro.oyendo .jc-sil{color:rgba(255,255,255,.55)}.hs .hj-ro.oyendo .jc-sil.on{color:#ffb38a}
+.hs-b{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #fff;background:transparent;color:#fff;font:700 15px/1 var(--f-txt);cursor:pointer}
+.hs-b:hover{background:rgba(255,255,255,.16)}.hs-b:focus-visible{outline:3px solid #fff;outline-offset:2px}

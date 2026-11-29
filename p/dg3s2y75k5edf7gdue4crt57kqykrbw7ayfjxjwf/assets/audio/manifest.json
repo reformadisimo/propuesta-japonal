@@ -796,6 +796,15 @@
    "revisor": null,
    "fecha": null,
    "estado": "voz sintetica provisional"
+  },
+  {
+   "id": "yokoso",
+   "audio_text_ja": "ようこそ",
+   "normal": "mp3/yokoso-normal.mp3",
+   "lento": "mp3/yokoso-lento.mp3",
+   "revisor": null,
+   "fecha": null,
+   "estado": "voz sintetica provisional"
   }
  ]
 }
