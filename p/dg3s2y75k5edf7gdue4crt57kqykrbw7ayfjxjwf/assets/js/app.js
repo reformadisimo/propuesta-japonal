@@ -110,7 +110,7 @@ function ligarMenus() {
 const TITULOS = {
   '': 'Viajes a Japón a medida | Japonal', 'japon-viajes': 'Rutas por Japón: encuentra tu forma de viajar | Japonal',
   'como-trabajamos': 'Cómo trabajamos: tú imaginas, nosotros preparamos contigo | Japonal', 'disenad-vuestro-viaje': 'Diseña tu viaje a Japón | Japonal',
-  'asi-preparamos-tu-viaje': 'Descubre cómo preparamos tu viaje | Japonal',
+  'asi-preparamos-tu-viaje': 'Así daríamos forma a tu viaje a Japón | Japonal',
   'encuentra-tu-ruta': 'Encuentra tu ruta: dos formas de imaginar tu Japón | Japonal',
 };
 export function rutaActual() { let p = location.pathname; if (p.startsWith(BASE)) p = p.slice(BASE.length); return p.replace(/^\/+|\/+$/g, ''); }
@@ -243,7 +243,7 @@ function vistaExplorador() {
     <div id="vacio" class="vacio" hidden><h2 style="font-size:24px">No hay rutas con esa combinación de filtros</h2><p>Prueba con menos filtros o cuéntanos qué tienes en mente.</p><div class="acciones" style="justify-content:center"><button type="button" class="btn sec2" id="quitar">Quitar filtros</button><a class="btn" href="${href('disenad-vuestro-viaje/')}">Diseñar otra ruta</a></div></div>
   </div></section>
   <section class="sec alt"><div class="w dos">
-    <div><h2>¿10, 12 o 15 días?</h2><ul class="listado"><li><span><b>10:</b> una selección de las grandes ciudades.</span></li><li><span><b>12:</b> más variedad, con Hakone en la ruta.</span></li><li><span><b>15:</b> más noches en Kioto y Tokio, o la variante de montaña.</span></li></ul><p><a class="btn sec2" href="${href('disenad-vuestro-viaje/')}">Quiero que me orientéis</a></p><p class="peq"><a class="enlace" href="${href('asi-preparamos-tu-viaje/')}">Mira cómo prepararíamos un viaje</a></p></div>
+    <div><h2>¿10, 12 o 15 días?</h2><ul class="listado"><li><span><b>10:</b> una selección de las grandes ciudades.</span></li><li><span><b>12:</b> más variedad, con Hakone en la ruta.</span></li><li><span><b>15:</b> más noches en Kioto y Tokio, o la variante de montaña.</span></li></ul><p><a class="btn sec2" href="${href('disenad-vuestro-viaje/')}">Quiero que me orientéis</a></p><p class="peq"><a class="enlace" href="${href('asi-preparamos-tu-viaje/')}">Mira cómo daríamos forma a tu viaje</a></p></div>
     <div><h2>Para comparar con claridad.</h2><p class="suave">Cada tarjeta muestra una referencia por persona con vuelos. Antes de reservar, tu propuesta detallará alojamientos, transportes, actividades y precio final. Las experiencias opcionales se presupuestan según tu selección.</p><p class="peq suave">Precio orientativo. El importe final depende de las fechas, los alojamientos y los servicios de tu propuesta.</p></div>
   </div></section>
   <section class="sec"><div class="w" style="max-width:860px"><h2>Preguntas sobre las rutas</h2>${acordeon(FAQ_EXPLORADOR, 'fe')}
@@ -406,7 +406,7 @@ function actualizarBarra() { pintarDock(); }
 
 export function pintarRuta({ restaurar = false } = {}) {
   limpiarOverlays(); ctx.accion = null;
-  const p = rutaActual(); const main = $('#main'); let html, titulo = TITULOS[p]; let post = null;
+  const p = rutaActual(); document.body.classList.toggle('en-muestra', p === 'asi-preparamos-tu-viaje'); const main = $('#main'); let html, titulo = TITULOS[p]; let post = null;
   if (p === '') html = vistaHome(), post = () => { ligarAcordeones(); ligarHome(); };
   else if (p === 'japon-viajes') html = vistaExplorador(), post = ligarExplorador;
   else if (FICHAS[p]) { html = vistaFicha(FICHAS[p]); { const F = resolverFicha(FICHAS[p]); titulo = F.desconocida ? 'Variante no encontrada | Japonal' : (F.alpes ? 'Japón por los Alpes, en 15 días' : F.r.titulo) + ' | Japonal'; } post = () => { ligarAcordeones(); ligarTabs(); log('trip_opened', { ruta: FICHAS[p] }); }; }

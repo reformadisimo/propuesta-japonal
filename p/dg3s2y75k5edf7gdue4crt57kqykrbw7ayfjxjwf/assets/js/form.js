@@ -2,6 +2,7 @@ import { RUTAS, FAQ_SOLICITUD, OPCIONES_CONFIGURADOR } from './data.js';
 import { art, icono } from './art.js';
 import { esc, href, $, $$, log } from './util.js';
 import { ctx, instantanea, consumirRetorno } from './ctx.js';
+import { estado as muEstado, incluido as muIncluido, excluir as muExcluir, resumenIncluido, resumenTexto, filasPreferencias, almacenamientoDisponible } from './muestra-estado.js';
 
 /* Contrato japonal.lead.v1 (simulación local). Los datos personales viven solo en memoria: nunca van a la URL, a localStorage, a sessionStorage ni al registro. */
 const VACIO = () => ({ comp: '', adultos: 2, menores: 0, bebes: 0, intereses: [], ritmo: '', precision: '', salida: '', regreso: '', mes: '', anio: '', estacion: '', flexible: false, durModo: '', durN: '', vuelos: '', ciudad: '', pres: '', notas: '', nombre: '', apellido: '', correo: '', canal: '', telefono: '', privacidad: false, marketing: false, ruta: '', alt: '', ejemplo: false });
@@ -147,7 +148,7 @@ function textoFechas() {
 function textoDur() { const b = brief; if (!b.durModo) return ''; if (b.durModo === 'orienten') return 'Prefiero que me orientéis'; return `${b.durN} ${b.durModo === 'noches' ? 'noches en Japón' : b.durModo === 'destino' ? 'días en Japón' : 'días en total'} (provisional)`; }
 /* Ideas guardadas en las guías (en memoria). Solo viajan las que la persona deja marcadas para compartir; van en notes, sin ampliar el contrato. */
 const ideasCompartidas = () => (ctx.ideas || []).filter((i) => i.compartir);
-function notasPayload(b) { const n = b.notas.trim(); const ids = ideasCompartidas().map((i) => i.titulo); return [n, S.muestraOn && ctx.muestra ? ctx.muestra.resumen : '', ids.length ? 'Ideas guardadas de las guías: ' + ids.join('; ') : ''].filter(Boolean).join('\n') || null; }
+function notasPayload(b) { const n = b.notas.trim(); const ids = ideasCompartidas().map((i) => i.titulo); return [n, resumenIncluido(), ids.length ? 'Ideas guardadas de las guías: ' + ids.join('; ') : ''].filter(Boolean).join('\n') || null; }
 function resumenHtml(edit = true) {
   const b = brief; const e = (n) => edit ? n : undefined;
   const gente = `${b.adultos} adulto${b.adultos > 1 ? 's' : ''}${b.menores ? `, ${b.menores} menor${b.menores > 1 ? 'es' : ''}` : ''}${b.bebes ? `, ${b.bebes} bebé${b.bebes > 1 ? 's' : ''}` : ''}`;
@@ -312,12 +313,28 @@ function rellenarEjemplo() {
   S.sub = 6; S.volver = false; S.avisoVuelos = false; pintarPaso(true); $('#estado').textContent = 'Caso de ejemplo cargado (Lucía y Diego). Solo en memoria.';
 }
 
-function pintarMuestra() {
+/* Contexto de la muestra: lo lee el adaptador compartido en cada carga (también al recargar); no depende de que la muestra se haya abierto antes. */
+function pintarMuestra(aviso) {
   const b = $('#bn-muestra'); if (!b) return;
-  if (!ctx.muestra || !S.muestraOn) { b.innerHTML = ''; return; }
-  b.innerHTML = `<div class="banner-ruta mu-banner" role="group" aria-label="Resumen de la muestra"><span><b>Vienes de la muestra «Así preparamos tu viaje».</b><br><span class="peq">${esc(ctx.muestra.resumen)}</span><br><span class="peq suave">Es solo contexto: tus fechas, viajeros y duración los eliges aquí. No se ha enviado nada.</span></span><span><button type="button" class="btn sec2" id="mu-copiar">Copiar resumen</button> <button type="button" class="btn sec2" id="mu-quitar">No llevar el resumen</button> <a class="enlace" href="${href('asi-preparamos-tu-viaje/')}">Volver a la muestra</a><span class="sr" role="status" id="mu-av"></span></span></div>`;
-  $('#mu-copiar').addEventListener('click', async () => { let ok = false; try { await navigator.clipboard.writeText(ctx.muestra.resumen); ok = true; } catch (_) { /* sin portapapeles */ } $('#mu-av').textContent = ok ? 'Resumen copiado' : 'No se ha podido copiar: selecciona el texto y cópialo a mano'; });
-  $('#mu-quitar').addEventListener('click', () => { S.muestraOn = false; pintarMuestra(); $('#estado') && ($('#estado').textContent = 'El resumen de la muestra no se llevará a la solicitud.'); });
+  const sel = muIncluido(); const ok = almacenamientoDisponible();
+  if (!sel) {
+    const ex = muEstado().handoff.status === 'excluded';
+    b.innerHTML = (aviso || (ex && S.muQuitado)) ? `<p class="aviso-demo" role="status">${esc(aviso || 'Estas preferencias ya no acompañan tu solicitud. No hemos cambiado tus otras respuestas.')}</p>` : '';
+    return;
+  }
+  const filas = filasPreferencias(sel);
+  b.innerHTML = `<div class="banner-ruta mu-banner" role="group" aria-label="Preferencias del viaje de ejemplo"><span><b>Seguimos desde lo que te ha gustado</b><br><span class="peq">Estas son las preferencias que elegiste en el viaje de ejemplo.</span>
+    <span class="mu-chips">${filas.map((f) => `<span class="mu-chip">${esc(f)}</span>`).join('')}</span>
+    <span class="peq">Ahora puedes elegir tus fechas, viajeros y duración.</span><br><span class="peq suave">Estas preferencias no rellenan ni cambian tus fechas, viajeros o duración.</span>
+    ${aviso ? `<br><span class="peq" role="status">${esc(aviso)}</span>` : ''}${ok ? '' : '<br><span class="peq" role="note">Puedes seguir explorando. Esta sesión no puede conservar las preferencias al recargar. Puedes copiar el resumen antes de continuar.</span>'}
+    <span class="mu-copia" id="mu-copia" hidden><span class="peq">No se ha podido copiar. Selecciona el texto del resumen y cópialo.</span><br><textarea readonly rows="3" class="mu-ta" aria-label="Resumen de tus preferencias">${esc(resumenTexto(sel))}</textarea></span></span>
+    <span><button type="button" class="btn sec2" id="mu-quitar">Quitar estas preferencias</button> <a class="btn sec2" href="${href('asi-preparamos-tu-viaje/')}">Volver al viaje de ejemplo</a> <button type="button" class="btn sec2" id="mu-copiar">Copiar mis preferencias</button><span class="sr" role="status" id="mu-av"></span></span></div>`;
+  $('#mu-copiar').addEventListener('click', async () => {
+    let c = false; try { await navigator.clipboard.writeText(resumenTexto(sel)); c = true; } catch (_) { /* sin portapapeles */ }
+    $('#mu-av').textContent = c ? 'Resumen copiado.' : 'No se ha podido copiar. Selecciona el texto del resumen y cópialo.';
+    if (!c) { const w = $('#mu-copia'); w.hidden = false; const t = w.querySelector('textarea'); t.focus(); t.select(); } else { $('#mu-copia').hidden = true; }
+  });
+  $('#mu-quitar').addEventListener('click', () => { muExcluir(); S.muQuitado = true; pintarMuestra(); const e = $('#estado'); if (e) e.textContent = 'Estas preferencias ya no acompañan tu solicitud. No hemos cambiado tus otras respuestas.'; });
 }
 const NO_PERSONAL = ['comp', 'adultos', 'menores', 'bebes', 'intereses', 'ritmo', 'precision', 'salida', 'regreso', 'mes', 'anio', 'estacion', 'flexible', 'durModo', 'durN', 'vuelos', 'pres', 'ruta', 'alt'];
 window.addEventListener('jp:antes-de-salir', () => {
@@ -341,8 +358,7 @@ export function initForm() {
     const rm = { tranquilo: 'relaxed', equilibrado: 'balanced', intenso: 'intensive' };
     if (rm[c.ritmo]) { brief.ritmo = rm[c.ritmo]; S.conocidos.ritmo = true; }
   }
-  S.muestraOn = !!(ctx.muestra && q.get('desde') === 'muestra');
-  pintarMuestra();
+  { const nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {}; pintarMuestra(muIncluido() && nav.type === 'reload' ? 'Hemos recuperado tus preferencias del viaje de ejemplo.' : ''); }
   if (S.fase === 'cierre') pintarCierre(); else pintarPaso(false);
   const f = $('#solicitud');
   f.addEventListener('submit', (e) => {
