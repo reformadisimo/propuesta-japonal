@@ -161,6 +161,37 @@ export const FICHAS = [{
   sinComprobar: ['Horario y días de cierre (el campo está vacío en la fuente)', 'Fecha de actualización de la ficha', 'Qué pedir', 'Dieta y alergias', 'Accesibilidad'],
   reverso: [['Lo que te va a gustar', 'Cenar en un callejón de bares de barrio, lejos de la zona más fotografiada de Osaka.'], ['Lo que conviene saber', 'Según la ficha se puede fumar dentro y no hay zona para no fumadores, y el horario no consta: hay que confirmarlo.'], ['Cuándo elegiríamos otra cosa', 'Si viajas con niños o te molesta el humo, o si solo puedes comer de día.']],
   nota: 'Datos de una ficha comercial publicada por el propio local (Tabelog), sin visita ni revisión de Japonal y sin horario. Las tres frases del reverso son criterio editorial inferido y necesitan aprobación.',
+}, {
+  id: 'F-tsukiji', tipo: 'ficha', coleccion: 'comer-japon', slug: 'seleccion/comer-japon/mercado-exterior-tsukiji',
+  titulo: 'Mercado exterior de Tsukiji', ciudad: 'Tokio', barrio: 'Tsukiji', ocasion: 'Comprar y comer marisco entre puestos, por la mañana',
+  estado: 'pendiente', comprobacion: 'documental', fuente: 'Turismo de Tokio (gotokyo.org) y asociación del mercado (tsukiji.or.jp)', fecha: '29/11/2026', responsable: null,
+  relaciones: [], gustos: ['mercado', 'tiempo'], dondeEncaja: 'Es el mercado de Tokio de esta selección: cerca de Ginza, pensado para ir por la mañana y con cada tienda con su propio horario.',
+  datos: [
+    ['Dirección', '4-16-2 Tsukiji, Chuo-ku, Tokio.'],
+    ['Cómo llegar', 'A 1 minuto andando de la estación Tsukijishijo (línea Oedo, salida A1) o de la estación Tsukiji (línea Hibiya, salidas 1 y 2).'],
+    ['Mejor hora', 'Según Turismo de Tokio, entre las 9:00 y las 13:00, cuando hay más ambiente; la mayoría de tiendas cierra antes de la tarde.'],
+    ['Horario de la asociación', 'De 9:00 a 14:00 para el público (de 6:00 a 9:00, compradores profesionales). Cada tienda tiene su propio horario.'],
+    ['Cierres', 'Turismo de Tokio dice que cierra miércoles, domingos y festivos, así que muchas tiendas están cerradas esos días. El calendario de la asociación sigue el del mercado mayorista y recuerda que cada tienda marca el suyo.'],
+    ['Normas', 'No se come andando: hay que comer en el local o en la zona indicada. Fumar solo en zonas habilitadas, y se pide preguntar antes de hacer fotos.'],
+  ],
+  sinComprobar: ['Qué puestos concretos', 'Precios', 'Formas de pago', 'Dieta y alergias (marisco)', 'Accesibilidad'],
+  reverso: [['Lo que te va a gustar', 'Probar marisco y comida de mercado a primera hora, en un barrio muy cerca de Ginza.'], ['Lo que conviene saber', 'Conviene ir por la mañana y no en miércoles ni domingo; no se come caminando.'], ['Cuándo elegiríamos otra cosa', 'Si solo puedes ir por la tarde, en domingo o en miércoles: muchas tiendas estarán cerradas.']],
+  nota: 'Datos de Turismo de Tokio y de la asociación del mercado, sin visita ni revisión de Japonal. Otras guías dan horarios algo distintos (por ejemplo, desde las 5:00): no se han usado. Las tres frases del reverso son criterio editorial inferido y necesitan aprobación.',
+}, {
+  id: 'F-yanaka-ginza', tipo: 'ficha', coleccion: 'barrios-y-aficiones', slug: 'seleccion/barrios-y-aficiones/yanaka-ginza',
+  titulo: 'Yanaka Ginza', ciudad: 'Tokio', barrio: 'Yanaka', ocasion: 'Un paseo por una calle comercial de barrio antiguo',
+  estado: 'pendiente', comprobacion: 'documental', fuente: 'Turismo de Tokio (gotokyo.org); la longitud y el número de tiendas, de guías secundarias (magical-trip.com)', fecha: '29/11/2026', responsable: null,
+  relaciones: [], gustos: ['paseo'], dondeEncaja: 'Es el paseo de barrio antiguo de esta selección, al norte de Ueno. Aún no tiene plan.',
+  datos: [
+    ['Dirección', '3-13-1 Yanaka, Taito-ku, Tokio.'],
+    ['Cómo llegar', 'A 3 minutos andando de la estación de Sendagi (línea Chiyoda, salida Dokan), según Turismo de Tokio. Otras guías la sitúan a unos 5 minutos de la estación de Nippori.'],
+    ['Horario', 'Sin horario fijo de apertura y cierre, según Turismo de Tokio; cada tienda tiene el suyo.'],
+    ['Tamaño', 'Fuente secundaria: unos 170 metros de calle con unas 60 tiendas.'],
+    ['Escalera de la puesta de sol', 'Fuente secundaria: la escalera Yuyake Dandan une la estación de Nippori con la calle.'],
+  ],
+  sinComprobar: ['Qué tiendas merecen la pena', 'Días de cierre habituales', 'Dónde comer, con nombre', 'Precios', 'Accesibilidad'],
+  reverso: [['Lo que te va a gustar', 'Pasear por una calle pequeña de tiendas de barrio, fuera de los grandes focos de la ciudad.'], ['Lo que conviene saber', 'No hay horario común: las tiendas abren y cierran cada una a su manera, y la calle es corta.'], ['Cuándo elegiríamos otra cosa', 'Si buscas una visita larga o muchas tiendas: con unos 170 metros, se recorre rápido.']],
+  nota: 'Los datos de acceso y horario son de Turismo de Tokio; tamaño y escalera, de guías secundarias, sin visita ni revisión de Japonal. Las tres frases del reverso son criterio editorial inferido y necesitan aprobación.',
 }];
 export const PLANES = [{
   id: 'P-libros-cafe', tipo: 'plan', coleccion: 'barrios-y-aficiones', slug: 'seleccion/barrios-y-aficiones/manana-entre-libros-y-cafe',
@@ -230,7 +261,7 @@ function vistaColeccion(id) {
   const piezas = comer ? FICHAS : PLANES;
   const cuerpo = comer
     ? `<h2>Fichas</h2><ul class="gl">${FICHAS.filter((f) => f.coleccion === 'comer-japon').map((f) => tarjetaPieza(f)).join('')}</ul>
-      <p class="suave">Siete lugares de ocasiones distintas: una comida a la que dedicar tiempo, una pausa de café y una comida sencilla (las tres en Tokio), un mercado y un izakaya en Osaka y un mercado con su local para comer en Kioto. El objetivo propuesto a 90 días es de 30 fichas; hoy hay estas siete, todas documentales. <a href="${href('seleccion/tokio-a-tu-gusto/')}">Las de Tokio, en el mapa</a>.</p>
+      <p class="suave">Lugares de ocasiones distintas en las tres ciudades: en Tokio, una comida a la que dedicar tiempo, una pausa de café, una comida sencilla y un mercado de marisco; en Osaka, un mercado y un izakaya; y en Kioto, un mercado con su local para comer. El objetivo propuesto a 90 días es de 30 fichas; hoy hay once en total (nueve de comer y dos de barrio), todas documentales. <a href="${href('seleccion/tokio-a-tu-gusto/')}">Las de Tokio, en el mapa</a>.</p>
       <h2>Planes relacionados</h2><ul class="gl">${PLANES.filter((p) => FICHAS.some((f) => f.coleccion === 'comer-japon' && f.relaciones.includes(p.id))).map((p) => tarjetaPieza(p)).join('')}</ul>
       <p class="peq suave">Guías ya existentes para organizar las comidas: <a href="${href('l/comer-en-japon/')}">Comer en Japón, sin complicarte el viaje</a> · <a href="${href('l/donde-comer-en-tokio/')}">Dónde comer en Tokio</a>.</p>`
     : `<h2>Planes</h2><ul class="gl">${PLANES.map((p) => tarjetaPieza(p)).join('')}</ul>
@@ -291,7 +322,7 @@ function vistaInventario() {
     <p class="ante">Selecciones con criterio · Piloto</p><h1>Inventario editorial de esta demo</h1><p class="lead">Qué existe, qué se conserva, qué se amplía y qué falta. El plan del blog (tres actualizaciones y dos artículos nuevos condicionados por semana) se mantiene aparte.</p>
     ${aviso('Esta página es interna de la demo: no forma parte de la web de Japonal.')}
     <div class="tabla-sc"><table class="inv"><thead><tr><th scope="col">Pieza</th><th scope="col">Decisión</th><th scope="col">Uso en el piloto</th><th scope="col">Falta</th></tr></thead><tbody>${filas.map((r) => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-    <h2>Piezas de la primera entrega</h2><ul class="falta"><li>3 fichas documentales de Tokio (Tempura Kondo, Sabouru, Bondy Jimbocho) 4 de Osaka (Tenjinbashisuji, Nakazakicho, el mercado de Kuromon con fuentes secundarias y el izakaya Uratemma Kobachiya con una ficha comercial) y 2 de Kioto (mercado de Nishiki y Nishiki Yatai Mura, con la web de la asociación del mercado): <strong>pendientes de comprobación</strong>; fuente y fecha 29/11/2026; sin revisor.</li><li>2 planes (Una mañana entre libros y café, en Jimbocho; Osaka más allá de la foto de Dotonbori): <strong>borrador</strong>; paradas documentadas, sin recorrido comprobado ni, en el de Osaka, horario del sitio para comer.</li><li>1 mapa esquemático de Tokio con 7 barrios y los filtros por gusto.</li><li>1 página de frases en japonés con audio del dispositivo.</li><li>2 encargos de plan: reservados, sin contenido.</li></ul>
+    <h2>Piezas de la primera entrega</h2><ul class="falta"><li>5 fichas documentales de Tokio (Tempura Kondo, Sabouru, Bondy Jimbocho, el mercado exterior de Tsukiji y Yanaka Ginza) 4 de Osaka (Tenjinbashisuji, Nakazakicho, el mercado de Kuromon con fuentes secundarias y el izakaya Uratemma Kobachiya con una ficha comercial) y 2 de Kioto (mercado de Nishiki y Nishiki Yatai Mura, con la web de la asociación del mercado): <strong>pendientes de comprobación</strong>; fuente y fecha 29/11/2026; sin revisor.</li><li>2 planes (Una mañana entre libros y café, en Jimbocho; Osaka más allá de la foto de Dotonbori): <strong>borrador</strong>; paradas documentadas, sin recorrido comprobado ni, en el de Osaka, horario del sitio para comer.</li><li>1 mapa esquemático de Tokio con 9 barrios y los filtros por gusto.</li><li>1 página de frases en japonés con audio del dispositivo.</li><li>2 encargos de plan: reservados, sin contenido.</li></ul>
     <h2>Lo que necesita una decisión de Japonal</h2><ul class="falta"><li>Confirmar o cambiar los tres lugares elegidos, y quién revisa cada ficha.</li><li>Más fichas de las tres ciudades hasta llegar a las 30, y un plan de Kioto.</li><li>Librerías concretas y recorrido comprobado del plan de Jimbocho, y quién firma.</li><li>Aprobar o cambiar las frases del «reverso de la postal» de cada ficha.</li><li>Que una persona con japonés nativo revise las frases y grabe el audio.</li><li>Permiso para auditar el Kit privado.</li><li>Autorización de imágenes o testimonios, si se usan.</li><li>Dedicación y presupuesto, que se acuerdan por separado.</li></ul>
     <h2>Estados editoriales</h2><dl class="datos">${Object.entries(ESTADOS).map(([k, v]) => `<dt>${chip(k)}</dt><dd>${esc(v.d)}</dd>`).join('')}</dl>
     <h2>Cambios de URL</h2><p class="suave">Ninguno. Las URLs actuales de Japonal no cambian; las selecciones son páginas nuevas de esta demo.</p>
@@ -312,8 +343,10 @@ const BARRIOS = [
   { id: 'ueno', t: 'Ueno', x: 64, y: 14, d: 'Un gran parque con museos.' },
   { id: 'asakusa', t: 'Asakusa', x: 86, y: 28, d: 'La zona del templo Senso-ji.' },
   { id: 'ginza', t: 'Ginza', x: 52, y: 72, d: 'Barrio de tiendas y restaurantes.' },
+  { id: 'tsukiji', t: 'Tsukiji', x: 68, y: 86, d: 'Mercado exterior junto a Ginza, mejor por la mañana.', gustos: ['mercado'] },
+  { id: 'yanaka', t: 'Yanaka', x: 80, y: 6, d: 'Calle comercial de barrio antiguo, al norte de Ueno.', gustos: ['paseo'] },
 ];
-const GUSTOS = [['todo', 'Todo'], ['tiempo', 'Comer con tiempo'], ['cafe', 'Un café'], ['sencilla', 'Comida sencilla'], ['libros', 'Libros']];
+const GUSTOS = [['todo', 'Todo'], ['tiempo', 'Comer con tiempo'], ['cafe', 'Un café'], ['sencilla', 'Comida sencilla'], ['libros', 'Libros'], ['mercado', 'Un mercado'], ['paseo', 'Un paseo']];
 const id2barrio = (t) => BARRIOS.find((b) => b.t === t);
 const gustosBarrio = (b) => [...new Set([...(b.gustos || []), ...FICHAS.filter((f) => f.barrio === b.t).flatMap((f) => f.gustos)])];
 
@@ -321,7 +354,7 @@ function vistaMapa() {
   const c = COLECCIONES['tokio-a-tu-gusto'];
   const html = `<section class="sec"><div class="w" style="max-width:980px">${migas(`<span aria-current="page">${esc(c.t)}</span>`)}
     <p class="ante">${esc(c.ante)}</p><h1>${esc(c.t)}</h1><p class="lead">${esc(c.lead)}</p>
-    ${aviso('Esquema no geográfico: las posiciones son aproximadas. Solo tres lugares tienen ficha y ninguna está revisada todavía por Japonal; el resto de los barrios llevan una descripción general, no una selección.')}
+    ${aviso('Esquema no geográfico: las posiciones son aproximadas. Solo algunos lugares tienen ficha y ninguna está revisada todavía por Japonal; el resto de los barrios llevan una descripción general, no una selección.')}
     <div class="tm-filtros" role="group" aria-label="Elige qué te apetece">${GUSTOS.map(([k, t], i) => `<button type="button" class="tm-chip" data-gusto="${k}" aria-pressed="${i === 0}">${esc(t)}</button>`).join('')}</div>
     <div class="tm-caja"><div class="tm-mapa" id="tm-mapa">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="tm-mar" d="M58 100 C62 88 76 84 86 76 C94 70 100 72 100 72 L100 100 Z"/><path class="tm-rio" d="M92 4 C88 20 84 36 80 52 C78 62 80 72 84 80"/><ellipse class="tm-yama" cx="42" cy="50" rx="34" ry="30"/><text x="55" y="58" class="tm-est">Estación de Tokio</text><text x="90" y="92" class="tm-est" text-anchor="end">Bahía</text></svg>
