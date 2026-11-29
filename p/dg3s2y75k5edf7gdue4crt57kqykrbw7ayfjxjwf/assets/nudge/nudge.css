@@ -1,0 +1,60 @@
+/* Ayudas contextuales de Japonal. Usa las variables de la demo (--paper, --card, --ink, --accion, --linea, --suave, --beige). */
+.nj{--nj-acc:var(--accion,#A83A2A);--nj-acc-h:var(--accion-h,#8C3022);--nj-ink:var(--ink,#2A2422);--nj-suave:var(--suave,#5E524C);--nj-linea:var(--linea,#E3D5C3);--nj-card:var(--card,#FFFDF8);--nj-beige:var(--beige,#F3EADD);
+  position:fixed;z-index:34;right:24px;bottom:calc(var(--dock-h,66px) + 28px);width:min(380px,calc(100vw - 24px));
+  box-sizing:border-box;padding:22px 22px 20px;color:var(--nj-ink);font-family:var(--f-txt,Mulish,system-ui,sans-serif);
+  background:linear-gradient(180deg,#FFFEFB 0%,var(--nj-card) 55%,#FBF4E8 100%);border:1px solid var(--nj-linea);border-radius:22px;overflow:hidden;
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 24px 56px -18px rgba(42,36,34,.34),0 6px 16px rgba(42,36,34,.08)}
+.nj::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--nj-acc) 0%,#CF5B33 55%,#E08A3C 100%)}
+.nj *{box-sizing:border-box}
+/* motivo de olas (seigaiha) en la esquina, casi imperceptible */
+.nj-onda{position:absolute;right:-6px;top:5px;width:150px;height:96px;pointer-events:none;opacity:.55;
+  background:radial-gradient(circle at 50% 100%,transparent 0 9px,rgba(168,58,42,.16) 9.5px 10.5px,transparent 11px 15px,rgba(168,58,42,.12) 15.5px 16.5px,transparent 17px 21px,rgba(168,58,42,.09) 21.5px 22.5px,transparent 23px) 0 0/30px 15px,
+  radial-gradient(circle at 50% 100%,transparent 0 9px,rgba(168,58,42,.16) 9.5px 10.5px,transparent 11px 15px,rgba(168,58,42,.12) 15.5px 16.5px,transparent 17px 21px,rgba(168,58,42,.09) 21.5px 22.5px,transparent 23px) 15px 7.5px/30px 15px;
+  -webkit-mask-image:linear-gradient(225deg,#000 0%,transparent 72%);mask-image:linear-gradient(225deg,#000 0%,transparent 72%)}
+.nj-x{position:absolute;right:8px;top:12px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--nj-suave);cursor:pointer;z-index:2}
+.nj-x:hover{background:rgba(42,36,34,.07);color:var(--nj-ink)}
+.nj-cab{display:flex;align-items:center;gap:12px;margin:0 40px 14px 0;position:relative;z-index:1}
+.nj-ico{flex:0 0 44px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--nj-acc);
+  background:linear-gradient(145deg,#FFF3E3,var(--nj-beige));box-shadow:0 0 0 1px rgba(168,58,42,.14) inset,0 4px 10px -4px rgba(168,58,42,.28)}
+.nj-eye{margin:0;font:800 11.5px/1.25 var(--f-txt,Mulish,system-ui,sans-serif);letter-spacing:.11em;text-transform:uppercase;color:var(--nj-acc)}
+.nj-eye span{color:var(--nj-suave);font-weight:700}
+.nj-t{margin:0 0 8px;font:700 clamp(21px,2.2vw,25px)/1.15 var(--f-tit,Outfit,system-ui,sans-serif);letter-spacing:-.01em;color:var(--nj-ink);position:relative;z-index:1}
+.nj-p{margin:0 0 18px;font-size:16px;line-height:1.5;color:var(--nj-suave);position:relative;z-index:1}
+.nj-acc{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+.nj-cta{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 20px;border-radius:999px;background:var(--nj-acc);color:#fff;text-decoration:none;font:800 16px/1 var(--f-txt,Mulish,system-ui,sans-serif);
+  box-shadow:0 10px 22px -10px rgba(168,58,42,.75),0 1px 0 rgba(255,255,255,.22) inset;transition:background .15s,transform .15s}
+.nj-cta:hover{background:var(--nj-acc-h)}
+.nj-cta:active{transform:translateY(1px)}
+.nj-no{flex:0 0 auto;min-height:44px;padding:0 12px;border:0;background:transparent;color:var(--nj-suave);font:700 15px/1 var(--f-txt,Mulish,system-ui,sans-serif);cursor:pointer;border-radius:999px;text-decoration:underline;text-decoration-color:rgba(94,82,76,.35);text-underline-offset:3px}
+.nj-no:hover{color:var(--nj-ink)}
+.nj-cta2{display:inline-block;margin-top:10px;min-height:44px;line-height:44px;font:800 15px/44px var(--f-txt,Mulish,system-ui,sans-serif);color:var(--nj-acc);position:relative;z-index:1}
+.nj :focus-visible{outline:3px solid #1F2F44;outline-offset:2px}
+.nj-cta:focus-visible{outline-color:#1F2F44;box-shadow:0 0 0 3px #fff,0 0 0 6px #1F2F44}
+.nj-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nj-abrir{display:none}
+
+/* aparición suave solo si la persona no pide reducir movimiento; sin saltos de maquetación (es position:fixed) */
+@media (prefers-reduced-motion:no-preference){.nj.nj-entra{animation:nj-in .22s ease-out both}}
+@keyframes nj-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* móvil: tarjeta fija abajo, encima del dock, sin oscurecer la página */
+@media (max-width:999px){
+  .nj{right:12px;left:12px;width:auto;bottom:calc(var(--dock-h,0px) + 12px);padding:18px 16px 16px;border-radius:20px}
+  .nj-t{font-size:21px}
+  .nj-p{font-size:15px;margin-bottom:14px}
+  body.nj-on .evf{display:none}
+}
+/* barra de una línea para móviles pequeños; se expande al pulsar */
+.nj-barra{padding:0;border-radius:18px}
+.nj-barra .nj-cab{display:none}
+.nj-barra .nj-onda{display:none}
+.nj-barra .nj-t{margin:0;padding:12px 100px 12px 16px;font-size:16px;line-height:1.25;min-height:56px;display:flex;align-items:center}
+.nj-barra .nj-abrir{display:grid;place-items:center;position:absolute;right:52px;top:6px;width:44px;height:44px;border:0;background:transparent;color:var(--nj-acc);cursor:pointer;border-radius:50%}
+.nj-barra .nj-abrir svg{transition:transform .18s}
+.nj-barra.nj-abierta .nj-abrir svg{transform:rotate(180deg)}
+.nj-barra .nj-x{top:6px;right:6px}
+.nj-barra .nj-cuerpo{display:none;padding:0 16px 16px}
+.nj-barra.nj-abierta .nj-cuerpo{display:block}
+.nj-barra.nj-abierta .nj-t{padding-bottom:4px}
+@media (prefers-reduced-motion:reduce){.nj *{transition:none!important}}
+@media (forced-colors:active){.nj{border:2px solid CanvasText}.nj-cta{border:2px solid ButtonText}}
