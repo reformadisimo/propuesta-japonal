@@ -21,3 +21,11 @@ Sin scroll horizontal ni dianas menores de 44 px en 320, 360, 375, 390, 414, 430
 - PageSpeed/Lighthouse de esta página: sin medir.
 - Analítica: eventos solo en memoria y `dataLayer` si existe; `lead_submit_success` nunca se emite en demo. HubSpot sin conectar.
 - Texto de privacidad y consentimiento: provisional, pendiente de Japonal y abogados.
+
+## Actualización 29/11 (tarde): confianza, equipo, valores y Kit
+- Barra de confianza con los cuatro datos que Japonal publica en su web (4,8 y más de 500 opiniones en Google; más de 5.000 viajeros; equipo propio en Tokio por WhatsApp; siete años).
+- Foto del equipo (`assets/img/redes/equipo.webp`, encuentro anual) y tres tarjetas Omotenashi / Kaizen / Ikigai con おもてなし, 改善 y 生き甲斐.
+- Bloque «Qué lleva tu Kit Japonal» con foto del kit (`kit.webp`): guía de unas 200 páginas, documentación día a día, listas de Google Maps con más de 500 sitios para comer, itinerario en la app.
+- Precio: se quita el tono de «consultado/pendiente de validación»; queda «El importe final depende de fechas, servicios y disponibilidad».
+- No tenemos los vídeos del Kit (solo la foto); no se han incluido.
+- Pruebas: 64/64, sin desbordes a 320, 390, 760 y 1440 px.

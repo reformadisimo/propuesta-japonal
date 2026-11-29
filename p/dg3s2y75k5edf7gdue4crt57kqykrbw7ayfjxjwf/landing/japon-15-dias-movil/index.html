@@ -65,11 +65,20 @@ h2{font-size:clamp(1.65rem,7vw,2.1rem);line-height:1.15;margin-bottom:12px}
 .lead{color:var(--sec);font-size:1.0625rem;line-height:1.6;margin-bottom:22px}
 .nota{font-size:.875rem;color:var(--sec);line-height:1.5}
 /* confianza */
-.conf{display:grid;gap:12px}
-.cf{border:1.5px dashed #b9a56a;background:#fffbea;border-radius:12px;padding:16px}
-.cf b{display:block;margin-bottom:4px}
-.cf p{font-size:.9375rem;color:#4a3a05}
-.cf em{font-style:normal;font-weight:700;color:#7a5b00;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:6px}
+.conf{display:grid;gap:10px;grid-template-columns:1fr 1fr;list-style:none;padding:0;margin:0}
+.cf{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:14px}
+.cf b{display:block;font-size:1.6rem;line-height:1.1;color:var(--acento);margin-bottom:4px}
+.cf p{font-size:.875rem;color:var(--sec);line-height:1.4}
+.eq{margin:22px 0 0}.eq img{width:100%;height:auto;border-radius:14px;display:block}
+.eq figcaption{font-size:.9375rem;color:var(--sec);margin-top:8px}.eq figcaption b{color:var(--tinta)}
+.vals{display:grid;gap:10px;margin-top:18px}
+.vl{background:var(--tinta);color:#fff;border-radius:14px;padding:16px}
+.vl span{display:block;font-family:'Hiragino Sans','Noto Sans JP','Yu Gothic','Meiryo',sans-serif;font-size:2rem;line-height:1.2;color:#f1c9c0;margin-bottom:6px}
+.vl b{display:block;margin-bottom:2px}.vl p{font-size:.9375rem;color:#d6e0e4;line-height:1.45}
+.kitw{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}.kf{margin:0}.kf img{width:100%;height:auto;border-radius:14px;display:block}
+.kl{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.kl li{padding-left:26px;position:relative;line-height:1.5}
+.kl li::before{content:"✓";position:absolute;left:0;color:var(--acento);font-weight:700}
 /* ruta */
 .base{border:1px solid var(--borde);border-radius:14px;margin-bottom:12px;background:#fff;overflow:hidden}
 .base>.bh{display:grid;grid-template-columns:104px 1fr;gap:0}
@@ -200,7 +209,9 @@ header.h a.tl{display:none}@media(min-width:760px){header.h a.tl{display:inline-
  .mc{text-align:left}
  section.s{padding:72px 0}
  h2{font-size:clamp(2rem,3.2vw,2.7rem)}
- .conf{grid-template-columns:repeat(3,1fr)}
+ .conf{grid-template-columns:repeat(4,1fr)}
+ .vals{grid-template-columns:repeat(3,1fr)}
+ .kitw{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:40px}
  .base{margin-bottom:16px}
  .base>.bh{grid-template-columns:260px 1fr}
  .base .bh img{width:260px}
@@ -220,7 +231,7 @@ header.h a.tl{display:none}@media(min-width:760px){header.h a.tl{display:inline-
 </head>
 <body>
 <a class="vp" href="../../propuesta/#preparado">&larr; Volver a la propuesta</a>
-<div class="demo" role="note"><b>Demostración privada.</b> Landing móvil de Casiopea 360 para Japonal. No envía datos ni contacta con HubSpot. Ruta de muestra pendiente de validación.</div>
+<div class="demo" role="note"><b>Demostración privada.</b> Landing móvil de Casiopea 360 para Japonal. No envía datos ni contacta con HubSpot. Ruta de muestra.</div>
 <header class="h"><div class="w">
  <a href="#inicio" aria-label="Japonal, inicio"><img src="../../assets/img/logo.png" alt="Japonal" width="117" height="34"></a>
  <a class="c tl" href="tel:+34604560992" data-ev="llamar">Llamar 604 56 09 92</a><a class="c" href="#preferencias" data-cta="header">Pedir propuesta</a>
@@ -239,7 +250,7 @@ header.h a.tl{display:none}@media(min-width:760px){header.h a.tl{display:inline-
    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 9h6"/></svg>Trenes, traslados y documentación organizados.</li>
    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>Ayuda de Japonal en Japón, con el alcance confirmado para tu viaje.</li>
   </ul>
-  <div class="pr" id="precio"><b>Desde 3.000&nbsp;€ por persona, con vuelos</b><small>Precio de partida publicado por Japonal (consultado el 29/11/2026). El importe final depende de fechas, servicios y disponibilidad.</small></div>
+  <div class="pr" id="precio"><b>Desde 3.000&nbsp;€ por persona, con vuelos</b><small>El importe final depende de fechas, servicios y disponibilidad.</small></div>
   <div class="acc">
    <a class="btn" href="#preferencias" data-cta="hero">Quiero diseñar mi viaje</a>
    <a class="lnk" href="#ruta" data-ev="hero_ruta">Ver cómo sería la ruta</a>
@@ -251,13 +262,33 @@ header.h a.tl{display:none}@media(min-width:760px){header.h a.tl{display:inline-
 <section class="s g" id="confianza" aria-labelledby="t-conf"><div class="w">
  <span class="ey">Quién está detrás</span>
  <h2 id="t-conf">Especialistas solo en Japón.</h2>
- <p class="lead">Japonal diseña viajes a Japón a medida, con equipo propio en Tokio. Aquí irán los datos que la propia agencia pueda respaldar.</p>
- <div class="conf">
-  <div class="cf"><em>Pendiente de Japonal</em><b>Valoración con fuente y fecha</b><p>No mostramos estrellas ni número de opiniones hasta tener una fuente verificable y su fecha.</p></div>
-  <div class="cf"><em>Pendiente de Japonal</em><b>Viajeros reales</b><p>Fotos y comentarios, solo con autorización. No inventamos testimonios.</p></div>
-  <div class="cf"><em>Pendiente de Japonal</em><b>Equipo en Tokio</b><p>Canal y horario de atención por confirmar antes de prometerlos.</p></div>
+ <p class="lead">Japonal diseña viajes a Japón a medida, con un equipo que vive el país cada día.</p>
+ <ul class="conf">
+  <li class="cf"><b>4,8 <span aria-hidden="true">★</span></b><p>Más de 500 opiniones en Google</p></li>
+  <li class="cf"><b>+5.000</b><p>Viajeros que ya han viajado con Japonal</p></li>
+  <li class="cf"><b>Tokio</b><p>Equipo propio por WhatsApp durante todo el viaje</p></li>
+  <li class="cf"><b>7 años</b><p>Organizando viajes a Japón con expertos que viven allí</p></li>
+ </ul>
+ <figure class="eq"><img src="../../assets/img/redes/equipo.webp" width="1200" height="800" loading="lazy" decoding="async" alt="El equipo de Japonal, unas veinte personas con camiseta azul marino, posando en un jardín"><figcaption><b>Un equipo que vive Japón cada día.</b> Nuestro encuentro anual de equipo.</figcaption></figure>
+ <div class="vals">
+  <div class="vl"><span lang="ja" aria-hidden="true">おもてなし</span><b>Omotenashi</b><p>Hospitalidad japonesa: atender antes de que lo pidas.</p></div>
+  <div class="vl"><span lang="ja" aria-hidden="true">改善</span><b>Kaizen</b><p>Mejora continua: cada viaje enseña algo al siguiente.</p></div>
+  <div class="vl"><span lang="ja" aria-hidden="true">生き甲斐</span><b>Ikigai</b><p>Una razón para levantarse cada día: hacer que tu viaje salga bien.</p></div>
  </div>
- <p class="nota" style="margin-top:14px"><a class="lnk" href="https://www.japonal.com/" rel="noopener">Conocer a Japonal en su web</a></p>
+</div></section>
+
+<section class="s" id="kit" aria-labelledby="t-kit"><div class="w kitw">
+ <figure class="kf"><img src="../../assets/img/redes/kit.webp" width="640" height="480" loading="lazy" decoding="async" alt="Caja roja del Kit Japonal con la guía de viaje abierta y un manga"></figure>
+ <div>
+  <span class="ey">Te lo mandamos a casa</span>
+  <h2 id="t-kit">Qué lleva tu Kit Japonal</h2>
+  <ul class="kl">
+   <li><b>Guía de unas 200 páginas</b> con lo que ver y hacer, ciudad a ciudad.</li>
+   <li><b>Documentación del viaje, día a día</b>, ordenada y lista para llevar.</li>
+   <li><b>Listas de Google Maps con más de 500 sitios para comer.</b></li>
+   <li><b>Itinerario en la app</b>, con horarios y billetes.</li>
+  </ul>
+ </div>
 </div></section>
 
 <section class="s" id="ruta" aria-labelledby="t-ruta"><div class="w">
