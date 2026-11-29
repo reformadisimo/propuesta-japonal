@@ -240,3 +240,9 @@ Abierto antes de poder hablar de 9,5 (ningún P0 se declara cerrado sin esto):
 ## Guías /l/ (29-nov)
 - Hecho: las 118 guías del inventario tienen URL propia (`assets/js/guias-l.js`, datos en `assets/js/gl/1-9.js`): foto de archivo, índice, 3-4 secciones parafraseadas, siguiente paso y lecturas relacionadas. Probado en 390 y 1440 px: 118 rutas resuelven, sin desbordes ni imágenes rotas.
 - Pendiente: Japonal valida los textos (resumen de 3-4 apartados, no el texto completo); fotos reales cuando las envíen; guías con datos cambiantes (tax-free, vuelos, ferias, previsiones) remiten a fuentes oficiales; E01-E39 siguen con su plantilla y E18-E20/E40-E60 como borradores.
+
+## Tiempo en Japón (29-nov, pendiente)
+- [ ] Página /tiempo-en-japon/ según la maqueta de Ig («Propuesta editorial del clima en Japón»): selector de ciudad (Tokio, Kioto, Osaka, Takayama, Hakone, Sapporo), clima típico por mes, guía de mejores épocas (sakura, verano, otoño, invierno), bloque de eclipses (solar anular 6-feb-2027, lunar penumbral 20-feb-2027, con aviso de verificar con fuente oficial) y módulo «Ahora en Tokio» en la home.
+- Decidido con Ig: solo lo real sin red. «Ahora», rueda de 24 horas y previsión de 14 días quedan como módulos marcados para conectar a una API en producción, sin cifras inventadas.
+- Bloqueado: faltan las medias climáticas 1991-2020 de las seis ciudades (leer de fuente, no de memoria); la consulta a Wikipedia no se pudo aprobar. Reintentar.
+- Cuidado de no pisar «Japón en los doce meses» (Descubre Japón, otro chat).
