@@ -182,7 +182,8 @@ footer a{color:var(--tinta)}
 /* sticky */
 .fijo{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px var(--m) calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--borde);transform:translateY(110%);transition:transform .2s}
 .fijo.on{transform:none}
-.fijo .btn{min-height:52px}
+.fijo{display:flex;gap:10px;align-items:center}.fijo .btn{min-height:52px;flex:1}.llam{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:56px;min-height:52px;border:1.5px solid var(--tinta);border-radius:8px;color:var(--tinta);text-decoration:none;font-size:.75rem;font-weight:600;gap:2px}
+header.h a.tl{display:none}@media(min-width:760px){header.h a.tl{display:inline-flex;color:var(--tinta)}header.h .w>a.c+a.c{margin-left:20px}}
 /* escritorio */
 @media(min-width:760px){
  :root{--m:32px}
@@ -222,7 +223,7 @@ footer a{color:var(--tinta)}
 <div class="demo" role="note"><b>Demostración privada.</b> Landing móvil de Casiopea 360 para Japonal. No envía datos ni contacta con HubSpot. Precio y ruta pendientes de validación.</div>
 <header class="h"><div class="w">
  <a href="#inicio" aria-label="Japonal, inicio"><img src="../../assets/img/logo.png" alt="Japonal" width="117" height="34"></a>
- <a class="c" href="#preferencias" data-cta="header">Pedir propuesta</a>
+ <a class="c tl" href="tel:+34604560992" data-ev="llamar">Llamar 604 56 09 92</a><a class="c" href="#preferencias" data-cta="header">Pedir propuesta</a>
 </div></header>
 
 <main id="inicio">
@@ -243,7 +244,7 @@ footer a{color:var(--tinta)}
    <a class="btn" href="#preferencias" data-cta="hero">Quiero diseñar mi viaje</a>
    <a class="lnk" href="#ruta" data-ev="hero_ruta">Ver cómo sería la ruta</a>
   </div>
-  <p class="mc">Una propuesta personalizada, sin reservar ni pagar en este paso.</p>
+  <p class="mc">Una propuesta personalizada, sin reservar ni pagar en este paso.</p><p class="mc">¿Prefieres hablar? <a class="lnk" href="tel:+34604560992" data-ev="llamar">Llama al 604 56 09 92</a> en horario de oficina.</p>
  </div>
 </section>
 
@@ -466,11 +467,11 @@ footer a{color:var(--tinta)}
 
 <footer><div class="w">
  <img src="../../assets/img/logo.png" alt="Japonal" width="104" height="30">
- <p><a href="https://www.japonal.com/" rel="noopener">Japonal</a> es la agencia. Para conocerla o contactar con ella, entra en su web.</p>
+ <p><a href="https://www.japonal.com/" rel="noopener">Japonal</a> es la agencia. Teléfono <a href="tel:+34604560992">+34 604 56 09 92</a> (lunes a jueves de 9 a 14 y de 17 a 20; viernes de 9 a 14, hora de Madrid), según su web. También <a href="mailto:info@japonal.com">info@japonal.com</a>.</p>
  <p style="margin-top:8px">Diseño de muestra para revisión privada. Textos creativos propuestos por Casiopea 360. Fotografías de archivo de Casiopea 360, no de Japonal. Importes, ruta y condiciones pendientes de validación antes de cualquier uso comercial. Esta página no usa cookies ni envía datos; las preferencias del formulario se guardan solo en esta pestaña.</p>
 </div></footer>
 
-<div class="fijo" id="fijo"><a class="btn" href="#preferencias" data-cta="sticky">Quiero diseñar mi viaje</a></div>
+<div class="fijo" id="fijo"><a class="llam" href="tel:+34604560992" data-ev="llamar" aria-label="Llamar a Japonal, 604 56 09 92"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><span>Llamar</span></a><a class="btn" href="#preferencias" data-cta="sticky">Quiero diseñar mi viaje</a></div>
 
 <script>
 (()=>{'use strict';
@@ -487,6 +488,7 @@ ev('landing_view',{variant:CFG.variant});
 /* CTA: lleva al mismo formulario y enfoca el primer campo */
 function irForm(origen){ev('hero_cta_click',{origen});const f=$('#preferencias');f.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});setTimeout(()=>{const el=$('#st'+paso+':not([hidden]) select, #st'+paso+':not([hidden]) input');(el||$('#f-mes')).focus({preventScroll:true})},350)}
 $$('[data-cta]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();irForm(a.dataset.cta)}));
+$$('[data-ev=llamar]').forEach(a=>a.addEventListener('click',()=>ev('phone_click')));
 $$('[data-ev=hero_ruta]').forEach(a=>a.addEventListener('click',()=>ev('hero_secondary_click')));
 $$('details[data-ev=route_expand]').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)ev('route_expand',{etapa:d.dataset.etapa})}));
 /* sticky tras el hero; se oculta con el formulario a la vista, con teclado abierto o con la lección abierta en pantalla */
