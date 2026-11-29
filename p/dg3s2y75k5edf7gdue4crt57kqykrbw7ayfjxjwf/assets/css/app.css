@@ -981,3 +981,6 @@ p:has(>.btn+.btn)>.btn{margin:0}
 .jc-ro-g.oyendo .jc-sil{color:#cdbfae;transition:color .12s}
 .jc-ro-g.oyendo .jc-sil.on{color:var(--accion)}
 @media(prefers-reduced-motion:reduce){.jc-ro-g.oyendo .jc-sil{transition:none}}
+
+.jc-tabs{scroll-margin-top:76px}
+@media(max-width:560px){.jc-tabs{gap:8px;margin:10px 0 14px}.jc-tab{min-height:0;padding:10px 12px}.jc-tab small{display:none}.jc-tab b{font-size:15px}}

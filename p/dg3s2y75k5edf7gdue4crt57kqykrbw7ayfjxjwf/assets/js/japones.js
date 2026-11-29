@@ -312,7 +312,7 @@ function montar() {
   q.addEventListener('input', (e) => { E.q = e.target.value; E.tipo = ''; E.esc = null; refrescar(); });
   $('#jc-limpiar').addEventListener('click', limpiar);
   $('#jc-solog').addEventListener('click', () => { E.guardados = !E.guardados; refrescar(); });
-  $$('.jc-tab').forEach((b) => { b.addEventListener('click', () => { irTab(b.dataset.tab); try { $('#jc-panel').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } catch (_) { /* sin scroll */ } }); b.addEventListener('keydown', (e) => {
+  $$('.jc-tab').forEach((b) => { b.addEventListener('click', () => { irTab(b.dataset.tab); try { $('.jc-tabs').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } catch (_) { /* sin scroll */ } }); b.addEventListener('keydown', (e) => {
     const i = TABS.findIndex((t) => t.id === b.dataset.tab); let n = -1;
     if (e.key === 'ArrowRight') n = (i + 1) % TABS.length; if (e.key === 'ArrowLeft') n = (i + TABS.length - 1) % TABS.length;
     if (n >= 0) { e.preventDefault(); irTab(TABS[n].id); $(`#jc-t-${TABS[n].id}`).focus(); }
