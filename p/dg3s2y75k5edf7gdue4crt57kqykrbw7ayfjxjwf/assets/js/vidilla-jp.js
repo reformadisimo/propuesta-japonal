@@ -2,6 +2,8 @@
 const quieto = () => !document.documentElement.classList.contains('mov') && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sin = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const KANJI = [
+  [/ceremonia del te|ceremonia/, '茶'],
+  [/luna de miel/, '愛'], [/familia/, '家'], [/encuentra tu ruta/, '道'], [/preparamos/, '備'], [/disena tu viaje|disena/, '描'], [/esencias/, '和'], [/imprescindible/, '要'], [/completo/, '全'], [/alpes/, '山'], [/buceo|okinawa|playa/, '海'], [/esquiar|nieve/, '雪'], [/kyudo|tiro con arco/, '弓'], [/parques/, '遊'], [/todas las guias|guias|blog/, '本'], [/que ver|tokio, a tu gusto|tokio/, '東'], [/samurai/, '侍'], [/onsen|ryokan/, '湯'], [/anime|manga/, '漫'],
   [/antes de salir/, '発'], [/todo a mano/, '手'], [/ya en japon/, '着'], [/ayuda|apoyo|equipo/, '縁'],
   [/kimono|yukata/, '着'], [/fuji|monte|volcan/, '山'], [/templo|santuario|budis/, '寺'], [/un dia en|dia corriente/, '日'], [/objetos|museo/, '物'],
   [/comer|comida|restaur|mercado|ramen|sushi/, '食'], [/epoca|estacion|cuando|flor|otono|primavera/, '季'], [/excursion|ruta|recorrido/, '道'],
@@ -40,12 +42,25 @@ const cuenta = (b) => {
   b.textContent = `${m[1]}${f(0)}${m[3]}`; requestAnimationFrame(paso);
 };
 
+const MSEL = '.cab .sub a:not(.mega-todo), nav[aria-label="Principal (móvil)"] li li a';
 const iniciar = () => {
   const q = quieto(); if (q) document.documentElement.classList.add('vd-quieto');
   const gk = () => gigantes(q); gk();
   const io = !q && 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('vd-on'); io.unobserve(e.target); const b = e.target.matches('.opi-mini li') && e.target.querySelector('b'); if (b) setTimeout(() => cuenta(b), 400); } }), { threshold: 0.35 }) : null;
   const SEL = '.tarj:not(:has(.img)):not(.ayuda), .gfam-a:not(.gfam-f), .opi-mini li, .panel:has(> h3:first-child):not(:has(ul, ol, table, pre, details, input, button, select, textarea, img, svg, canvas, form, a.btn))';
+  /* Menús desplegables: insignia con kanji a la izquierda de cada enlace. */
+  const menus = (raiz) => {
+    const l = [...(raiz.matches && raiz.matches(MSEL) ? [raiz] : []), ...(raiz.querySelectorAll ? raiz.querySelectorAll(MSEL) : [])];
+    l.forEach((a, i) => {
+      if (a.dataset.mn) return; a.dataset.mn = '1';
+      const k = document.createElement('span'); k.className = 'mn-k'; k.setAttribute('aria-hidden', 'true'); k.setAttribute('lang', 'ja'); k.textContent = pilla(a.firstChild ? a.firstChild.textContent : a.textContent, i);
+      const idx = [...a.parentElement.children].filter((x) => x.tagName === 'A').indexOf(a); a.style.setProperty('--mc', COLORES[(idx < 0 ? i : idx) % COLORES.length]); a.style.setProperty('--mi', `${Math.max(idx, 0) * 0.05}s`);
+      a.classList.add('mn'); a.prepend(k);
+    });
+  };
+  menus(document.body);
   const marcar = (raiz) => {
+    menus(raiz);
     const lista = [...(raiz.matches && raiz.matches(SEL) ? [raiz] : []), ...raiz.querySelectorAll(SEL)];
     lista.forEach((c) => {
       if (c.dataset.vd) return; c.dataset.vd = '1';

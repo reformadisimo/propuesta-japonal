@@ -184,3 +184,7 @@ Probado a 1280 y 390 px sin desbordes ni errores.
 - Al terminar el formulario, sello 完 que se estampa en la caja de «Simulación completada» (`.sello-fin`, `form.js`).
 - Kanji de las tarjetas más visibles (opacidad .34, 68 px) y también en los paneles de texto («Antes de salir», «Todo a mano», «Ya en Japón»).
 - ERROR CORREGIDO: el efecto de letras que caen (`aparece-jp.js`) cogía el 旅 del hanko de la portada (un `<text lang="ja">` dentro de un SVG) y lo descomponía; solo se veía el cuadrado rojo. Ahora ignora SVG y elementos decorativos (`aria-hidden`).
+
+## Menús con kanji (30-nov)
+
+- Cada enlace de los submenús (escritorio y móvil) lleva una insignia redonda con su kanji (和 esencias, 愛 luna de miel, 家 familia, 道 ruta, 備 preparamos, 描 diseña, 茶 ceremonia del té…), de colores rotativos. Al abrir el menú entran escalonados; al pasar el ratón, la insignia gira y se rellena. Quieto con «Reducir movimiento». Sin desbordes a 390 px ni errores.

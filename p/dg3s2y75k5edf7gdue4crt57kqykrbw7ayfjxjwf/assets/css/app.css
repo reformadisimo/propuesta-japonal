@@ -1523,3 +1523,17 @@ html.vd-quieto .sello-fin,html.ef-quieto .sello-fin{animation:none}
 @media(prefers-reduced-motion:reduce){html:not(.mov) .sello-fin{animation:none}}
 .vd.panel>p:first-of-type,.vd.tarj .cuerpo>p:first-of-type{padding-right:46px}
 @media(max-width:560px){.vd.panel>p:first-of-type,.vd.tarj .cuerpo>p:first-of-type{padding-right:0}}
+
+/* Menús desplegables con kanji (vidilla-jp.js) */
+.sub a.mn{position:relative;padding-left:62px;min-height:56px;transition:background .2s,color .2s,transform .25s cubic-bezier(.2,.9,.3,1.2)}
+.mn-k{position:absolute;left:12px;top:50%;margin-top:-18px;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--mc,var(--accion)) 15%,#fff);color:var(--mc,var(--accion));font:700 21px/1 "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;transition:transform .35s cubic-bezier(.2,.9,.3,1.4),background .2s,color .2s}
+.sub a.mn:hover .mn-k,.sub a.mn:focus-visible .mn-k{transform:rotate(-10deg) scale(1.12);background:var(--mc,var(--accion));color:#fff}
+@media(hover:hover){.sub a.mn:hover{transform:translateX(3px)}}
+.sub:not([hidden]) a.mn{animation:mn-entra .45s cubic-bezier(.2,.9,.3,1.1) var(--mi,0s) both}
+.sub:not([hidden]) a.mn .mn-k{animation:mn-pop .5s cubic-bezier(.3,1.6,.5,1) calc(var(--mi,0s) + .1s) both}
+@keyframes mn-entra{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes mn-pop{from{opacity:0;transform:scale(.3) rotate(-30deg)}to{opacity:1;transform:none}}
+html.vd-quieto .sub a.mn,html.vd-quieto .mn-k{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){html:not(.mov) .sub:not([hidden]) a.mn,html:not(.mov) .sub:not([hidden]) a.mn .mn-k{animation:none}}
+nav[aria-label="Principal (móvil)"] a.mn{display:block;position:relative;padding-left:52px;min-height:46px;display:flex;align-items:center}
+nav[aria-label="Principal (móvil)"] .mn-k{left:8px;margin-top:-15px;width:30px;height:30px;font-size:17px}
