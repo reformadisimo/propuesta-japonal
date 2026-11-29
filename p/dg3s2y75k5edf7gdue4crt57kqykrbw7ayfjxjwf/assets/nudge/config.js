@@ -41,6 +41,7 @@ export const DESTINOS = {
   MOVER_TREN:    { ruta: 'como-moverte-por-japon/#tren',       real: true,  nota: 'Herramienta «Cómo moverte», pestaña tren y metro' },
   ORIENT_NARITA: { ruta: 'orientador-traslado/narita/',       real: true,  estatico: true, nota: 'Orientador de Narita (E43), página estática de la muestra' },
   ORIENT_ZONA:   { ruta: 'orientador-zona/tokio/',           real: true,  estatico: true, nota: 'Selector de zona para dormir en Tokio (E18), página estática de la muestra' },
+  ORIENT_ESTACIONAL: { ruta: 'comparador-estacional/',        real: true,  estatico: true, nota: 'Comparador estacional (E04, E37, E38), página estática de la muestra' },
   ORIENT_HANEDA: { ruta: 'orientador-traslado/haneda/',       real: true,  estatico: true, nota: 'Orientador de Haneda (E44), página estática de la muestra' },
   MOVER_SHIN:    { ruta: 'como-moverte-por-japon/#shin',       real: true,  nota: 'Herramienta «Cómo moverte», pestaña Shinkansen' },
 };
@@ -60,8 +61,7 @@ export const MENSAJES = [
     titulo: '¿Te faltan días o te sobran etapas?', texto: 'Compara una ruta más concentrada con otra más pausada.', cta: 'Comparar ritmos', destino: 'CONFIG_RITMO' },
 
   { id: 'cuando', familia: 'C', prioridad: 40, piloto: false, match: ['viajar-a-japon/cuando-viajar-a-japon'],
-    titulo: '¿Qué época encaja contigo?', texto: 'Compara estaciones según tus prioridades.', cta: 'Ver el otoño', destino: 'E37', cta2: 'Ver la primavera', destino2: 'E38',
-    pendiente: 'Comparador estacional: no existe; se enlaza a las guías de otoño y primavera.' },
+    titulo: '¿Qué época encaja contigo?', texto: 'Compara estaciones según tus prioridades.', cta: 'Comparar épocas', destino: 'ORIENT_ESTACIONAL', cta2: 'Ver el otoño', destino2: 'E37' },
 
   { id: 'estacion', familia: 'C', prioridad: 40, piloto: false, match: ['l/japon-en-otono', 'l/primavera-en-japon'],
     titulo: '¿Esta estación encaja con tu ruta?', texto: 'Valora qué lugares y experiencias priorizar.', cta: 'Ver cuándo viajar', destino: 'E04' },

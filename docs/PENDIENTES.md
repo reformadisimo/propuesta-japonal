@@ -70,7 +70,7 @@ Hecho: motor, diseños, catálogo `/popups/`, sección `#ayudas` de la propuesta
 - [x] 2. Orientador de traslado de Haneda (E44): HECHO 29-nov, /orientador-traslado/haneda/ (datos-haneda.js; el motor ya es genérico: fuentes y avisos vienen de cada fichero). Fuente oficial = web del aeropuerto; NO se han usado las webs de Tokyo Monorail ni Keikyu (revisarlas si Japonal quiere tarifas). Sin tarifas. Pendiente: enlace desde la guía real E44 (otro chat)
 - [x] 3. Selector de zona para dormir en Tokio (E18): HECHO 29-nov, /orientador-zona/tokio/ (datos-zona-tokio.js). Cinco zonas con fuentes oficiales (GO TOKYO, Taito, JR East, Keisei, Haneda). Sin precios de hoteles ni ruido por calles (las guías no los cubren). Aviso: GO TOKYO y la web de Haneda dan tiempos distintos desde Haneda; solo se citan los de cada operador. Pendiente: enlace desde la guía real E18 (otro chat)
 - [DESCARTADA por Ig 29-nov 16:03: no hacerla, no meternos en camisa de once varas] 4. Comparador de factores del presupuesto (E01)
-- [ ] 5. Comparador estacional (otoño y primavera, E04/E37/E38)
+- [x] 5. Comparador estacional (otoño y primavera, E04/E37/E38) [HECHO 29-nov: comparador-estacional/, 80 combinaciones probadas; fechas de cerezos y hojas son ejemplos de 2025 y 2026, no promedios; pendiente validar con Japonal y que el otro chat añada la ruta estática]
 - [ ] 6. Planificador de ciudad: cuántos días dedicar a Tokio, Kioto u Osaka
 - [ ] 7. Explorador de comida por barrio (E19)
 - [ ] 8. Revisor de ruta para excursiones desde Tokio, Kioto y Osaka

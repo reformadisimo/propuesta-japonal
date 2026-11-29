@@ -1,0 +1,96 @@
+/* Comparador estacional (E04, E37, E38). Propuesta de Casiopea 360, 29/11/2026. Solo COPY y REGLAS; el motor está en orientador.js.
+   Regla: cada dato lleva su fuente. No se dan precios, ni fechas de floración o de hojas rojas como si fueran seguras: cambian cada año.
+   Las cifras de floración y de hojas son de años concretos (2025 y 2026) y se presentan como ejemplo, no como promedio. */
+export const FUENTES = {
+  S1: { t: 'japan-guide.com · cuándo florecen los cerezos (no oficial)', u: 'https://www.japan-guide.com/e/e2011_when.html', n: 'En Tokio, Kioto y Osaka suele ser a finales de marzo o principios de abril; varía mucho de un año a otro. En Sapporo, plena floración media el 6 de mayo.' },
+  S2: { t: 'nippon.com · floración de los cerezos 2026 (no oficial)', u: 'https://www.nippon.com/en/japan-data/h02731', n: 'En 2026 las primeras flores abrieron en Tokio el 19 de marzo y la plena floración se anunció el 28 de marzo.' },
+  S3: { t: 'nippon.com · floración de los cerezos 2025 (no oficial)', u: 'https://www.nippon.com/en/japan-data/h02359', n: 'En 2025, plena floración en Tokio el 30 de marzo, en Osaka el 4 de abril y en Kioto el 5 de abril.' },
+  S4: { t: 'GO TOKYO · tiempo en Tokio (oficial)', u: 'https://www.gotokyo.org/en/plan/weather/', n: 'Calor intenso y humedad alta en verano, tifones desde agosto, calor por encima de 30 °C que puede alargarse hasta septiembre y otoño fresco y agradable.' },
+  S5: { t: 'GO TOKYO · mejores épocas para visitar Tokio (oficial)', u: 'https://www.gotokyo.org/en/story/guide/best-times-to-visit/', n: 'Primavera templada tras el invierno; invierno con máximas de unos 10 °C y mínimas cerca de 2 °C; un tifón puede pasar en septiembre u octubre.' },
+  S6: { t: 'Metropolis · guía de hojas otoñales 2026 (no oficial)', u: 'https://metropolisjapan.com/japan-autumn-foliage-guide/', n: 'Pronóstico de 2026: Tokio, del 13 de noviembre al 2 de diciembre; Osaka, Kioto y Hiroshima, del 20 de noviembre al 11 de diciembre, con Kioto la más tardía.' },
+  S7: { t: 'Veltra · otoño en Japón (no oficial)', u: 'https://www.veltra.com/en/travelguide/autumn/autumn-in-japan/', n: 'Otoño muy popular, sobre todo a finales de noviembre en Kioto y Tokio: colas en templos y jardines y alojamiento que conviene reservar con meses de antelación.' },
+  S8: { t: 'japan-guide.com · temporada de lluvias, tsuyu (no oficial)', u: 'https://www.japan-guide.com/e/e2277.html', n: 'Afecta a casi todo Japón; Hokkaido y las islas Ogasawara quedan menos afectadas. Las fechas medias son de la Agencia Meteorológica de Japón.' },
+  S9: { t: 'Tokyo Weekender · temporada de lluvias (no oficial)', u: 'https://www.tokyoweekender.com/japan-life/tsuyu-all-you-need-to-know-about-japans-rainy-season/', n: 'Son pocos los viajeros en esta época, que es la de las hortensias; es raro que un tifón llegue a Tokio en verano.' },
+  S10: { t: 'japan-guide.com · tifones (no oficial)', u: 'https://www.japan-guide.com/e/e2117.html', n: 'Cualquier región puede recibir un tifón, incluidas Tokio, Osaka y Hokkaido; la mayoría llegan entre mayo y octubre, con agosto y septiembre como pico.' },
+  S11: { t: 'Organización Nacional de Turismo de Japón (JNTO) · esquí (oficial)', u: 'https://www.japan.travel/guide/skiing/', n: 'La temporada va de diciembre a abril, con el pico en enero y febrero; Hokkaido y las montañas de Nagano reciben nieve antes.' },
+  S12: { t: 'ANA · guía de destinos con nieve (empresa, no institución)', u: 'https://www.ana.co.jp/en/it/japan-travel-planner/traditional-culture/japan-snow-guide/', n: 'La nieve rara vez cuaja en Tokio u Osaka. A principios y mediados de diciembre suele haber menos gente.' },
+  S13: { t: 'LIVE JAPAN · temporadas más concurridas, según JR Central (no oficial)', u: 'https://livejapan.com/id/article-a0005233', n: 'Picos de 2025 según JR Central: Semana Dorada del 25 de abril al 6 de mayo, Obon del 8 al 17 de agosto y fin de año del 26 de diciembre al 4 de enero.' },
+  S14: { t: 'Boutique Japan · épocas de más demanda (no oficial)', u: 'https://boutiquejapan.com/japanese-holidays/', n: 'Cerezos, Semana Dorada, hojas otoñales y Año Nuevo son las épocas con más demanda y menos oferta de servicios.' },
+  S15: { t: 'KimKim · Japón en agosto (no oficial)', u: 'https://www.kimkim.com/c/japan-in-august-travel-tips-weather-and-more', n: 'Muchas ciudades y pueblos organizan fuegos artificiales en julio y agosto.' },
+  S16: { t: 'Lonely Planet · Japón en invierno (no oficial)', u: 'https://www.lonelyplanet.com/articles/japan-in-winter', n: 'Febrero es el mes más frío del año; en febrero empiezan a florecer los ciruelos en el centro y el sur.' },
+  S17: { t: 'Treksplorer · cuándo visitar Tokio (no oficial)', u: 'https://www.treksplorer.com/best-time-to-visit-tokyo-japan/', n: 'El invierno en Tokio suele ser seco y soleado, aunque hace frío.' },
+  S18: { t: 'tenki.jp · pronóstico de cerezos (Japan Weather Association)', u: 'https://tenki.jp/sakura/english/160.html', n: 'La asociación publica el pronóstico de floración de cada región desde febrero, aproximadamente.' },
+};
+
+export const ESTACIONAL = {
+  id: 'estacional',
+  fuentes: FUENTES,
+  oficiales: 'Las oficiales son GO TOKYO y la Organización Nacional de Turismo de Japón; ANA es una empresa, no una institución',
+  sinNose: true,
+  orden: ['otono', 'primavera', 'invierno', 'verano', 'lluvias'], /* desempate: las épocas más habituales primero */
+  etq: { top: 'Empieza por esta época', alt: 'También encaja' },
+  unidad: { una: 'esta época', varias: 'épocas' },
+  nota: '<b>Qué no te decimos aquí:</b> precios ni fechas seguras. La floración de los cerezos y las hojas rojas cambian cada año, y las cifras de arriba son de años concretos, no promedios. El pronóstico de cerezos lo publican la Japan Weather Association <a class="or-ref" href="#fuente-S18">18</a> y otras entidades desde febrero, y el de hojas desde septiembre. Evita las fechas de más movimiento si puedes: la Semana Dorada, Obon y el cambio de año <a class="or-ref" href="#fuente-S13">13</a>.',
+  titulo: '¿Qué época encaja contigo?',
+  intro: 'Tres preguntas y te decimos qué épocas mirar primero. Es un punto de partida para elegir fechas, no una promesa de que haya flores o hojas el día que viajes.',
+  botones: [{ t: 'Leer cuándo viajar a Japón', r: 'viajar-a-japon/cuando-viajar-a-japon/' }, { t: 'Ver el otoño', r: 'l/japon-en-otono/', sec: 1 }, { t: 'Ver la primavera', r: 'l/primavera-en-japon/', sec: 1 }],
+  preguntas: [
+    { id: 'ver', k: 'v', t: '¿Qué te haría más ilusión ver?', ops: [['cerezos', 'Cerezos en flor'], ['hojas', 'Hojas rojas y doradas'], ['nieve', 'Nieve'], ['fest', 'Festivales y fuegos artificiales'], ['nada', 'Nada en concreto']] },
+    { id: 'mol', k: 'm', t: '¿Qué llevarías peor?', ops: [['frio', 'El frío'], ['calor', 'El calor y la humedad'], ['lluvia', 'La lluvia'], ['gente', 'Las aglomeraciones']] },
+    { id: 'zona', k: 'z', t: '¿Dónde pasarás más tiempo?', ops: [['tokio', 'Tokio'], ['kioto', 'Kioto y Osaka'], ['varias', 'Tokio y Kioto, en ruta'], ['norte', 'Hokkaido o los Alpes de Nagano']] },
+  ],
+  opciones: {
+    primavera: { n: 'Finales de marzo y principios de abril', r: 'La época de los cerezos en flor en Tokio, Kioto y Osaka.', f: ['S1'], coste: null },
+    otono: { n: 'De mediados de noviembre a principios de diciembre', r: 'La época de las hojas rojas y doradas, que llegan antes a Tokio que a Kioto y Osaka.', f: ['S6'], coste: null },
+    invierno: { n: 'De diciembre a febrero', r: 'Frío, nieve en el norte y en la montaña, y la temporada de esquí.', f: ['S11'], coste: null },
+    verano: { n: 'Julio y agosto', r: 'Calor y humedad, con festivales y fuegos artificiales.', f: ['S4', 'S15'], coste: null },
+    lluvias: { n: 'De junio a mediados de julio', r: 'La temporada de lluvias, con pocos viajeros y las hortensias.', f: ['S8', 'S9'], coste: null },
+  },
+  /* puntos[opcion][criterio] = [peso, razón, fuentes]. Criterios: v:cerezos|hojas|nieve|fest|nada, m:frio|calor|lluvia|gente, z:tokio|kioto|varias|norte */
+  puntos: {
+    primavera: {
+      'v:cerezos': [4, 'Los cerezos suelen florecer en Tokio, Kioto y Osaka a finales de marzo o principios de abril.', ['S1']],
+      'm:frio': [1, 'La guía oficial de Tokio dice que, tras el invierno, el tiempo se vuelve templado.', ['S5']],
+      'm:calor': [1, 'La guía oficial de Tokio la describe como una época de tiempo templado.', ['S5']],
+      'm:lluvia': [-1, 'El viento y la lluvia pueden acortar la floración.', ['S1']],
+      'm:gente': [-2, 'Los cerezos figuran entre las épocas de más demanda, y la Semana Dorada llega a finales de abril.', ['S14', 'S13']],
+      'z:tokio': [1, 'En 2026, Tokio llegó a plena floración el 28 de marzo.', ['S2']],
+      'z:kioto': [1, 'En 2025, Kioto llegó a plena floración el 5 de abril y Osaka el 4.', ['S3']],
+      'z:varias': [1, 'Kioto y Osaka florecen unos días después que Tokio: en 2025, el 30 de marzo frente al 4 y 5 de abril.', ['S3']],
+      'z:norte': [-2, 'En Sapporo la plena floración media es el 6 de mayo, fuera de esta ventana.', ['S1']],
+    },
+    otono: {
+      'v:hojas': [4, 'Según el pronóstico de 2026, Tokio tuvo su punto álgido entre el 13 de noviembre y el 2 de diciembre.', ['S6']],
+      'm:calor': [2, 'La guía oficial de Tokio dice que bajan la temperatura y la humedad y llega un otoño fresco y agradable.', ['S4']],
+      'm:gente': [-2, 'Es una época muy popular, sobre todo a finales de noviembre en Kioto y Tokio, con colas en templos y jardines.', ['S7']],
+      'z:tokio': [1, 'En el pronóstico de 2026, Tokio va del 13 de noviembre al 2 de diciembre.', ['S6']],
+      'z:kioto': [1, 'Kioto y Osaka llegan más tarde: hasta el 11 de diciembre en el pronóstico de 2026, con Kioto la última.', ['S6']],
+      'z:varias': [2, 'En el pronóstico de 2026 hay solape en Tokio y Kioto entre el 20 de noviembre y el 2 de diciembre.', ['S6']],
+    },
+    invierno: {
+      'v:nieve': [4, 'La temporada de esquí va de diciembre a abril, con el pico en enero y febrero.', ['S11']],
+      'm:frio': [-3, 'En Tokio, máximas de unos 10 °C y mínimas cerca de 2 °C; febrero es el mes más frío.', ['S5', 'S16']],
+      'm:calor': [2, 'No hay calor ni humedad: en Tokio, máximas de unos 10 °C.', ['S5']],
+      'm:lluvia': [1, 'En Tokio el invierno suele ser seco y soleado.', ['S17']],
+      'm:gente': [1, 'A principios y mediados de diciembre suele haber menos gente; evita el cambio de año.', ['S12', 'S13']],
+      'z:norte': [3, 'Hokkaido y las montañas de Nagano reciben la nieve antes que el resto.', ['S11']],
+      'z:tokio': [-1, 'La nieve rara vez cuaja en Tokio.', ['S12']],
+      'z:kioto': [-1, 'La nieve rara vez cuaja en Tokio ni en Osaka; para verla hay que ir al norte o a la montaña.', ['S12']],
+      'z:varias': [-1, 'La nieve rara vez cuaja en Tokio ni en Osaka; para verla hay que ir al norte o a la montaña.', ['S12']],
+    },
+    verano: {
+      'v:fest': [3, 'Muchas ciudades y pueblos organizan fuegos artificiales en julio y agosto.', ['S15']],
+      'm:frio': [2, 'Es la época más cálida: la guía oficial habla de calor intenso y humedad alta.', ['S4']],
+      'm:calor': [-3, 'La guía oficial de Tokio habla de calor intenso y humedad alta.', ['S4']],
+      'm:lluvia': [-2, 'Los tifones llegan sobre todo entre mayo y octubre, con agosto como pico; la guía oficial de Tokio los sitúa desde agosto.', ['S10', 'S4']],
+      'm:gente': [-2, 'Obon, a mediados de agosto, es uno de los tres picos de viaje del año.', ['S13']],
+      'z:norte': [1, 'Hokkaido queda menos afectada por la temporada de lluvias.', ['S8']],
+    },
+    lluvias: {
+      'v:nada': [1, 'Es la época de las hortensias.', ['S9']],
+      'm:gente': [3, 'Son pocos los viajeros que llegan en esta época.', ['S9']],
+      'm:lluvia': [-3, 'La temporada de lluvias afecta a casi todo Japón, salvo Hokkaido en buena medida.', ['S8']],
+      'z:norte': [2, 'Hokkaido queda menos afectada por la temporada de lluvias.', ['S8']],
+    },
+  },
+};
