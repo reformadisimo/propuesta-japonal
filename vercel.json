@@ -21,7 +21,11 @@
   ],
   "rewrites": [
     {
-      "source": "/p/07e444a07334bd63f5daaafe/:path*",
+      "source": "/p/07e444a07334bd63f5daaafe",
+      "destination": "/p/07e444a07334bd63f5daaafe/app"
+    },
+    {
+      "source": "/p/07e444a07334bd63f5daaafe/(.*)",
       "destination": "/p/07e444a07334bd63f5daaafe/app"
     }
   ]
