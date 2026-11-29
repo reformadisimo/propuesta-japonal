@@ -8,6 +8,8 @@ const SALUDOS = [
   { id: 'p03', es: 'Buenas noches (al saludar)', jp: 'こんばんは。', ro: 'Konbanwa.' },
   { id: 'p04', es: 'Muchas gracias', jp: 'ありがとうございます。', ro: 'Arigatō gozaimasu.' },
 ];
+const SIL = /(?:ch|sh|ts|[bcdfghjklmnprstwyz])*[aeiouāēīōū](?:n(?![aeiouāēīōū]))?|n|\s+|./gi;
+const sil = (t) => (String(t).match(SIL) || []).map((x) => (/^\s+$/.test(x) ? ' ' : `<span class="jc-sil" aria-hidden="true">${esc(x)}</span>`)).join('');
 const HERR = [
   ['Japonés y costumbres', 'Frases, carteles, cómo comportarte y práctica con escenas.', 'japones-y-costumbres/'],
   ['Descubre Japón', 'Diez experiencias interactivas para entender el día a día.', 'descubre-japon/'],
@@ -24,7 +26,7 @@ export function homeJapones() {
   return `<section class="sec alt" id="aprende-japones"><div class="w">
     <p class="ante">Pruébalo ahora</p><h2>Aprende a decir buenos días en japonés.</h2>
     <p class="lead">Pulsa y escucha. Es una voz sintética de demostración; con Japonal practicas frases útiles antes de viajar.</p>
-    <ul class="hj-l">${SALUDOS.map((s) => `<li class="hj-f"><div><span class="hj-es">${esc(s.es)}</span><span class="hj-jp" lang="ja">${esc(s.jp)}</span><span class="hj-ro" lang="ja-Latn">${esc(s.ro)}</span></div>
+    <ul class="hj-l">${SALUDOS.map((s) => `<li class="hj-f"><div><span class="hj-es">${esc(s.es)}</span><span class="hj-jp" lang="ja">${esc(s.jp)}</span><span class="hj-ro" lang="ja-Latn" aria-label="Se pronuncia: ${esc(s.ro)}">${sil(s.ro)}</span></div>
       <div class="hj-b"><button type="button" class="btn sec2" data-hj="${s.id}" data-t="${esc(s.jp)}" data-l="0" aria-label="Escuchar: ${esc(s.es)}">Escuchar</button><button type="button" class="btn sec2" data-hj="${s.id}" data-t="${esc(s.jp)}" data-l="1" aria-label="Escuchar más despacio: ${esc(s.es)}">Más despacio</button></div></li>`).join('')}</ul>
     <p class="peq suave" id="hj-msg" role="status" aria-live="polite"></p>
     <p style="margin-top:14px"><a class="btn" href="${href('japones-y-costumbres/')}">Ver todas las frases, carteles y costumbres</a></p>
@@ -33,23 +35,33 @@ export function homeJapones() {
   </div></section>`;
 }
 
-let rep = null; let tok = 0;
+let rep = null; let tok = 0; let raf = 0; let activo = null;
+const pintar = (frac) => {
+  if (!activo) return; const sp = activo.querySelectorAll('.jc-sil');
+  if (frac === null) { activo.classList.remove('oyendo'); sp.forEach((e) => e.classList.remove('on')); return; }
+  activo.classList.add('oyendo'); const n = Math.ceil(Math.min(1, frac) * sp.length); sp.forEach((e, i) => e.classList.toggle('on', i < n));
+};
+const fin = () => { cancelAnimationFrame(raf); clearInterval(raf); pintar(null); activo = null; };
 const jaVoces = () => { try { return (window.speechSynthesis && speechSynthesis.getVoices().filter((v) => /^ja/i.test(v.lang))) || []; } catch (_) { return []; } };
 export function homeJaponesPost() {
   const msg = (t) => { const m = $('#hj-msg'); if (m) m.textContent = t; };
   $$('[data-hj]').forEach((b) => b.addEventListener('click', () => {
     const lento = b.dataset.l === '1'; const my = ++tok;
     try { if (rep) { rep.pause(); rep = null; } speechSynthesis.cancel(); } catch (_) { /* sin audio */ }
+    fin(); activo = b.closest('.hj-f').querySelector('.hj-ro');
     const movil = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform));
     const v = jaVoces();
     if (v.length && !movil) {
       const u = new SpeechSynthesisUtterance(b.dataset.t); u.lang = 'ja-JP'; u.voice = v[0]; u.rate = lento ? 0.45 : 0.75;
       u.onerror = () => my === tok && msg('No se ha podido reproducir el audio en este dispositivo.');
+      u.onstart = () => { if (my !== tok) return; const t0 = Date.now(); const dur = b.dataset.t.length * (lento ? 260 : 150); clearInterval(raf); raf = setInterval(() => { if (my !== tok) { clearInterval(raf); return; } const f = (Date.now() - t0) / dur; pintar(f); if (f >= 1) fin(); }, 80); };
+      u.onend = () => { if (my === tok) fin(); };
       speechSynthesis.speak(u); msg(lento ? 'Voz de tu dispositivo, más despacio.' : 'Voz de tu dispositivo, velocidad normal.'); return;
     }
     try {
       rep = new Audio(new URL(`../audio/mp3/${b.dataset.hj}-${lento ? 'lento' : 'normal'}.mp3?v=2`, import.meta.url).href);
-      rep.onplaying = () => my === tok && msg(lento ? 'Voz sintética de demostración, más despacio.' : 'Voz sintética de demostración, velocidad normal.');
+      rep.onplaying = () => { if (my !== tok) return; msg(lento ? 'Voz sintética de demostración, más despacio.' : 'Voz sintética de demostración, velocidad normal.'); const r = rep; const tic = () => { if (my !== tok || !r) return; if (r.duration > 0) pintar(r.currentTime / r.duration); raf = requestAnimationFrame(tic); }; cancelAnimationFrame(raf); raf = requestAnimationFrame(tic); };
+      rep.onended = () => { if (my === tok) fin(); };
       rep.onerror = () => msg('No se ha podido reproducir el audio en este dispositivo. Lee la pronunciación escrita.');
       const p = rep.play(); if (p && p.catch) p.catch(() => msg('No se ha podido reproducir el audio en este dispositivo. Lee la pronunciación escrita.'));
     } catch (_) { msg('No se ha podido reproducir el audio en este dispositivo.'); }

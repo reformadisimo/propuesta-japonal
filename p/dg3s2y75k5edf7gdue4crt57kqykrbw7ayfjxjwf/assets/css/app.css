@@ -1275,3 +1275,6 @@ article.fr{display:block;padding:0;border:0;gap:0}article.fr>.fr-h{width:100%}
 .dia-a-dia .dd-dia{font-weight:700;color:var(--rojo,#A83A2A);font-size:.92rem}
 .dia-a-dia p{margin:4px 0 0;color:var(--suave,#5a504b)}
 @media(max-width:600px){.dia-a-dia li{grid-template-columns:1fr;gap:2px}}
+.hj-ro{font:700 1.15rem/1.3 var(--f-tit);color:var(--ink)}
+.hj-ro.oyendo .jc-sil{color:#cdbfae;transition:color .12s}.hj-ro.oyendo .jc-sil.on{color:var(--accion)}
+@media(prefers-reduced-motion:reduce){.hj-ro.oyendo .jc-sil{transition:none}}
