@@ -50,7 +50,8 @@ Regla de Ig: todo lo que envía se apunta aquí. Cuando pregunte qué falta, se 
 ## D. PDFs subidos que NO consta que estén aplicados (comprobar uno a uno)
 Revisados (29-nov, 14:45):
 - [x] 1. Muestra interactiva viaje (prompt, 19 págs; el PDF está subido dos veces, idéntico) y Cierre 9,5: APLICADOS en la demo (`js/muestra.js`, ruta `asi-preparamos-tu-viaje/`, commits 549baa1, 174dcfa, 3f3667e). Falta solo comprobar punto por punto el texto del cierre 9,5 (27 págs) contra muestra.js.
-Por revisar: Remate 8,8 a 9,5, Elementos globales UX, Redes sociales, Configurador mejoras, Japonés y costumbres (Correcciones), SEO plan editorial blog, Estrategia contenido más allá del blog, Revisión primer boceto, PDF maestro rediseño, Estudio estratégico.
+- [x] 2. Remate final 8,8 a 9,5 (13 págs, cinco mejoras): APLICADO según el código (textos literales de la comparación, «Ver el reparto día a día», «Preparar mi viaje con Japonal», validación con sample_id y propiedades propias en `muestra-estado.js`, anclas #mu-decisiones y #hazlo-tuyo; no queda promoción central, solo enlace de cabecera y panel). SIN comprobar todavía en navegador las pruebas R01 a R08 del PDF (320/390/768/1440 px, 200 % de texto, teclado, almacenamiento inválido): pasarlas en la auditoría UX.
+Por revisar: Elementos globales UX, Redes sociales, Configurador mejoras, Japonés y costumbres (Correcciones), SEO plan editorial blog, Estrategia contenido más allá del blog, Revisión primer boceto, PDF maestro rediseño, Estudio estratégico.
 
 Lista original:
 Muestra interactiva viaje (prompt y cierre 9,5), Remate final 8,8 a 9,5, Elementos globales UX, Redes sociales propuesta, Configurador mejoras, Correcciones japonés y costumbres, SEO plan editorial blog, Estrategia contenido más allá del blog, Revisión primer boceto, PDF maestro rediseño, Estudio estratégico.
