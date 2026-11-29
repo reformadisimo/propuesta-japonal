@@ -69,21 +69,36 @@ const esGuard = (id) => leerGuard().includes(id);
 
 /* ---------- Audio de demostración (voz del dispositivo) ---------- */
 const voces = () => { try { return (window.speechSynthesis && speechSynthesis.getVoices().filter((v) => /^ja/i.test(v.lang))) || []; } catch (_) { return []; } };
-let ultimo = null;
-function hablar(texto, lento, msg) {
-  ultimo = { texto, lento };
-  if (!('speechSynthesis' in window)) { msg('Este navegador no puede reproducir voz. Lee la frase y su lectura escrita.'); return; }
+let ultimo = null; let reproductor = null;
+const idPorTexto = (t) => { const x = Object.values(POR_ID).find((y) => y.loc === t); return x ? x.id : null; };
+function hablarVoz(texto, lento, msg) {
+  if (!('speechSynthesis' in window)) { msg('Este navegador no puede reproducir audio. Lee la frase y su pronunciación escrita.'); return; }
   const v = voces();
-  if (!v.length) { msg('Tu dispositivo no tiene voz en japonés instalada. Lee la frase o muéstrala en pantalla.'); return; }
+  if (!v.length) { msg('No se ha podido reproducir el audio en este dispositivo. Lee la frase y su pronunciación escrita.'); return; }
   try {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(texto); u.lang = 'ja-JP'; u.voice = v[0]; u.rate = lento ? 0.55 : 0.9;
-    u.onstart = () => msg(lento ? 'Reproduciendo más despacio (voz del dispositivo).' : 'Reproduciendo (voz del dispositivo).');
+    u.onstart = () => msg(lento ? 'Reproduciendo más despacio.' : 'Reproduciendo.');
     u.onend = () => msg(''); u.onerror = () => msg('No se ha podido reproducir el audio en este dispositivo.');
     speechSynthesis.speak(u);
   } catch (_) { msg('No se ha podido reproducir el audio en este dispositivo.'); }
 }
-const parar = () => { try { speechSynthesis.cancel(); } catch (_) { /* sin síntesis */ } };
+/* Primero el MP3 de demostración (voz sintética, suena en cualquier móvil); si falla, la voz del dispositivo. */
+function hablar(texto, lento, msg) {
+  ultimo = { texto, lento };
+  const id = idPorTexto(texto);
+  if (!id) { hablarVoz(texto, lento, msg); return; }
+  try {
+    parar();
+    const url = new URL(`../audio/mp3/${id}-${lento ? 'lento' : 'normal'}.mp3`, import.meta.url).href;
+    reproductor = new Audio(url);
+    reproductor.onplaying = () => msg(lento ? 'Reproduciendo más despacio (voz sintética de demostración).' : 'Reproduciendo (voz sintética de demostración).');
+    reproductor.onended = () => msg('');
+    reproductor.onerror = () => hablarVoz(texto, lento, msg);
+    const pr = reproductor.play(); if (pr && pr.catch) pr.catch(() => hablarVoz(texto, lento, msg));
+  } catch (_) { hablarVoz(texto, lento, msg); }
+}
+const parar = () => { try { if (reproductor) { reproductor.pause(); reproductor = null; } } catch (_) { /* sin audio */ } try { speechSynthesis.cancel(); } catch (_) { /* sin síntesis */ } };
 
 /* ---------- Piezas de pantalla ---------- */
 const jp = (s, c = '') => `<span class="jc-jp ${c}" lang="ja">${esc(s)}</span>`;
@@ -152,7 +167,7 @@ function esenciales() {
 function cuerpoPanel() {
   const q = E.q.trim();
   if (q) return listaBusqueda();
-  return `${E.tab !== 'practica' && !E.cat && !E.guardados ? esenciales() : ''}${listaTab()}`;
+  return `${E.tab === 'frases' && !E.cat && !E.guardados ? esenciales() : ''}${listaTab()}`;
 }
 
 export function vistaJaponesCostumbres() {
@@ -162,7 +177,7 @@ export function vistaJaponesCostumbres() {
     <nav class="migas" aria-label="Migas de pan"><a href="${href()}">Inicio</a> › <a href="${href('viajar-a-japon/')}">Blog y guías</a> › <span aria-current="page">Japonés y costumbres</span></nav>
     <p class="ante">Guía de viaje</p><h1>Japonés y costumbres para tu viaje</h1>
     <p class="lead">Escucha frases útiles, reconoce carteles y practica situaciones cotidianas.</p>
-    <p class="aviso-demo" role="note"><strong>Demo.</strong> El audio es la voz de tu dispositivo, no una grabación de Japonal; las grabaciones revisadas llegarán después. Los carteles son texto didáctico, no señales oficiales.</p>
+    <p class="aviso-demo" role="note"><strong>Demo.</strong> El audio es una voz sintética de demostración, no una grabación de Japonal; las grabaciones revisadas por una persona nativa llegarán después. Los carteles son texto didáctico, no señales oficiales.</p>
     <div class="jc-barra"><label class="campo-b" for="jc-q"><span class="sr">¿Qué necesitas?</span><input id="jc-q" type="search" placeholder="¿Qué necesitas? Ej.: baño, cuenta" autocomplete="off" value="${esc(E.q)}"></label>
       <button type="button" class="btn sec2" id="jc-limpiar" ${E.q || E.cat || E.tipo || E.guardados ? '' : 'hidden'}>Limpiar</button>
       <button type="button" class="jc-chip jc-guard" id="jc-solog" aria-pressed="${E.guardados ? 'true' : 'false'}">Guardados (<span id="jc-ng">${leerGuard().length}</span>)</button></div>
@@ -189,7 +204,7 @@ function fichaHtml(x) {
   let cuerpo = '';
   if (x.tipo === 'frase' || x.tipo === 'respuesta') {
     cuerpo = `<p class="ante">${x.tipo === 'respuesta' ? 'Lo que te pueden decir' : esc(x.catT)}</p><h2 id="jc-dlg-t" class="jc-d-es" tabindex="-1">${esc(x.es)}</h2>${jp(x.jp, 'jc-d-jp')}${ro(x.ro)}
-      <p class="jc-d-nota">${esc(x.nota)}</p><p class="peq suave">Lectura para la voz: <span lang="ja">${esc(x.loc)}</span></p>`;
+      <p class="jc-d-nota">${esc(x.nota)}</p><p class="peq suave">Texto que lee la voz: <span lang="ja">${esc(x.loc)}</span></p>`;
   } else if (x.tipo === 'senal') {
     const con = x.contrastes ? `<ul class="jc-con">${x.contrastes.split('; ').map((c) => { const [a, b] = c.split(' = '); return `<li>${jp(a)} <span class="suave">significa</span> ${esc(b || '')}</li>`; }).join('')}</ul>` : '';
     cuerpo = `<p class="ante">Cartel · ${esc(x.catT)}</p><div class="jc-d-cartel">${jp(x.jp, 'jc-d-jp')}</div><h2 id="jc-dlg-t" class="jc-d-es" tabindex="-1">${esc(x.es)}</h2>${ro(x.ro)}
@@ -285,7 +300,7 @@ function montar() {
   q.addEventListener('input', (e) => { E.q = e.target.value; E.tipo = ''; E.esc = null; refrescar(); });
   $('#jc-limpiar').addEventListener('click', limpiar);
   $('#jc-solog').addEventListener('click', () => { E.guardados = !E.guardados; refrescar(); });
-  $$('.jc-tab').forEach((b) => { b.addEventListener('click', () => irTab(b.dataset.tab)); b.addEventListener('keydown', (e) => {
+  $$('.jc-tab').forEach((b) => { b.addEventListener('click', () => { irTab(b.dataset.tab); try { $('#jc-panel').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } catch (_) { /* sin scroll */ } }); b.addEventListener('keydown', (e) => {
     const i = TABS.findIndex((t) => t.id === b.dataset.tab); let n = -1;
     if (e.key === 'ArrowRight') n = (i + 1) % TABS.length; if (e.key === 'ArrowLeft') n = (i + TABS.length - 1) % TABS.length;
     if (n >= 0) { e.preventDefault(); irTab(TABS[n].id); $(`#jc-t-${TABS[n].id}`).focus(); }

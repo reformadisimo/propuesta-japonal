@@ -1,441 +1,441 @@
 {
- "_nota": "Registro de audio de Japonal Japonés y costumbres. NINGUN archivo existe todavia: todas las rutas estan vacias a proposito hasta producir y revisar los MP3. Fuente del texto a locutar: audio_text_ja (lectura en kana). Voz: sintetica, identificada como tal.",
+ "_nota": "Audios de DEMOSTRACION con voz sintetica offline (Open JTalk). No son grabaciones revisadas. Se sustituiran por voz de ElevenLabs revisada por hablante nativo antes de publicar.",
  "version": 1,
  "modelo_previsto": "eleven_multilingual_v2",
- "voz": null,
+ "voz": "Open JTalk (pyopenjtalk), voz sintetica de demostracion",
  "permiso_comercial": null,
  "audios": [
   {
    "id": "p01",
    "audio_text_ja": "おはようございます。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p01-normal.mp3",
+   "lento": "mp3/p01-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p02",
    "audio_text_ja": "こんにちは。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p02-normal.mp3",
+   "lento": "mp3/p02-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p03",
    "audio_text_ja": "こんばんは。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p03-normal.mp3",
+   "lento": "mp3/p03-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p04",
    "audio_text_ja": "ありがとうございます。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p04-normal.mp3",
+   "lento": "mp3/p04-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p05",
    "audio_text_ja": "すみません。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p05-normal.mp3",
+   "lento": "mp3/p05-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p06",
    "audio_text_ja": "はい、おねがいします。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p06-normal.mp3",
+   "lento": "mp3/p06-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p07",
    "audio_text_ja": "メニューをおねがいします。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p07-normal.mp3",
+   "lento": "mp3/p07-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p08",
    "audio_text_ja": "これをください。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p08-normal.mp3",
+   "lento": "mp3/p08-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p09",
    "audio_text_ja": "おみず、ください。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p09-normal.mp3",
+   "lento": "mp3/p09-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p10",
    "audio_text_ja": "おかいけい、おねがいします。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p10-normal.mp3",
+   "lento": "mp3/p10-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p11",
    "audio_text_ja": "ふたりです。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p11-normal.mp3",
+   "lento": "mp3/p11-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p12",
    "audio_text_ja": "えいごのメニューはありますか。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p12-normal.mp3",
+   "lento": "mp3/p12-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p13",
    "audio_text_ja": "おいしいです。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p13-normal.mp3",
+   "lento": "mp3/p13-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p14",
    "audio_text_ja": "ごちそうさまでした。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p14-normal.mp3",
+   "lento": "mp3/p14-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p15",
    "audio_text_ja": "えきはどこですか。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p15-normal.mp3",
+   "lento": "mp3/p15-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p16",
    "audio_text_ja": "トイレはどこですか。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p16-normal.mp3",
+   "lento": "mp3/p16-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p17",
    "audio_text_ja": "このバスはくうこうにいきますか。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p17-normal.mp3",
+   "lento": "mp3/p17-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p18",
    "audio_text_ja": "ここまでおねがいします。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p18-normal.mp3",
+   "lento": "mp3/p18-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p19",
    "audio_text_ja": "きっぷはどこでかえますか。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p19-normal.mp3",
+   "lento": "mp3/p19-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p20",
    "audio_text_ja": "つぎのでんしゃはなんじですか。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p20-normal.mp3",
+   "lento": "mp3/p20-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p21",
    "audio_text_ja": "どのくらいかかりますか。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p21-normal.mp3",
+   "lento": "mp3/p21-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p22",
    "audio_text_ja": "このきっぷでのれますか。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p22-normal.mp3",
+   "lento": "mp3/p22-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p23",
    "audio_text_ja": "ろせんずをください。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p23-normal.mp3",
+   "lento": "mp3/p23-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p24",
    "audio_text_ja": "はい、よやくがあります。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p24-normal.mp3",
+   "lento": "mp3/p24-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p25",
    "audio_text_ja": "チェックインをおねがいします。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p25-normal.mp3",
+   "lento": "mp3/p25-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p26",
    "audio_text_ja": "チェックアウトはなんじですか。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p26-normal.mp3",
+   "lento": "mp3/p26-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p27",
    "audio_text_ja": "にもつをあずかってください。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p27-normal.mp3",
+   "lento": "mp3/p27-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p28",
    "audio_text_ja": "タクシーをよんでもらえますか。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p28-normal.mp3",
+   "lento": "mp3/p28-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p29",
    "audio_text_ja": "ワイファイはつかえますか。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p29-normal.mp3",
+   "lento": "mp3/p29-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p30",
    "audio_text_ja": "これはいくらですか。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p30-normal.mp3",
+   "lento": "mp3/p30-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p31",
    "audio_text_ja": "クレジットカードでしはらえますか。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p31-normal.mp3",
+   "lento": "mp3/p31-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p32",
    "audio_text_ja": "これをみせてください。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p32-normal.mp3",
+   "lento": "mp3/p32-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p33",
    "audio_text_ja": "いえ、けっこうです。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p33-normal.mp3",
+   "lento": "mp3/p33-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p34",
    "audio_text_ja": "これをしちゃくできますか。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p34-normal.mp3",
+   "lento": "mp3/p34-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p35",
    "audio_text_ja": "よくわかりません。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p35-normal.mp3",
+   "lento": "mp3/p35-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p36",
    "audio_text_ja": "もういちど、おねがいします。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p36-normal.mp3",
+   "lento": "mp3/p36-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p37",
    "audio_text_ja": "もうすこし、ゆっくりいってください。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p37-normal.mp3",
+   "lento": "mp3/p37-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p38",
    "audio_text_ja": "ここにかいてください。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p38-normal.mp3",
+   "lento": "mp3/p38-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p39",
    "audio_text_ja": "えいごがはなせますか。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p39-normal.mp3",
+   "lento": "mp3/p39-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "p40",
    "audio_text_ja": "スペインごをはなすひとはいますか。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/p40-normal.mp3",
+   "lento": "mp3/p40-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "r01",
    "audio_text_ja": "いらっしゃいませ。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/r01-normal.mp3",
+   "lento": "mp3/r01-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "r02",
    "audio_text_ja": "なんめいさまですか。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/r02-normal.mp3",
+   "lento": "mp3/r02-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "r03",
    "audio_text_ja": "しょうしょうおまちください。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/r03-normal.mp3",
+   "lento": "mp3/r03-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "r04",
    "audio_text_ja": "おなまえをおねがいします。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/r04-normal.mp3",
+   "lento": "mp3/r04-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "r05",
    "audio_text_ja": "ふくろは、どうしますか。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/r05-normal.mp3",
+   "lento": "mp3/r05-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "r06",
    "audio_text_ja": "おかいけいはこちらです。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/r06-normal.mp3",
+   "lento": "mp3/r06-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "r07",
    "audio_text_ja": "ええ、いきますよ。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/r07-normal.mp3",
+   "lento": "mp3/r07-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   },
   {
    "id": "r08",
    "audio_text_ja": "いいえ、いきません。",
-   "normal": "",
-   "lento": "",
+   "normal": "mp3/r08-normal.mp3",
+   "lento": "mp3/r08-lento.mp3",
    "revisor": null,
    "fecha": null,
-   "estado": "pendiente"
+   "estado": "voz sintetica provisional"
   }
  ]
 }
