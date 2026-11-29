@@ -1,6 +1,7 @@
 /* Vistas auxiliares: mantienen la navegación coherente (sin enlaces muertos ni saltos a producción).
    Solo contienen texto de la propuesta y datos públicos atribuidos; el contenido real de Japonal se conserva con su URL actual. */
 import { CANALES, ic } from './globales.js';
+import { VISTAS_EXTRA } from './aux-extra.js';
 const pag = (ante, h1, lead, cuerpo) => `<section class="sec"><div class="w" style="max-width:880px"><p class="ante">${ante}</p><h1>${h1}</h1><p class="lead">${lead}</p>${cuerpo}</div></section>`;
 const nota = (t) => `<p class="aviso-demo" role="note"><strong>Vista de demostración.</strong> ${t}</p>`;
 
@@ -109,3 +110,4 @@ export const VISTAS_AUX = {
      <h2 style="margin-top:24px">Registro local</h2><p class="suave">Solo identificadores y valores enumerados, en memoria.</p><p><button type="button" class="btn sec2" id="abrir-reg">Ver registro local</button></p>
      <p class="peq suave">La demo demuestra interacción y coherencia del flujo. No prueba aumento de consultas, conversión, ingresos ni ahorro.</p>`), post: () => { const b = document.getElementById('abrir-reg'); b && b.addEventListener('click', () => document.getElementById('ver-registro').click()); } }),
 };
+Object.assign(VISTAS_AUX, VISTAS_EXTRA);

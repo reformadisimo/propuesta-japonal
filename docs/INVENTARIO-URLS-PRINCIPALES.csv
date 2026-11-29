@@ -4,9 +4,9 @@ url_original;estado_en_demo;h1_demo;propuesta;decide
 /aviso-legal/;OK;Aviso legal;Misma URL en la demo;-
 /cookies/;OK;Uso de cookies;Misma URL en la demo;-
 /privacidad/;OK;Política de privacidad;Misma URL en la demo;-
-/condiciones/;NO EXISTE;;"Página legal nueva (texto de Japonal; no inventar)";Japonal / abogados
+/condiciones/;EN DEMO (29-nov, datos por validar con Japonal);Información precontractual del viaje combinado;"Página legal nueva (texto de Japonal; no inventar)";Japonal / abogados
 /luna-de-miel-en-japon/;OK;Luna de miel en Japón;Misma URL en la demo;-
-/luna-de-miel-en-japon/maldivas/;NO EXISTE;;Ficha de combinado dentro del hub «Combinados»;Japonal (existe el viaje, precios)
+/luna-de-miel-en-japon/maldivas/;EN DEMO (29-nov, datos por validar con Japonal);Luna de miel en Japón y Maldivas;Ficha de combinado dentro del hub «Combinados»;Japonal (existe el viaje, precios)
 /viajar-a-japon/;OK;Guías para viajar a Japón;Misma URL en la demo;-
 /viajar-a-japon/preguntas-frecuentes/;NO EXISTE;;Página «Preguntas frecuentes» a partir de las FAQ de la demo y de la original;Casiopea
 /viajar-a-japon/cuando-viajar-a-japon/;OK;Cuándo viajar a Japón: elegir época según tu viaje;Misma URL en la demo;-
@@ -21,14 +21,14 @@ url_original;estado_en_demo;h1_demo;propuesta;decide
 /japon-viajes/;OK;Encuentra tu forma de viajar a Japón.;Misma URL en la demo;-
 /japon-viajes/japon-al-completo/;OK;Tu primer Japón, en 15 días.;Misma URL en la demo;-
 /japon-viajes/esencias-de-japon/;OK;Esencias de Japón · 10 días;Misma URL en la demo;-
-/japon-viajes/manga-y-anime/;NO EXISTE;;"Ruta temática nueva; hay material en Akihabara y guías";Japonal (itinerario real)
-/japon-viajes/combinados/;NO EXISTE;;Hub nuevo «Combinados: Japón + playa u otro país»;Japonal
-/japon-viajes/combinados/maldivas/;NO EXISTE;;Ficha de combinado;Japonal
-/japon-viajes/combinados/okinawa/;NO EXISTE;;"Ficha de combinado; reutilizar /l/okinawa y buceo-okinawa";Japonal
+/japon-viajes/manga-y-anime/;EN DEMO (29-nov, datos por validar con Japonal);Tour manga y anime;"Ruta temática nueva; hay material en Akihabara y guías";Japonal (itinerario real)
+/japon-viajes/combinados/;EN DEMO (29-nov, datos por validar con Japonal);Japón y unos días de playa en otro destino;Hub nuevo «Combinados: Japón + playa u otro país»;Japonal
+/japon-viajes/combinados/maldivas/;EN DEMO (29-nov, datos por validar con Japonal);Viaje a Japón y Maldivas;Ficha de combinado;Japonal
+/japon-viajes/combinados/okinawa/;EN DEMO (29-nov, datos por validar con Japonal);Viaje a Japón y Okinawa;"Ficha de combinado; reutilizar /l/okinawa y buceo-okinawa";Japonal
 /japon-viajes/combinados/dubai/;NO EXISTE;;Ficha de combinado;Japonal
-/japon-viajes/combinados/tailandia/;NO EXISTE;;Ficha de combinado;Japonal
-/japon-viajes/combinados/bali/;NO EXISTE;;Ficha de combinado;Japonal
-/japon-viajes/kumano-kodo/;NO EXISTE;;"Ruta nueva; enlaza con el blog propio (sección F)";Japonal + Casiopea
+/japon-viajes/combinados/tailandia/;EN DEMO (29-nov, datos por validar con Japonal);Viaje a Japón y Tailandia;Ficha de combinado;Japonal
+/japon-viajes/combinados/bali/;EN DEMO (29-nov, datos por validar con Japonal);Viaje a Japón y Bali;Ficha de combinado;Japonal
+/japon-viajes/kumano-kodo/;EN DEMO (29-nov, datos por validar con Japonal);Kumano Kodo, el camino de peregrinación;"Ruta nueva; enlaza con el blog propio (sección F)";Japonal + Casiopea
 /japon-viajes/viaje-japon-navidad/;NO EXISTE;;"Ruta temática; enlazar guías de Navidad y año nuevo";Japonal
 /japon-viajes/lujo/;NO EXISTE;;Ruta nueva «Japón de lujo»;Japonal
 /japon-viajes/familia/;OK;Una ruta que tenga en cuenta a quienes viajáis.;Misma URL en la demo;-
@@ -37,7 +37,7 @@ url_original;estado_en_demo;h1_demo;propuesta;decide
 /coronavirus-informacion-de-viajes-a-japon-covid-19/;NO EXISTE;;"No reproducir; proponer 301 a «Cómo preparar el viaje» o mantener archivo";Japonal decide
 /sobre-nosotros/;OK;Personas que conocen Japón y escuchan tu idea.;Misma URL en la demo;-
 /viajes-japon-temporada/;NO EXISTE;;"Hub de temporadas; reutilizar guías de otoño, primavera e invierno";Casiopea
-/trabaja-con-japonal/;NO EXISTE;;Página de empleo (contenido de Japonal);Japonal
+/trabaja-con-japonal/;EN DEMO (29-nov, datos por validar con Japonal);Trabaja con nosotros en Japonal;Página de empleo (contenido de Japonal);Japonal
 /experiencias-japon/;OK;Experiencias en Japón;Misma URL en la demo;-
 /experiencias-japon/parques-atracciones-tematicos/;OK;Parques de atracciones y temáticos de Japón;Misma URL en la demo;-
 /experiencias-japon/alquiler-kimono/;OK;Alquiler de kimono;Misma URL en la demo;-
@@ -62,5 +62,5 @@ url_original;estado_en_demo;h1_demo;propuesta;decide
 /recomienda-japonal/;NO EXISTE;;"Programa de recomendación; condiciones de Japonal";Japonal
 /viaje-a-japon-de-12-dias/;OK;Japón imprescindible · 12 días;Misma URL en la demo;-
 /luna-de-miel-en-japon-desde-mexico/;NO EXISTE;;Variante México (precios, vuelos);Japonal
-/viajes-a-japon-desde-mexico/;NO EXISTE;;Variante México;Japonal
-/financiacion-viajes-japonal/;NO EXISTE;;Página de financiación (condiciones de la entidad);Japonal
+/viajes-a-japon-desde-mexico/;EN DEMO (29-nov, datos por validar con Japonal);Viajes a Japón desde México, a tu medida;Variante México;Japonal
+/financiacion-viajes-japonal/;EN DEMO (29-nov, datos por validar con Japonal);Paga tu viaje a Japón a plazos;Página de financiación (condiciones de la entidad);Japonal
