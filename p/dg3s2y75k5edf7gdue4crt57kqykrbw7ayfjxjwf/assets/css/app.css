@@ -1218,3 +1218,14 @@ dialog.jc-dlg[open],dialog.fr-dlg[open],dialog.reg[open]{overflow:auto}
 .pendiente,.aviso-demo{display:none!important}
 .qa .pendiente,.qa .aviso-demo{display:block!important}
 .fx-tabla-w{overflow-x:auto;max-width:100%}.fx-tabla{width:100%;border-collapse:collapse}.fx-tabla th,.fx-tabla td{text-align:left;padding:10px 8px;border-top:1px solid var(--linea);vertical-align:top;overflow-wrap:anywhere}
+
+/* Guías /l/ (29-nov) */
+.gindice-l{background:#faf6ef;border:1px solid #e6dccb;border-radius:14px;padding:14px 18px;margin:0 0 22px}
+.gindice-l b{display:block;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:#8a5a3c;margin-bottom:6px}
+.gindice-l ol{margin:0;padding-left:20px;display:grid;gap:4px}
+.gindice-l a{color:inherit}
+.gl-l{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.gl-l a{display:block;text-decoration:none;color:inherit;border:1px solid #e6dccb;border-radius:14px;overflow:hidden;background:#fff}
+.gl-l img{display:block;width:100%;height:150px;object-fit:cover}
+.gl-l b{display:block;padding:12px 14px;line-height:1.3}
+@media (min-width:760px){.gl-l{grid-template-columns:repeat(3,minmax(0,1fr))}}

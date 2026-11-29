@@ -13,6 +13,7 @@ import { vistaTransporte } from './transporte.js';
 import { vistaJaponesCostumbres } from './japones.js';
 import { vistaDescubre } from './descubre.js';
 import { vistaExperiencias } from './experiencias.js';
+import { vistaGuiaL } from './guias-l.js';
 
 const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const demoUrl = (a) => href(a.slug + '/');
@@ -230,6 +231,7 @@ export function vistaGuias(p) {
   if (p === 'frases-en-japones') { try { history.replaceState(null, '', location.pathname + location.search + '#frases'); } catch (_) { /* sin historial */ } const v = vistaJaponesCostumbres(); return { ...v, titulo: 'Frases en japonés para tu viaje | Japonal' }; }
   const sel = vistaSeleccion(p); if (sel) return sel;
   if (p === 'l/comer-en-japon') return comer();
+  const gl = vistaGuiaL(p); if (gl) return gl;
   const a = porSlug(p); if (a) return articulo(a);
   return null;
 }

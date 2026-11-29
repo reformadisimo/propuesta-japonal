@@ -236,3 +236,7 @@ Abierto antes de poder hablar de 9,5 (ningún P0 se declara cerrado sin esto):
 ## Japón a la carta (29 nov)
 - Hecho: Hito 1 navegable (35 candidatos: 27 fichas y 8 zonas en Tokio, Osaka, Kioto y Kanazawa; faltan 23 fichas para llegar a 50 y Tokio solo tiene 1 ficha; Kioto sin direcciones en las fichas consultadas), cargador Overture probado solo con fixture sintético, bloque en la propuesta.
 - Pendiente: ampliar a 50 locales revisados en fuente oficial; verificar licencias (Overture, Gurunavi, Google Places, Hot Pepper); acordar costes y derechos antes de activar conexiones; ficha de alergias con datos de fuente; pruebas en dispositivo real. Ver docs/gastronomia/CUENTAS-LICENCIAS-PRESUPUESTO.md.
+
+## Guías /l/ (29-nov)
+- Hecho: las 118 guías del inventario tienen URL propia (`assets/js/guias-l.js`, datos en `assets/js/gl/1-9.js`): foto de archivo, índice, 3-4 secciones parafraseadas, siguiente paso y lecturas relacionadas. Probado en 390 y 1440 px: 118 rutas resuelven, sin desbordes ni imágenes rotas.
+- Pendiente: Japonal valida los textos (resumen de 3-4 apartados, no el texto completo); fotos reales cuando las envíen; guías con datos cambiantes (tax-free, vuelos, ferias, previsiones) remiten a fuentes oficiales; E01-E39 siguen con su plantilla y E18-E20/E40-E60 como borradores.
