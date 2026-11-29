@@ -239,6 +239,10 @@ Abierto antes de poder hablar de 9,5 (ningún P0 se declara cerrado sin esto):
 
 - Posibilidad futura (decidida por Ig 29-nov, no se pregunta a Japonal ahora): si quieren la web, usar como fuente las «Listas de Google Maps con más de 500 sitios para comer» del Kit que anuncia la portada de japonal.com. No son un directorio publicado ni se han visto; la cifra no está verificada y haría falta autorización escrita y revisión local a local.
 
+## Móvil de japonal.com frente a la demo (29-nov)
+- Hecho: mediciones a 375 px de japonal.com (navegador Chromium emulando móvil, más captura real de iPhone de Ig) y de la demo; bloque `#movil` en la propuesta con las cifras. Corregidos en la demo dos enlaces del pie del menú que medían 18 px.
+- Pendiente: acceso de lectura a Analytics y Search Console para medir rebote, permanencia y fecha de la caída (hipótesis, no medido). No probado: Android, Firefox, tiempos de carga, formulario más allá del primer paso, demo en teléfono real.
+
 ## Guías /l/ (29-nov)
 - Hecho: las 118 guías del inventario tienen URL propia (`assets/js/guias-l.js`, datos en `assets/js/gl/1-9.js`): foto de archivo, índice, 3-4 secciones parafraseadas, siguiente paso y lecturas relacionadas. Probado en 390 y 1440 px: 118 rutas resuelven, sin desbordes ni imágenes rotas.
 - Pendiente: Japonal valida los textos (resumen de 3-4 apartados, no el texto completo); fotos reales cuando las envíen; guías con datos cambiantes (tax-free, vuelos, ferias, previsiones) remiten a fuentes oficiales; E01-E39 siguen con su plantilla y E18-E20/E40-E60 como borradores.

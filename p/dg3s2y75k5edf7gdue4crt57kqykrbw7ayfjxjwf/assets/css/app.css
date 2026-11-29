@@ -1240,3 +1240,5 @@ article.fr{display:block;padding:0;border:0;gap:0}article.fr>.fr-h{width:100%}
 .pie-hermanas-l{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
 .pie-hermanas-l a{display:inline-flex;align-items:center;background:#F5EEE4;border-radius:12px;padding:12px 18px}
 .pie-hermanas-l img{display:block;height:30px;width:auto;max-width:100%}
+/* Menú móvil: zonas táctiles de 44 px en los enlaces de texto del pie del menú */
+.m-demo a,.m-contacto a,.m-demo .link-btn{display:inline-flex;align-items:center;min-height:44px}
