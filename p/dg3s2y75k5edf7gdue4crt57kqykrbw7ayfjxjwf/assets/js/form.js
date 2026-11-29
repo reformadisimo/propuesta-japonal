@@ -68,7 +68,7 @@ export function vistaSolicitud() {
         <p id="estado" role="status" aria-live="polite" style="margin:14px 0 0;font-weight:700"></p></div>
       <div id="cierre" hidden></div>
     </div>
-    <aside class="lateral" aria-label="Qué esperar"><h2 style="font-size:22px">Tu viaje empieza aquí</h2><div class="img">${art('garden', 'Ilustración de ejemplo: jardín japonés con linterna de piedra')}</div>
+    <aside class="lateral" aria-label="Qué esperar"><h2 style="font-size:22px">Tu viaje empieza aquí</h2><div class="img">${art('jizo', 'Foto de archivo: estatua con gorro rojo en un jardín de Kamakura')}</div>
       <ul><li>${icono('pin')}Una ruta a tu medida</li><li>${icono('chat')}Apoyo en español</li><li>${icono('cal')}Sin reservar en este paso</li></ul></aside></div>
     <div style="max-width:860px;margin-top:40px"><h2>Dudas sobre la solicitud</h2><div class="acc" id="acc-sol">${FAQ_SOLICITUD.map(([q, a], i) => `<h3><button type="button" aria-expanded="false" aria-controls="fs-${i}" id="fs-b${i}">${esc(q)}${icono('chevron')}</button></h3><div class="pan" id="fs-${i}" role="region" aria-labelledby="fs-b${i}" hidden><p>${esc(a)}</p></div>`).join('')}</div>
     <p class="peq suave">Esta solicitud no confirma una reserva. Si tu itinerario requiere un diseño especial, te explicaremos las condiciones antes de empezar.</p></div>

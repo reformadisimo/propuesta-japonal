@@ -299,7 +299,7 @@ function vistaFicha(ruta) {
     <ol class="migas"><li><a href="${href('japon-viajes/')}">Viajes</a></li><li aria-current="page">${esc(r.titulo)}</li></ol>
     <div class="ficha-top"><div>
       <p class="ante">${esc(alpes ? 'Variante · ' + base.titulo : r.titulo)}</p><h1>${esc(titulo)}</h1><p class="lead">${esc(sub)}</p>
-      <div class="galeria" style="margin-top:20px"><div class="img">${art(r.arte, 'Ilustración de ejemplo de ' + r.titulo)}</div><div class="img">${art('tokyo')}</div><div class="img">${art('garden')}</div></div>
+      <div class="galeria" style="margin-top:20px"><div class="img">${art(r.arte, 'Ilustración de ejemplo de ' + r.titulo)}</div><div class="img">${art('tokyo')}</div><div class="img">${art('jizo')}</div></div>
     </div>
     <aside class="reserva" aria-label="Resumen del viaje"><p class="ante">Tu viaje a medida</p><div class="gran">Desde ${FORMATO_EUR(r.desde)}</div><p class="suave" style="margin:2px 0">por persona, con vuelos</p>
       <ul><li>${icono('check')}${r.dias ? r.dias + ' días con vuelos' + (r.noches ? ' · ' + r.noches + ' noches en Japón' : '') : 'Duración a tu medida'}</li><li>${icono('check')}Ruta adaptable</li><li>${icono('check')}Apoyo en español</li></ul>

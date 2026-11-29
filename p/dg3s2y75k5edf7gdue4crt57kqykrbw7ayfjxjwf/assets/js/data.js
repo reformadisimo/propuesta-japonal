@@ -61,7 +61,7 @@ export const RUTAS = [
     id: 'luna', slug: 'luna-de-miel-en-japon/', titulo: 'Luna de miel en Japón',
     dias: null, noches: null, durKey: 'otra', desde: 3200,
     resumen: 'Una ruta para compartir Japón y celebrar el viaje a vuestra manera.',
-    chip: 'A tu medida', tipos: ['luna'], ints: ['ciudades'], arte: 'garden',
+    chip: 'A tu medida', tipos: ['luna'], ints: ['ciudades'], arte: 'kimono',
     etapas: [], fuente: 'Landing pública de luna de miel', ejemplo: true,
   },
 ];
@@ -75,7 +75,7 @@ export const OPCIONES_CONFIGURADOR = {
     estado: 'Basado en la estructura pública de Japón al completo.',
   },
   B: {
-    id: 'conf-b', letra: 'B', titulo: 'Más tiempo en cada ciudad', arte: 'kyoto',
+    id: 'conf-b', letra: 'B', titulo: 'Más tiempo en cada ciudad', arte: 'kiyomizubosque',
     texto: 'Una base menos y más tiempo para explorar Kioto.',
     estancias: [['Osaka', 2], ['Kioto', 5], ['Tokio', 5]],
     estado: 'Variante conceptual de Casiopea, pendiente de validar con operaciones. No es un producto actual.',
