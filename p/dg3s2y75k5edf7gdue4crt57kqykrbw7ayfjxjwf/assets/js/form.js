@@ -2,6 +2,7 @@ import { RUTAS, FAQ_SOLICITUD, OPCIONES_CONFIGURADOR } from './data.js';
 import { art, icono } from './art.js';
 import { esc, href, $, $$, log } from './util.js';
 import { ctx, instantanea, consumirRetorno } from './ctx.js';
+import { aplicarTest, resumenEquipo } from './test-viaje.js';
 import { estado as muEstado, incluido as muIncluido, excluir as muExcluir, resumenIncluido, resumenTexto, filasPreferencias, almacenamientoDisponible } from './muestra-estado.js';
 
 /* Contrato japonal.lead.v1 (simulación local). Los datos personales viven solo en memoria: nunca van a la URL, a localStorage, a sessionStorage ni al registro. */
@@ -83,7 +84,7 @@ const radio = (name, val, txt, checked) => `<label class="opt"><input type="radi
 const check = (name, val, txt, checked) => `<label class="opt chk"><input type="checkbox" name="${name}" value="${val}" ${checked ? 'checked' : ''}><span class="caja">${txt}</span></label>`;
 const err = (f) => `<p class="err" id="e-${f}" hidden></p>`;
 const stepper = (f, v, etq, min) => `<div class="stepper"><button type="button" data-st="${f}" data-d="-1" aria-label="Quitar: ${etq}" ${v <= min ? 'aria-disabled="true"' : ''}>${icono('menos')}</button><output id="v-${f}" aria-live="polite" aria-label="${etq}">${v}</output><button type="button" data-st="${f}" data-d="1" aria-label="Añadir: ${etq}">${icono('mas')}</button></div>`;
-const conocido = (k) => S.conocidos[k] ? `<p class="ayuda-t">Lo has elegido en el configurador. Puedes cambiarlo.</p>` : '';
+const conocido = (k) => S.conocidos[k] ? `<p class="ayuda-t">Lo has elegido ${S.desdeTest ? 'en el test' : 'en el configurador'}. Puedes cambiarlo.</p>` : '';
 const op = (t) => `<span class="suave" style="font-weight:400">${t}</span>`;
 
 function sub0() {
@@ -104,7 +105,7 @@ function sub1() {
 function sub2() {
   const b = brief; const anios = [2026, 2027, 2028];
   const selAnio = (v) => `<select id="anio" name="anio" aria-describedby="e-anio"><option value="">Elige un año</option>${anios.map((a) => `<option value="${a}" ${v == a ? 'selected' : ''}>${a}</option>`).join('')}</select>`;
-  return `<fieldset class="campo" aria-describedby="e-precision"><legend>¿Cuándo te gustaría ir?</legend><p class="ayuda-t">Unas fechas aproximadas también sirven para empezar.</p>
+  return `<fieldset class="campo" aria-describedby="e-precision"><legend>¿Cuándo te gustaría ir?</legend><p class="ayuda-t">Unas fechas aproximadas también sirven para empezar.</p>${conocido('fechas')}
     <div class="opts">${Object.entries(L.prec).map(([v, t]) => radio('precision', v, t, b.precision === v)).join('')}</div>${err('precision')}</fieldset>
   <div id="c-exact" ${b.precision === 'exact' ? '' : 'hidden'}><div class="campo"><label for="salida">Fecha de salida</label><input type="date" id="salida" name="salida" value="${esc(b.salida)}" aria-describedby="e-salida">${err('salida')}</div>
     <div class="campo"><label for="regreso">Fecha de regreso</label><input type="date" id="regreso" name="regreso" value="${esc(b.regreso)}" aria-describedby="e-regreso">${err('regreso')}</div></div>
@@ -124,7 +125,7 @@ function sub3() {
 }
 function sub4() {
   const b = brief;
-  return `<fieldset class="campo" aria-describedby="e-vuelos"><legend>¿Ya tienes los vuelos?</legend><p class="ayuda-t">Lo preguntamos antes del presupuesto porque cambia lo que significa esa cantidad.</p>
+  return `<fieldset class="campo" aria-describedby="e-vuelos"><legend>¿Ya tienes los vuelos?</legend>${conocido('vuelos')}<p class="ayuda-t">Lo preguntamos antes del presupuesto porque cambia lo que significa esa cantidad.</p>
     <div class="opts">${Object.entries(L.vuelos).map(([v, t]) => radio('vuelos', v, t, b.vuelos === v)).join('')}</div>${err('vuelos')}</fieldset>
   <div class="campo"><label for="ciudad">Ciudad de salida ${op('(opcional)')}</label><input type="text" id="ciudad" name="ciudad" value="${esc(b.ciudad)}" placeholder="Desde dónde te gustaría volar" autocomplete="off"></div>`;
 }
@@ -133,7 +134,7 @@ function sub5() {
   const claves = comprados ? ['orienta'] : ['bajo', 't1', 't2', 't3', 't4', 'orienta'];
   const ref = b.vuelos === 'decidir' ? 'Aún no has decidido lo de los vuelos: te orientamos con y sin ellos.' : 'Importes por persona, con vuelos incluidos.';
   return `${S.avisoVuelos ? '<p class="aviso-demo" role="status">Has cambiado lo de los vuelos, así que hemos limpiado el presupuesto para que lo elijas de nuevo con el criterio correcto.</p>' : ''}
-  <fieldset class="campo" aria-describedby="a-pres e-pres"><legend>Presupuesto orientativo por persona</legend><p class="ayuda-t" id="a-pres">${comprados ? 'Con los vuelos ya comprados, no podemos comparar tramos con vuelos. Te orientamos sobre el resto del viaje, sin inventar descuentos.' : ref + ' Es una orientación para preparar la conversación.'}</p>
+  <fieldset class="campo" aria-describedby="a-pres e-pres"><legend>Presupuesto orientativo por persona</legend>${conocido('pres')}<p class="ayuda-t" id="a-pres">${comprados ? 'Con los vuelos ya comprados, no podemos comparar tramos con vuelos. Te orientamos sobre el resto del viaje, sin inventar descuentos.' : ref + ' Es una orientación para preparar la conversación.'}</p>
     <div class="opts">${claves.map((v) => radio('pres', v, L.pres[v], b.pres === v)).join('')}</div>${err('pres')}
     <p class="aviso-demo" id="nota-bajo" role="note" ${b.pres === 'bajo' ? '' : 'hidden'}>Las rutas publicadas parten de 3.000 € por persona, con vuelos. Te explicamos qué opciones caben, sin simular una oferta que no existe.</p></fieldset>
   <div class="campo"><label for="notas">¿Algo que debamos tener en cuenta? ${op('(opcional)')}</label><p class="ayuda-t" id="a-notas">Lugares que te ilusionan o cualquier detalle. No escribas datos médicos detallados.</p><textarea id="notas" name="notas" aria-describedby="a-notas" maxlength="1000">${esc(b.notas)}</textarea></div>`;
@@ -302,6 +303,7 @@ function pintarCierre() {
   const p = S.payload, r = S.recibo;
   c.innerHTML = `<div class="cierre"><h2 id="cierre-h" tabindex="-1">Simulación completada. No se ha enviado ninguna solicitud.</h2><p style="margin:0">Así quedaría el resumen de tu idea. Esta solicitud no confirma una reserva, y la demo no conecta con ningún sistema.</p></div>
   <div class="panel"><h3>Resumen de demostración</h3>${resumenHtml(false)}</div>
+  ${resumenEquipo(p, brief)}
   <details class="panel" style="margin-top:16px"><summary style="font-weight:700;cursor:pointer">Ver qué recibiría el sistema (contrato japonal.lead.v1)</summary><p class="peq suave">Sin datos de contacto: en la demo no se transmiten.</p><pre class="json" tabindex="0">${esc(JSON.stringify(p, null, 2))}</pre><p class="peq suave" style="margin-bottom:6px">Recibo simulado</p><pre class="json" tabindex="0">${esc(JSON.stringify(r, null, 2))}</pre></details>
   <div class="acciones" style="margin-top:20px"><a class="btn" href="${href('japon-viajes/')}">Volver a explorar Japón</a><button type="button" class="btn sec2" id="guardar-sel">Guardar selección</button><a class="btn sec2" href="${href('como-trabajamos/')}">Conocer cómo trabajamos</a><button type="button" class="btn sec2" id="reiniciar">Reiniciar demostración</button></div><p id="msg-guardar" role="status" aria-live="polite" class="peq suave"></p>`;
   $('#cierre-h').focus();
@@ -358,6 +360,7 @@ export function initForm() {
     const rm = { tranquilo: 'relaxed', equilibrado: 'balanced', intenso: 'intensive' };
     if (rm[c.ritmo]) { brief.ritmo = rm[c.ritmo]; S.conocidos.ritmo = true; }
   }
+  if (!S.restaurado && ctx.test && ctx.test.paso >= 1) { const sp = aplicarTest(brief, S); if (sp !== null) { S.sub = Math.max(S.sub, sp); if (!brief.notas && ctx.test.hotel === 'si') brief.notas = 'Prefiero cambiar poco de hotel.'; } }
   { const nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {}; pintarMuestra(muIncluido() && nav.type === 'reload' ? 'Hemos recuperado tus preferencias del viaje de ejemplo.' : ''); }
   if (S.fase === 'cierre') pintarCierre(); else pintarPaso(false);
   const f = $('#solicitud');

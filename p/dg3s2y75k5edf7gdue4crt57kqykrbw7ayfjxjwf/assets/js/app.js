@@ -7,6 +7,7 @@ import { vistaRedes } from './redes.js';
 import { initForm, vistaSolicitud, resetBrief, brief } from './form.js';
 import { vistaConfigurador } from './config.js';
 import { ctx } from './ctx.js';
+import { vistaTest } from './test-viaje.js';
 import { iniciarGlobales, alPintarRuta, pintarDock, cerrarCapas, restaurarRetorno, abrirBusqueda, CANALES, ic } from './globales.js';
 
 import { BASE, esc, href, $, $$, REGISTRO, log } from './util.js';
@@ -17,7 +18,7 @@ const NAV0 = [
   { t: 'Viajes', h: 'japon-viajes/', cols: [
       ['Viajes clásicos', [['Esencias de Japón', 'japon-viajes/esencias-de-japon/', '10 días: Osaka, Kioto y Tokio'], ['Japón imprescindible', 'viaje-a-japon-de-12-dias/', '12 días, con noche en ryokan'], ['Japón al completo', 'japon-viajes/japon-al-completo/', '15 días para un primer Japón'], ['Japón por los Alpes', 'japon-viajes/japon-al-completo/?variante=alpes', '15 días, con naturaleza']]],
       ['Según quién viaja', [['Luna de miel', 'luna-de-miel-en-japon/', 'A vuestro ritmo'], ['Japón en familia', 'japon-viajes/familia/', 'Rutas pensadas para quienes viajáis']]],
-      ['Te ayudamos a decidir', [['Encuentra tu ruta', 'encuentra-tu-ruta/', 'Dos opciones para decidir'], ['Así preparamos tu viaje', 'asi-preparamos-tu-viaje/', 'Una muestra paso a paso'], ['Diseña tu viaje', 'disenad-vuestro-viaje/', 'Cuéntanos tu idea']]],
+      ['Te ayudamos a decidir', [['Encuentra tu ruta', 'encuentra-tu-ruta/', 'Dos opciones para decidir'], ['Descubre tu Japón en 60 segundos', 'descubre-tu-viaje/', 'Seis preguntas y dos rutas'], ['Así preparamos tu viaje', 'asi-preparamos-tu-viaje/', 'Una muestra paso a paso'], ['Diseña tu viaje', 'disenad-vuestro-viaje/', 'Cuéntanos tu idea']]],
     ], verTodo: ['Ver todos los viajes', 'japon-viajes/'] },
   { t: 'Experiencias', h: 'experiencias-japon/', sub: [['Todas las experiencias', 'experiencias-japon/', 'Actividades que se añaden a tu ruta'], ['Alquiler de kimono', 'experiencias-japon/alquiler-kimono/', 'Con sesión de fotos'], ['Ceremonia del té en Kioto', 'experiencias-japon/ceremonia-te-kioto/', 'Armonía y tranquilidad'], ['Experiencia samurái', 'experiencias-japon/samurai/', 'Katana, té y zen'], ['Entrenamiento de sumo', 'experiencias-japon/entrenamiento-sumo/', 'En un establo de Tokio'], ['Taller de kintsugi', 'experiencias-japon/taller-kintsugi/', 'Tokio y Kioto'], ['Buceo en Okinawa', 'experiencias-japon/buceo-okinawa/', 'Con tortugas marinas'], ['Esquiar en Japón', 'experiencias-japon/esquiar/', 'Todos los niveles'], ['Excursión al monte Fuji', 'experiencias-japon/excursion-monte-fuji/', 'Cinco Lagos o cima'], ['Dormir en un templo budista', 'experiencias-japon/dormir-templo-budista/', 'Shukubō'], ['Kyūdō, tiro con arco', 'experiencias-japon/kyudo-tiro-con-arco/', 'En Tokio'], ['Parques de atracciones', 'experiencias-japon/parques-atracciones-tematicos/', 'Diez parques']] },
   { t: 'Guías y blog', h: 'viajar-a-japon/', sub: [['Todas las guías', 'viajar-a-japon/', 'Por tema: ciudades, rutas, comer, cuándo ir'], ['Qué ver en Tokio', 'l/que-ver-en-tokio/', 'Barrios sin cruzar la ciudad'], ['Comer en Japón', 'l/comer-en-japon/', 'Zonas, presupuesto y reservas'], ['Cuándo viajar', 'viajar-a-japon/cuando-viajar-a-japon/', 'Elegir época'], ['Tokio, a tu gusto', 'seleccion/tokio-a-tu-gusto/', 'Mapa para elegir barrio'], ['Japonés y costumbres', 'japones-y-costumbres/', 'Frases, carteles, costumbres y práctica'], ['Cómo moverte por Japón', 'como-moverte-por-japon/', 'Tarjeta IC, tren, bus, taxi y Shinkansen'], ['Teléfonos útiles en Japón', 'telefonos-utiles-japon/', 'Urgencias, llamar a España y WhatsApp'], ['Frases en japonés', 'frases-en-japones/', 'Vocabulario básico por situaciones'], ['Todos los artículos', 'blog-viajes-japon/', 'El archivo completo']] },
@@ -120,6 +121,7 @@ const TITULOS = {
   '': 'Viajes a Japón a medida | Japonal', 'japon-viajes': 'Rutas por Japón: encuentra tu forma de viajar | Japonal',
   'como-trabajamos': 'Cómo trabajamos: tú imaginas, nosotros preparamos contigo | Japonal', 'disenad-vuestro-viaje': 'Diseña tu viaje a Japón | Japonal',
   'asi-preparamos-tu-viaje': 'Así daríamos forma a tu viaje a Japón | Japonal',
+  'descubre-tu-viaje': 'Descubre tu Japón en 60 segundos | Japonal',
   'encuentra-tu-ruta': 'Encuentra tu ruta: dos formas de imaginar tu Japón | Japonal',
 };
 export function rutaActual() { let p = location.pathname; if (p.startsWith(BASE)) p = p.slice(BASE.length); return p.replace(/^\/+|\/+$/g, ''); }
@@ -182,7 +184,7 @@ function vistaHome() {
     <div class="rejilla" style="margin-top:24px">
       ${[['Tu primer Japón', 'Ciudades, templos y tiempo para descubrir lo que te gusta.', 'Explorar rutas', 'japon-viajes/', 'kyoto'], ['Luna de miel', 'Un viaje para compartir a vuestro ritmo.', 'Ver luna de miel', 'luna-de-miel-en-japon/', 'garden'], ['Japón en familia', 'Una ruta que tenga en cuenta a quienes viajáis.', 'Ver viajes en familia', 'japon-viajes/familia/', 'temple']].map(([t, d, c, h, a]) => `<article class="tarj idea"><a href="${href(h)}"><div class="img">${art(a)}</div><div class="cuerpo"><h3>${t}${icono('flecha')}</h3><p class="suave" style="margin:0">${d}</p><span class="enlace">${c}</span></div></a></article>`).join('')}
     </div>
-    <p style="margin-top:20px">¿Todavía no lo tienes claro? <a class="enlace" href="${href('encuentra-tu-ruta/')}">Encuentra tu ruta</a></p>
+    <p style="margin-top:20px">¿Todavía no lo tienes claro? <a class="enlace" href="${href('descubre-tu-viaje/')}">Descubre tu Japón en 60 segundos</a> o <a class="enlace" href="${href('encuentra-tu-ruta/')}">encuentra tu ruta</a></p>
   </div></section>
   <section class="sec alt" id="experiencias-home"><div class="w">
     <p class="ante">Actividades para tu ruta</p><h2>Experiencias que se añaden a tu viaje.</h2><p class="lead">Kimono, ceremonia del té, sumo, kintsugi, el Fuji y más: actividades que puedes sumar a la ruta.</p>
@@ -445,6 +447,7 @@ export function pintarRuta({ restaurar = false } = {}) {
   else if (p === 'como-trabajamos') html = vistaProceso(), post = () => ligarAcordeones();
   else if (p === 'disenad-vuestro-viaje') { html = vistaSolicitud(); post = () => { initForm(); ligarAcordeones(); }; }
   else if (p === 'asi-preparamos-tu-viaje') { const v = vistaMuestra({ href, art }); html = v.html; post = v.post; }
+  else if (p === 'descubre-tu-viaje') { const v = vistaTest(); html = v.html; post = v.post; }
   else if (p === 'encuentra-tu-ruta') { const v = vistaConfigurador(); html = v.html; post = v.post; }
   else if (vistaRedes(p)) { const v = vistaRedes(p); html = v.html; titulo = v.titulo; post = v.post || null; }
   else if (vistaGuias(p)) { const v = vistaGuias(p); html = v.html; titulo = v.titulo; post = v.post || null; }
