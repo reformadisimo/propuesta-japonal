@@ -17,6 +17,15 @@
           "value": "nosniff"
         }
       ]
+    },
+    {
+      "source": "/p/dg3s2y75k5edf7gdue4crt57kqykrbw7ayfjxjwf/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
     }
   ],
   "rewrites": [

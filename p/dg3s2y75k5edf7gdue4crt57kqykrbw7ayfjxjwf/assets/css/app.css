@@ -1434,14 +1434,14 @@ html.aa-on .stepper{flex-wrap:wrap;gap:6px}html.aa-on .stepper button{width:44px
 
 /* ===== Mobile first 9,5 · caminos, vídeo, carruseles y fichas fotográficas ===== */
 .mom-g{gap:12px}
-.mom{position:relative;overflow:hidden;padding:0;min-height:0;border:0;color:#fff;gap:2px;justify-content:flex-start}
+.mom-v,.mom-j{position:relative;overflow:hidden;padding:0;min-height:0;border:0;color:#fff;gap:2px;justify-content:flex-start}
 .mom-v{background:#1f2a4d}.mom-j{background:#2f5d4a}
-.mom .mom-img{display:block;height:84px;overflow:hidden}.mom .mom-img img{display:block;width:100%;height:100%;object-fit:cover;opacity:.85}
+.mom-v .mom-img,.mom-j .mom-img{display:block;height:84px;overflow:hidden}.mom-v .mom-img img,.mom-j .mom-img img{display:block;width:100%;height:100%;object-fit:cover;opacity:.85}
 .mom-ic{position:absolute;top:60px;left:12px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:#a8392a;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .mom-ic svg{width:22px;height:22px}
-.mom strong{margin:26px 12px 0;font-size:1.0625rem;color:#fff}
-.mom>span:last-child{margin:0 12px 14px;font-size:.9375rem;line-height:1.35;color:rgba(255,255,255,.88)}
-.mom:hover,.mom:focus-visible{border:0;outline:3px solid #a8392a;outline-offset:2px}
+.mom-v strong,.mom-j strong{margin:26px 12px 0;font-size:1.0625rem;color:#fff}
+.mom-v>span:last-child,.mom-j>span:last-child{margin:0 12px 14px;font-size:.9375rem;line-height:1.35;color:rgba(255,255,255,.88)}
+.mom-v:hover,.mom-v:focus-visible,.mom-j:hover,.mom-j:focus-visible{border:0;outline:3px solid #a8392a;outline-offset:2px}
 @media(max-width:380px){.mom-g{grid-template-columns:1fr}}
 .vid-m{display:none}
 .vid-lnk{margin:0 0 6px}.vid-nota{margin:0}
