@@ -128,3 +128,7 @@ Clasificación: PRESENTABLE CON RESERVAS.
 ## Saludo sin caja (home y landing móvil)
 - Home: el recuadro de ようこそ / saludo pierde la caja (fondo, borde y relleno); queda el texto suelto con una sombra suave para leerse sobre la foto.
 - Landing `japon-15-dias-movil`: la foto de portada empieza limpia. A los 2 s bajan las letras de ようこそ sobre la foto (abajo a la izquierda, sin caja), aparecen «Bienvenido / Yōkoso» y «Escuchar» (enlace con altavoz, audio yokoso). Unos 3 s después de colocarse, cambia al saludo de la hora en España (antes de las 12 buenos días, de 12 a 21 buenas tardes, después buenas noches), con su audio. Con «Reducir movimiento» no vuela (con `?mov=1` sí). Sin desbordes a 390 y 1280 px.
+
+## Letras de los tres valores (おもてなし, 改善, 生き甲斐)
+
+Al llegar cada tarjeta a la pantalla, sus letras caen desde arriba y desde los lados y se juntan, igual que el saludo de la portada (2,4 s de vuelo, 0,3 s entre letra y letra). Sin audio. Con "reducir movimiento" se ven quietas, salvo con `?mov=1`. Probado a 320, 390, 760 y 1440 px: sin desbordes ni errores. Las letras se ven bien al final de la caída (una línea por palabra).
