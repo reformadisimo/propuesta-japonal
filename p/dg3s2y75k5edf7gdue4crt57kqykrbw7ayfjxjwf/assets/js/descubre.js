@@ -1,14 +1,14 @@
 /* Descubre Japón (demo): una sola URL con diez experiencias en anclas. Solo «Un día en Japón» tiene contenido; el resto se declara «en preparación».
    Guardar un interés es local al navegador, no envía nada. Sin cuentas, sin puntos, sin datos personales. */
 import { esc, href, $, $$, log } from './util.js';
-import { CATS, EXPERIENCIAS, PERFILES, DIA, ZONAS, TIPOS_CASA, CASA, SUPER_CATS, SUPER } from './descubre-datos.js';
+import { CATS, EXPERIENCIAS, PERFILES, DIA, ZONAS, TIPOS_CASA, CASA, SUPER_CATS, SUPER, TS_RESP, TEMPLO, TS_NOTA, OBJ_CATS, OBJETOS, FEST_NOTA, FEST, MESES } from './descubre-datos.js';
 
 const K = 'jp-descubre-v1';
 let mem = []; let okAlm = true;
 const leer = () => { try { const v = JSON.parse(localStorage.getItem(K) || '[]'); return Array.isArray(v) ? v : []; } catch (_) { okAlm = false; return mem; } };
 const escribir = (l) => { mem = l; try { localStorage.setItem(K, JSON.stringify(l)); okAlm = true; } catch (_) { okAlm = false; } };
 const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-const E = { q: '', cat: '', perfil: 'oficina', i: 0, comp: false, otro: 'estudiante', tipo: 'u', zona: 'genkan', obj: null, sc: '', sd: '', st: '', sll: false, sp: null };
+const E = { q: '', cat: '', perfil: 'oficina', i: 0, comp: false, otro: 'estudiante', tipo: 'u', zona: 'genkan', obj: null, sc: '', sd: '', st: '', sll: false, sp: null, tr: {}, th: {}, oc: '', ox: null, fm: 0 };
 const PF = Object.fromEntries(PERFILES.map((p) => [p[0], p]));
 const clave = (p) => ({ estudiante: 'e', oficina: 'o', familia: 'f' }[p]);
 
@@ -71,7 +71,48 @@ function supermercado() {
   ${l.length ? `<ul class="dj-pl">${tarjetas}</ul>` : '<p class="dj-prep">Ningún producto cumple esos filtros a la vez. Quita alguno.</p>'}`;
 }
 
-const CUERPO = { 'un-dia': unDia, 'una-casa': casa, supermercado };
+/* ---------- 05 · Templo o santuario ---------- */
+function templo() {
+  const tarjetas = TEMPLO.map((x) => { const r = E.tr[x.id]; const h = E.th[x.id];
+    const bot = Object.entries(TS_RESP).map(([k, t]) => `<button type="button" class="jc-chip" data-tr="${x.id}" data-r="${k}" aria-pressed="${r === k}">${esc(t)}</button>`).join('');
+    return `<li class="dj-o dj-ts"><p class="dj-on">${esc(x.n)} <span lang="ja" class="dj-oj">${esc(x.jp)}</span></p>
+      <div class="jc-chips" role="group" aria-label="Respuesta para ${esc(x.n)}">${bot}</div>
+      ${h && !r ? `<p class="peq dj-haz"><strong>Pista.</strong> ${esc(x.pista)}</p>` : ''}
+      ${!r ? `<button type="button" class="btn sec2" data-th="${x.id}">${h ? 'Ocultar pista' : 'Ver pista'}</button>` : ''}
+      <div role="status" aria-live="polite">${r ? `<p class="dj-od"><strong>${r === x.r ? 'Coincide con lo más habitual.' : 'Lo más habitual es otra cosa: ' + esc(TS_RESP[x.r]) + '.'}</strong> ${esc(x.ex)}</p>` : ''}</div></li>`; }).join('');
+  const n = Object.keys(E.tr).length;
+  return `<p class="aviso-demo" role="note"><strong>Juego sin puntuación.</strong> ${esc(TS_NOTA)} Contenido pendiente de revisión editorial.</p>
+  <p class="jc-n" role="status">${n} de ${TEMPLO.length} elementos mirados</p>
+  <ul class="dj-ol">${tarjetas}</ul>
+  <p class="dj-acc"><button type="button" class="btn sec2" data-trreset>Empezar de nuevo</button></p>`;
+}
+
+/* ---------- 06 · Japón en 20 objetos ---------- */
+function objetos() {
+  const l = OBJETOS.filter((o) => !E.oc || o.c === E.oc);
+  const chip = (v, t) => `<button type="button" class="jc-chip" data-oc="${v}" aria-pressed="${E.oc === v}">${esc(t)}</button>`;
+  const tarjetas = l.map((o) => { const ab = E.ox === o.id; return `<li class="dj-o"><button type="button" class="dj-ob" data-ox="${o.id}" aria-expanded="${ab}"><span class="dj-on">${esc(o.n)}</span><span lang="ja" class="dj-oj">${esc(o.jp)}</span><span class="dj-or">${esc(o.ro)}</span></button>
+    ${ab ? `<div class="dj-od"><p><strong>Qué es.</strong> ${esc(o.que)}</p><p><strong>Un poco de historia.</strong> ${esc(o.hist)}</p><p class="dj-haz"><strong>Hoy.</strong> ${esc(o.hoy)}</p>${guardarBtn('veinte-objetos:' + o.id, 'Objeto · ' + o.n)}</div>` : ''}</li>`; }).join('');
+  return `<p class="aviso-demo" role="note"><strong>Museo en miniatura.</strong> Veinte objetos explicados en pocas líneas, sin fotografías (las ilustraciones y los derechos de imagen están pendientes). Fechas y orígenes, solo cuando son comprobables; contenido pendiente de revisión editorial.</p>
+  <div class="jc-chips" role="group" aria-label="Tipo de objeto">${chip('', 'Todos')}${OBJ_CATS.map((c) => chip(c[0], c[1])).join('')}</div>
+  <p class="jc-n" role="status" aria-live="polite">${l.length} ${l.length === 1 ? 'objeto' : 'objetos'}</p>
+  <ul class="dj-ol">${tarjetas}</ul>`;
+}
+
+/* ---------- 10 · El Japón que celebra ---------- */
+function festivales() {
+  const l = FEST.filter((f) => !E.fm || f.m === E.fm);
+  const meses = [...new Set(FEST.map((f) => f.m))];
+  const chip = (v, t) => `<button type="button" class="jc-chip" data-fm="${v}" aria-pressed="${E.fm === v}">${esc(t)}</button>`;
+  const tarjetas = l.map((f) => `<li class="dj-o"><div class="dj-od" style="border-radius:12px"><p class="dj-on">${esc(f.n)} <span lang="ja" class="dj-oj">${esc(f.jp)}</span></p>
+    <p><strong>Cuándo (habitual).</strong> ${esc(f.cuando)}</p><p><strong>Dónde.</strong> ${esc(f.donde)}</p><p>${esc(f.que)}</p><p class="dj-al"><strong>Ojo.</strong> ${esc(f.ojo)}</p>${guardarBtn('festivales:' + f.id, 'Festival · ' + f.n)}</div></li>`).join('');
+  return `<p class="aviso-demo" role="note"><strong>Calendario orientativo.</strong> ${esc(FEST_NOTA)} Contenido pendiente de revisión editorial.</p>
+  <div class="jc-chips" role="group" aria-label="Mes">${chip(0, 'Todo el año')}${meses.map((m) => chip(m, MESES[m])).join('')}</div>
+  <p class="jc-n" role="status" aria-live="polite">${l.length} ${l.length === 1 ? 'celebración' : 'celebraciones'}</p>
+  <ul class="dj-ol">${tarjetas}</ul>`;
+}
+
+const CUERPO = { 'un-dia': unDia, 'una-casa': casa, supermercado, 'templo-santuario': templo, 'veinte-objetos': objetos, festivales };
 function seccion(x) {
   const cuerpo = CUERPO[x.id] ? `<div class="dj-cuerpo" id="dj-cuerpo-${x.id}">${CUERPO[x.id]()}</div>` : `<p class="dj-prep">Esta experiencia aún no está construida. No la publicamos hasta tener contenido verificado, fuentes y derechos de imagen: preferimos una tarjeta honesta a una página vacía.</p>`;
   return `<section class="dj-s" id="${x.id}" data-sec="${x.id}" hidden aria-labelledby="dj-h-${x.id}"><p class="dj-vol"><a href="#" data-todas class="btn sec2">Todas las experiencias</a></p>
@@ -83,7 +124,7 @@ export function vistaDescubre() {
   const html = `<section class="sec dj"><div class="w" style="max-width:1100px">
   <nav class="migas" aria-label="Migas de pan"><a href="${href()}">Inicio</a> › <span aria-current="page">Descubre Japón</span></nav>
   <div id="dj-ind"><p class="ante">Cultura y vida cotidiana</p><h1>Descubre Japón</h1><p class="lead">El Japón que todavía no conoces. Explora cómo vive, come, celebra y se expresa un país fascinante antes de viajar.</p>
-  <p class="aviso-demo" role="note"><strong>Demo.</strong> Una experiencia está construida («Un día en Japón»); las otras nueve están anunciadas como en preparación. Sin registro y sin enviar datos.</p>
+  <p class="aviso-demo" role="note"><strong>Demo.</strong> Seis experiencias están construidas como borrador; las otras cuatro están anunciadas como en preparación. Sin registro y sin enviar datos.</p>
   <div class="dj-bus" role="search"><label for="dj-q">Busca un tema</label><input type="search" id="dj-q" placeholder="Por ejemplo: baño, bentō, festival" autocomplete="off"></div>
   <div class="jc-chips" role="group" aria-label="Filtrar por tema">${CATS.map(([v, t]) => `<button type="button" class="jc-chip" data-cat="${v}" aria-pressed="${E.cat === v}">${esc(t)}</button>`).join('')}</div>
   <p id="dj-n" class="jc-n" role="status" aria-live="polite"></p>
@@ -130,11 +171,17 @@ function montar() {
     if (t.closest('[data-sll]')) { E.sll = !E.sll; E.sp = null; rep('supermercado', '[data-sll]'); return; }
     if (t.closest('[data-slimpiar]')) { E.sc = E.sd = E.st = ''; E.sll = false; E.sp = null; rep('supermercado', '[data-sf]'); return; }
     const pr = t.closest('[data-prod]'); if (pr) { E.sp = E.sp === pr.dataset.prod ? null : pr.dataset.prod; if (E.sp) log('descubre_item', { id: 'super:' + E.sp }); rep('supermercado', '[data-prod="' + pr.dataset.prod + '"]'); return; }
+    const tr = t.closest('[data-tr]'); if (tr) { E.tr[tr.dataset.tr] = tr.dataset.r; log('descubre_item', { id: 'templo:' + tr.dataset.tr }); rep('templo-santuario', '[data-tr="' + tr.dataset.tr + '"][data-r="' + tr.dataset.r + '"]'); return; }
+    const th = t.closest('[data-th]'); if (th) { E.th[th.dataset.th] = !E.th[th.dataset.th]; rep('templo-santuario', '[data-th="' + th.dataset.th + '"]'); return; }
+    if (t.closest('[data-trreset]')) { E.tr = {}; E.th = {}; rep('templo-santuario', '[data-tr]'); return; }
+    const oc = t.closest('[data-oc]'); if (oc) { E.oc = oc.dataset.oc; E.ox = null; rep('veinte-objetos', '[data-oc="' + E.oc + '"]'); return; }
+    const ox = t.closest('[data-ox]'); if (ox) { E.ox = E.ox === ox.dataset.ox ? null : ox.dataset.ox; if (E.ox) log('descubre_item', { id: 'objeto:' + E.ox }); rep('veinte-objetos', '[data-ox="' + ox.dataset.ox + '"]'); return; }
+    const fm = t.closest('[data-fm]'); if (fm) { E.fm = Number(fm.dataset.fm); rep('festivales', '[data-fm="' + E.fm + '"]'); return; }
     const g = t.closest('.dj-g'); if (g) { const l = leer(); const id = g.dataset.g; const n = l.includes(id) ? l.filter((x) => x !== id) : [...l, id]; escribir(n); if (n.includes(id)) log('descubre_save', { id }); mostrar(); cuenta(); return; }
     if (t.closest('#dj-ver')) { abrirSel(); }
   });
   raiz.addEventListener('change', (e) => { if (e.target.id === 'dj-otro') { E.otro = e.target.value; pintaDia(); } });
-  const NOMBRES = () => { const m = {}; EXPERIENCIAS.forEach((x) => { m[x.id] = x.t; }); DIA.forEach((d) => { m['un-dia:' + d.h] = `Un día en Japón · ${d.h} ${d.t}`; }); CASA.forEach((o) => { m['una-casa:' + o.id] = 'Casa · ' + o.n; }); SUPER.forEach((p) => { m['supermercado:' + p.id] = 'Supermercado · ' + p.n; }); return m; };
+  const NOMBRES = () => { const m = {}; EXPERIENCIAS.forEach((x) => { m[x.id] = x.t; }); DIA.forEach((d) => { m['un-dia:' + d.h] = `Un día en Japón · ${d.h} ${d.t}`; }); CASA.forEach((o) => { m['una-casa:' + o.id] = 'Casa · ' + o.n; }); SUPER.forEach((p) => { m['supermercado:' + p.id] = 'Supermercado · ' + p.n; }); OBJETOS.forEach((o) => { m['veinte-objetos:' + o.id] = 'Objeto · ' + o.n; }); FEST.forEach((f) => { m['festivales:' + f.id] = 'Festival · ' + f.n; }); return m; };
   function abrirSel() {
     const d = $('#dj-dlg'); const l = leer(); const nom = NOMBRES();
     d.innerHTML = `<div class="jc-d"><h2 id="dj-dlg-t" tabindex="-1">Mi Japón por descubrir</h2>${l.length ? `<ul>${l.map((id) => `<li>${esc(nom[id] || id)}</li>`).join('')}</ul><p class="peq suave">Se guarda solo en este navegador: puede desaparecer si borras los datos o cambias de dispositivo.${okAlm ? '' : ' Aquí no se ha podido guardar; se pierde al recargar.'}</p><div class="dj-acc"><button type="button" class="btn" id="dj-copiar">Copiar la lista</button><button type="button" class="btn sec2" id="dj-vaciar">Vaciar</button></div><p id="dj-cm" class="peq suave" role="status"></p>` : '<p>Aún no has guardado nada. Usa «Guardar interés» en cualquier experiencia o momento.</p>'}

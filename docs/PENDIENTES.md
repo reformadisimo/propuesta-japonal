@@ -7,9 +7,7 @@ Regla de Ig: todo lo que envía se apunta aquí. Cuando pregunte qué falta, se 
 - [x] 01 Un día en Japón (borrador, revisar)
 - [x] 02 Casa japonesa (borrador, revisar)
 - [x] 03 Supermercado (borrador, revisar)
-- [ ] 05 Templo y santuario (lote C, en curso)
-- [ ] 06 Veinte objetos (lote C)
-- [ ] 10 Festivales (lote C; sin fechas sin año y fuente)
+- [~] 05 Templo y santuario, 06 Veinte objetos, 10 Festivales (lote C, código escrito, en pruebas; sin fechas de año concreto)
 - [ ] 04 Máquinas (lote D)
 - [ ] 08 Aficiones (lote D)
 - [ ] 07 Doce meses (lote E)
@@ -26,6 +24,12 @@ Regla de Ig: todo lo que envía se apunta aquí. Cuando pregunte qué falta, se 
 - [ ] Móvil: ninguna entrada se pierde, búsqueda única, sin saturar barras fijas
 - [ ] Hub Experiencias con filtros solo con datos verificados
 - [ ] Guías: no confundir «60 guías» de la demo con los 159 reales; filtros, búsqueda, miniaturas
+
+## B2. Reestructuración de artículos (idea de Ig, 29-nov, 14:21)
+- [ ] Hay artículos del blog (Ig dice 59 de los 159) que no traen visitas: plantearlos como reestructuración, no borrado (fusionar, ampliar o redirigir los que compiten entre sí; mantener URL salvo fusión con redirección 301)
+- [ ] Antes de decidir, mirar Analytics y Search Console de Japonal (hoy no hay acceso: pedirlo a Japonal); sin esos datos solo se puede proponer, no decidir
+- [ ] En la propuesta: ofrecerlo como servicio de subir visitas de esos artículos, tras análisis previo
+- [ ] Aclarar con Ig la cifra: ¿59 de los 159, o 159 en total? (el sitemap da 159 artículos /l/)
 
 ## C. Otros pedidos de Ig
 - [ ] Incluir las experiencias de Descubre Japón en el CRM y en los correos de seguimiento (decir al otro chat)
