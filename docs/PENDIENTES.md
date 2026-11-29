@@ -243,6 +243,12 @@ Abierto antes de poder hablar de 9,5 (ningún P0 se declara cerrado sin esto):
 - Hecho: mediciones a 375 px de japonal.com (navegador Chromium emulando móvil, más captura real de iPhone de Ig) y de la demo; bloque `#movil` en la propuesta con las cifras. Corregidos en la demo dos enlaces del pie del menú que medían 18 px.
 - Pendiente: acceso de lectura a Analytics y Search Console para medir rebote, permanencia y fecha de la caída (hipótesis, no medido). No probado: Android, Firefox, tiempos de carga, formulario más allá del primer paso, demo en teléfono real.
 
+## Ecosistema de seis plataformas (PDF Plan Maestro, 29-nov)
+- Hecho: bloque `#universo` en la propuesta con las seis plataformas y su estado real (una muestra navegable, cinco por construir), texto del PDF, sin cifras de resultados. Japón a la carta ya existe como muestra de 35 candidatos (decisión de Ig 29-nov, no 50).
+- No hecho: Sin multitudes, Atlas de 47 prefecturas, Experiencias (buscador), Compras y Cerca de mí. Necesitan contenido editorial real, límites cartográficos con licencia y fuentes de datos; no se han inventado.
+- Decisión pendiente de Ig: hasta dónde llegar con muestras de las otras cinco, siguiendo el criterio de Japón a la carta (la idea, conectable después).
+- Sin verificar de este PDF: tax-free desde 1-11-2026 y las referencias externas [1-23].
+
 ## Guías /l/ (29-nov)
 - Hecho: las 118 guías del inventario tienen URL propia (`assets/js/guias-l.js`, datos en `assets/js/gl/1-9.js`): foto de archivo, índice, 3-4 secciones parafraseadas, siguiente paso y lecturas relacionadas. Probado en 390 y 1440 px: 118 rutas resuelven, sin desbordes ni imágenes rotas.
 - Pendiente: Japonal valida los textos (resumen de 3-4 apartados, no el texto completo); fotos reales cuando las envíen; guías con datos cambiantes (tax-free, vuelos, ferias, previsiones) remiten a fuentes oficiales; E01-E39 siguen con su plantilla y E18-E20/E40-E60 como borradores.
