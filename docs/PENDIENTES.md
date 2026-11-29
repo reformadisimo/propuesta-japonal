@@ -285,3 +285,4 @@ Abierto antes de poder hablar de 9,5 (ningún P0 se declara cerrado sin esto):
 - Sin cifras de CPC ni de anunciantes: Semrush sin unidades de API (29-nov). Medir en Google Ads (términos de búsqueda, estadísticas de subasta, cuota de impresión) y Search Console (consultas de marca).
 - Pendiente de revisión jurídica por Japonal: uso de «Japonal» en el titular de Exoticca (política de marcas de Google).
 - Semrush web (29-nov): 'japonal' ES escritorio, 1,6K/mes, CPC 0,96 USD, competencia 0,32. Anunciantes pujando: sin consultar. Incluido en #marca.
+- Respuesta de IA de Google (29-nov, captura de Ig, 'viajes organizados a japon desde espana'): cita El Corte Ingles, Carrefour, Kerala; menciona Logitravel, WeRoad, Catai; Japonal no aparece en la parte visible (listado cortado). Anadido a #marca como una consulta, con propuesta de medicion mensual.
