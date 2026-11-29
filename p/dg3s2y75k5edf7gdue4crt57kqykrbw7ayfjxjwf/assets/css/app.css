@@ -1481,3 +1481,55 @@ html.aa-on .stepper{flex-wrap:wrap;gap:6px}html.aa-on .stepper button{width:44px
   .momento{padding:20px 0 16px}
 }
 @media(max-width:759px){html.aa-on .franja ul{flex-wrap:wrap;justify-content:center}html.aa-on .franja li{white-space:normal}html.aa-on .franja li+li::before{content:none}}
+
+/* Ahora en Tokio: resumen en móvil, vista ampliada bajo demanda */
+.tk-res,.tk-ver,.tk-fuente{display:none}
+@media(max-width:859px){
+  #ahora-tokio{padding:28px 0}
+  #ahora-tokio .lead{margin:0 0 4px;font-size:16px}
+  .tk{margin-top:12px}
+  .tk-cielo{padding:16px 16px 16px;gap:2px}
+  .tk-est,.tk-estl,.tk-dif,.tk-fecha{display:none}
+  .tk-ico{width:44px;height:44px;top:12px;right:12px}
+  .tk-hora{font-size:44px}
+  .tk-temp{padding-top:6px;margin:0}
+  .tk-cond{margin:0;font-size:17px}
+  .tk-res{display:flex;flex-direction:column;gap:2px;margin:8px 0 0;font-size:15px;line-height:1.4}
+  .tk:not(.tk-ab) .tk-der{display:none}
+  .tk-ver{display:block;margin:12px 0 0}
+  .tk-fuente{display:block;margin:8px 0 0}
+  .tk-ver .btn{width:100%;justify-content:center;min-height:48px}
+}
+
+/* Japonés en la portada móvil: una frase destacada */
+.hj-her>summary{cursor:pointer;font:700 1.125rem/1.3 var(--f-tit);padding:14px 0;min-height:44px;margin-top:28px}
+.hj-her[open]>summary{margin-bottom:0}
+.hj-mas{display:inline-block;margin-left:6px}
+@media(max-width:759px){
+  #aprende-japones{padding:28px 0}
+  #aprende-japones h2{font-size:26px}
+  .hj-l{margin-top:14px}
+  .hj-l .hj-f:nth-child(n+2){display:none}
+  .hj-f{padding:16px;background:#1f2a4d;border-color:#1f2a4d;color:#fff}
+  .hj-f .hj-es{color:rgba(255,255,255,.85)}
+  .hj-f .hj-jp{font-size:1.75rem;margin-top:6px}
+  .hj-f .hj-ro{color:#fff}
+  .hj-f .hj-b{display:grid;grid-template-columns:1fr 1fr}
+  .hj-f .btn.sec2{background:transparent;border-color:#fff;color:#fff;min-height:48px;justify-content:center}
+  .hj-mas{display:block;margin:8px 0 0}
+  .hj-her .rejilla{gap:12px}
+}
+/* Portada móvil: carruseles en blog, estaciones y lugares */
+@media(max-width:759px){
+  .blog-home .gl3,#cuando .rejilla.cuatro,#lugares .lugares,.blog-home .gfam{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;margin-inline:-16px;padding:2px 16px 8px;list-style:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .blog-home .gl3>*{flex:0 0 74%;max-width:320px;scroll-snap-align:start}
+  #cuando .rejilla.cuatro>*{flex:0 0 74%;max-width:300px;scroll-snap-align:start}
+  #lugares .lugares>*{flex:0 0 62%;max-width:260px;aspect-ratio:4/3;scroll-snap-align:start}
+  .blog-home .gfam>*{flex:0 0 auto;scroll-snap-align:start}
+  .blog-home .gfam small{display:none}
+  .blog-home .gfam-a{min-height:44px;display:flex;align-items:center;padding:8px 16px;border-radius:999px}
+  .blog-home,#cuando,#lugares{padding-block:28px}
+  #cuando h2,#lugares h2,.blog-home h2{font-size:26px}
+  .blog-home .lead,#cuando .lead,#lugares .lead{font-size:16px;margin-bottom:8px}
+}
+@media(max-width:759px){html.aa-on .hj-f .hj-b{grid-template-columns:1fr}.hj-f,.hj-f>div{min-width:0}}
