@@ -88,3 +88,7 @@ No probado: Safari iOS, Chrome Android real, Firefox, zoom 200 %, lector de pant
 Nota honesta: no se puede afirmar 9,5/10 sin reseñas reales, audio nativo y prueba en teléfono real. Estimación actual: 8,5 a 9.
 
 Clasificación: PRESENTABLE CON RESERVAS.
+
+## Actualización 29/11 (22:58): opiniones reales
+- Sección `#opiniones` entre la barra de confianza y el Kit: 7 opiniones reales de la página pública de Japonal (Iris y Hamid, Héctor, Cristina y Adrián, Marc, Dani y María, María, Sara), en fragmentos cortos como los publica su web, con fecha y fuente (Google o bodas.net). Tres a la vista y cuatro tras «Ver más opiniones». Enlace a la página de opiniones de Japonal. Sin las fotos de clientes.
+- Prueba del CTA sticky: espera ampliada (la página es más larga y el desplazamiento suave tarda más). 65/65, sin desbordes.
