@@ -72,6 +72,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .note{border-left:4px solid var(--accion);background:var(--aviso);color:var(--aviso-ink);padding:10px 14px;border-radius:0 8px 8px 0;font-size:14px;margin:0 0 14px}
 .note.ok{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
 .dum{border-radius:12px;padding:14px 16px;margin:0 0 12px;border:1px solid}.dum h3{margin:0 0 6px;font-size:16px}.dum p{margin:0 0 6px;font-size:14.5px}.dum p:last-child{margin:0}.dum.az{background:#E4EEF9;border-color:#9CBCE0;color:#17395E}.dum.vd{background:#E6F1EA;border-color:#9CC7AB;color:#1E4D31}
+.wk{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin:12px 0}.wk .card{padding:12px}.wk .wv{font:700 30px/1.1 var(--f-tit);margin:4px 0 6px}.wk .wl{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--suave);font-weight:700}.wk .sm{font-size:13px;color:var(--suave);margin:4px 0 0}.dl{display:inline-block;border-radius:999px;padding:2px 10px;font-weight:700;font-size:13px}.dl.b{background:var(--ok-bg);color:var(--ok)}.dl.m{background:var(--err-bg);color:var(--error)}.dl.n{background:#ece6dc;color:var(--suave)}.pills{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.pills button{font:700 14px/1 var(--f-txt);border:1px solid #bfae98;background:#fff;color:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}.pills button[aria-pressed=true]{background:var(--pizarra);color:#fff;border-color:var(--pizarra)}
 .att li{margin:0 0 8px}.att .row{align-items:center;justify-content:space-between;gap:8px}
 .kv{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:0;font-size:14.5px}
 .kv dt,.kv dd{margin:0;padding:8px 10px;border-bottom:1px solid var(--linea)}
@@ -241,7 +242,7 @@ function followupValid(c){return !(c.respuesta||c.pausa||c.reserva||c.cierre)}
 /* ===== Estado del caso central ===== */
 const newCase=()=>({id:'DEMO-JP-001',names:'Lucía y Diego',brand:'japonal',stage:'received',responsable:null,proposals:[],conv:[],notes:[],history:[],followup:false,booking:null,last:'29-nov-2026 (simulada)'});
 let CASE=newCase();
-const S={bref:'',bmot:'',tmsg:'',tok:false,pf:{ruta:'',importe:'',cond:''},reptxt:'',cmsg:'',cok:false,pmsg:'',pok:false,e07date:'2026-12-20',role:'direccion',my:'',view:'jornada',vista:'pendientes',fl:{marca:'',resp:'',etapa:'',accion:''},tab:'resumen',mail:'E01',mm:'desktop',
+const S={bref:'',bmot:'',tmsg:'',tok:false,pf:{ruta:'',importe:'',cond:''},reptxt:'',cmsg:'',cok:false,pmsg:'',pok:false,e07date:'2026-12-20',role:'direccion',my:'',view:'jornada',vista:'pendientes',fl:{marca:'',resp:'',etapa:'',accion:''},tab:'resumen',mail:'E01',mm:'desktop',web:{per:'hoy'},
  ctx:{},mesa:{marca:'japonal',removed:'',drill:''},tdraft:'',submitOut:null,queue:{recs:[],last:null,fail:false},analytics:[],rule:{to:'booked',fact:'aceptacion_informal',motivo:''},focus:null,json:null};
 function logA(type,step){S.analytics.push({event_id:'ev-'+(S.analytics.length+1),schema_version:1,type,step:step||null,occurred_at:new Date().toISOString()})}
 /* ===== Permisos propuestos ===== */
@@ -710,6 +711,39 @@ function vListas(){
  '<div class="tw"><table><thead><tr><th>Correo</th><th>Resultado</th><th>Motivo</th></tr></thead><tbody>'+svc+'</tbody></table></div></div>'+
  '<p class="def" style="margin-top:10px">Los segmentos se recalculan con cada cambio: añadir o levantar una supresión mueve al contacto de lista al instante. Todo queda en el registro local, sin datos personales.</p>';
 }
+/* ===== Maqueta de la web: cifras de ejemplo deterministas (no son datos de Japonal) ===== */
+const WD0=Date.UTC(2026,8,1),WHOY=89,WF=0.31;
+function wh(n){const x=Math.sin(n*12.9898)*43758.5453;return x-Math.floor(x)}
+function wDay(i){const dow=new Date(WD0+i*864e5).getUTCDay();const wk=[0.86,1.05,1.08,1.06,1.0,0.92,0.88][dow];
+ const pe=Math.round(52*(1+i*0.0042)*wk*(0.9+wh(i+3)*0.2));const vi=Math.round(pe*(1.16+wh(i+11)*0.06));
+ return{pe,vi,pv:Math.round(vi*(1.15+wh(i+19)*0.08)),t:78+i*0.18+wh(i+23)*14,rb:47-i*0.08+wh(i+31)*5}}
+function wAgg(a,b,f){f=f||1;let pe=0,vi=0,pv=0,t=0,rb=0;for(let i=a;i<=b;i++){const d=wDay(i);pe+=d.pe;vi+=d.vi;pv+=d.pv;t+=d.t*d.pe;rb+=d.rb*d.vi}
+ const n=b-a+1,k=n===1?1:(n<=7?0.82:0.7);const P=Math.round(pe*k*f),V=Math.round(vi*f),G=Math.round(pv*f);
+ return{pe:P,vi:V,pv:G,t:t/pe,rb:rb/vi,pp:G/P,an:Math.round(P*0.55)}}
+const wMS=t=>Math.floor(t/60)+' min '+String(Math.round(t%60)).padStart(2,'0')+' s';
+const WPER={hoy:['Hoy',[WHOY,WHOY,WF],[[WHOY-1,WHOY-1,WF],'ayer a esta hora'],[[WHOY-7,WHOY-7,WF],'el mismo día de la semana pasada']],
+ ayer:['Ayer',[WHOY-1,WHOY-1,1],[[WHOY-2,WHOY-2,1],'el día anterior'],[[WHOY-8,WHOY-8,1],'el mismo día de la semana pasada']],
+ d7:['7 días',[WHOY-7,WHOY-1,1],[[WHOY-14,WHOY-8,1],'los 7 días anteriores']],
+ d28:['28 días',[WHOY-28,WHOY-1,1],[[WHOY-56,WHOY-29,1],'los 28 días anteriores']],
+ mes:['Este mes',[61,WHOY-1,1],[[30,57,1],'los mismos días del mes pasado']],
+ mp:['Mes pasado',[30,60,1],[[0,29,1],'septiembre']]};
+function webPanel(){
+ const per=S.web.per,W=WPER[per],cur=wAgg(W[1][0],W[1][1],W[1][2]);
+ const K=[['pe','Personas distintas',1,v=>fmtN(v)],['vi','Visitas',1,v=>fmtN(v)],['pv','Páginas vistas',1,v=>fmtN(v)],['t','Tiempo medio por persona',1,wMS],['rb','Rebote',-1,v=>v.toFixed(1).replace('.',',')+' %'],['pp','Páginas por persona',1,v=>v.toFixed(1).replace('.',',')],['an','Analytics ve',0,v=>fmtN(v)]];
+ const cmp=[W[2],W[3]].filter(Boolean).map(c=>({l:c[1],a:wAgg(c[0][0],c[0][1],c[0][2])}));
+ const dl=(k,dir,fmt,c)=>{if(!dir)return '';const x=cur[k],y=c.a[k];const ch=y?Math.round((x-y)/y*100):0;const good=dir>0?ch>=0:ch<=0;return '<div class="sm">vs '+esc(c.l)+'</div><span class="dl '+(ch===0?'n':good?'b':'m')+'">'+(ch===0?'=':ch>0?'▲':'▼')+' '+Math.abs(ch)+' % · '+(ch===0?'igual':good?'mejor':'peor')+'</span><div class="sm">antes: '+fmt(y)+(per==='hoy'&&c===cmp[0]?' a esta hora':'')+'</div>'};
+ const cards=K.map(k=>'<div class="card"><div class="wl">'+k[1]+'</div><div class="wv">'+k[3](cur[k[0]])+'</div>'+(k[2]?cmp.map(c=>dl(k[0],k[2],k[3],c)).join(''):'<div class="sm">Solo quien acepta cookies</div>')+'</div>').join('');
+ const SRC=[['Google, resultados orgánicos',.38,1.06],['Directo y búsqueda de la marca',.29,.9],['Instagram y redes',.14,1.25],['Anuncios de Google y Meta',.09,1.15],['Correo',.04,.8],['Otros',.06,1.0]];
+ const rows=SRC.map(r=>{const p=Math.round(cur.pe*r[1]),v=Math.round(cur.vi*r[1]);return '<tr><td>'+r[0]+'</td><td class="n">'+fmtN(p)+'</td><td class="n">'+fmtN(v)+'</td><td class="n">'+wMS(cur.t*(2-r[2]))+'</td><td class="n">'+Math.min(80,cur.rb*r[2]).toFixed(1).replace('.',',')+' %</td><td class="n">'+(r[0].startsWith('Anuncios')?'N/D':'-')+'</td></tr>'}).join('');
+ const pills='<div class="pills" role="group" aria-label="Periodo">'+Object.keys(WPER).map(k=>'<button data-a="webper" data-v="'+k+'" aria-pressed="'+(per===k)+'">'+WPER[k][0]+'</button>').join('')+'</div>';
+ return '<div class="card" style="margin-top:14px;border:2px solid #6d3fd6;background:#f4effd"><h2>Quién entra de verdad en la web</h2>'+
+  '<div class="note"><b>Maqueta con cifras de ejemplo.</b> Salen de una fórmula fija; no son datos de Japonal. Así se vería esta pantalla con su Google Analytics, su Search Console o un contador propio sin cookies conectados. Fecha de la demo: 29 nov 2026, hasta las 08:00.</div>'+pills+
+  (per==='hoy'?'<p class="def" style="margin:0">Hoy no ha acabado: se compara con ayer y con el mismo día de la semana pasada solo hasta esta hora. Analytics, anuncios y Search Console solo dan días enteros, así que "Analytics ve" no lleva flecha.</p>':'')+
+  '<div class="wk">'+cards+'</div>'+
+  '<h3 style="margin-top:14px">De dónde vienen</h3><div class="tw"><table><thead><tr><th>Origen</th><th class="n">Personas</th><th class="n">Visitas</th><th class="n">Tiempo por persona</th><th class="n">Rebote</th><th class="n">Clics que cobra el anuncio</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+  '<p class="def" style="margin:8px 0 0">Periodo: '+W[0]+'. Las personas distintas de varios días no son la suma de los días, porque la misma persona puede volver. Rebote: se queda en la primera página y se va; menos es mejor. Para ver cifras reales hace falta un acceso de solo lectura a su Analytics y su Search Console, o instalar un contador propio sin cookies; ninguna de las dos cosas está hecha.</p></div>';
+}
+
 function vMesa(){
  const P=panel(S.mesa.marca,S.mesa.removed);const M=S.mesa;
  const card=(k,t,v,sub)=>'<button class="card" data-a="drill" data-v="'+k+'" aria-pressed="'+(M.drill===k)+'" style="text-align:left;font:inherit;cursor:pointer"><div class="def"><b>'+t+'</b></div><div class="big">'+v+'</div><div class="def">'+sub+'</div></button>';
@@ -740,7 +774,7 @@ function vMesa(){
  const SMX={japonal:{t:'japonal.com',rows:[['may-2025 (pico)','31.855','6.697'],['oct-2025','25.254','7.598'],['dic-2025','22.089','7.084'],['abr-2026','8.272','4.499'],['jun-2026','3.019','4.231'],['oct-2026','1.988','3.151']],n:'De octubre de 2025 a octubre de 2026 el tráfico orgánico estimado baja un 92,1 % (25.254 a 1.988) y las palabras clave un 58,5 % (7.598 a 3.151). La bajada empieza en diciembre de 2025. No se atribuye causa: cerrarla exige su Search Console y su GA4.'},
   acorea:{t:'acorea.com',rows:[['oct-2025','107','122'],['oct-2026','102','175']],n:'Base pequeña (unas 100 visitas estimadas al mes). No ha caído, pero tampoco crece.'},
   chinalia:{t:'chinalia.com',rows:[['jun-2026','0','0'],['oct-2026','0 a 1','1 a 6']],n:'Web nueva o recién indexada: no hay tráfico orgánico medible todavía.'}}[M.marca];
- const webH='<h2 style="margin-top:22px">La web y Google · '+SMX.t+'</h2><div class="note"><b>Dato externo, no sintético.</b> Estimaciones de Semrush para España, no visitas reales. Es lo único de esta pantalla que no es ficticio.</div><div class="grid g2"><div class="card"><div class="tw"><table><thead><tr><th>Mes</th><th class="n">Tráfico orgánico estimado</th><th class="n">Palabras clave</th></tr></thead><tbody>'+SMX.rows.map(r=>'<tr><td>'+r[0]+'</td><td class="n">'+r[1]+'</td><td class="n">'+r[2]+'</td></tr>').join('')+'</tbody></table></div><p class="def" style="margin:8px 0 0">'+SMX.n+'</p></div><div class="card"><h3>Lo que solo se ve con sus datos</h3><dl class="kv"><dt>Personas distintas</dt><dd>N/D</dd><dt>Visitas</dt><dd>N/D</dd><dt>Rebote</dt><dd>N/D</dd><dt>Tiempo por persona</dt><dd>N/D</dd><dt>Consultas desde la web</dt><dd>N/D</dd></dl><p class="def" style="margin:8px 0 0">Para verlo hace falta acceso de solo lectura a su Google Analytics y su Search Console. Sin ese acceso no se inventa ninguna cifra.</p></div></div>';
+ const webH='<h2 style="margin-top:22px">La web y Google · '+SMX.t+'</h2><div class="note"><b>Dato externo, no sintético.</b> Estimaciones de Semrush para España, no visitas reales. Es lo único de esta pantalla que no es ficticio.</div><div><div class="card"><div class="tw"><table><thead><tr><th>Mes</th><th class="n">Tráfico orgánico estimado</th><th class="n">Palabras clave</th></tr></thead><tbody>'+SMX.rows.map(r=>'<tr><td>'+r[0]+'</td><td class="n">'+r[1]+'</td><td class="n">'+r[2]+'</td></tr>').join('')+'</tbody></table></div><p class="def" style="margin:8px 0 0">'+SMX.n+'</p></div></div>'+(M.marca==='japonal'?webPanel():'<p class="def">Sin datos de visitas propias para esta marca: N/D.</p>');
 
  return '<h1>Mesa de control</h1><p class="lead">Ver dónde actuar, con cifras explicables. Cohorte sintética independiente del caso Lucía y Diego. No son resultados reales de Japonal.</p><div class="note"><b>DEMOSTRACIÓN · DATOS FICTICIOS.</b> Cohorte 1-31 oct 2026 · Corte 29 nov 2026 · Moneda EUR · Europe/Madrid. Cada tarjeta abre sus registros.</div>'+filt+
  dumH+attH+'<div class="grid g3" role="group" aria-label="Indicadores">'+
@@ -919,6 +953,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  if(a==='mail'){S.mail=v;render()}
  if(a==='mm'){S.mm=v;render()}
  if(a==='ctxclear'){S.ctx={};render()}
+ if(a==='webper'){S.web.per=v;render();return}
  if(a==='drill'){S.mesa.drill=S.mesa.drill===v?'':v;logA('mesa.tarjeta',v);render();if(S.mesa.drill){const el=document.getElementById('drill');if(el)el.scrollIntoView({block:'nearest'})}}
  if(a==='assign'){const x=($('#asg')||{}).value||'';if(x.trim()){CASE.responsable=x.trim();CASE.history.push({t:now(),x:'Responsable asignado: '+x.trim()});logA('ficha.asignar');render()}}
  if(a==='note'){const x=($('#nota')||{}).value||'';if(x.trim()){CASE.notes.push(x.trim());CASE.history.push({t:now(),x:'Nota interna añadida (no se envía)'});logA('ficha.nota');render()}}
