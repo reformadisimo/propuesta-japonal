@@ -40,6 +40,7 @@ export const DESTINOS = {
   COMER:         { ruta: 'seleccion/comer-japon/',             real: true,  nota: 'Colección real de comida' },
   MOVER_TREN:    { ruta: 'como-moverte-por-japon/#tren',       real: true,  nota: 'Herramienta «Cómo moverte», pestaña tren y metro' },
   ORIENT_NARITA: { ruta: 'orientador-traslado/narita/',       real: true,  estatico: true, nota: 'Orientador de Narita (E43), página estática de la muestra' },
+  ORIENT_ZONA:   { ruta: 'orientador-zona/tokio/',           real: true,  estatico: true, nota: 'Selector de zona para dormir en Tokio (E18), página estática de la muestra' },
   ORIENT_HANEDA: { ruta: 'orientador-traslado/haneda/',       real: true,  estatico: true, nota: 'Orientador de Haneda (E44), página estática de la muestra' },
   MOVER_SHIN:    { ruta: 'como-moverte-por-japon/#shin',       real: true,  nota: 'Herramienta «Cómo moverte», pestaña Shinkansen' },
 };
@@ -70,8 +71,8 @@ export const MENSAJES = [
     pendiente: 'Planificador de ciudad: no existe; se enlaza a la guía de duración (E02).' },
 
   { id: 'tokyo-hotel', familia: 'D', prioridad: 40, piloto: true, match: ['l/donde-alojarse-en-tokio'],
-    titulo: '¿Shinjuku, Ueno o Asakusa?', texto: 'Compara zonas según los lugares que quieres conocer.', cta: 'Ver barrios de Tokio', destino: 'E21',
-    pendiente: 'Selector de zona E18: no existe; se enlaza a la guía de barrios (E21).' },
+    titulo: '¿Shinjuku, Ueno o Asakusa?', texto: 'Compara zonas según los lugares que quieres conocer.', cta: 'Elegir mi zona', destino: 'ORIENT_ZONA',
+    pendiente: 'Selector de zona E18: existe como página de muestra; falta enlazarlo desde la guía real (otro chat).' },
 
   { id: 'tokyo-comer', familia: 'D', prioridad: 40, piloto: false, match: ['l/donde-comer-en-tokio'],
     titulo: '¿Comer cerca de tu recorrido?', texto: 'Explora especialidades y barrios sin cruzar toda la ciudad.', cta: 'Ver dónde comer', destino: 'COMER',
