@@ -145,3 +145,7 @@ Con "reducir movimiento" no se anima (salvo `?mov=1`). Probado en Chromium a 128
 ## Pincelada bajo «Desde 3.000 € por persona»
 
 En la portada de la home, a los 2,2 s se dibuja bajo el precio el mismo trazo de pincel que bajo los títulos (2 s, coral claro para que se vea sobre la foto). Sin "reducir movimiento" solo. Probado a 1280 y 390 px sin desbordes.
+
+## Signos de «Japonés y costumbres» y de toda la web: caen letra a letra
+
+`assets/js/aparece-jp.js` trocea cada texto japonés en letras que salen desde arriba o desde un lado y se colocan en su sitio (2,6 s de vuelo, cada letra 0,14 s después de la anterior; las frases de 4 letras o menos, 0,3 s). Entre signos de un mismo grupo hay 0,45 s. Sustituye al «pum» de escala y desenfoque, que casi no se notaba. Con "reducir movimiento" se ven quietos (salvo `?mov=1`). Probado a 390 y 1280 px: las letras acaban todas visibles, sin desbordes ni errores.
