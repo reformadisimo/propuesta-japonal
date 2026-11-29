@@ -259,6 +259,7 @@ const INFO = [
   ['Diseña tu viaje', 'Cuéntanos tu idea; la solicitud te acompaña.', 'disenad-vuestro-viaje/', 'solicitud formulario pedir propuesta presupuesto'],
   ['Encuentra tu ruta', 'Compara dos formas de imaginar tu Japón.', 'encuentra-tu-ruta/', 'configurador elegir ruta ayuda'],
   ['Tu Kit Japonal', 'La guía y la app que acompañan tu viaje.', 'guia-de-japon/', 'kit guia app documentacion'],
+  ['Opiniones', 'Puntuaciones de Google y bodas.net de los viajeros.', 'opiniones/', 'opiniones resenas valoraciones google bodas estrellas viajeros'],
   ['Conócenos', 'Las personas que preparan tu viaje.', 'sobre-nosotros/', 'equipo quienes somos japonal'],
   ['Contacto', 'Canales y horario.', 'contacto/', 'telefono correo horario whatsapp hablar'],
   ['Japón en familia', 'Rutas pensadas para quienes viajáis con niños.', 'japon-viajes/familia/', 'familia ninos hijos'],

@@ -1,6 +1,6 @@
 import { FILTROS, ORDEN_FILTROS, RUTAS, OPCIONES_CONFIGURADOR, INCLUIDO, NO_INCLUIDO, EXPERIENCIAS, FAQ_FICHA, FAQ_HOME, FAQ_EXPLORADOR, FAQ_PROCESO, FAQ_SOLICITUD, PASOS_PROCESO, FORMATO_EUR, VERIFICADO } from './data.js';
 import { art, icono } from './art.js';
-import { VISTAS_AUX } from './aux.js';
+import { VISTAS_AUX, opinionesHome } from './aux.js';
 import { vistaGuias, blogHome } from './guias.js';
 import { vistaRedes } from './redes.js';
 import { initForm, vistaSolicitud, resetBrief, brief } from './form.js';
@@ -16,6 +16,7 @@ const NAV = [
   { t: 'Viajes', h: 'japon-viajes/', sub: [['Explora las rutas', 'japon-viajes/', 'Compara duración y estilo'], ['Luna de miel', 'luna-de-miel-en-japon/', 'A vuestro ritmo'], ['Japón en familia', 'japon-viajes/familia/', 'Rutas pensadas para quienes viajáis'], ['Encuentra tu ruta', 'encuentra-tu-ruta/', 'Dos opciones para decidir']] },
   { t: 'Cómo trabajamos', h: 'como-trabajamos/' },
   { t: 'Blog', h: 'viajar-a-japon/', sub: [['Todas las guías', 'viajar-a-japon/', 'Por tema: ciudades, rutas, comer, cuándo ir'], ['Qué ver en Tokio', 'l/que-ver-en-tokio/', 'Barrios sin cruzar la ciudad'], ['Comer en Japón', 'l/comer-en-japon/', 'Zonas, presupuesto y reservas'], ['Cuándo viajar', 'viajar-a-japon/cuando-viajar-a-japon/', 'Elegir época'], ['Todos los artículos', 'blog-viajes-japon/', 'El archivo completo']] },
+  { t: 'Opiniones', h: 'opiniones/' },
   { t: 'Conócenos', h: 'sobre-nosotros/' },
 ];
 const LOGO = (c = '') => `<img class="${c}" src="${href('assets/img/logo.png')}" width="280" height="81" alt="Japonal">`;
@@ -49,7 +50,7 @@ function pintarShell() {
   <footer class="pie-sitio" id="pie"><div class="w"><div class="cols">
     <div>${LOGO()}<p class="peq" style="margin-top:12px">Viajes a Japón a medida, siempre acompañados.</p><p class="peq pie-contacto"><button type="button" class="link-btn" data-g="canal" data-canal="telefono">${CANALES.telefono}</button><br><button type="button" class="link-btn" data-g="canal" data-canal="correo">${CANALES.correo}</button><br>L-J 09-14 y 17-20 · V 09-14 (hora de Madrid)</p><p class="peq">Demo de rediseño de Casiopea 360. Precios y condiciones: referencias públicas de Japonal verificadas el ${VERIFICADO}; se revalidan antes de publicar.</p></div>
     <div><h2>Viajes</h2><ul><li><a href="${href('japon-viajes/')}">Explora las rutas</a></li><li><a href="${href('luna-de-miel-en-japon/')}">Luna de miel</a></li><li><a href="${href('japon-viajes/familia/')}">En familia</a></li><li><a href="${href('encuentra-tu-ruta/')}">Encuentra tu ruta</a></li></ul></div>
-    <div><h2>Japonal</h2><ul><li><a href="${href('como-trabajamos/')}">Cómo trabajamos</a></li><li><a href="${href('viajar-a-japon/')}">Blog: guías de Japón</a></li><li><a href="${href('blog-viajes-japon/')}">Todos los artículos</a></li><li><a href="${href('guia-de-japon/')}">Tu Kit Japonal (guía y app)</a></li><li><a href="${href('sobre-nosotros/')}">Conócenos</a></li><li><a href="${href('contacto/')}">Contacto</a></li></ul></div>
+    <div><h2>Japonal</h2><ul><li><a href="${href('como-trabajamos/')}">Cómo trabajamos</a></li><li><a href="${href('opiniones/')}">Opiniones</a></li><li><a href="${href('viajar-a-japon/')}">Blog: guías de Japón</a></li><li><a href="${href('blog-viajes-japon/')}">Todos los artículos</a></li><li><a href="${href('guia-de-japon/')}">Tu Kit Japonal (guía y app)</a></li><li><a href="${href('sobre-nosotros/')}">Conócenos</a></li><li><a href="${href('contacto/')}">Contacto</a></li></ul></div>
     <div><h2>Legal y demo</h2><ul><li><a href="${href('privacidad/')}">Política de privacidad</a></li><li><a href="${href('aviso-legal/')}">Aviso legal</a></li><li><a href="${href('cookies/')}">Cookies</a></li><li><a href="${href('redes/')}">Redes sociales (propuesta)</a></li><li><a data-puente="1" href="${href(CANALES.propuestaUrl)}">Ver propuesta de Casiopea</a></li><li><button type="button" class="link-btn" data-g="indice">Índice de la demo</button></li><li><a href="${href('demo/')}">Acerca de esta demo</a></li><li><button type="button" class="link-btn" id="ver-registro" style="color:#F5EEE4">Registro local de la demo</button></li></ul></div>
   </div></div></footer>
   <dialog class="reg" id="dlg-reg" aria-labelledby="dlg-reg-t"><h2 id="dlg-reg-t" style="font-size:22px">Registro local de la demo</h2><p class="peq suave">Solo identificadores y valores enumerados, en memoria. Nada se envía a ningún sitio y se borra al recargar.</p><pre id="reg-pre"></pre><button type="button" class="btn sec2" id="dlg-reg-c">Cerrar</button></dialog>`;
@@ -170,6 +171,7 @@ function vistaHome() {
     </div>
     <p class="credito">Fotos de archivo de Casiopea 360, no son de Japonal.</p>
   </div></section>
+  ${opinionesHome(href)}
   ${blogHome()}
   <section class="sec" id="cuando"><div class="w">
     <h2>Cuándo viajar a Japón.</h2><p class="lead">Cada estación tiene su Japón. Estas son orientaciones generales; tu especialista te ayuda a elegir según lo que quieras ver.</p>

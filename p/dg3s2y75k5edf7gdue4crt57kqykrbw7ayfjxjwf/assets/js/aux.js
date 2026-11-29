@@ -4,7 +4,31 @@ import { CANALES, ic } from './globales.js';
 const pag = (ante, h1, lead, cuerpo) => `<section class="sec"><div class="w" style="max-width:880px"><p class="ante">${ante}</p><h1>${h1}</h1><p class="lead">${lead}</p>${cuerpo}</div></section>`;
 const nota = (t) => `<p class="aviso-demo" role="note"><strong>Vista de demostración.</strong> ${t}</p>`;
 
+
+const ORIG_OPI = 'https://www.japonal.com/opiniones-viajes-japon/';
+const ESTRELLAS = [[5, 480], [4, 19], [3, 4], [2, 5], [1, 17]];
+const TEMAS_OPI = [['Luna de miel', 71], ['Destino', 34], ['Itinerario', 26], ['App', 25], ['El país', 19]];
+const fmt = (n) => n.toLocaleString('es-ES');
+export const cuerpoOpiniones = (href) => `
+  <div class="opi-res">
+    <div class="panel opi-card"><p class="opi-n">4,8<span> / 5</span></p><p class="opi-s" aria-hidden="true">★★★★★</p><p><b>${fmt(525)} reseñas en Google</b></p><p class="peq suave">Puntuación de la ficha de Japonal en Google Maps, consultada el 29-11-2026.</p></div>
+    <div class="panel opi-card"><p class="opi-n">4,8<span> / 5</span></p><p class="opi-s" aria-hidden="true">★★★★★</p><p><b>43 opiniones en bodas.net</b></p><p class="peq suave">Dato publicado por Japonal en su página de opiniones.</p></div>
+    <div class="panel opi-card"><p class="opi-n">+5.000</p><p><b>viajeros</b></p><p class="peq suave">Cifra que Japonal publica en su web: «han descubierto Japón con Japonal».</p></div>
+  </div>
+  <div class="opi-dos">
+    <div class="panel"><h2 style="margin-top:0">Cómo se reparten las 525 de Google</h2><ul class="opi-barras" aria-label="Reseñas de Google por número de estrellas">${ESTRELLAS.map(([e, n]) => `<li><span class="opi-e">${e} ${e === 1 ? 'estrella' : 'estrellas'}</span><span class="opi-b"><i style="width:${Math.max(1.5, (n / 525) * 100).toFixed(1)}%"></i></span><span class="opi-v">${n}</span></li>`).join('')}</ul><p class="peq suave">Casi nueve de cada diez son de cinco estrellas (480 de 525).</p></div>
+    <div class="panel"><h2 style="margin-top:0">De qué hablan más los viajeros</h2><ul class="opi-barras" aria-label="Temas más mencionados en las reseñas de Google">${TEMAS_OPI.map(([t, n]) => `<li><span class="opi-e">${t}</span><span class="opi-b"><i style="width:${((n / 71) * 100).toFixed(1)}%"></i></span><span class="opi-v">${n}</span></li>`).join('')}</ul><p class="peq suave">Veces que aparece cada tema entre las reseñas de Google, según Google Maps.</p></div>
+  </div>
+  <p class="peq suave"><strong>Qué no hay aquí.</strong> No copiamos reseñas de viajeros: los textos son de quienes los escribieron. Las citas literales se añadirán solo con el permiso de Japonal. Las 17 reseñas de una estrella y las respuestas del propietario todavía no se han analizado.</p>
+  <p style="margin-top:20px"><a class="btn" href="${href('disenad-vuestro-viaje/')}">Diseña tu viaje</a> <a class="btn sec2" href="${ORIG_OPI}" target="_blank" rel="noopener">Ver las opiniones en japonal.com<span class="sr"> (se abre en otra pestaña)</span></a></p>`;
+export const opinionesHome = (href) => `<section class="sec alt" id="opiniones-home"><div class="w">
+  <p class="ante">Opiniones</p><h2>Viajeros que ya han vuelto de Japón.</h2><p class="lead">4,8 sobre 5 en Google con 525 reseñas, y 4,8 en bodas.net con 43 opiniones.</p>
+  <ul class="opi-mini"><li><b>4,8 ★</b><span>Google · 525 reseñas</span></li><li><b>4,8 ★</b><span>bodas.net · 43 opiniones</span></li><li><b>+5.000</b><span>viajeros, según Japonal</span></li></ul>
+  <p><a class="btn sec2" href="${href('opiniones/')}">Ver las opiniones</a></p><p class="peq suave">Datos de Google Maps (29-11-2026) y de la web de Japonal. Sin reseñas copiadas.</p>
+</div></section>`;
+
 export const VISTAS_AUX = {
+  opiniones: ({ href }) => ({ titulo: 'Opiniones de viajeros', html: pag('Opiniones', 'Lo que dicen quienes ya han viajado con Japonal.', 'Puntuaciones públicas de Google y bodas.net. Primero los datos; las historias llegan cuando los viajeros lo autoricen.', cuerpoOpiniones(href)) }),
   'guia-de-japon': ({ href }) => ({ titulo: 'Tu Kit Japonal | Japonal', html: pag('Tu Kit Japonal', 'Tu Kit Japonal: tu viaje, bien organizado.', 'La documentación, la guía y la app de tu viaje, reunidas para seguir tu ruta con calma. Se prepara cuando tu viaje está acordado.',
     `<div class="rejilla" style="margin:20px 0"><div class="panel"><h3>Documentación</h3><p class="suave">Itinerario, alojamientos y servicios acordados, ordenados por días.</p></div><div class="panel"><h3>Guía del viaje</h3><p class="suave">Información práctica de cada destino de tu ruta.</p></div><div class="panel"><h3>App del viaje</h3><p class="suave">Tu información a mano durante el viaje.</p></div></div>
     <p class="peq suave"><strong>No confundir con las guías de Japón.</strong> El Kit es el material de tu viaje concreto. Las <a href="${href('viajar-a-japon/')}">guías de Japón</a> son artículos abiertos para decidir y planificar.</p>
