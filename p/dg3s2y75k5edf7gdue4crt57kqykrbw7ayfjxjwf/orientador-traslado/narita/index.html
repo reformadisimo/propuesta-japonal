@@ -46,17 +46,28 @@ body{background:var(--paper,#FAF6EF);color:var(--ink,#2A2422);font-family:Mulish
 .or-fuentes li{display:flex;gap:12px;margin:0 0 12px}.or-fuentes li p{margin:2px 0 0;color:var(--suave,#5E524C)}
 .or-n{flex:none;width:24px;height:24px;border-radius:50%;background:#F3EADD;display:grid;place-items:center;font:700 12px Outfit,sans-serif}
 @media(prefers-reduced-motion:reduce){.or-op span{transition:none}}
+
+.or-nav{max-width:980px;margin:0 auto;padding:0 24px 6px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.or-nav a{color:var(--ink,#2A2422);text-decoration:underline;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
+.or-seguir{max-width:980px;margin:36px auto 48px;padding:24px;border-top:1px solid var(--linea,#E3D5C3)}
+.or-seguir h2{font:700 22px Outfit,sans-serif;margin:0 0 6px}.or-seguir p{margin:0 0 14px;color:#5b524d}
+.or-seguir ul{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.or-seguir li a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--linea,#E3D5C3);border-radius:999px;background:#fff;color:var(--ink,#2A2422);font:600 14px Mulish,sans-serif;text-decoration:none}
+.or-seguir li a.prin{background:var(--accion,#A83A2A);border-color:var(--accion,#A83A2A);color:#fff}
+.or-seguir li a:focus-visible,.or-nav a:focus-visible{outline:3px solid #2A2422;outline-offset:3px}
+.or-seguir h3{font:700 15px Outfit,sans-serif;margin:0 0 8px}
 </style>
 </head>
 <body>
 <div class="or-top-bar">Muestra editorial · Casiopea 360 para Japonal · Herramienta propuesta, pendiente de validación de Japonal</div>
-<header class="or-hd"><a href="../../"><img src="../../assets/img/logo.png" alt="Japonal"></a><a href="../../l/aeropuerto-narita-a-tokio/">← Guía de Narita a Tokio</a></header>
+<header class="or-hd"><a href="../../"><img src="../../assets/img/logo.png" alt="Japonal"></a><a href="../../l/aeropuerto-narita-a-tokio/">← Guía de Narita a Tokio</a></header><nav class="or-nav" aria-label="Seguir en la web"><a href="../../">Inicio</a><a href="../../viajar-a-japon/cual-es-el-precio-de-un-viaje-a-japon/">Cuánto cuesta un viaje</a><a href="../../encuentra-tu-ruta/">Encuentra tu ruta</a><a href="../../descubre-japon/">Descubre Japón</a><a href="../../propuesta/">Volver a la propuesta</a></nav>
 <main class="or-w" id="main">
 <p class="or-ey">Guías de Japón · Planifica tu viaje · Aeropuertos</p>
 <h1>¿Qué traslado llega mejor a tu zona?</h1>
 <div id="orientador"></div>
 <noscript><p>Esta herramienta necesita JavaScript. Puedes leer la <a href="../../l/aeropuerto-narita-a-tokio/">guía de Narita a Tokio</a>.</p></noscript>
 </main>
+<footer class="or-seguir" aria-labelledby="seg-t"><h2 id="seg-t">Seguir explorando</h2><p>Esta herramienta es una muestra. Desde aquí puedes volver a la web o seguir con otra.</p><ul><li><a class="prin" href="../../encuentra-tu-ruta/">Encuentra tu ruta</a></li><li><a href="../../viajar-a-japon/cual-es-el-precio-de-un-viaje-a-japon/">Cuánto cuesta un viaje a Japón</a></li><li><a href="../../disenad-vuestro-viaje/">Diseñad vuestro viaje</a></li><li><a href="../../">Ir al inicio</a></li><li><a href="../../propuesta/">Volver a la propuesta</a></li></ul><h3>Otras herramientas de muestra</h3><ul><li><a href="../../orientador-traslado/haneda/">Traslado desde Haneda</a></li><li><a href="../../orientador-zona/tokio/">Dónde dormir en Tokio</a></li><li><a href="../../comparador-estacional/">Qué época elegir</a></li><li><a href="../../planificador-ciudad/">Cuántos días por ciudad</a></li><li><a href="../../explorador-comida/">Dónde comer por barrio</a></li><li><a href="../../revisor-excursion/">Qué excursión encaja</a></li><li><a href="../../japon-en-el-bolsillo/">Japón en el bolsillo</a></li></ul></footer>
 <script type="module">
 import { NARITA } from '../../assets/orientador/datos-narita.js';
 import { iniciar } from '../../assets/orientador/orientador.js';
