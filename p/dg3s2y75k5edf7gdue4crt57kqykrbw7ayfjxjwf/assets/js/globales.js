@@ -406,7 +406,9 @@ let io = null;
 const SEL_REV = '#main section .w > *, #main .rejilla > *, #main .pasos > li, #main .quien > *';
 export function revelar() {
   const d = document.documentElement;
-  if (!('IntersectionObserver' in window) || sinMov.matches) { d.classList.remove('rv-on'); return; }
+  /* UX-03: los bloques por debajo de la primera pantalla nacen con opacidad 0 hasta que se hace scroll; una captura de página entera o una revisión sin desplazarse los ve vacíos. ?animacion=0 y la impresión los muestran todos. */
+  if (!window.__rvPrint) { window.__rvPrint = true; window.addEventListener('beforeprint', () => document.documentElement.classList.remove('rv-on')); }
+  if (!('IntersectionObserver' in window) || sinMov.matches || /[?&]animacion=0(&|$)/.test(location.search)) { d.classList.remove('rv-on'); return; }
   if (io) io.disconnect();
   io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('vis'); io.unobserve(x.target); } }), { threshold: 0, rootMargin: '0px 0px -6% 0px' });
   $$(SEL_REV).forEach((n) => { if (n.closest('.hero') || n.closest('[hidden]') || n.tagName === 'SCRIPT') return; n.classList.add('rv'); if (n.offsetHeight > innerHeight * 1.2) { n.classList.add('vis'); return; } io.observe(n); });
