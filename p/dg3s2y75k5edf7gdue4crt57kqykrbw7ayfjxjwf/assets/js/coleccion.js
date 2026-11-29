@@ -111,6 +111,39 @@ export const FICHAS = [{
   sinComprobar: ['Datos de la web oficial', 'Normas de comer andando', 'Precios', 'Dieta y alergias', 'Accesibilidad'],
   reverso: [['Lo que te va a gustar', 'Probar producto fresco en el mercado donde compra la ciudad.'], ['Lo que conviene saber', 'Es una visita de día: muchos puestos cierran por la tarde y cada uno tiene su horario.'], ['Cuándo elegiríamos otra cosa', 'Si quieres cenar o sentarte con calma: muchos puestos ya habrán cerrado.']],
   nota: 'Datos de fuentes secundarias porque la web oficial no se pudo leer. Sin visita ni revisión de Japonal. Las tres frases del reverso son criterio editorial inferido y necesitan aprobación.',
+}, {
+  id: 'F-nishiki', tipo: 'ficha', coleccion: 'comer-japon', slug: 'seleccion/comer-japon/mercado-nishiki',
+  titulo: 'Mercado de Nishiki', ciudad: 'Kioto', barrio: 'Nakagyo (Nishikikoji)', ocasion: 'Comprar y probar entre puestos, de pie y sin prisa',
+  estado: 'pendiente', comprobacion: 'documental', fuente: 'Asociación del Mercado de Nishiki (kyoto-nishiki.or.jp) y guía oficial de turismo de Kioto (kyoto.travel)', fecha: '29/11/2026', responsable: null,
+  relaciones: [], gustos: ['mercado'], dondeEncaja: 'Es el mercado de comida del centro de Kioto. Su ficha hermana es el Nishiki Yatai Mura, un local con puestos dentro del mismo mercado. Aún no hay un plan de barrio validado para Kioto.',
+  datos: [
+    ['Qué es', 'Un pasillo de unos 400 metros, entre Teramachi y Takakura, con pescado, carne, secos, platos preparados, yuba y verduras de Kioto. Se le conoce como «la cocina de Kioto».'],
+    ['Dirección', 'Nishikikoji, entre Teramachi y Takakura, Nakagyo-ku, Kioto.'],
+    ['Horario', 'No hay un horario común: cada tienda fija el suyo y la web oficial remite a cada una.'],
+    ['Cierre', 'No hay día de cierre general. La web oficial avisa de que muchas tiendas cierran los miércoles. A fin de año la mayoría abre, pero muchas cierran del 1 al 3 de enero.'],
+    ['Norma para visitantes', 'Tanto la web del mercado como la guía oficial de turismo piden no caminar mientras se come: se come delante de la tienda donde se ha comprado o dentro.'],
+    ['Accesibilidad', 'La web oficial dice que no hay restricciones para ir en silla de ruedas porque es una calle pública. No es una garantía de que cada tienda sea accesible.'],
+  ],
+  sinComprobar: ['Qué puesto elegir', 'Precios', 'Formas de pago', 'Dieta y alergias', 'Mejor hora del día'],
+  reverso: [['Lo que te va a gustar', 'Probar producto de temporada en el mercado que abastece a la ciudad.'], ['Lo que conviene saber', 'No se come andando, y cada tienda abre y cierra a su manera; muchas descansan los miércoles.'], ['Cuándo elegiríamos otra cosa', 'Si solo puedes ir un miércoles o los primeros días de enero: muchas tiendas estarán cerradas.']],
+  nota: 'Datos de la web de la asociación del mercado y de la guía oficial de turismo de Kioto, sin visita ni revisión de Japonal. Las tres frases del reverso son criterio editorial inferido y necesitan aprobación.',
+}, {
+  id: 'F-nishiki-yatai', tipo: 'ficha', coleccion: 'comer-japon', slug: 'seleccion/comer-japon/nishiki-yatai-mura',
+  titulo: 'Nishiki Yatai Mura', ciudad: 'Kioto', barrio: 'Nakagyo (Nishikikoji)', ocasion: 'Sentarte a comer en pleno mercado, eligiendo entre varios puestos',
+  estado: 'pendiente', comprobacion: 'documental', fuente: 'Ficha del local en la web de la asociación del Mercado de Nishiki (kyoto-nishiki.or.jp)', fecha: '29/11/2026', responsable: null,
+  relaciones: [], gustos: ['mercado', 'tiempo'], dondeEncaja: 'Está dentro del Mercado de Nishiki: es el sitio donde, según su ficha, se puede comer en el propio mercado.',
+  datos: [
+    ['Qué es', 'Un local con una fila de puestos donde se ofrece sashimi, ostras, bol de marisco, bistec de wagyu, marisco a la parrilla y tempura de marisco.'],
+    ['Cómo se come', 'La planta baja es para tomar de pie; en el primer piso hay una zona para comer sentado.'],
+    ['Dirección', '489-3 Nakauoya-cho, Nakagyo-ku, Kioto.'],
+    ['Horario', 'De 9:00 a 19:30.'],
+    ['Cierre', 'Sin día fijo; la ficha dice «irregular».'],
+    ['Bebida', 'La ficha dice que el primer sake cuesta 100 ¥, y que hay cerveza y sakes de la región. Confirmar si la oferta sigue vigente.'],
+    ['Teléfono', 'La ficha indica que no tiene.'],
+  ],
+  sinComprobar: ['Precios de los platos', 'Reservas', 'Formas de pago', 'Dieta y alergias', 'Accesibilidad'],
+  reverso: [['Lo que te va a gustar', 'Comer varias cosas distintas en un mismo sitio, dentro del mercado.'], ['Lo que conviene saber', 'No consta teléfono ni reserva, y la planta baja es para tomar de pie.'], ['Cuándo elegiríamos otra cosa', 'Si necesitas reservar mesa para un grupo: la ficha no da ningún canal.']],
+  nota: 'Datos de la ficha del local en la web de la asociación del mercado, sin visita ni revisión de Japonal. Las tres frases del reverso son criterio editorial inferido y necesitan aprobación.',
 }];
 export const PLANES = [{
   id: 'P-libros-cafe', tipo: 'plan', coleccion: 'barrios-y-aficiones', slug: 'seleccion/barrios-y-aficiones/manana-entre-libros-y-cafe',
@@ -180,7 +213,7 @@ function vistaColeccion(id) {
   const piezas = comer ? FICHAS : PLANES;
   const cuerpo = comer
     ? `<h2>Fichas</h2><ul class="gl">${FICHAS.filter((f) => f.coleccion === 'comer-japon').map((f) => tarjetaPieza(f)).join('')}</ul>
-      <p class="suave">Cuatro lugares de ocasiones distintas: una comida a la que dedicar tiempo, una pausa de café, una comida sencilla (las tres en Tokio) y un mercado en Osaka. El objetivo propuesto a 90 días es de 30 fichas, también de Kioto; hoy hay estas cuatro, todas documentales. <a href="${href('seleccion/tokio-a-tu-gusto/')}">Las de Tokio, en el mapa</a>.</p>
+      <p class="suave">Seis lugares de ocasiones distintas: una comida a la que dedicar tiempo, una pausa de café y una comida sencilla (las tres en Tokio), un mercado en Osaka y un mercado con su local para comer en Kioto. El objetivo propuesto a 90 días es de 30 fichas; hoy hay estas seis, todas documentales. <a href="${href('seleccion/tokio-a-tu-gusto/')}">Las de Tokio, en el mapa</a>.</p>
       <h2>Planes relacionados</h2><ul class="gl">${PLANES.filter((p) => FICHAS.some((f) => f.coleccion === 'comer-japon' && f.relaciones.includes(p.id))).map((p) => tarjetaPieza(p)).join('')}</ul>
       <p class="peq suave">Guías ya existentes para organizar las comidas: <a href="${href('l/comer-en-japon/')}">Comer en Japón, sin complicarte el viaje</a> · <a href="${href('l/donde-comer-en-tokio/')}">Dónde comer en Tokio</a>.</p>`
     : `<h2>Planes</h2><ul class="gl">${PLANES.map((p) => tarjetaPieza(p)).join('')}</ul>
@@ -241,8 +274,8 @@ function vistaInventario() {
     <p class="ante">Selecciones con criterio · Piloto</p><h1>Inventario editorial de esta demo</h1><p class="lead">Qué existe, qué se conserva, qué se amplía y qué falta. El plan del blog (tres actualizaciones y dos artículos nuevos condicionados por semana) se mantiene aparte.</p>
     ${aviso('Esta página es interna de la demo: no forma parte de la web de Japonal.')}
     <div class="tabla-sc"><table class="inv"><thead><tr><th scope="col">Pieza</th><th scope="col">Decisión</th><th scope="col">Uso en el piloto</th><th scope="col">Falta</th></tr></thead><tbody>${filas.map((r) => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-    <h2>Piezas de la primera entrega</h2><ul class="falta"><li>3 fichas documentales de Tokio (Tempura Kondo, Sabouru, Bondy Jimbocho) y 3 de Osaka (Tenjinbashisuji, Nakazakicho y el mercado de Kuromon; este último solo con fuentes secundarias): <strong>pendientes de comprobación</strong>; fuente y fecha 29/11/2026; sin revisor.</li><li>2 planes (Una mañana entre libros y café, en Jimbocho; Osaka más allá de la foto de Dotonbori): <strong>borrador</strong>; paradas documentadas, sin recorrido comprobado ni, en el de Osaka, un sitio concreto donde comer.</li><li>1 mapa esquemático de Tokio con 7 barrios y los filtros por gusto.</li><li>1 página de frases en japonés con audio del dispositivo.</li><li>2 encargos de plan: reservados, sin contenido.</li></ul>
-    <h2>Lo que necesita una decisión de Japonal</h2><ul class="falta"><li>Confirmar o cambiar los tres lugares elegidos, y quién revisa cada ficha.</li><li>Fichas de Kioto, y más de Osaka y Tokio hasta llegar a las 30.</li><li>Librerías concretas y recorrido comprobado del plan de Jimbocho, y quién firma.</li><li>Aprobar o cambiar las frases del «reverso de la postal» de cada ficha.</li><li>Que una persona con japonés nativo revise las frases y grabe el audio.</li><li>Permiso para auditar el Kit privado.</li><li>Autorización de imágenes o testimonios, si se usan.</li><li>Dedicación y presupuesto, que se acuerdan por separado.</li></ul>
+    <h2>Piezas de la primera entrega</h2><ul class="falta"><li>3 fichas documentales de Tokio (Tempura Kondo, Sabouru, Bondy Jimbocho) 3 de Osaka (Tenjinbashisuji, Nakazakicho y el mercado de Kuromon; este último solo con fuentes secundarias) y 2 de Kioto (mercado de Nishiki y Nishiki Yatai Mura, con la web de la asociación del mercado): <strong>pendientes de comprobación</strong>; fuente y fecha 29/11/2026; sin revisor.</li><li>2 planes (Una mañana entre libros y café, en Jimbocho; Osaka más allá de la foto de Dotonbori): <strong>borrador</strong>; paradas documentadas, sin recorrido comprobado ni, en el de Osaka, un sitio concreto donde comer.</li><li>1 mapa esquemático de Tokio con 7 barrios y los filtros por gusto.</li><li>1 página de frases en japonés con audio del dispositivo.</li><li>2 encargos de plan: reservados, sin contenido.</li></ul>
+    <h2>Lo que necesita una decisión de Japonal</h2><ul class="falta"><li>Confirmar o cambiar los tres lugares elegidos, y quién revisa cada ficha.</li><li>Más fichas de las tres ciudades hasta llegar a las 30, y un plan de Kioto.</li><li>Librerías concretas y recorrido comprobado del plan de Jimbocho, y quién firma.</li><li>Aprobar o cambiar las frases del «reverso de la postal» de cada ficha.</li><li>Que una persona con japonés nativo revise las frases y grabe el audio.</li><li>Permiso para auditar el Kit privado.</li><li>Autorización de imágenes o testimonios, si se usan.</li><li>Dedicación y presupuesto, que se acuerdan por separado.</li></ul>
     <h2>Estados editoriales</h2><dl class="datos">${Object.entries(ESTADOS).map(([k, v]) => `<dt>${chip(k)}</dt><dd>${esc(v.d)}</dd>`).join('')}</dl>
     <h2>Cambios de URL</h2><p class="suave">Ninguno. Las URLs actuales de Japonal no cambian; las selecciones son páginas nuevas de esta demo.</p>
     <h2>Mantenimiento propuesto</h2><p class="suave">Revisión mensual de fichas destacadas y antes de incorporarlas a un presupuesto; revisión completa trimestral y adicional cuando se anuncie un cambio. La fecha solo cambia tras una revisión real.</p>
