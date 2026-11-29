@@ -1073,3 +1073,29 @@ p:has(>.btn+.btn)>.btn{margin:0}
 .jc-esc figcaption{font-size:.9rem;line-height:1.5;margin-top:8px}.jc-esc-e{display:block;margin-top:4px;font-size:.8rem;opacity:.75}
 
 .gbus-fila input[type=search]{min-width:0}@media(max-width:359px){.gbus-fila button{padding:0 16px}}
+
+/* UX-01 (auditoría 9,5): el menú nunca parte palabras. El body lleva overflow-wrap:anywhere y dejaba que las etiquetas se encogieran
+   hasta romperse dentro de la palabra; aquí se anula en la cabecera y las etiquetas no se encogen. */
+.cab .nav a.nl,.cab .nav button.sub-btn,.cab .btn.cab-cta,.cab .busca,.cab .burger,.cab .marca{white-space:nowrap;overflow-wrap:normal;word-break:normal;flex-shrink:0}
+.cab .nav ul{flex-wrap:nowrap}
+/* Menú por contenido, no por dispositivo: el menú completo necesita unos 1.340 px; por debajo se usa el menú compacto (botón «Menú»). */
+@media(min-width:1000px) and (max-width:1339px){
+  .cab .nav{display:none}
+  .cab .burger{display:inline-flex}
+  .cab .busca{margin-left:auto}
+}
+@media(min-width:1340px){
+  .cab .w{max-width:1480px;gap:16px;--pad:24px}
+  .cab .marca img{height:44px;width:auto}
+  .cab .nav ul{gap:2px}
+  .cab .nav a.nl{padding:0 9px;font-size:15.5px}
+  .cab .nav .par a.nl{padding-right:2px}
+  .cab .nav .par .sub-btn{min-width:30px;padding:0 4px 0 0}
+  .cab .btn.cab-cta{padding:0 16px;margin-left:6px}
+}
+@media(min-width:1340px) and (max-width:1599px){
+  .cab .busca span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .cab .busca{padding:0 12px}
+}
+/* UX-02: los paneles de los submenús no se salen por abajo (la banda de demo de arriba también ocupa altura) ni quedan tras la barra inferior. */
+@media(min-width:1000px){.cab .sub{max-height:calc(100dvh - var(--cab) - 60px - 96px);overscroll-behavior:contain}}

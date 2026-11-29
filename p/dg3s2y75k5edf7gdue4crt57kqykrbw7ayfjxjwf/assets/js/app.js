@@ -103,6 +103,8 @@ function ligarMenus() {
   document.addEventListener('click', (e) => { if (!e.target.closest('.par-li')) cerrarSub(); });
   document.addEventListener('focusin', (e) => { if (!e.target.closest('.par-li')) cerrarSub(); });
   mq.addEventListener('change', () => { limpiarOverlays(); actualizarBarra(); });
+  /* El menú completo aparece a partir de 1.340 px (UX-01): si se cruza con el panel móvil abierto, se cierra para no dejar el bloqueo de scroll. */
+  window.matchMedia('(min-width: 1340px)').addEventListener('change', (e) => { const p = $('#mpanel'); if (e.matches && p && !p.hidden) cerrarMovil(); });
   window.addEventListener('pagehide', limpiarOverlays);
   $('#ver-registro').addEventListener('click', () => { $('#reg-pre').textContent = REGISTRO.length ? REGISTRO.map((r) => JSON.stringify(r)).join('\n') : '(sin eventos todavía)'; $('#dlg-reg').showModal(); });
   $('#dlg-reg-c').addEventListener('click', () => $('#dlg-reg').close());
