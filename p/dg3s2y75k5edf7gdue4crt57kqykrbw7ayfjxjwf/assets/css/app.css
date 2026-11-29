@@ -1229,3 +1229,8 @@ dialog.jc-dlg[open],dialog.fr-dlg[open],dialog.reg[open]{overflow:auto}
 .gl-l img{display:block;width:100%;height:150px;object-fit:cover}
 .gl-l b{display:block;padding:12px 14px;line-height:1.3}
 @media (min-width:760px){.gl-l{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Buscador en el móvil: la fila del campo se queda fija arriba al desplazar y con el teclado abierto (iOS lo dejaba fuera de la vista). */
+@media(max-width:999px){.sk-top{position:sticky;top:-14px;z-index:5;margin:-14px -14px 0;padding:14px;background:#F8E9E2;box-shadow:0 6px 14px -10px rgba(42,36,34,.5)}
+dialog.gp-busca{position:fixed}}
+dialog.gp-busca .dlg-xw{display:none}

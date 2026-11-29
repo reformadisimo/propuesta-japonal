@@ -353,6 +353,12 @@ export function abrirBusqueda() {
   const i = $('#bus-q'), home = $('#bus-home'), res = $('#bus-res');
   const pintar = () => { const q = i.value; ctx.busq = q; const activa = buscar(q) !== null; home.hidden = activa; res.hidden = !activa; if (activa) { home.innerHTML = ''; pintarResultados(q); } else { res.innerHTML = ''; home.innerHTML = pintarInicioBus(); } };
   pintar(); i.focus(); i.select();
+  /* iOS: con el teclado abierto el área visible se achica y se desplaza; el diálogo sigue ese área para que el campo y los resultados se vean */
+  const vv = window.visualViewport;
+  if (vv && !d._vv) { d._vv = true;
+    const ajusta = () => { if (!d.open || window.innerWidth >= 1000) { d.style.height = ''; d.style.top = ''; return; } d.style.height = vv.height + 'px'; d.style.top = vv.offsetTop + 'px'; d.style.bottom = 'auto'; const b = d.querySelector('.sk-b'); if (b && document.activeElement === $('#bus-q', d) && vv.offsetTop > 0) window.scrollTo(0, 0); };
+    vv.addEventListener('resize', ajusta); vv.addEventListener('scroll', ajusta); d.addEventListener('close', () => { d.style.height = ''; d.style.top = ''; d.style.bottom = ''; });
+    setTimeout(ajusta, 50); }
   i.addEventListener('input', pintar);
   if (!d._busListo) { d._busListo = true; /* los escuchadores del diálogo se ponen una sola vez: el diálogo se reutiliza */
     d.addEventListener('click', (e) => {
