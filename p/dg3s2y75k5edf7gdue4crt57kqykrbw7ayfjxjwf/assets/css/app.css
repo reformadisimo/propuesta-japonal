@@ -1067,3 +1067,7 @@ p:has(>.btn+.btn)>.btn{margin:0}
 .dj-ts .jc-chips{margin:.4rem 0}.dj-ts .btn{margin:.3rem 0}
 .dj-per .jc-chip{white-space:normal;max-width:100%;text-align:left;height:auto;line-height:1.35;padding-top:.6rem;padding-bottom:.6rem}
 .dj-od ul{margin:.3rem 0 .3rem 1.1rem}
+
+.jc-esc{margin:14px 0;padding:0}.jc-esc-c{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#192F3A;color:#F7F3EA;border-radius:12px;padding:16px 18px}
+.jc-esc-l{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;opacity:.8}.jc-esc-s{font-size:1.6rem;font-weight:600;text-align:right}
+.jc-esc figcaption{font-size:.9rem;line-height:1.5;margin-top:8px}.jc-esc-e{display:block;margin-top:4px;font-size:.8rem;opacity:.75}

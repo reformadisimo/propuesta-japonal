@@ -211,6 +211,20 @@ export function vistaJaponesCostumbres() {
 }
 
 /* ---------- Ficha ---------- */
+const CONTEXTO = {
+  S02: ['Salida', 'En una estación o un centro comercial, sobre la puerta o colgado del techo, a menudo con una flecha.', 'Busca el cartel en alto y sigue la flecha.'],
+  S07: ['Control de billetes', 'Junto a los tornos de entrada y salida de una estación.', 'Pasa tu billete o tarjeta por el torno; si no se abre, acude al mostrador.'],
+  S10: ['Embarque / andén / parada', 'En una estación o parada, indicando el punto donde se espera el transporte.', 'Lee qué transporte indica antes de esperar.'],
+  S20: ['Aseos', 'En directorios y carteles de pasillo de estaciones, comercios y edificios.', 'Busca el directorio del piso y sigue la señal hasta la puerta.'],
+  S30: ['Caja', 'Sobre el mostrador de pago de tiendas, restaurantes y supermercados.', 'Acércate con tu compra y espera a que te indiquen.'],
+  S31: ['Solo efectivo', 'En la entrada o junto a la caja de algunos locales pequeños.', 'Ten efectivo a mano o pregunta antes de pedir.'],
+  S38: ['Prohibido entrar', 'En el límite de zonas privadas, de obras o de servicio.', 'No cruces el límite; busca otra entrada.'],
+  S39: ['Prohibido fotografiar o grabar', 'En museos, templos, tiendas y zonas con restricciones de imagen.', 'Guarda la cámara y el móvil si ves el aviso; si dudas, pregunta.']
+};
+function escenaTipo(x) {
+  const c = CONTEXTO[x.id]; if (!c) return '';
+  return `<figure class="jc-esc"><div class="jc-esc-c" aria-hidden="true"><span class="jc-esc-l">${esc(c[0])}</span><span class="jc-esc-s" lang="ja">${esc(x.jp)}</span></div><figcaption><b>Dónde mirar:</b> ${esc(c[1])} <b>Qué hacer:</b> ${esc(c[2])} <span class="jc-esc-e">Ejemplo ilustrativo, no es una fotografía ni una señal oficial.</span></figcaption></figure>`;
+}
 function fichaHtml(x) {
   const g = esGuard(x.id);
   const acciones = (x.tipo !== 'costumbre')
@@ -224,7 +238,7 @@ function fichaHtml(x) {
   } else if (x.tipo === 'senal') {
     const con = x.contrastes ? `<ul class="jc-con">${x.contrastes.split('; ').map((c) => { const [a, b] = c.split(' = '); return `<li>${jp(a)} <span class="suave">significa</span> ${esc(b || '')}</li>`; }).join('')}</ul>` : '';
     cuerpo = `<p class="ante">Cartel · ${esc(x.catT)}</p><div class="jc-d-cartel">${jp(x.jp, 'jc-d-jp')}</div><h2 id="jc-dlg-t" class="jc-d-es" tabindex="-1">${esc(x.es)}</h2>${roGrande(x.ro)}${acciones}
-      <dl class="jc-dl"><dt>Dónde lo verás</dt><dd>${esc(x.donde)}</dd><dt>Qué significa</dt><dd>${esc(x.significa)}</dd><dt>Qué hacer</dt><dd>${esc(x.accion)}</dd>
+      ${escenaTipo(x)}<dl class="jc-dl"><dt>Dónde lo verás</dt><dd>${esc(x.donde)}</dd><dt>Qué significa</dt><dd>${esc(x.significa)}</dd><dt>Qué hacer</dt><dd>${esc(x.accion)}</dd>
       ${x.variantes ? `<dt>Otras formas de escribirlo</dt><dd lang="ja">${esc(x.variantes)}</dd>` : ''}${grupoTerm(x.terminos, 'equivalentes', 'También puedes verlo como')}${grupoTerm(x.terminos, 'relacionados', 'Palabras relacionadas')}${con ? `<dt>No lo confundas con</dt><dd>${con}</dd>` : ''}</dl>
       ${x.foto ? `<figure class="jc-amb"><img src="${esc(new URL("../img/f/"+x.foto.src, import.meta.url).href)}" alt="${esc(x.foto.alt)}" loading="lazy" width="720"><figcaption class="peq suave">Imagen de ambientación (vídeo de archivo): no muestra el cartel real. Foto real pendiente.</figcaption></figure>` : ''}<p class="peq suave">Texto didáctico: no es una fotografía ni una señal oficial. Lo que lee la voz: <span lang="ja">${esc(x.loc)}</span></p>`;
   } else {
