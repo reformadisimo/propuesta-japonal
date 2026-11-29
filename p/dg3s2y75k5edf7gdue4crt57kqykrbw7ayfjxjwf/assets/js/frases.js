@@ -69,7 +69,7 @@ function hablar(jp, aviso) {
   if (!('speechSynthesis' in window)) { aviso('Tu navegador no puede reproducir voz. Lee la pronunciación escrita.'); return; }
   const v = voces();
   if (!v.length) { aviso('Tu dispositivo no tiene voz en japonés instalada. Lee la pronunciación escrita o muestra la frase en pantalla.'); return; }
-  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(jp); u.lang = 'ja-JP'; u.voice = v[0]; u.rate = lento ? 0.6 : 0.9; speechSynthesis.speak(u); aviso(''); } catch (_) { aviso('No se ha podido reproducir el audio en este dispositivo.'); }
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(jp); u.lang = 'ja-JP'; u.voice = v[0]; u.rate = lento ? 0.45 : 0.75; speechSynthesis.speak(u); aviso(''); } catch (_) { aviso('No se ha podido reproducir el audio en este dispositivo.'); }
 }
 
 const fila = (f) => `<li class="fr" data-f="${f.id}"><div class="fr-txt"><span class="fr-es">${esc(f.es)}</span><span class="fr-jp" lang="ja">${esc(f.jp)}</span><span class="fr-ro">${esc(f.ro)}</span><span class="fr-pr">Se dice: <b>${esc(f.pr)}</b></span></div>

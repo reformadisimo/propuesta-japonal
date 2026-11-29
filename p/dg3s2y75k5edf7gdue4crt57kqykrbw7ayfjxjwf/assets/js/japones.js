@@ -87,7 +87,7 @@ function hablarVoz(texto, lento, msg) {
   if (!v.length) { msg('No se ha podido reproducir el audio en este dispositivo. Lee la frase y su pronunciación escrita.'); return; }
   try {
     const my = ++tok; finProg(); speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(texto); u.lang = 'ja-JP'; u.voice = v[0]; u.rate = lento ? 0.55 : 0.9;
+    const u = new SpeechSynthesisUtterance(texto); u.lang = 'ja-JP'; u.voice = v[0]; u.rate = lento ? 0.45 : 0.75;
     u.onstart = () => { if (my !== tok) return; msg(lento ? 'Voz de tu dispositivo, más despacio.' : 'Voz de tu dispositivo, velocidad normal.'); clearInterval(raf); const t0 = Date.now(); const dur = texto.length * (lento ? 260 : 150); raf = setInterval(() => { if (my !== tok) { clearInterval(raf); return; } const f = (Date.now() - t0) / dur; progreso(f); if (f >= 1) finProg(); }, 80); };
     u.onend = () => { if (my !== tok) return; finProg(); }; u.onerror = () => { if (my !== tok) return; msg('No se ha podido reproducir el audio en este dispositivo.'); };
     speechSynthesis.speak(u);
@@ -101,7 +101,7 @@ function hablar(texto, lento, msg) {
   if (!id || (voces().length && !movil)) { hablarVoz(texto, lento, msg); return; }
   try {
     parar(); const my = ++tok;
-    const url = new URL(`../audio/mp3/${id}-${lento ? 'lento' : 'normal'}.mp3`, import.meta.url).href;
+    const url = new URL(`../audio/mp3/${id}-${lento ? "lento" : "normal"}.mp3?v=2`, import.meta.url).href;
     reproductor = new Audio(url);
     reproductor.onplaying = () => my === tok && msg(lento ? 'Voz sintética de demostración, más despacio.' : 'Voz sintética de demostración, velocidad normal.');
     reproductor.onended = () => { if (my !== tok) return; finProg(); };
