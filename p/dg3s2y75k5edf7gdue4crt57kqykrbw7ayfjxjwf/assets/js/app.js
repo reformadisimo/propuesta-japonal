@@ -36,6 +36,7 @@ function pintarShell() {
         : `<li><a class="nl" href="${href(n.h)}" data-r="${n.h}">${n.t}</a></li>`).join('')}
       <li><a class="btn cab-cta" href="${href('disenad-vuestro-viaje/')}">Diseña tu viaje</a></li>
     </ul></nav>
+    <button type="button" class="aa-btn" id="aa-btn" aria-haspopup="dialog" aria-label="Ajustes de lectura: tamaño del texto"><span aria-hidden="true">Aa</span></button>
     <button type="button" class="busca" data-g="buscar" aria-haspopup="dialog">${ic('buscar', 20)}<span>Buscar</span></button>
     <button type="button" class="burger" id="burger" aria-haspopup="dialog" aria-controls="mpanel" aria-expanded="false">${icono('menu')}<span>Menú</span></button>
   </div></header>
@@ -381,6 +382,7 @@ function vistaFicha(ruta) {
   const titulo = alpes ? 'Japón por los Alpes, en 15 días.' : F.completa ? 'Tu primer Japón, en 15 días.' : r.titulo + (r.dias ? ' · ' + r.dias + ' días' : '');
   const sub = alpes ? 'Una variante de montaña de Japón al completo: Kanazawa, Shirakawa-go y Takayama entre Kioto y Tokio.'   : F.completa ? 'De Osaka a Tokio, con Nara, Kioto y una noche de ryokan en Hakone. Una ruta para hacer tuya.' : r.resumen;
   const linkRuta = href('disenad-vuestro-viaje/') + '?ruta=' + r.id;
+  ctx.accion = { t: 'Adapta esta ruta a ti', h: 'disenad-vuestro-viaje/', url: linkRuta };
   const mini = `${esc(r.titulo)} · ${r.dias ? r.dias + ' días' : 'a tu medida'} · Desde ${FORMATO_EUR(r.desde)} por persona, con vuelos`;
   ctx.accion = { t: 'Adapta esta ruta', url: linkRuta, mini };
   return `
@@ -537,6 +539,7 @@ function ligarTabs() {
 }
 
 function interceptar() {
+  document.addEventListener('click', (e) => { const b = e.target.closest('.aa-btn'); if (b) import('./aa.js').then((m) => m.abrirAa(b)); });
   document.addEventListener('click', (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = e.target.closest('a[href]'); if (!a || a.target === '_blank' || a.hasAttribute('download')) return;

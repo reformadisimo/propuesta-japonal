@@ -36,6 +36,8 @@ const P = {
   ruta: '<path d="M5 19c0-5 5-3 7-7s-2-6 2-7M5 19h.01M19 5h.01"/>',
   pagina: '<rect x="6" y="3.5" width="12" height="17" rx="2"/><path d="M9 8.5h6M9 12h6M9 15.5h4"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  casa: '<path d="M4 11 12 4l8 7v9H5z"/><path d="M10 20v-6h4v6"/>',
+  corazon: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/>',
   brujula: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5z"/>',
 };
 export const ic = (n, s = 22) => `<svg class="ico" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${P[n]}</svg>`;
@@ -56,10 +58,26 @@ export function accionPrincipal(p) {
 }
 
 /* ---------- Dock ---------- */
+const movilMQ = window.matchMedia('(max-width:759px)');
+const SIN_TABS = new Set(['contacto', 'como-trabajamos', 'encuentra-tu-ruta', 'asi-preparamos-tu-viaje']);
+const usaTabs = (p) => movilMQ.matches && !ctx.accion && !SIN_TABS.has(p);
+const TAB_EXPLORAR = (p) => p === 'japon-viajes' || p.startsWith('japon-viajes/') || p.startsWith('experiencias-japon') || p === 'descubre-japon' || p.startsWith('descubre-japon/') || p.startsWith('viajar-a-japon') || p.startsWith('l/') || p.startsWith('blog-viajes-japon');
+function pintarTabs(d, p) {
+  const act = p === '' ? 'inicio' : TAB_EXPLORAR(p) ? 'explorar' : '';
+  d.className = 'dock navinf'; d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'Navegación principal');
+  d.innerHTML = `<ul class="navinf-in">
+    <li><a class="ni" href="${href()}" ${act === 'inicio' ? 'aria-current="page"' : ''}><span class="ni-i">${ic('casa', 24)}</span><span class="ni-t">Inicio</span></a></li>
+    <li><button type="button" class="ni" data-g="tab-buscar" aria-haspopup="dialog"><span class="ni-i">${ic('buscar', 24)}</span><span class="ni-t">Buscar</span></button></li>
+    <li><a class="ni" href="${href('japon-viajes/')}" ${act === 'explorar' ? 'aria-current="page"' : ''}><span class="ni-i">${ic('brujula', 24)}</span><span class="ni-t">Explorar</span></a></li>
+    <li><button type="button" class="ni" data-g="tab-viaje" aria-haspopup="dialog"><span class="ni-i">${ic('corazon', 24)}</span><span class="ni-t">Mi viaje</span></button></li></ul>`;
+  actualizarDock();
+}
+movilMQ.addEventListener('change', () => pintarDock());
 export function pintarDock() {
   const d = $('#barra-movil'); if (!d) return;
   const p = rutaDe(); const a = accionPrincipal(p);
   const sinDock = !a;
+  if (a && usaTabs(p)) { pintarTabs(d, p); return; }
   d.className = 'dock'; d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'Ayuda y contacto');
   if (sinDock) { d.hidden = true; d.innerHTML = ''; document.body.classList.remove('con-barra'); document.documentElement.style.setProperty('--dock-h', '0px'); return; }
   const cta = a.url || href(a.h);
@@ -424,7 +442,8 @@ export function iniciarGlobales() {
     else if (k === 'ayuda-vista') { const d = $('#ayuda'); if (d && d._pintar) { d._pintar(g.dataset.v); if (g.dataset.v !== 'chat') { const t = $('.gp-t', d); t.tabIndex = -1; t.focus(); } } }
     else if (k === 'canal') simular(g.dataset.canal, g.closest('.dock') ? 'dock' : g.closest('#ayuda') ? 'ayuda' : g.closest('.contacto-g') ? 'contacto' : 'otro');
     else if (k === 'cerrar') { const d = g.closest('dialog'); if (d) d.close(); }
-    else if (k === 'buscar') abrirBusqueda();
+    else if (k === 'buscar' || k === 'tab-buscar') abrirBusqueda();
+    else if (k === 'tab-viaje') import('./mi-viaje.js').then((m) => m.abrirMiViaje(g));
     else if (k === 'indice') abrirIndiceDemo();
     else if (k === 'dock-mas') { const b = $('#dk-mas'), p = $('#dk-panel'); const ab = p.hidden; p.hidden = !ab; b.setAttribute('aria-expanded', String(ab)); }
     else if (k === 'subir') { window.scrollTo(0, 0); const m = $('#main'); if (m) m.focus({ preventScroll: true }); }
