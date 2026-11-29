@@ -332,3 +332,16 @@ dialog.reg pre{white-space:pre-wrap;font:14px/1.5 ui-monospace,monospace;backgro
 .lug b{font-size:16px}.lug small{font-size:13px;opacity:.9}
 @media(min-width:760px){.lugares{grid-template-columns:repeat(3,1fr)}.lug{aspect-ratio:4/3}.lug b{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.lug .art{transition:none}}
+/* Configurador japonal.lead.v1 */
+.recs{display:grid;gap:12px}
+.rec{position:relative;display:block}
+.rec input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.rec .caja{display:grid;gap:8px;padding:16px 18px;border:1.5px solid var(--linea);border-radius:14px;background:var(--paper)}
+.rec input:checked+.caja{border-color:var(--accion);background:#FBEDE8}
+.rec input:focus-visible+.caja{outline:3px solid var(--accion);outline-offset:2px}
+.porque{margin:0;padding-left:18px;font-weight:400}
+.mini-resu{display:none;margin:0 0 14px;border:1px solid var(--linea);border-radius:12px;background:var(--beige);padding:4px 14px}
+.mini-resu summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.mini-resu .resu{grid-template-columns:1fr}
+.json{background:#1d1a17;color:#f1ece6;padding:14px;border-radius:10px;overflow:auto;font-size:13px;max-height:360px}
+@media(max-width:759px){.mini-resu{display:block}.lateral{display:none}.prog li>span:last-child{font-size:13px}}
