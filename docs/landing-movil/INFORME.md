@@ -110,3 +110,6 @@ Clasificación: PRESENTABLE CON RESERVAS.
 ## Signos japoneses con «pum» al bajar
 - En «Japonés y costumbres» (frases y carteles) y en las frases de la home, cada signo japonés aparece al llegar a la pantalla: sale pequeño y borroso y salta a su tamaño con un pequeño rebote. Los que entran a la vez van escalonados (70 ms entre uno y otro). También funciona al cambiar de pestaña o filtrar.
 - Con «reducir movimiento» se ven directamente. Código en `assets/js/aparece-jp.js` y al final de `app.css`. Sin desbordes a 390 y 1280 px.
+
+## Entrada del ようこそ
+- Al abrir la web, las cuatro letras de ようこそ entran volando desde arriba y desde los lados, giran y se juntan en su sitio con un pequeño rebote (1,9 s en total). A los 3 s sigue el cambio al saludo de la hora. Con «reducir movimiento» aparecen quietas. Sin desbordes a 390 y 1280 px.
