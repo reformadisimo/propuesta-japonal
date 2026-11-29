@@ -23,7 +23,7 @@ const HERR = [
 ];
 
 export function signoHero() {
-  return `<div class="hs" data-hjc><span class="hs-es">Bienvenido</span><span class="hj-ro hs-ro" lang="ja-Latn" aria-label="Se pronuncia: Yōkoso (ようこそ)">${sil('Yōkoso')}</span>
+  return `<div class="hs" data-hjc><span class="hs-jp" lang="ja">ようこそ</span><span class="hs-t"><span class="hs-es">Bienvenido</span><span class="hj-ro hs-ro" lang="ja-Latn" aria-label="Se pronuncia: Yōkoso">${sil('Yōkoso')}</span></span>
     <button type="button" class="hs-b" data-hj="yokoso" data-t="ようこそ" data-l="0" aria-label="Escuchar: ようこそ, bienvenido">${'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 9v6h4l5 4V5L9 9H5z" fill="currentColor"/><path d="M17 8.5a5 5 0 010 7M19.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>'}<span>Escuchar</span></button><span class="sr hj-m" role="status" aria-live="polite"></span></div>`;
 }
 export function homeJapones() {

@@ -1359,3 +1359,4 @@ body.cargando #main{min-height:60vh}
 .hs .hj-ro.oyendo .jc-sil{color:#fff}
 .hs .hj-ro.oyendo .jc-sil.on{color:#ff5a4a;text-shadow:0 0 18px rgba(255,90,74,.45)}
 .hs .jc-sil{transition:color .12s}
+.hs .hs-t{gap:2px}.hs .hs-ro{font-size:clamp(28px,4.6vw,38px)}.hs .hs-jp{font-size:clamp(34px,5.6vw,48px);letter-spacing:.04em}
