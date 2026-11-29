@@ -1,6 +1,7 @@
 /* Capa común de la demo: canales, dock, ayuda, búsqueda, lectura, volver arriba y puente a la propuesta de Casiopea.
    Una sola configuración de canales, una sola capa modal abierta, nada en localStorage ni cookies. */
 import { RUTAS } from './data.js';
+import { EXPERIENCIAS_J, PARQUES, slug as slugPq } from './experiencias.js';
 import { ARTICULOS, SINONIMOS, FAMILIAS, EMPIEZA } from './guias-datos.js';
 import { BASE, esc, href, $, $$, log } from './util.js';
 import { ctx, guardarRetorno } from './ctx.js';
@@ -289,12 +290,24 @@ const INFO = [
   ['Tokio, a tu gusto', 'Mapa de barrios para elegir según tus gustos.', 'seleccion/tokio-a-tu-gusto/', 'mapa barrios tokio gustos jimbocho ginza'],
   ['Osaka más allá de Dotonbori', 'Borrador de plan: Nakazakicho y la calle Tenjinbashisuji.', 'seleccion/barrios-y-aficiones/osaka-mas-alla-de-dotonbori/', 'osaka dotonbori nakazakicho tenma tenjinbashisuji kuromon cafes mercado plan'],
 ];
+const COMBINADOS = [
+  ['Combinados: Japón con otro destino', 'Japón más unos días de playa en otro país.', 'japon-viajes/combinados/', 'combinados playa'],
+  ['Japón y Maldivas', 'Japón y unos días en un resort del atolón, con buceo y esnórquel.', 'japon-viajes/combinados/maldivas/', 'maldivas combinado playa resort atolon buceo snorkel'],
+  ['Japón y Okinawa', 'Japón y la isla de Okinawa, con playas y vida marina.', 'japon-viajes/combinados/okinawa/', 'okinawa combinado playa isla buceo'],
+  ['Japón y Bali', 'Japón y unos días en Bali.', 'japon-viajes/combinados/bali/', 'bali combinado playa indonesia'],
+  ['Japón y Tailandia', 'Japón y Tailandia en un mismo viaje.', 'japon-viajes/combinados/tailandia/', 'tailandia combinado bangkok phuket'],
+  ['Luna de miel en Japón', 'Rutas románticas para recién casados.', 'luna-de-miel-en-japon/', 'luna miel novios boda romantico'],
+  ['Luna de miel en Japón y Maldivas', 'Japón y un resort en Maldivas para recién casados.', 'luna-de-miel-en-japon/maldivas/', 'luna miel maldivas novios resort'],
+];
 let indiceBusq = null;
 function indiceDatos() {
   if (indiceBusq) return indiceBusq;
   indiceBusq = [
     ...RUTAS.map((r) => ({ g: 'Viajes', t: r.titulo + (r.dias ? ' · ' + r.dias + ' días' : ''), d: r.resumen || '', h: r.slug, k: norm(r.titulo + ' ' + (r.resumen || '') + ' ' + (r.chip || '')) })),
     ...ARTICULOS.map((a) => ({ g: 'Guías', t: a.t, d: a.r || '', h: a.slug + '/', k: norm(a.t + ' ' + a.k + ' ' + a.ciudad + ' ' + a.fam) })),
+    ...COMBINADOS.map(([t, d, h, k]) => ({ g: 'Viajes', t, d, h, k: norm(t + ' ' + d + ' ' + k) })),
+    ...EXPERIENCIAS_J.map((x) => ({ g: 'Experiencias', t: x.t, d: x.r, h: 'experiencias-japon/' + x.s + '/', k: norm(x.t + ' ' + x.r + ' ' + x.s.replace(/-/g, ' ')) })),
+    ...PARQUES.map((q) => ({ g: 'Experiencias', t: q.n, d: 'Parque en ' + q.l + '. ' + q.d, h: 'experiencias-japon/parques-atracciones-tematicos/' + slugPq(q.n) + '/', k: norm(q.n + ' ' + q.l + ' parque atracciones tematico') })),
     ...INFO.map(([t, d, h, k]) => ({ g: 'Información', t, d, h, k: norm(t + ' ' + d + ' ' + k) })),
   ];
   return indiceBusq;
@@ -322,12 +335,12 @@ function pintarResultados(q) {
   const r = buscar(q);
   if (r === null) { out.innerHTML = `<p class="gp-nota">Prueba con una ciudad, una ruta o una duda: Tokio, viajar en otoño, Japón en familia.</p>`; msg.textContent = ''; return; }
   if (!r.length) { out.innerHTML = `<p class="bus-vacio"><b>No encontramos resultados para esta búsqueda.</b> Prueba con una ciudad, con una sola palabra, o cuéntanos qué necesitas.</p><ul class="gp-enl"><li><a class="btn sec2" href="${href('viajar-a-japon/')}" data-g="resultado" data-grupo="Guías">Ver todas las guías</a></li><li><a class="btn sec2" href="${href('encuentra-tu-ruta/')}" data-g="resultado" data-grupo="Información">Encuentra tu ruta</a></li><li><button type="button" class="btn sec2" data-g="ayuda" data-origen="busqueda">Pedir ayuda</button></li></ul>`; msg.textContent = 'Sin resultados.'; return; }
-  const gr = ['Viajes', 'Guías', 'Información'];
+  const gr = ['Viajes', 'Experiencias', 'Guías', 'Información'];
   out.innerHTML = (busqParcial ? '<p class="gp-nota">No hay nada que contenga todas las palabras. Esto coincide con alguna de ellas:</p>' : '') + gr.map((g) => { const l = r.filter((x) => x.g === g).slice(0, 8); return l.length ? `<h3 class="sk-h" style="margin-top:14px">${g}</h3><ul class="sk-g">${l.map((x, i) => tarjetaBus(g, x.t, x.d, x.h, i)).join('')}</ul>` : ''; }).join('');
   msg.textContent = r.length === 1 ? '1 resultado.' : r.length + ' resultados.';
 }
 const TEMAS = [['Tokio', 'tokio'], ['Kioto', 'kioto'], ['Comer', 'comer'], ['Onsen', 'onsen'], ['Cuándo ir', 'cuando'], ['Presupuesto', 'precio']];
-const ICB = { Viajes: 'ruta', Guías: 'pagina', Información: 'info' };
+const ICB = { Viajes: 'ruta', Experiencias: 'ruta', Guías: 'pagina', Información: 'info' };
 const tarjetaBus = (g, t, d, h, i = 0) => `<li><a class="sk-c" href="${href(h)}" data-g="resultado" data-grupo="${g}" style="animation-delay:${i * 35}ms"><span class="sk-i">${ic(ICB[g] || 'pagina', 24)}</span><span><b>${esc(t)}</b>${d ? `<small>${esc(d)}</small>` : ''}</span></a></li>`;
 let pestBus = 'Viajes';
 function pintarInicioBus() {

@@ -10,7 +10,7 @@ const faq = (a) => a.map(([q, r]) => `<details class="faq-nat"><summary>${q}</su
 const enlaceOrig = (ruta) => `<a href="${ORIG}${ruta}" target="_blank" rel="noopener">japonal.com/${ruta}<span class="sr"> (se abre en otra pestaña)</span></a>`;
 const pend = (items, ruta) => `<div class="pendiente" role="note"><strong>Pendiente de validar con Japonal.</strong><ul>${items.map((t) => `<li>${t}</li>`).join('')}</ul><p class="peq suave" style="margin:8px 0 0">Contenido de ${enlaceOrig(ruta)}, resumido con palabras propias y consultado el ${CONSULTA}. Las fotografías de esta ficha están pendientes de autorización.</p></div>`;
 
-const CSS = `<style>
+export const CSS = `<style>
 .fx-res{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin:22px 0}
 .fx-res .panel{margin:0}.fx-res b{display:block;font-size:22px;line-height:1.2}.fx-res span{font-size:14px;opacity:.8}
 .fx-dias{margin:10px 0 0;padding-left:0;list-style:none;display:grid;gap:8px}

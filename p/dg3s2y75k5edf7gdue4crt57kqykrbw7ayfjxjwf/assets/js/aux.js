@@ -1,7 +1,7 @@
 /* Vistas auxiliares: mantienen la navegación coherente (sin enlaces muertos ni saltos a producción).
    Solo contienen texto de la propuesta y datos públicos atribuidos; el contenido real de Japonal se conserva con su URL actual. */
 import { CANALES, ic } from './globales.js';
-import { VISTAS_EXTRA } from './aux-extra.js';
+import { VISTAS_EXTRA, CSS as CSS_FX } from './aux-extra.js';
 const pag = (ante, h1, lead, cuerpo) => `<section class="sec"><div class="w" style="max-width:880px"><p class="ante">${ante}</p><h1>${h1}</h1><p class="lead">${lead}</p>${cuerpo}</div></section>`;
 const nota = (t) => `<p class="aviso-demo" role="note"><strong>Vista de demostración.</strong> ${t}</p>`;
 
@@ -35,9 +35,31 @@ export const VISTAS_AUX = {
     <p class="peq suave"><strong>No confundir con las guías de Japón.</strong> El Kit es el material de tu viaje concreto. Las <a href="${href('viajar-a-japon/')}">guías de Japón</a> son artículos abiertos para decidir y planificar.</p>
     <div class="pendiente" role="note"><strong>Material pendiente de Japonal.</strong><ul><li>Muestra real del Kit (documento o capturas autorizadas).</li><li>Capturas o vídeo de la app, con permiso.</li><li>Qué incluye exactamente cada Kit y cuándo se entrega.</li></ul><p class="peq suave" style="margin:6px 0 0">No inventamos capítulos, capturas ni funciones de la app: se usarán materiales que Japonal autorice.</p></div>
     <p style="margin-top:20px"><a class="btn" href="${href('como-trabajamos/')}">Descubre cómo lo preparamos</a> <a class="btn sec2" href="${href('viajar-a-japon/')}">Ver las guías de Japón</a></p>`) }),
-  'sobre-nosotros': ({ href }) => ({ titulo: 'Conócenos', html: pag('Conócenos', 'Personas que conocen Japón y escuchan tu idea.', 'Cuéntanos qué te ilusiona, cuánto tiempo tienes y cómo te gusta viajar. Ahí empieza tu ruta.',
-    `<p>Tu especialista prepara la ruta contigo y hay un equipo de apoyo durante el viaje.</p>
-    <div class="pendiente" role="note"><strong>Material pendiente de Japonal.</strong><ul><li>Fotografías reales del equipo, con su permiso.</li><li>Nombres y funciones de las personas que atienden al viajero.</li><li>Cómo es el acompañamiento en Japón: canal, idioma y horario.</li><li>Opiniones verificables de viajeros, con su consentimiento.</li></ul><p class="peq suave" style="margin:6px 0 0">No inventamos personas, cifras, testimonios ni promesas de disponibilidad.</p></div><p><a class="btn" href="${href('disenad-vuestro-viaje/')}">Diseña tu viaje</a></p>`) }),
+  'sobre-nosotros': ({ href }) => ({ titulo: 'Conócenos', html: pag('Conócenos', 'Personas que conocen Japón y escuchan tu idea.', 'Un especialista diseña el viaje contigo, el equipo de atención lo prepara y, en Japón, te acompañan por WhatsApp en español.',
+    `${CSS_FX}<div class="fx-res"><div class="panel"><span>Equipo</span><b>40 personas</b><span>En 2024 eran 26</span></div><div class="panel"><span>Valoración en Google</span><b>4,8 sobre 5</b><span>Más de 500 opiniones</span></div><div class="panel"><span>Viajes a medida en 2025</span><b>Más de 700</b><span>Fundada en 2019</span></div></div>
+    <p class="peq suave">Cifras que Japonal publica en japonal.com/sobre-nosotros (consultada el 29-11-2026). No las hemos verificado de forma independiente.</p>
+    <h2>Cómo empezó</h2>
+    <ol class="fx-dias">
+      <li><b>2019</b><span>Armando Pacheco funda Japonal tras un viaje a Japón que cambió su rumbo. Antes trabajó casi cinco años en el sector farmacéutico.</span></li>
+      <li><b>2022</b><span>Japón reabre tras la pandemia: la agencia acompaña a sus viajeros y retoma los viajes.</span></li>
+      <li><b>2024</b><span>El equipo llega a 26 personas y nace A Corea, la agencia para viajar a Corea.</span></li>
+      <li><b>2025</b><span>Más de 700 viajes a medida en el año, con la misma personalización.</span></li>
+      <li><b>2026</b><span>Empieza a diseñar viajes a Japón para viajeros de México, abre Chinalia, especializada en China, y el equipo llega a 40 personas.</span></li>
+    </ol>
+    <h2 style="margin-top:28px">Lo que guía al equipo</h2>
+    <div class="fx-dos"><div class="panel"><h3 style="margin-top:0">Ikigai</h3><p>Japón es lo que impulsa al equipo y da sentido a su trabajo.</p></div><div class="panel"><h3 style="margin-top:0">Omotenashi</h3><p>Hospitalidad japonesa: atender los detalles antes de que el viajero los pida.</p></div><div class="panel"><h3 style="margin-top:0">Kaizen</h3><p>Mejora continua a partir de lo que cuentan los viajeros al volver.</p></div></div>
+    <h2 style="margin-top:28px">Quién hace qué</h2>
+    <p>Japonal publica 37 perfiles con foto y biografía. Aquí se resumen por áreas; las fotos y las biografías se incorporarían con permiso de cada persona.</p>
+    <ul><li><b>Dirección y áreas corporativas (7):</b> Armando Pacheco, fundador y CEO, y las áreas de operaciones, ventas, finanzas, personas y cultura, SEO y crecimiento, y contabilidad.</li>
+    <li><b>Especialistas en viajes (13):</b> diseñan la ruta contigo, con dos líderes de equipo.</li>
+    <li><b>Reservas, logística y diseño (7):</b> reservas, logística, ilustración y contenidos.</li>
+    <li><b>Atención al viajero (7):</b> resuelven dudas antes y después de reservar.</li>
+    <li><b>Asistencia en Japón (3):</b> te atienden por WhatsApp durante el viaje.</li></ul>
+    <p class="peq suave">La página original habla de 40 personas y muestra 37 perfiles; Japonal debe confirmar la cifra que quiere publicar.</p>
+    <h2 style="margin-top:28px">Equipo en Tokio</h2>
+    <p>Parte del equipo vive en Tokio y atiende a los viajeros por WhatsApp. El resto viaja a Japón con frecuencia para probar hoteles, rutas y experiencias.</p>
+    <p class="btn-fila" style="margin-top:22px"><a class="btn" href="${href('disenad-vuestro-viaje/')}">Diseña tu viaje</a> <a class="btn sec2" href="${href('contacto/')}">Contacto</a> <a class="btn sec2" href="${href('opiniones/')}">Opiniones de viajeros</a></p>
+    <div class="pendiente" role="note"><strong>Material pendiente de Japonal.</strong><ul><li>Fotografías y biografías del equipo, con permiso de cada persona.</li><li>Fotos de ferias y de viajeros, con consentimiento.</li><li>Cifra definitiva de personas (40 en el texto, 37 perfiles).</li></ul><p class="peq suave" style="margin:6px 0 0">No inventamos personas, fotos ni testimonios.</p></div>`) }),
   contacto: ({ href }) => ({ titulo: 'Contacto', html: pag('Contacto', 'Hablemos de tu viaje.', 'Cuéntanos qué necesitas y elige cómo continuar. Si ya tienes una idea, la solicitud te ayuda a contarla sin tenerlo todo cerrado.',
     `${nota('Las acciones de esta página son una demostración. No se ha iniciado ninguna llamada ni enviado ningún mensaje.')}
     <ul class="canales contacto-g">
