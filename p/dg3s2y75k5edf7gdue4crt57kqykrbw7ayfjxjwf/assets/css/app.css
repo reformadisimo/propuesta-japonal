@@ -984,3 +984,5 @@ p:has(>.btn+.btn)>.btn{margin:0}
 
 .jc-tabs{scroll-margin-top:76px}
 @media(max-width:560px){.jc-tabs{gap:8px;margin:10px 0 14px}.jc-tab{min-height:0;padding:10px 12px}.jc-tab small{display:none}.jc-tab b{font-size:15px}}
+.jc-d-oir{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+@media(max-width:560px){.jc-d-oir .btn{flex:1 1 auto;min-height:44px;padding:0 14px;font-size:15px}}
