@@ -115,7 +115,7 @@ A confirmar por Japonal antes de presentar (si falta, el PDF dice qué hacer):
 - [ ] Precios «desde», contratación (antelación, depósitos, cancelación, seguros), atención en Tokio (no afirmar 24/7), alojamiento y logística «según propuesta», prueba social con permisos, oferta secundaria (combinados, manga y anime, Kumano Kodo, México, financiación), canales de contacto exactos
 Ya cubierto en parte por otros apartados: popups y orientadores (E), muestra, elementos globales, configurador (D 1-5, comprobar A01-A11 aquí), menú con Experiencias (B).
 
-## H. PDF «Japón en el bolsillo, 15 fichas y propuesta» (22 págs, recibido 29-nov 15:53; Ig: «ya sé que son muchas cosas, no te olvides de nada»)
+## H. [HECHO 29-nov, ver docs/BOLSILLO-VERIFICACION.md; falta validar con Japonal y enlaces del otro chat] PDF «Japón en el bolsillo, 15 fichas y propuesta» (22 págs, recibido 29-nov 15:53; Ig: «ya sé que son muchas cosas, no te olvides de nada»)
 Reparto decidido por mí (Ig puede cambiarlo): YO construyo la guía como página estática `japon-en-el-bolsillo/` (como los orientadores), con datos en `assets/bolsillo/`, y el bloque de la propuesta. EL OTRO CHAT solo enlaza desde la navegación y añade la ruta estática. JAPONAL valida enlaces, teléfonos y textos. Sin tocar producción, sin enviar datos, noindex.
 Inventario (estado: todo [ ] salvo que diga lo contrario):
 H1 Decisión estratégica (p.2)
