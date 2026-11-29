@@ -7,7 +7,7 @@ import { ctx } from './ctx.js';
 const VACIO = () => ({ comp: '', adultos: 2, menores: 0, bebes: 0, intereses: [], ritmo: '', precision: '', salida: '', regreso: '', mes: '', anio: '', estacion: '', flexible: false, durModo: '', durN: '', vuelos: '', ciudad: '', pres: '', notas: '', nombre: '', apellido: '', correo: '', canal: '', telefono: '', privacidad: false, marketing: false, ruta: '', alt: '', ejemplo: false });
 export let brief = VACIO();
 const S = { sub: 0, fase: 'form', volver: false, simError: false, preparando: false, conocidos: {}, avisoVuelos: false, recibo: null, payload: null };
-export function resetBrief() { brief = VACIO(); Object.assign(S, { sub: 0, fase: 'form', volver: false, simError: false, preparando: false, conocidos: {}, avisoVuelos: false, recibo: null, payload: null }); ctx.conf = {}; ctx.confAplicado = false; }
+export function resetBrief() { ctx.ideas = []; brief = VACIO(); Object.assign(S, { sub: 0, fase: 'form', volver: false, simError: false, preparando: false, conocidos: {}, avisoVuelos: false, recibo: null, payload: null }); ctx.conf = {}; ctx.confAplicado = false; }
 
 const SECC = ['Tu idea', 'Fechas y duración', 'Preferencias y presupuesto', 'Contacto y resumen'];
 const L = {
@@ -143,13 +143,17 @@ function textoFechas() {
   return base && b.precision !== 'unknown' && b.flexible ? base + ' (flexible)' : base;
 }
 function textoDur() { const b = brief; if (!b.durModo) return ''; if (b.durModo === 'orienten') return 'Prefiero que me orientéis'; return `${b.durN} ${b.durModo === 'noches' ? 'noches en Japón' : b.durModo === 'destino' ? 'días en Japón' : 'días en total'} (provisional)`; }
+/* Ideas guardadas en las guías (en memoria). Solo viajan las que la persona deja marcadas para compartir; van en notes, sin ampliar el contrato. */
+const ideasCompartidas = () => (ctx.ideas || []).filter((i) => i.compartir);
+function notasPayload(b) { const n = b.notas.trim(); const ids = ideasCompartidas().map((i) => i.titulo); return [n, ids.length ? 'Ideas guardadas de las guías: ' + ids.join('; ') : ''].filter(Boolean).join('\n') || null; }
 function resumenHtml(edit = true) {
   const b = brief; const e = (n) => edit ? n : undefined;
   const gente = `${b.adultos} adulto${b.adultos > 1 ? 's' : ''}${b.menores ? `, ${b.menores} menor${b.menores > 1 ? 'es' : ''}` : ''}${b.bebes ? `, ${b.bebes} bebé${b.bebes > 1 ? 's' : ''}` : ''}`;
   return `<div class="resu">
     ${filaResu('Tu idea', [['Viaje', vv(L.comp[b.comp])], ['Personas', gente], ['Intereses', b.intereses.length ? esc(b.intereses.map((i) => L.int[i]).join(', ')) : vv('')], ['Ritmo', vv(L.ritmo[b.ritmo])], ['Ruta de partida', vv(nombreRuta(b.ruta))]], e(0))}
     ${filaResu('Fechas y duración', [['Fechas', vv(textoFechas())], ['Duración', vv(textoDur())]], e(2))}
-    ${filaResu('Vuelos y presupuesto', [['Vuelos', vv(L.vuelos[b.vuelos])], ['Salida', vv(b.ciudad)], ['Presupuesto', vv(L.pres[b.pres])]], e(4))}</div>`;
+    ${filaResu('Vuelos y presupuesto', [['Vuelos', vv(L.vuelos[b.vuelos])], ['Salida', vv(b.ciudad)], ['Presupuesto', vv(L.pres[b.pres])]], e(4))}
+    ${ideasCompartidas().length ? filaResu('Ideas de las guías', [['Compartes', esc(ideasCompartidas().map((i) => i.titulo).join('; '))]], undefined) : ''}</div>`;
 }
 function sub6() {
   const r = recomendar(); const b = brief;
@@ -231,7 +235,7 @@ export function buildPayload() {
     origin: { city: b.ciudad.trim() || null, airport_iata: null },
     budget: { status: decl ? 'range' : 'unknown', currency: 'EUR', basis: 'per_person', min: decl ? rng[0] : null, max: decl ? rng[1] : null, flight_scope: scope, is_declared: decl,
       group_reference: decl && rng[0] ? { min: rng[0] * b.adultos, max: rng[1] ? rng[1] * b.adultos : null, adults: b.adultos, is_quote: false } : null },
-    interests: [...b.intereses], pace: b.ritmo || 'unknown', notes: b.notas.trim() || null,
+    interests: [...b.intereses], pace: b.ritmo || 'unknown', notes: notasPayload(b),
     contact: null,
     consent: { privacy_acknowledged: null, privacy_notice_version: null, marketing_opt_in: false, marketing_notice_version: null, attribution_consent: false },
     source: { origin: 'how_it_works', utm: null, referrer_domain: null },

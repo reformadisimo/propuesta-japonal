@@ -1,6 +1,7 @@
 import { FILTROS, ORDEN_FILTROS, RUTAS, OPCIONES_CONFIGURADOR, INCLUIDO, NO_INCLUIDO, EXPERIENCIAS, FAQ_FICHA, FAQ_HOME, FAQ_EXPLORADOR, FAQ_PROCESO, FAQ_SOLICITUD, PASOS_PROCESO, FORMATO_EUR, VERIFICADO } from './data.js';
 import { art, icono } from './art.js';
 import { VISTAS_AUX } from './aux.js';
+import { vistaGuias } from './guias.js';
 import { initForm, vistaSolicitud, resetBrief, brief } from './form.js';
 import { vistaConfigurador } from './config.js';
 import { ctx } from './ctx.js';
@@ -12,7 +13,7 @@ export { BASE, esc, href, $, $$, REGISTRO, log };
 const NAV = [
   { t: 'Viajes', h: 'japon-viajes/', sub: [['Explora las rutas', 'japon-viajes/', 'Compara duración y estilo'], ['Luna de miel', 'luna-de-miel-en-japon/', 'A vuestro ritmo'], ['Japón en familia', 'japon-viajes/familia/', 'Rutas pensadas para quienes viajáis'], ['Encuentra tu ruta', 'encuentra-tu-ruta/', 'Dos opciones para decidir']] },
   { t: 'Cómo trabajamos', h: 'como-trabajamos/' },
-  { t: 'Guía de Japón', h: 'guia-de-japon/' },
+  { t: 'Guías de Japón', h: 'viajar-a-japon/' },
   { t: 'Conócenos', h: 'sobre-nosotros/' },
 ];
 const LOGO = (c = '') => `<img class="${c}" src="${href('assets/img/logo.png')}" width="280" height="81" alt="Japonal">`;
@@ -40,7 +41,7 @@ function pintarShell() {
   <footer class="pie-sitio" id="pie"><div class="w"><div class="cols">
     <div>${LOGO()}<p class="peq" style="margin-top:12px">Viajes a Japón a medida, siempre acompañados.</p><p class="peq">Demo de rediseño de Casiopea 360. Precios y condiciones: referencias públicas de Japonal verificadas el ${VERIFICADO}; se revalidan antes de publicar.</p></div>
     <div><h2>Viajes</h2><ul><li><a href="${href('japon-viajes/')}">Explora las rutas</a></li><li><a href="${href('luna-de-miel-en-japon/')}">Luna de miel</a></li><li><a href="${href('japon-viajes/familia/')}">En familia</a></li><li><a href="${href('encuentra-tu-ruta/')}">Encuentra tu ruta</a></li></ul></div>
-    <div><h2>Japonal</h2><ul><li><a href="${href('como-trabajamos/')}">Cómo trabajamos</a></li><li><a href="${href('guia-de-japon/')}">Guía de Japón</a></li><li><a href="${href('sobre-nosotros/')}">Conócenos</a></li><li><a href="${href('contacto/')}">Contacto</a></li></ul></div>
+    <div><h2>Japonal</h2><ul><li><a href="${href('como-trabajamos/')}">Cómo trabajamos</a></li><li><a href="${href('viajar-a-japon/')}">Guías de Japón</a></li><li><a href="${href('guia-de-japon/')}">Guía y app del viaje</a></li><li><a href="${href('sobre-nosotros/')}">Conócenos</a></li><li><a href="${href('contacto/')}">Contacto</a></li></ul></div>
     <div><h2>Legal y demo</h2><ul><li><a href="${href('privacidad/')}">Política de privacidad</a></li><li><a href="${href('aviso-legal/')}">Aviso legal</a></li><li><a href="${href('demo/')}">Acerca de esta demo</a></li><li><button type="button" class="link-btn" id="ver-registro" style="color:#F5EEE4">Registro local de la demo</button></li></ul></div>
   </div></div></footer>
   <dialog class="reg" id="dlg-reg" aria-labelledby="dlg-reg-t"><h2 id="dlg-reg-t" style="font-size:22px">Registro local de la demo</h2><p class="peq suave">Solo identificadores y valores enumerados, en memoria. Nada se envía a ningún sitio y se borra al recargar.</p><pre id="reg-pre"></pre><button type="button" class="btn sec2" id="dlg-reg-c">Cerrar</button></dialog>`;
@@ -194,7 +195,7 @@ function vistaHome() {
   </div></section>
   <section class="sec alt"><div class="w dos">
     <div><h2>Personas que conocen Japón y escuchan tu idea.</h2><p class="lead">Cuéntanos qué te ilusiona, cuánto tiempo tienes y cómo te gusta viajar. Ahí empieza tu ruta.</p><p><a class="btn sec2" href="${href('sobre-nosotros/')}">Conoce Japonal</a></p></div>
-    <div><h2>Empieza a ponerle forma.</h2><ul class="listado"><li><a class="enlace" href="${href('viajar-a-japon/#cuando')}">Cuándo viajar a Japón</a></li><li><a class="enlace" href="${href('viajar-a-japon/#cuanto')}">Cuánto puede costar</a></li><li><a class="enlace" href="${href('viajar-a-japon/#que-ver')}">Qué ver y hacer</a></li></ul></div>
+    <div><h2>Empieza a ponerle forma.</h2><ul class="listado"><li><a class="enlace" href="${href('viajar-a-japon/cuando-viajar-a-japon/')}">Cuándo viajar a Japón</a></li><li><a class="enlace" href="${href('viajar-a-japon/cual-es-el-precio-de-un-viaje-a-japon/')}">Cuánto puede costar</a></li><li><a class="enlace" href="${href('viajar-a-japon/que-ver-en-japon/')}">Qué ver y hacer</a></li></ul></div>
   </div></section>
   <section class="sec"><div class="w" style="max-width:860px"><h2>Dudas habituales</h2>${acordeon(FAQ_HOME, 'fh')}</div></section>
   <section class="sec alt"><div class="w" style="text-align:center"><h2>¿Cómo imaginas tu Japón?</h2><p class="lead" style="margin-inline:auto">Cuéntanos tu idea y demos forma al viaje.</p><p style="margin-top:20px"><a class="btn" href="${href('disenad-vuestro-viaje/')}">Diseña tu viaje</a></p></div></section>`;
@@ -377,6 +378,7 @@ export function pintarRuta({ restaurar = false } = {}) {
   else if (p === 'como-trabajamos') html = vistaProceso(), post = () => ligarAcordeones();
   else if (p === 'disenad-vuestro-viaje') { html = vistaSolicitud(); post = () => { initForm(); ligarAcordeones(); }; }
   else if (p === 'encuentra-tu-ruta') { const v = vistaConfigurador(); html = v.html; post = v.post; }
+  else if (vistaGuias(p)) { const v = vistaGuias(p); html = v.html; titulo = v.titulo; post = v.post || null; }
   else if (VISTAS_AUX[p]) { const v = VISTAS_AUX[p]({ esc, href, art, icono, acordeon }); html = v.html; titulo = v.titulo + ' | Japonal'; post = v.post || null; }
   else html = vistaNoEncontrada(), titulo = 'Página no encontrada | Japonal';
   main.innerHTML = html; document.title = (titulo || 'Japonal') + (titulo && titulo.includes('Demo') ? '' : '');

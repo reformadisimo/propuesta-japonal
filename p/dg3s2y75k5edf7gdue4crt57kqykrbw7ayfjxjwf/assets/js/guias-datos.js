@@ -1,0 +1,90 @@
+/* Inventario editorial de la demo (programa E01-E60 del plan SEO, 29/11/2026).
+   Solo títulos, URLs, familia, estado y la decisión que resuelve cada pieza. No contiene textos de artículos, precios,
+   horarios, disponibilidad, autores ni experiencia personal. Las URLs reales de Japonal no cambian por recategorizar. */
+export const FAMILIAS = [
+  { id: 'plan', t: 'Planifica tu viaje', d: 'Presupuesto, duración, transporte, alojamiento y dinero.', sub: 'Presupuesto · Duración · Transporte · Alojamiento · Dinero · Conectividad' },
+  { id: 'ciudades', t: 'Ciudades y barrios', d: 'Qué ver en cada ciudad y cómo organizarla por zonas.', sub: 'Tokio · Kioto · Osaka · Barrios · Otras ciudades' },
+  { id: 'rutas', t: 'Rutas y excursiones', d: 'Primeras rutas, excursiones y cómo combinar destinos.', sub: 'Primera ruta · Excursiones · Regiones · Días y noches' },
+  { id: 'comer', t: 'Comer en Japón', d: 'Platos, mercados, cafés y cómo encajar las comidas en la ruta.', sub: 'Platos · Restaurantes · Mercados · Café · Reservas y horarios' },
+  { id: 'exp', t: 'Experiencias', d: 'Onsen, ryokan, templos, cultura y planes con entrada.', sub: 'Onsen · Ryokan · Templos · Cultura · Talleres · Ocio' },
+  { id: 'cuando', t: 'Cuándo viajar', d: 'Estaciones, meses y qué cambia según la época.', sub: 'Estaciones · Meses · Floración · Otoño · Calendario' },
+];
+export const CIUDADES = ['Tokio', 'Kioto', 'Osaka', 'Nara', 'Hiroshima', 'Hakone', 'Fuji', 'Takayama', 'Kanazawa', 'Todo Japón'];
+
+/* [E, semana, estado(a=actualizar existente, c=crear si se confirma hueco), familia, ciudad, título, url real, decisión que resuelve, etiquetas] */
+const D = [
+['E01',1,'a','plan','Todo Japón','Cuánto cuesta viajar a Japón: presupuestos y decisiones que cambian el precio','/viajar-a-japon/cual-es-el-precio-de-un-viaje-a-japon/','Entender qué incluye cada referencia de precio y qué decisiones lo mueven, sin confundir un ejemplo con una cotización.','presupuesto precio coste cuanto vuelos noches'],
+['E02',1,'a','plan','Todo Japón','Cuántos días dedicar a Japón: elegir entre 10, 12, 15 y 21','/l/cuantos-dias-ir-a-japon/','Comparar noches útiles, días de vuelo y ritmo, y ver a qué se renuncia al sumar destinos.','duracion dias noches semanas'],
+['E03',1,'a','rutas','Todo Japón','Qué ver en Japón en un primer viaje: cómo elegir destinos','/viajar-a-japon/que-ver-en-japon/','Elegir destinos para un primer viaje y conducir a la ruta que encaje.','primer viaje destinos imprescindibles'],
+['E04',2,'a','cuando','Todo Japón','Cuándo viajar a Japón: elegir época según tu viaje','/viajar-a-japon/cuando-viajar-a-japon/','Elegir época según lo que quieres vivir, separando previsión de fecha confirmada.','epoca estaciones meses temporada clima'],
+['E05',3,'a','ciudades','Tokio','Qué ver en Tokio: rutas por barrios sin cruzar la ciudad cada día','/l/que-ver-en-tokio/','Organizar la visita por zonas para no cruzar la ciudad cada día.','tokyo tokio barrios que ver'],
+['E06',9,'a','rutas','Todo Japón','Japón en 15 días: ruta base, alternativas y ritmo realista','/japon-viajes/japon-al-completo/','Distinguir la ruta base de sus variantes y verificar el alcance de cada propuesta (ficha comercial).','15 dias ruta completo itinerario'],
+['E07',5,'a','ciudades','Kioto','Qué ver en Kioto: organizar templos y barrios por zonas','/l/que-ver-en-kioto/','Ordenar templos y barrios por zonas para recorrer Kioto con calma.','kyoto kioto templos barrios que ver'],
+['E08',6,'a','ciudades','Osaka','Qué ver en Osaka: ciudad, gastronomía y excursiones sin sobrecargar la ruta','/l/que-ver-en-osaka/','Decidir qué cabe en Osaka y qué excursiones encajan sin sobrecargar.','osaka que ver excursiones'],
+['E09',11,'a','comer','Todo Japón','Qué comer en Japón: platos y experiencias para tu viaje','/viajar-a-japon/comida-japon/','Conocer platos y cultura culinaria; la organización de las comidas está en la guía práctica.','platos comida gastronomia cultura'],
+['E10',4,'a','comer','Todo Japón','Comer en Japón, sin complicarte el viaje','/l/comer-en-japon/','Organizar las comidas por zonas, presupuesto y forma de reservar.','comer comida restaurantes reservas presupuesto'],
+['E11',10,'a','comer','Osaka','Dónde comer en Osaka: barrios, platos y selección verificada','/l/que-comer-en-osaka/','Elegir barrios y platos de Osaka; solo con locales verificados.','osaka comer takoyaki barrios'],
+['E12',4,'a','comer','Tokio','Ramen durante tu viaje: estilos y cómo elegir un local','/l/el-mejor-ramen-de-japon/','Entender los estilos de ramen y cómo elegir local durante el viaje.','ramen fideos tokyo tokio'],
+['E13',11,'a','comer','Kioto','Mercado Nishiki: qué probar y cómo incluirlo en tu visita a Kioto','/l/mercado-nishiki/','Decidir qué probar en el mercado y cómo encajarlo en la jornada.','nishiki mercado kioto kyoto'],
+['E14',5,'a','exp','Kioto','Kinkakuji: planificar la visita y combinarla con el norte de Kioto','/l/kinkakuji/','Planificar la visita y combinarla con otras paradas del norte de Kioto.','kinkakuji templo pabellon dorado kioto kyoto'],
+['E15',8,'a','plan','Todo Japón','Cómo moverse por Japón: elegir transporte según tu ruta','/viajar-a-japon/como-moverse-por-japon/','Elegir entre medios de transporte según la ruta.','transporte tren avion autobus moverse'],
+['E16',8,'a','plan','Todo Japón','Japan Rail Pass: qué cambió y cómo valorar si encaja en tu ruta','/l/subida-precio-japan-rail-pass/','Valorar si el pase encaja en una ruta concreta, con condiciones comprobadas.','jr pass japan rail pass tren pase'],
+['E17',7,'a','exp','Todo Japón','Dormir en un ryokan: cómo elegir la experiencia adecuada','/l/ryokan-alojamiento-tradicional-japones/','Elegir una experiencia de ryokan adecuada al viaje.','ryokan alojamiento tradicional dormir'],
+['E18',1,'c','plan','Tokio','Dónde alojarse en Tokio: elegir zona por tu itinerario','/l/donde-alojarse-en-tokio/','Elegir zona de alojamiento según el itinerario. Condicionada a inventario e intención.','hotel alojarse dormir tokyo tokio zona'],
+['E19',4,'c','comer','Tokio','Dónde comer en Tokio: una selección útil según tu recorrido','/l/donde-comer-en-tokio/','Elegir dónde comer según el recorrido; solo con locales validados.','restaurantes tokyo tokio comer'],
+['E20',2,'c','plan','Todo Japón','Viajar a Japón con niños: ritmo, alojamientos y decisiones prácticas','/l/viajar-a-japon-con-ninos/','Ajustar ritmo, alojamientos y decisiones al viajar con niños; separa lo informativo de la ficha de familia.','ninos familia hijos menores'],
+['E21',3,'a','ciudades','Tokio','Barrios de Tokio: elige las zonas que encajan con tu viaje','/l/barrios-tokio/','Comparar barrios y entender su relación, sin repetir el itinerario general.','barrios tokyo tokio zonas'],
+['E22',3,'a','ciudades','Tokio','Shinjuku: qué ver y cómo organizar un día','/l/shinjuku/','Resolver una jornada en un barrio concreto.','shinjuku tokyo tokio barrio'],
+['E23',4,'a','comer','Tokio','Cafeterías de Tokio: una selección por barrios','/l/mejores-cafeterias-en-tokio/','Encontrar una pausa de café cerca del recorrido.','cafeterias cafe tokyo tokio'],
+['E24',12,'a','rutas','Tokio','Excursiones desde Tokio: elige según tus días y tu ritmo','/l/excursiones-desde-tokio/','Comparar salidas de un día antes de decidir.','excursiones desde tokio tokyo hakone'],
+['E25',5,'a','rutas','Kioto','Excursiones desde Kioto: cómo elegir sin sobrecargar el viaje','/l/excursiones-desde-kioto/','Elegir una salida desde Kioto sin sobrecargar.','excursiones desde kioto kyoto uji'],
+['E26',6,'a','rutas','Osaka','Excursiones desde Osaka: decide cuáles encajan en tu ruta','/l/excursiones-desde-osaka/','Decidir qué excursiones encajan desde Osaka.','excursiones desde osaka nara'],
+['E27',6,'a','rutas','Nara','Qué ver en Nara: organiza una visita con tiempo para disfrutar','/l/que-ver-en-nara/','Preparar la visita local a Nara.','nara ciervos que ver'],
+['E28',10,'a','rutas','Hiroshima','Hiroshima y Miyajima: cómo combinarlas en tu ruta','/l/hiroshima-y-miyajima/','Decidir cómo combinar ambos destinos.','hiroshima miyajima isla'],
+['E29',9,'a','ciudades','Kanazawa','Qué ver en Kanazawa: encájala en tu ruta por Japón','/l/kanazawa/','Organizar la estancia en la ciudad y su lugar en la ruta.','kanazawa que ver'],
+['E30',9,'a','ciudades','Takayama','Qué ver en Takayama: ciudad, mercados y alrededores','/l/takayama/','Decidir visitas y duración local.','takayama alpes que ver'],
+['E31',7,'a','rutas','Hakone','Hakone: qué hacer y cómo encajarlo en tu viaje','/l/hakone/','Entender la visita y sus recorridos.','hakone fuji onsen que hacer'],
+['E32',10,'a','plan','Todo Japón','Hoteles en Japón: elige alojamiento según tu viaje','/l/hoteles-en-japon/','Comparar tipos de alojamiento y condiciones.','hoteles alojamiento dormir'],
+['E33',8,'a','plan','Todo Japón','Viajar en tren por Japón: organiza trayectos, estaciones y equipaje','/l/viajar-en-tren-por-japon/','Uso práctico del tren durante el viaje.','tren shinkansen estaciones equipaje'],
+['E34',12,'a','plan','Todo Japón','Takkyubin: cómo organizar el envío de equipaje','/l/takkyubin/','Entender si el envío de equipaje encaja con los cambios de ritmo.','takkyubin equipaje maletas envio'],
+['E35',12,'a','plan','Todo Japón','Internet en Japón: elige conexión según tus necesidades','/l/internet-en-japon/','Comparar opciones de conectividad.','internet wifi esim sim conexion datos'],
+['E36',7,'a','exp','Todo Japón','Onsen en Japón: cómo elegir y preparar la experiencia','/l/onsen-aguas-termales-japon/','Entender la experiencia de onsen y comprobar condiciones.','onsen aguas termales banos'],
+['E37',2,'a','cuando','Todo Japón','Japón en otoño: elige ruta, fechas y experiencias','/l/japon-en-otono/','Elegir una temporada con sus diferencias regionales.','otono momiji hojas rojas'],
+['E38',2,'a','cuando','Todo Japón','Japón en primavera: prepara tu viaje más allá de la floración','/l/primavera-en-japon/','Planificar la estación sin depender de una fecha garantizada de floración.','primavera sakura cerezos floracion'],
+['E39',11,'a','plan','Todo Japón','Pagar en Japón: combina efectivo, tarjetas y otros medios','/l/pagar-en-japon/','Resolver los pagos del viaje.','pagar dinero efectivo tarjetas yen'],
+['E40',11,'c','comer','Kioto','Dónde comer en Kioto: elegir por zona y recorrido','/l/donde-comer-en-kioto/','Elegir dónde comer en Kioto por zona; solo con locales validados.','restaurantes kioto kyoto comer'],
+['E41',5,'c','plan','Kioto','Dónde alojarse en Kioto: zonas según tu ruta y ritmo','/l/donde-alojarse-en-kioto/','Elegir zona de alojamiento en Kioto.','hotel alojarse dormir kioto kyoto'],
+['E42',6,'c','plan','Osaka','Dónde alojarse en Osaka: Namba, Umeda y otras bases','/l/donde-alojarse-en-osaka/','Dar criterios y límites antes de recomendar hoteles.','hotel alojarse dormir osaka namba umeda'],
+['E43',12,'c','plan','Tokio','De Narita a Tokio: elegir traslado según tu zona','/l/aeropuerto-narita-a-tokio/','Elegir traslado desde el aeropuerto.','aeropuerto narita tokyo tokio traslado'],
+['E44',12,'c','plan','Tokio','De Haneda a Tokio: cómo llegar a tu zona de alojamiento','/l/aeropuerto-haneda-a-tokio/','Elegir traslado desde el aeropuerto.','aeropuerto haneda tokyo tokio traslado'],
+['E45',10,'c','plan','Osaka','Del aeropuerto de Kansai a Osaka: elegir la mejor conexión','/l/aeropuerto-kansai-a-osaka/','Elegir conexión desde el aeropuerto.','aeropuerto kansai osaka traslado'],
+['E46',8,'c','plan','Todo Japón','Suica para viajar por Japón: uso práctico y decisiones antes de salir','/l/tarjeta-suica-japon/','Entender el uso práctico de la tarjeta.','suica tarjeta transporte'],
+['E47',4,'c','comer','Tokio','Tsukiji: cómo visitar el mercado y organizar una parada gastronómica','/l/mercado-tsukiji/','Decidir cómo visitar el mercado y organizar la parada.','tsukiji mercado pescado tokyo tokio'],
+['E48',7,'c','rutas','Fuji','Kawaguchiko: decidir la visita y encajarla en una ruta por Japón','/l/kawaguchiko/','Decidir la visita y si compensa pasar la noche.','kawaguchiko fuji lagos'],
+['E49',5,'c','comer','Kioto','Pontocho: pasear y cenar en esta zona de Kioto','/l/pontocho-kioto/','Recorrido y criterios para cenar en la zona.','pontocho cenar kioto kyoto'],
+['E50',9,'c','plan','Takayama','Dónde alojarse en Takayama: elegir base y tipo de alojamiento','/l/donde-alojarse-en-takayama/','Diferenciar hoteles, ryokan y duración.','hotel alojarse dormir takayama'],
+['E51',2,'c','plan','Todo Japón','Alquilar coche en Japón: cuándo aporta valor a una ruta','/l/alquiler-coche-japon/','Decidir cuándo el coche aporta valor; con requisitos de fuentes actuales.','coche alquiler conducir'],
+['E52',8,'c','plan','Todo Japón','Reservar Shinkansen: elegir billete, asiento y condiciones','/l/reservar-shinkansen/','Elegir billete, asiento y condiciones.','shinkansen reservar billete asiento tren'],
+['E53',3,'c','exp','Tokio','teamLab Planets: decidir si encaja y preparar la visita','/l/teamlab-planets-tokio/','Decidir si encaja en una ruta y cómo prepararla.','teamlab planets arte digital tokyo tokio'],
+['E54',1,'c','exp','Tokio','Museo Ghibli: cómo planificar la visita sin improvisar la reserva','/l/museo-ghibli/','Planificar la visita; distinguir el museo de otros parques.','ghibli museo anime tokyo tokio'],
+['E55',6,'c','exp','Osaka','Universal Studios Japan: organizar la visita dentro del viaje','/l/universal-studios-japan/','Organizar la visita dentro de la ruta.','universal studios parque osaka'],
+['E56',10,'c','plan','Hiroshima','Dormir en Miyajima: cuándo compensa frente a Hiroshima','/l/dormir-en-miyajima/','Decidir cuándo compensa pasar la noche en la isla.','miyajima dormir hiroshima'],
+['E57',7,'c','exp','Hakone','Elegir ryokan en Hakone: ubicación, baños y ritmo de estancia','/l/ryokan-hakone/','Elegir ryokan en Hakone.','ryokan hakone onsen'],
+['E58',11,'c','comer','Takayama','Dónde comer en Takayama: una guía breve','/l/donde-comer-en-takayama/','Guía breve; solo si hay información propia validada.','restaurantes takayama comer'],
+['E59',9,'c','comer','Kanazawa','Dónde comer en Kanazawa: elegir según tu ritmo','/l/donde-comer-en-kanazawa/','Elegir dónde comer; solo si no duplica la guía urbana.','restaurantes kanazawa comer'],
+['E60',3,'c','exp','Tokio','Akihabara: qué ver según tus intereses y el tiempo disponible','/l/akihabara/','Decidir qué ver según intereses y tiempo.','akihabara anime manga tokyo tokio'],
+];
+export const ARTICULOS = D.map(([e, sem, est, fam, ciudad, t, u, r, k]) => ({ e, sem, est: est === 'a' ? 'existente' : 'condicionada', fam, ciudad, t, u, r, k, slug: u.replace(/^\/|\/$/g, '') }));
+/* Estructura H2 propuesta por el plan para E01 y E02 (resto: se define con el especialista). */
+export const H2 = {
+  E01: ['Qué incluye cada referencia de precio', 'Cómo cambian el coste la duración, la época y el alojamiento', '10, 12 o 15 días: compara con el mismo criterio', 'Qué gastos conviene prever aparte', 'Cómo ajustar el viaje a lo que te importa', 'Dudas antes de pedir una propuesta'],
+};
+export const EMPIEZA = ['l/que-ver-en-tokio', 'l/comer-en-japon', 'viajar-a-japon/cuando-viajar-a-japon'];
+/* Sinónimos controlados: cada palabra buscada también acepta estas equivalentes (tras quitar tildes y mayúsculas). */
+export const SINONIMOS = {
+  tokyo: ['tokio'], tokio: ['tokyo'], kyoto: ['kioto'], kioto: ['kyoto'], jr: ['japan rail pass', 'rail pass'], pase: ['japan rail pass'],
+  hotel: ['hoteles', 'alojarse', 'alojamiento'], hoteles: ['hotel', 'alojarse', 'alojamiento'], dormir: ['alojarse', 'alojamiento', 'ryokan'],
+  wifi: ['internet', 'esim'], sim: ['internet', 'esim'], cerezos: ['sakura', 'primavera', 'floracion'], sakura: ['cerezos', 'floracion'],
+  precio: ['cuesta', 'presupuesto', 'coste'], cuanto: ['cuesta', 'presupuesto'], barato: ['presupuesto'], restaurante: ['restaurantes', 'comer'], restaurantes: ['comer'],
+  comida: ['comer', 'platos'], ninos: ['familia'], hijos: ['ninos', 'familia'], bullet: ['shinkansen'], aeropuerto: ['narita', 'haneda', 'kansai'],
+};
