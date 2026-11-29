@@ -1,5 +1,4 @@
 /* Motor del orientador de traslado. Sin dependencias, sin almacenamiento, sin datos personales ni analítica. */
-import { FUENTES } from './datos-narita.js';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const refs = (fs) => fs.map((f) => `<a class="or-ref" href="#fuente-${f}" aria-label="Fuente ${f.slice(1)}">${f.slice(1)}</a>`).join('');
 
@@ -43,15 +42,15 @@ export function iniciar(D, raiz, base) {
     }
     const nose = resp.zona === 'nose';
     let lista = calcular();
-    const mostrar = nose ? lista.filter((r) => r.id !== 'taxi').slice(0, 4) : lista.filter((r) => r.total > 0 || r.id === lista[0].id).slice(0, 3);
+    const mostrar = nose ? lista.filter((r) => !(D.sinZona || ['taxi']).includes(r.id)).slice(0, 4) : lista.filter((r) => r.total > 0 || r.id === lista[0].id).slice(0, 3);
     est.textContent = nose ? 'Sin saber la zona, no podemos recomendar una sola opción.' : `Te recomendamos mirar ${mostrar.length === 1 ? 'esta opción' : 'estas ' + mostrar.length + ' opciones'}.`;
     res.innerHTML = `${nose ? `<aside class="or-aviso"><b>Antes de elegir traslado, elige la zona.</b> Cada tren y autobús llega bien a unos barrios y mal a otros. <a href="${base}${D.zonaGuia.r}">${esc(D.zonaGuia.t)}</a></aside>` : ''}
     <div class="or-cards">${mostrar.map((r, i) => tarjeta(r, i, nose)).join('')}</div>
-    <aside class="or-aviso or-nota"><b>Qué no te decimos aquí:</b> el precio actual y los horarios. Las páginas oficiales consultadas el 29/11/2026 no dan tarifas completas y las cifras de otras webs no coinciden entre sí. Comprueba la tarifa y la hora en la web de la empresa antes de decidir.</aside>
+    <aside class="or-aviso or-nota"><b>Qué no te decimos aquí:</b> el precio actual y los horarios. Las páginas oficiales consultadas el 29/11/2026 no dan tarifas completas y las cifras de otras webs no coinciden entre sí. Comprueba la tarifa y la hora en la web de la empresa antes de decidir.${D.avisoExtra ? ' ' + esc(D.avisoExtra) : ''}</aside>
     <p class="or-cierre"><a class="or-btn" href="${base}${D.guia.r}">${esc(D.guia.t)}</a> <a class="or-btn or-sec" href="${base}encuentra-tu-ruta/">Encajarlo en mi ruta</a></p>`;
   }
   raiz.addEventListener('change', (e) => { if (e.target.name) { resp[e.target.name] = e.target.value; pintar(); } });
   /* fuentes */
-  const usadas = Object.keys(FUENTES);
-  raiz.insertAdjacentHTML('afterend', `<section class="or-fuentes" aria-labelledby="or-ft"><h2 id="or-ft">Fuentes y fecha de comprobación</h2><p>Consultadas el 29/11/2026. Las oficiales son las de Keisei y JR East; el resto son referencias no oficiales y se indican así.</p><ol>${usadas.map((k) => `<li id="fuente-${k}"><span class="or-n">${k.slice(1)}</span><div><a href="${FUENTES[k].u}">${esc(FUENTES[k].t)}</a><p>${esc(FUENTES[k].n)}</p></div></li>`).join('')}</ol></section>`);
+  const FUENTES = D.fuentes; const usadas = Object.keys(FUENTES);
+  raiz.insertAdjacentHTML('afterend', `<section class="or-fuentes" aria-labelledby="or-ft"><h2 id="or-ft">Fuentes y fecha de comprobación</h2><p>Consultadas el 29/11/2026. ${esc(D.oficiales)}; el resto son referencias no oficiales y se indican así.</p><ol>${usadas.map((k) => `<li id="fuente-${k}"><span class="or-n">${k.slice(1)}</span><div><a href="${FUENTES[k].u}">${esc(FUENTES[k].t)}</a><p>${esc(FUENTES[k].n)}</p></div></li>`).join('')}</ol></section>`);
 }

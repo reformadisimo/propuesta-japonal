@@ -12,6 +12,9 @@ export const FUENTES = {
 
 export const NARITA = {
   id: 'narita',
+  fuentes: FUENTES,
+  oficiales: 'Las oficiales son las de Keisei y JR East',
+  sinZona: ['taxi'],
   titulo: '¿Qué traslado llega mejor a tu zona?',
   intro: 'Tres preguntas y te decimos qué opciones mirar primero desde el aeropuerto de Narita. Es una orientación, no una reserva.',
   guia: { t: 'Leer la guía de Narita a Tokio', r: 'l/aeropuerto-narita-a-tokio/' },

@@ -40,6 +40,7 @@ export const DESTINOS = {
   COMER:         { ruta: 'seleccion/comer-japon/',             real: true,  nota: 'Colección real de comida' },
   MOVER_TREN:    { ruta: 'como-moverte-por-japon/#tren',       real: true,  nota: 'Herramienta «Cómo moverte», pestaña tren y metro' },
   ORIENT_NARITA: { ruta: 'orientador-traslado/narita/',       real: true,  estatico: true, nota: 'Orientador de Narita (E43), página estática de la muestra' },
+  ORIENT_HANEDA: { ruta: 'orientador-traslado/haneda/',       real: true,  estatico: true, nota: 'Orientador de Haneda (E44), página estática de la muestra' },
   MOVER_SHIN:    { ruta: 'como-moverte-por-japon/#shin',       real: true,  nota: 'Herramienta «Cómo moverte», pestaña Shinkansen' },
 };
 
@@ -88,8 +89,8 @@ export const MENSAJES = [
     pendiente: 'Orientador de Narita (E43): existe como página de muestra; falta enlazarlo desde la guía real (otro chat).' },
 
   { id: 'haneda', familia: 'E', prioridad: 40, piloto: true, match: ['l/aeropuerto-haneda-a-tokio'],
-    titulo: '¿Tren, monorraíl o autobús?', texto: 'Encuentra qué alternativa conviene investigar primero.', cta: 'Cómo moverte en Tokio', destino: 'MOVER_TREN',
-    pendiente: 'Orientador de Haneda (E44): no existe; se enlaza a «Cómo moverte».' },
+    titulo: '¿Tren, monorraíl o autobús?', texto: 'Encuentra qué alternativa conviene investigar primero.', cta: 'Orientar mi traslado', destino: 'ORIENT_HANEDA',
+    pendiente: 'Orientador de Haneda (E44): existe como página de muestra; falta enlazarlo desde la guía real (otro chat).' },
 
   { id: 'ninos', familia: 'E', prioridad: 40, piloto: false, match: ['l/viajar-a-japon-con-ninos'],
     titulo: '¿Y si ajustamos el ritmo a vuestra familia?', texto: 'Compara bases, descansos y cambios de alojamiento.', cta: 'Ver rutas en familia', destino: 'CONFIG_FAMILIA' },
