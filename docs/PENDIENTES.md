@@ -85,3 +85,32 @@ Hecho: motor, diseños, catálogo `/popups/`, sección `#ayudas` de la propuesta
 - [ ] Ampliar la ficha de Kumano Kodō en «Experiencias» (es del otro chat; coordinar)
 - [ ] Colección «Caminos y peregrinaciones» (con Shikoku) solo si los artículos funcionan
 - [ ] Propuesta: planteado el blog propio desde el primer día; Analytics dirá qué aporta el actual
+
+## G. PDF «Auditoría UX integral, objetivo 9,5» (18 págs, recibido 29-nov 15:46; Ig: «que no se te olvide nada, poco a poco»)
+Estado: GUARDADO, NADA EJECUTADO todavía. Es la auditoría UX completa de la sección C. Reglas del PDF: reparar, verificar y documentar; no rehacer la demo; no tocar japonal.com; no enviar formularios reales; no inventar precios, hoteles, reseñas ni fechas; una prueba «no probada» nunca cuenta como PASS; no decir «9,5» ni «listo» con fallos críticos o pruebas sin ejecutar. Entregables: sitio corregido, registro de cambios, matriz de URLs, checklist con evidencias, GO/NO GO razonado y lista de lo que solo Japonal puede confirmar.
+Hallazgos (UX-01 a UX-09):
+- [ ] UX-01 P0: etiquetas del menú (Viajes, Experiencias, Opiniones, Conócenos) partidas dentro de palabras a 1.816 px (nowrap, breakpoint por contenido, nunca word-break:break-all)
+- [ ] UX-02 P1: el desplegable de Viajes invade la portada (posición, fondo opaco, cierre; clic predecible, aria-expanded/aria-controls, Escape, retorno de foco)
+- [ ] UX-03 P0 verificar: vídeo/experiencias/blog parecían vacíos en la portada (mirar DOM, carga, lazy-loading, red, consola; no rellenar con contenido nuevo: corregir o retirar a propósito)
+- [ ] UX-04 P1: ?ruta=luna no se refleja en el configurador (resumen editable «Viaje que estás explorando», persiste en recarga, quitar una preferencia no vuelve)
+- [ ] UX-05 P1: buscador sin pruebas (Kioto, Tokio, onsen, viaje con niños, luna de miel, Narita, presupuesto, ryokan; cero resultados útil; Ctrl/Cmd+K opcional, Escape, foco)
+- [ ] UX-06 P1: demo sin envío visible: botón simulado con «Esta es una demostración; no enviamos tus datos», nunca «enviado» falso
+- [ ] UX-07 P1: posible doble listener en la FAQ del configurador (abre y cierra en un clic): prueba de regresión
+- [ ] UX-08 P0 verificar: móvil real sin comprobar (320-430 px, teclado virtual)
+- [ ] UX-09 P0 inventario: combinados (Maldivas, Okinawa, Tailandia, Bali), México, financiación, empleo, manga y anime, Kumano Kodo, condiciones: sin mapear a equivalente visible
+Trabajo por bloques:
+- [ ] Cabecera/menú: mega menú Viajes en 2-3 columnas (clásicos 10/12/15 días; familias y luna de miel; combinados y temáticos), un solo CTA dominante «Diseña tu viaje», buscador accesible, banda de Casiopea como marco de DEMO. Anchos de QA: 320, 360, 390, 430, 768, 1024, 1280, 1440, 1680, 1920, zoom 200 %, horizontal móvil
+- [ ] Matriz por URL (13 columnas, CSV): original frente a demo; 36 guías con la MISMA URL, 24 guías nuevas con slug comprobado libre; 11 fichas de experiencias; viajes con duración, itinerario, incluido y no incluido; 301 al equivalente, nunca a portada; contacto reconocible; footer completo (condiciones, financiación si vigente, empleo, México, redes); A Corea y Chinalia solo si Japonal confirma
+- [ ] Portada: hero con un CTA principal y uno secundario («Así preparamos tu viaje»), rutas como ejemplos personalizables, prueba social solo contrastada, chat de Tokio marcado «caso ilustrativo»
+- [ ] Configurador: acceso directo limpio; desde luna de miel, familia o «Más Kioto» conserva contexto sin imponer duración; atrás y recarga sin duplicar; sin casillas comerciales marcadas; la calculadora de yenes no se vuelca como presupuesto; validación junto al campo; mantener el sentido del formulario HubSpot original (contacto, viajeros, tipo, fecha, duración, vuelos, origen, destinos, presupuesto, comentarios, procedencia)
+- [ ] Buscador y guías: sin resultados que salgan de la demo sin aviso, sin legales ni slugs internos primero; categorías, filtros por intención, migas, relacionados, fecha de revisión; entrada por URL profunda sin pasar por la portada
+- [ ] Pop-ups: máximo uno por sesión, sin intersticiales al llegar de buscador, no en legales ni con formulario/menú/búsqueda abiertos, una sola capa flotante con prioridad navegación > formulario > ayuda > promoción
+- [ ] Contacto/flotantes: un panel plegable en escritorio, una acción fija en móvil; no tapar cookies, campos ni CTA; probar menú+scroll, chat+buscar, teclado móvil, orientación y zoom
+- [ ] Accesibilidad WCAG 2.2 AA, Core Web Vitals medidos (LCP, INP, CLS) sin inventar notas
+- [ ] SEO: status, título único, descripción, canonical y H1 por URL; robots/noindex de la demo sin afectar a la web pública; /l/ frente a /viajar-a-japon/ sin duplicar; cookies antes de analítica
+- [ ] Matriz de 24 pruebas A01-A24 con PASS/FAIL/BLOQUEADA/NO PROBADA y evidencia (A01 cabecera móvil … A24 SEO y 301)
+- [ ] Informe final con antes/después en escritorio y móvil, GO/NO GO
+A confirmar por Japonal antes de presentar (si falta, el PDF dice qué hacer):
+- [ ] Black Friday con vencimiento 30/11/2026 (retirar al vencer o si no se valida; no dejarlo permanente), experiencia regalo y letra pequeña
+- [ ] Precios «desde», contratación (antelación, depósitos, cancelación, seguros), atención en Tokio (no afirmar 24/7), alojamiento y logística «según propuesta», prueba social con permisos, oferta secundaria (combinados, manga y anime, Kumano Kodo, México, financiación), canales de contacto exactos
+Ya cubierto en parte por otros apartados: popups y orientadores (E), muestra, elementos globales, configurador (D 1-5, comprobar A01-A11 aquí), menú con Experiencias (B).
