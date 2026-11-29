@@ -237,7 +237,7 @@ function vistaHomeResto(tk) {
     <form class="conv" id="conv" onsubmit="return false" aria-label="Calcula un importe en yenes">
       <div class="conv-f"><label for="cv-eur">Importe: <output id="cv-eur-v" class="conv-v">100 €</output></label><input id="cv-eur" class="conv-rng" type="range" min="0" max="2000" step="10" value="100" aria-describedby="cv-out"><div class="conv-esc" aria-hidden="true"><span>0 €</span><span>500 €</span><span>1.000 €</span><span>1.500 €</span><span>2.000 €</span></div></div>
       <div class="conv-f conv-tcf"><label for="cv-tc">Yenes por 1 euro</label><input id="cv-tc" type="number" inputmode="decimal" min="0" step="any" value="170"></div>
-      <p class="conv-r" aria-live="polite"><span class="conv-y" aria-hidden="true">¥</span><span id="cv-out">17.000</span> yenes</p><p class="peq" id="cv-err" role="alert" style="margin:0;color:var(--accion)" hidden></p>
+      <p class="conv-r" aria-live="polite"><span class="conv-y" aria-hidden="true">¥</span><span id="cv-out">17.000</span><span class="sr">yenes</span></p><p class="peq" id="cv-err" role="alert" style="margin:0;color:var(--accion)" hidden></p>
       <p class="peq suave" style="margin:0">Tipo de cambio de ejemplo. Puedes editarlo. El importe final depende del cambio aplicado y las comisiones.</p>
     </form>
   </div></section>

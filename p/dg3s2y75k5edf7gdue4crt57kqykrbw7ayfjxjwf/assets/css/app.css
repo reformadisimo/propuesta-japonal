@@ -1561,4 +1561,4 @@ nav[aria-label="Principal (móvil)"] .mn-k{left:8px;margin-top:-15px;width:30px;
 .conv-tcf{grid-template-columns:1fr 110px;align-items:center}
 .conv-tcf input{min-height:40px}
 @media(max-width:560px){.conv-esc span:nth-child(2),.conv-esc span:nth-child(4){display:none}}
-.conv-y{margin-right:6px;opacity:.55;font-weight:600}
+.conv-r{display:flex;align-items:baseline;gap:8px;font-size:clamp(44px,9vw,64px)!important;line-height:1.05}.conv-y{font-size:.8em;color:var(--accion);opacity:.9;font-weight:800}
