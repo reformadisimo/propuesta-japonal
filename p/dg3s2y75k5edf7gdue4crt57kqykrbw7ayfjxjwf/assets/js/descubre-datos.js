@@ -5,11 +5,11 @@ export const EXPERIENCIAS = [
   { id: 'un-dia', n: '01', t: 'Un día en Japón', cat: 'vida', intro: 'Sigue las horas de un día corriente y compara cómo lo viven tres personas distintas.', estado: 'revisar', clave: 'rutina horas desayuno konbini tren almuerzo bento cena baño estudiante oficina familia' },
   { id: 'una-casa', n: '02', t: 'Entra en una casa japonesa', cat: 'vida', intro: 'Genkan, tatami, shōji, ofuro: recorre las estancias y descubre para qué sirve cada cosa.', estado: 'revisar', clave: 'casa genkan tatami futon shoji ofuro zapatillas ryokan' },
   { id: 'supermercado', n: '03', t: 'Entra en un supermercado japonés', cat: 'comida', intro: 'Explora estanterías de onigiri, bentō, dulces y condimentos como si fueras un cliente más.', estado: 'revisar', clave: 'supermercado onigiri bento dulces comida konbini' },
-  { id: 'maquinas', n: '04', t: 'Las máquinas que sorprenden', cat: 'practico', intro: 'Practica con simulaciones: la máquina de tickets, las taquillas, el pedido por pantalla.', estado: 'preparacion', clave: 'maquinas expendedora tickets taquilla pantalla' },
+  { id: 'maquinas', n: '04', t: 'Las máquinas que sorprenden', cat: 'practico', intro: 'Practica con simulaciones: la máquina de tickets, las taquillas, el pedido por pantalla.', estado: 'revisar', clave: 'maquinas expendedora tickets taquilla pantalla' },
   { id: 'templo-santuario', n: '05', t: '¿Templo o santuario?', cat: 'cultura', intro: 'Aprende a distinguirlos con un juego sin castigo y con pistas.', estado: 'revisar', clave: 'templo santuario torii pagoda sintoismo budismo' },
   { id: 'veinte-objetos', n: '06', t: 'Japón en 20 objetos', cat: 'cultura', intro: 'Un museo en miniatura: la historia y la vida cotidiana contadas con objetos.', estado: 'revisar', clave: 'objetos historia museo ceramica estampa kimono' },
   { id: 'doce-meses', n: '07', t: 'Japón en los doce meses', cat: 'tiempo', intro: 'Elige un mes y una región y mira qué suele cambiar en clima, comida y ambiente.', estado: 'preparacion', clave: 'meses estaciones clima cerezos otoño temporadas' },
-  { id: 'aficiones', n: '08', t: 'Tu universo japonés', cat: 'aficiones', intro: 'Dinos qué te gusta y te enseñamos lugares reales que encajan.', estado: 'preparacion', clave: 'aficiones anime manga arquitectura jardines fotografia diseño' },
+  { id: 'aficiones', n: '08', t: 'Tu universo japonés', cat: 'aficiones', intro: 'Dinos qué te gusta y te enseñamos lugares reales que encajan.', estado: 'revisar', clave: 'aficiones anime manga arquitectura jardines fotografia diseño' },
   { id: 'sabrias-reaccionar', n: '09', t: '¿Sabrías reaccionar?', cat: 'practico', intro: 'Ocho situaciones con recomendaciones de fuentes oficiales: terremoto, tifón, pasaporte perdido.', estado: 'preparacion', clave: 'seguridad terremoto tifon emergencia pasaporte' },
   { id: 'festivales', n: '10', t: 'El Japón que celebra', cat: 'cultura', intro: 'Un calendario visual de festivales y costumbres regionales.', estado: 'revisar', clave: 'festivales matsuri gion celebraciones' },
 ];
@@ -219,3 +219,66 @@ export const FEST = [
   { id: 'joya', m: 12, n: 'Joya no kane', jp: '除夜の鐘', cuando: '31 de diciembre, a medianoche', donde: 'Todo el país', que: 'Los templos hacen sonar la campana 108 veces para despedir el año.', ojo: 'Algunos templos limitan la entrada por la afluencia.' }
 ];
 export const MESES = ['', 'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+
+/* ---------- 04 · Las máquinas que sorprenden (simulaciones; borrador) ---------- */
+export const SIMS = [
+  { id: 'tickets', t: 'Máquina de tickets del restaurante', intro: 'En muchos restaurantes de ramen o de menú fijo se pide en una máquina antes de sentarse.', pasos: [
+    { q: 'Entras al local y hay una máquina junto a la puerta. ¿Qué haces primero?', op: [
+      { t: 'Me siento y espero a que me atiendan', ok: 0, fb: 'En los sitios con máquina, se suele pedir antes de sentarse. Si dudas, pregunta al personal o mira si hay un cartel.' },
+      { t: 'Miro la máquina y elijo mi plato', ok: 1, fb: 'Bien: lo habitual es elegir en la máquina y llevar el ticket al personal.' } ] },
+    { q: 'La máquina no tiene botones con texto que entiendas. ¿Qué haces?', op: [
+      { t: 'Busco fotos o un botón de idioma', ok: 1, fb: 'Muchas máquinas llevan fotos, números o un botón de idioma. Si no, el personal suele ayudar con gestos.' },
+      { t: 'Pulso al azar', ok: 0, fb: 'Mejor no: puede salir un plato que no quieres. Pide ayuda en vez de adivinar.' } ] },
+    { q: 'Normalmente, ¿cuándo se mete el dinero?', op: [
+      { t: 'Antes de pulsar el botón del plato', ok: 1, fb: 'En muchas máquinas hay que meter primero el dinero. Algunas aceptan tarjeta o móvil; otras, solo efectivo. Mira lo que indique.' },
+      { t: 'Después de recibir el plato', ok: 0, fb: 'Con máquina de tickets se paga antes de que te sirvan.' } ] },
+    { q: 'La máquina te da un ticket. ¿Qué haces con él?', op: [
+      { t: 'Se lo doy al personal y me siento', ok: 1, fb: 'Ese ticket es tu pedido. En algunos locales dejan que elijas sitio; en otros, te indican uno.' },
+      { t: 'Me lo guardo en el bolsillo', ok: 0, fb: 'El personal necesita el ticket para preparar tu plato.' } ] } ] },
+  { id: 'taquilla', t: 'Taquilla de estación', intro: 'Las estaciones y algunos centros comerciales tienen consignas de monedas o con pago electrónico.', pasos: [
+    { q: 'Buscas dónde dejar la maleta unas horas. ¿Qué miras antes de elegir taquilla?', op: [
+      { t: 'El tamaño y si me cabe la maleta', ok: 1, fb: 'Las taquillas son de varios tamaños y no siempre caben maletas grandes. Mira el tamaño antes de pagar.' },
+      { t: 'Ninguna cosa: abro la primera libre', ok: 0, fb: 'Si no cabe, perderás tiempo y puede que dinero. Revisa el tamaño primero.' } ] },
+    { q: 'Metes la maleta y cierras. ¿Qué haces con la llave o el código?', op: [
+      { t: 'Lo guardo con cuidado: lo necesitaré para abrir', ok: 1, fb: 'Algunas taquillas dan una llave; otras, un código o un recibo. Haz una foto del recibo por si lo pierdes.' },
+      { t: 'Lo tiro, ya terminé', ok: 0, fb: 'Sin llave, código o recibo, recuperar la maleta puede ser complicado.' } ] },
+    { q: '¿Qué conviene comprobar sobre el tiempo?', op: [
+      { t: 'El tiempo máximo y a qué hora cierra la zona', ok: 1, fb: 'Muchas tienen un máximo de días o un horario. Consulta el cartel o pregunta en información.' },
+      { t: 'Nada: puedo dejarla para siempre', ok: 0, fb: 'Hay límites de tiempo y, pasado el plazo, el contenido puede retirarse.' } ] },
+    { q: 'No encuentras taquillas libres. ¿Qué alternativa existe?', op: [
+      { t: 'Preguntar por consigna con personal o por servicio de envío de equipaje', ok: 1, fb: 'Muchas estaciones y hoteles tienen consigna con personal, y hay servicios de envío de equipaje. Consulta cuál hay en tu zona.' },
+      { t: 'Dejar la maleta en el suelo', ok: 0, fb: 'Es mejor no dejar equipaje sin vigilancia.' } ] } ] },
+  { id: 'pantalla', t: 'Pedido en la mesa con pantalla', intro: 'En algunos restaurantes se pide desde una tableta de la mesa, también con cinta de sushi.', pasos: [
+    { q: 'Te sientas en una mesa con una tableta. ¿Qué buscas primero?', op: [
+      { t: 'El botón de idioma', ok: 1, fb: 'Muchas tabletas ofrecen varios idiomas. Si no lo hay, las fotos ayudan.' },
+      { t: 'Llamo a gritos al personal', ok: 0, fb: 'No hace falta: la tableta o un botón de llamada sirven para eso.' } ] },
+    { q: 'Eliges tus platos. ¿Qué haces antes de confirmar?', op: [
+      { t: 'Reviso cantidades y platos', ok: 1, fb: 'Algunos platos llegan en raciones de dos piezas o más. Revisar evita sorpresas.' },
+      { t: 'Confirmo sin mirar', ok: 0, fb: 'Revisar antes evita pedidos no deseados.' } ] },
+    { q: '¿Cómo suele hacerse el pago en estos locales?', op: [
+      { t: 'Con una cuenta que se paga a la salida, en caja o en una máquina', ok: 1, fb: 'En muchos locales se paga al salir, a veces en una máquina y otras en caja. Fíjate en el cartel o pregunta.' },
+      { t: 'Siempre dejo propina en la mesa', ok: 0, fb: 'En Japón no es costumbre dejar propina, y no suele hacer falta.' } ] } ] }
+];
+
+/* ---------- 08 · Tu universo japonés (borrador) ---------- */
+export const AFICIONES = [['anime', 'Anime y manga'], ['arquitectura', 'Arquitectura y arte moderno'], ['jardines', 'Jardines'], ['foto', 'Fotografía'], ['comida', 'Comida y mercados'], ['naturaleza', 'Naturaleza y senderismo'], ['artesania', 'Artesanía'], ['samurai', 'Castillos e historia samurái'], ['tecnologia', 'Tecnología y tiendas']];
+export const LUGARES = [
+  { id: 'akihabara', n: 'Akihabara', ciu: 'Tokio', ints: ['anime', 'tecnologia'], por: 'Barrio de tiendas de electrónica, videojuegos, manga y cultura otaku.', ojo: 'Los horarios cambian según la tienda.' },
+  { id: 'ghibli', n: 'Museo Ghibli', ciu: 'Mitaka (Tokio)', ints: ['anime'], por: 'Museo dedicado a los estudios de animación Ghibli.', ojo: 'Las entradas se compran con antelación: consulta la web oficial.' },
+  { id: 'nakano', n: 'Nakano Broadway', ciu: 'Tokio', ints: ['anime', 'tecnologia'], por: 'Centro comercial con tiendas especializadas en coleccionismo y cultura pop.', ojo: 'Comprueba los horarios de cada tienda.' },
+  { id: 'naoshima', n: 'Isla de Naoshima', ciu: 'Mar interior de Seto', ints: ['arquitectura'], por: 'Isla conocida por sus museos y arte contemporáneo al aire libre.', ojo: 'Requiere organizar transporte y, en algunos museos, reserva.' },
+  { id: 'kanazawa21', n: 'Museo del siglo XXI', ciu: 'Kanazawa', ints: ['arquitectura'], por: 'Museo de arte contemporáneo de planta circular, en el centro de la ciudad.', ojo: 'Algunas zonas son gratuitas y otras de pago: consulta la web oficial.' },
+  { id: 'kenrokuen', n: 'Kenroku-en', ciu: 'Kanazawa', ints: ['jardines', 'foto'], por: 'Uno de los jardines paisajísticos más conocidos del país.', ojo: 'Cambia según la estación; consulta horarios y entrada.' },
+  { id: 'ritsurin', n: 'Jardín Ritsurin', ciu: 'Takamatsu', ints: ['jardines', 'foto'], por: 'Gran jardín con estanques, pinos y colinas.', ojo: 'Confirma horarios en la web oficial.' },
+  { id: 'shinjukugyoen', n: 'Shinjuku Gyoen', ciu: 'Tokio', ints: ['jardines'], por: 'Parque amplio en pleno Tokio, con zonas de estilo japonés, francés e inglés.', ojo: 'Consulta días de cierre y entrada.' },
+  { id: 'fushimi', n: 'Fushimi Inari', ciu: 'Kioto', ints: ['foto'], por: 'Santuario con miles de torii rojos que suben por la montaña.', ojo: 'Se llena a ciertas horas; las primeras suelen ser más tranquilas.' },
+  { id: 'arashiyama', n: 'Bosque de bambú de Arashiyama', ciu: 'Kioto', ints: ['foto', 'naturaleza'], por: 'Camino entre bambúes altos al oeste de Kioto.', ojo: 'Se llena en horas centrales.' },
+  { id: 'nishiki', n: 'Mercado Nishiki', ciu: 'Kioto', ints: ['comida'], por: 'Calle de mercado con puestos de comida y productos locales.', ojo: 'Los horarios dependen del puesto.' },
+  { id: 'dotonbori', n: 'Dōtonbori', ciu: 'Osaka', ints: ['comida', 'foto'], por: 'Zona de canal con carteles luminosos y mucha comida callejera.', ojo: 'Es una zona muy concurrida.' },
+  { id: 'kumano', n: 'Kumano Kodō', ciu: 'Península de Kii', ints: ['naturaleza'], por: 'Red de antiguos caminos de peregrinación entre montañas.', ojo: 'Requiere planificar etapas y alojamiento con tiempo.' },
+  { id: 'kamikochi', n: 'Kamikochi', ciu: 'Alpes japoneses', ints: ['naturaleza', 'foto'], por: 'Valle de montaña con rutas a pie junto a un río.', ojo: 'Solo se puede visitar en parte del año: consulta la temporada.' },
+  { id: 'kanazawa-oro', n: 'Hoja de oro de Kanazawa', ciu: 'Kanazawa', ints: ['artesania'], por: 'La ciudad es conocida por su artesanía con hoja de oro.', ojo: 'Los talleres suelen necesitar reserva.' },
+  { id: 'arita', n: 'Arita', ciu: 'Kyūshū', ints: ['artesania'], por: 'Localidad conocida por su porcelana.', ojo: 'Algunas fechas del año concentran visitantes.' },
+  { id: 'himeji', n: 'Castillo de Himeji', ciu: 'Himeji', ints: ['samurai', 'arquitectura', 'foto'], por: 'Uno de los castillos mejor conservados del país.', ojo: 'Confirma horarios y accesos en la web oficial.' },
+  { id: 'matsumoto', n: 'Castillo de Matsumoto', ciu: 'Matsumoto', ints: ['samurai', 'foto'], por: 'Castillo de madera oscura sobre un foso, conocido como el «castillo del cuervo».', ojo: 'Consulta el aforo en días de más visitas.' }
+];
