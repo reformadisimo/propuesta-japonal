@@ -157,3 +157,7 @@ La pincelada del precio, las de los títulos y la ruta del mapa no aparecían en
 ## Artículos: foto en cada tarjeta, etiquetas e índice por temas
 
 `assets/js/guias.js` y `app.css`: todas las tarjetas de guías (archivo, hub y resultados de búsqueda) llevan foto de archivo arriba (16:9), elegida por ciudad o, si es de todo Japón, por tema, variada para que no se repita. Debajo del resumen, dos etiquetas (`#comer`, `#tokio`). En el archivo (`blog-viajes-japon/`), un índice «Elige un tema / O una ciudad o zona» con el número de guías de cada uno; cada botón lleva al hub ya filtrado (`viajar-a-japon/?f=comer`, `?c=Tokio`). Probado a 1280 y 390 px sin desbordes ni errores.
+
+## Landing: el sello 旅 de la portada cae junto con las letras
+
+El sello rojo de la esquina de la foto está oculto al cargar y, a los 2 s, cae a la vez que las letras (2,6 s: llega girado desde arriba, se pasa un poco y se asienta en su sitio). Con "reducir movimiento" se ve quieto desde el principio. Probado a 390 px: sin desbordes ni errores.

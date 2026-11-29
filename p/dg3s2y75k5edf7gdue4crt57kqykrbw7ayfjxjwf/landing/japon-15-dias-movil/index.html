@@ -46,6 +46,8 @@ header.h a.c{display:inline-flex;align-items:center;min-height:44px;padding:0 4p
 .hero .im{position:relative;aspect-ratio:2/1;background:#22343b;overflow:hidden}
 .hero .im img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
 .hero .im:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.35))}
+.hanko.hk-pre{opacity:0}.hanko.hk-go{animation:hk-cae 2.6s cubic-bezier(.2,1.1,.3,1) both}
+@keyframes hk-cae{0%{opacity:0;transform:translate(-70px,-230px) rotate(-48deg) scale(.45);filter:blur(5px)}55%{opacity:1;transform:translate(-12px,-20px) rotate(-18deg) scale(1);filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}80%{transform:translate(0,3px) rotate(-6deg) scale(1.15)}100%{opacity:1;transform:rotate(-6deg);filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}}
 .hanko{position:absolute;right:14px;bottom:14px;width:48px;height:48px;z-index:2;transform:rotate(-6deg);filter:drop-shadow(0 1px 2px rgba(0,0,0,.35));pointer-events:none}
 .sal{position:absolute;left:14px;right:72px;bottom:10px;z-index:2;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.65),0 0 2px rgba(0,0,0,.5);display:flex;flex-wrap:wrap;align-items:flex-end;gap:0 14px;pointer-events:none}
 .sal>*{pointer-events:auto}
@@ -719,7 +721,9 @@ b.addEventListener('click',()=>{try{if(au){au.pause();au=null}}catch(_){}
  try{window.dataLayer&&window.dataLayer.push({event:'audio_play',landing_id:'japon-15-dias-movil',expresion:cur.ro,via:'saludo_portada'})}catch(_){}});
 const poner=g=>{cur=g;const j=$('sal-jp');j.innerHTML=quieto?g.jp:letras(g.jp);$('sal-es').textContent=g.es;$('sal-ro').textContent=g.ro;b.dataset.id=g.id;b.setAttribute('aria-label','Escuchar: '+g.jp+', '+g.es.toLowerCase());$('sal-jp').setAttribute('aria-label',g.jp)};
 const aterrizado=g=>{setTimeout(()=>{$('sal-t').classList.add('on');b.classList.add('on')},quieto?0:Math.max(dur(g.jp)-900,0))};
+const hk=document.querySelector('.hero .hanko');if(hk&&!quieto)hk.classList.add('hk-pre');
 const arrancar=()=>{
+ if(hk&&!quieto){hk.classList.remove('hk-pre');hk.classList.add('hk-go')}
  poner(cur);aterrizado(cur);
  const g=saludo();
  setTimeout(()=>{
