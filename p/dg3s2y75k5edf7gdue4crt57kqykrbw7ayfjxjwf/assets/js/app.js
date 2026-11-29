@@ -235,9 +235,9 @@ function vistaHomeResto(tk) {
   <section class="sec alt" id="cambio"><div class="w dos">
     <div><h2>Calcula un importe en yenes</h2><p class="lead">Para hacerte una idea de lo que cuestan las cosas allí. Puedes editar el cambio.</p></div>
     <form class="conv" id="conv" onsubmit="return false" aria-label="Calcula un importe en yenes">
-      <div class="conv-f"><label for="cv-eur">Importe en euros</label><input id="cv-eur" type="number" inputmode="decimal" min="0" step="any" value="100"></div>
-      <div class="conv-f"><label for="cv-tc">Yenes por 1 euro</label><input id="cv-tc" type="number" inputmode="decimal" min="0" step="any" value="170"></div>
-      <p class="conv-r" aria-live="polite"><span id="cv-out">17.000</span> yenes</p><p class="peq" id="cv-err" role="alert" style="margin:0;color:var(--accion)" hidden></p>
+      <div class="conv-f"><label for="cv-eur">Importe: <output id="cv-eur-v" class="conv-v">100 €</output></label><input id="cv-eur" class="conv-rng" type="range" min="0" max="2000" step="10" value="100" aria-describedby="cv-out"><div class="conv-esc" aria-hidden="true"><span>0 €</span><span>500 €</span><span>1.000 €</span><span>1.500 €</span><span>2.000 €</span></div></div>
+      <div class="conv-f conv-tcf"><label for="cv-tc">Yenes por 1 euro</label><input id="cv-tc" type="number" inputmode="decimal" min="0" step="any" value="170"></div>
+      <p class="conv-r" aria-live="polite"><span class="conv-y" aria-hidden="true">¥</span><span id="cv-out">17.000</span> yenes</p><p class="peq" id="cv-err" role="alert" style="margin:0;color:var(--accion)" hidden></p>
       <p class="peq suave" style="margin:0">Tipo de cambio de ejemplo. Puedes editarlo. El importe final depende del cambio aplicado y las comisiones.</p>
     </form>
   </div></section>
@@ -438,11 +438,12 @@ function vistaProceso() {
 }
 
 function ligarConversor() {
-  const e = $('#cv-eur'), t = $('#cv-tc'), o = $('#cv-out');
+  const e = $('#cv-eur'), t = $('#cv-tc'), o = $('#cv-out'), ev = $('#cv-eur-v');
   const err = $('#cv-err'), num = (x) => { const s = String(x.value).trim().replace(',', '.'); return s === '' ? NaN : Number(s); };
   const calc = () => { const v = num(e), r = num(t); let m = '';
     if (!isFinite(v) || v < 0) m = 'Escribe un importe en euros (0 o más).'; else if (!isFinite(r) || r <= 0) m = 'Escribe cuántos yenes das por 1 euro (más de 0).';
     e.setAttribute('aria-invalid', !isFinite(v) || v < 0 ? 'true' : 'false'); t.setAttribute('aria-invalid', !isFinite(r) || r <= 0 ? 'true' : 'false');
+    if (ev) { ev.textContent = new Intl.NumberFormat('es-ES').format(v) + ' €'; e.style.setProperty('--p', (100 * v / Number(e.max)) + '%'); }
     err.hidden = !m; err.textContent = m; o.textContent = m ? '—' : new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0 }).format(v * r); };
   if (e && t) { e.addEventListener('input', calc); t.addEventListener('input', calc); calc(); }
 }

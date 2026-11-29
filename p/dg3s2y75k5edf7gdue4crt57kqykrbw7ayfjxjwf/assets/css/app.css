@@ -1549,3 +1549,16 @@ nav[aria-label="Principal (móvil)"] .mn-k{left:8px;margin-top:-15px;width:30px;
 .vd.vd-c .vd-k{left:50%;right:auto;top:50%;translate:-50% -50%;font-size:min(130px,60%);font-size:clamp(70px,60%,130px);opacity:.1}
 .vd.vd-c.vd-pre.vd-on .vd-k{opacity:.1}
 @media(hover:hover){.vd.vd-c:hover .vd-k{opacity:.2}}
+
+/* Conversor con barra */
+.conv-v{font:700 22px var(--f-tit);color:var(--accion);margin-left:6px}
+.conv-rng{-webkit-appearance:none;appearance:none;min-height:0!important;height:10px!important;padding:0!important;border:0!important;border-radius:99px!important;margin:12px 0 4px;cursor:pointer;background:linear-gradient(90deg,var(--accion) var(--p,5%),#e6dccb var(--p,5%))!important}
+.conv-rng::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--accion);box-shadow:0 2px 8px rgba(0,0,0,.2);transition:transform .15s}
+.conv-rng::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--accion);box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.conv-rng:active::-webkit-slider-thumb{transform:scale(1.15)}
+.conv-rng:focus-visible{outline:3px solid var(--accion);outline-offset:6px}
+.conv-esc{display:flex;justify-content:space-between;font-size:12px;color:var(--suave,#6b6259)}
+.conv-tcf{grid-template-columns:1fr 110px;align-items:center}
+.conv-tcf input{min-height:40px}
+@media(max-width:560px){.conv-esc span:nth-child(2),.conv-esc span:nth-child(4){display:none}}
+.conv-y{margin-right:6px;opacity:.55;font-weight:600}
