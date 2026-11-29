@@ -33,6 +33,8 @@ header.nv ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:
 header.nv li{flex:0 0 auto}
 header.nv a{display:block;text-decoration:none;color:var(--nav);font:600 15px/1 var(--f-txt);padding:14px 12px;min-height:44px;border-radius:999px;white-space:nowrap}
 header.nv a:hover{background:var(--beige)}
+.capa{margin-top:22px;border:1.5px solid var(--linea);border-radius:14px;background:#fff}.capa>summary{padding:16px 18px;font-weight:700;min-height:44px;cursor:pointer}.capa>summary:focus-visible{outline:3px solid var(--nav);outline-offset:2px}.capa-in{padding:0 18px 18px}
+header.nv a.logo-a{padding:0;min-height:44px;display:flex;align-items:center;border-radius:6px;flex:0 0 auto}header.nv a.logo-a:hover{background:none}header.nv a.logo-a:focus-visible{outline:3px solid var(--nav);outline-offset:3px}
 header.nv a[aria-current=true]{background:var(--nav);color:#fff}
 section{padding:72px 0}
 section.alt{background:var(--beige)}
@@ -181,7 +183,7 @@ footer a{color:#FFD9BF}
 <body>
 <div class="aviso-top" role="note">Propuesta privada para la dirección de Japonal · Muestra sin envíos ni integraciones activas. No es vuestra web y los textos están pendientes de revisión.</div>
 <header class="nv"><div class="w">
-<img src="../assets/img/logo.png" alt="Japonal" width="152" height="44">
+<a class="logo-a" href="../"><img src="../assets/img/logo.png" alt="Ir a la web de muestra de Japonal" width="152" height="44"></a>
 <nav aria-label="Apartados" style="flex:1;min-width:0"><button type="button" class="idxb" id="idxb" aria-expanded="false" aria-controls="idx">Índice<span id="idxl"> · Japonal</span></button><ul id="idx">
 <li><a href="#resumen" data-g="japonal">Japonal</a></li><li><a href="#preparado" data-g="preparado">Muestras</a></li><li><a href="#evidencias" data-g="oportunidad">Oportunidad</a></li><li><a href="#plan" data-g="trabajo">Cómo trabajaríamos</a></li><li><a href="#quienes" data-g="casiopea">Casiopea 360</a></li><li><a href="#hablemos" data-g="hablemos">Hablemos</a></li>
 </ul></nav><a id="vm" class="vm" href="../" hidden>&larr; Volver a la muestra</a></div></header>
@@ -295,6 +297,7 @@ footer a{color:#FFD9BF}
 <div class="cifra"><small class="ct">Resultado de negocio</small><b>Por medir</b><span>Cuota comercial, reservas perdidas y margen por mercado. La información pública no basta para calcularlos.</span></div>
 </div>
 <p class="hip" role="note" style="margin-top:0">Lectura defendible: la demanda de viajes de españoles a Japón sigue creciendo, y otros operadores aparecen cuando se compara el viaje. No hemos demostrado que las visitas que pierde Japonal se conviertan en reservas de esos operadores.</p>
+<details class="capa"><summary>Ver los datos de JNTO y de la encuesta de la JTA</summary><div class="capa-in">
 
 <div class="grid2">
 <div class="panel" id="flujo">
@@ -322,6 +325,7 @@ footer a{color:#FFD9BF}
 <p><strong>Una oportunidad en los viajes por piezas.</strong> El 85,8 % no significa «sin agencia»: contratar por separado puede incluir intermediarios. Tampoco reduce el mercado de Japonal al 14,2 % restante. Sí es una razón para hacer visible una entrada «Ya tengo vuelos», que Japonal ya ofrece.</p>
 <details><summary>Ver la tabla y el método</summary><div><div class="tw"><table><thead><tr><th>Modalidad</th><th class="num">Porcentaje ponderado</th></tr></thead><tbody><tr><td>Contratación separada</td><td class="num">85,8 %</td></tr><tr><td>Paquete individual</td><td class="num">8,1 %</td></tr><tr><td>Viaje en grupo</td><td class="num">6,1 %</td></tr></tbody></table></div><p class="fuente" style="margin-top:10px">Fuente: JTA, tablas definitivas de 2025. Respuestas sin ponderar: 27, 28 y 402; los porcentajes no se obtienen dividiendo respuestas entre 457.</p></div></details>
 </div>
+</div></details>
 </div></section>
 
 <section id="competencia" class="alt"><div class="w">
@@ -332,8 +336,9 @@ footer a{color:#FFD9BF}
 <h3>Cambio de visitas orgánicas estimadas</h3>
 <div class="chart"><svg id="svgC" viewBox="0 0 640 330" role="img" aria-label="Barras con el cambio porcentual de visitas orgánicas estimadas de siete recursos; Japonal baja un 92,1 por ciento"></svg></div>
 <p class="fuente">Las subidas de Japón a tu Medida y Japón Viajes parten de bases pequeñas. Los recursos incluyen contenidos y servicios distintos: no se dividen sus tráficos para obtener una cuota.</p>
-<details open><summary>Ver los valores exactos y el perímetro de cada recurso</summary><div><div class="tw"><table id="tcomp"></table></div></div></details>
+<details><summary>Ver los valores exactos y el perímetro de cada recurso</summary><div><div class="tw"><table id="tcomp"></table></div></div></details>
 </div>
+<details class="capa"><summary>Ver las tablas de competencia, palabras clave y límites</summary><div class="capa-in">
 <div class="grid2">
 <div class="panel"><h3>Menos consultas y menos posiciones visibles</h3>
 <p class="fuente">Mismo informe y cortes. Posiciones 1 a 10 de Google.</p>
@@ -374,6 +379,7 @@ footer a{color:#FFD9BF}
 <tr><td>Destinos Asiáticos</td><td>Japón por libre, organizado, a medida y combinado, con fichas de duración, ciudades y precios iniciales</td><td>Explicar alternativas de ruta y extensiones con alcance comparable</td></tr></tbody></table></div>
 <p class="fuente" style="margin-top:10px">Japonal ya publica rutas, precios, equipo, Kit y asistencia. El trabajo consiste en hacerlos más claros, coherentes y fáciles de comparar, no en presentarlos como si faltaran. El tráfico de Destinos Asiáticos comprende otros destinos: no es ventas de Japón. Japomundi y Japoneo siguen siendo referencias de oferta; este panel usa seis recursos con series recuperadas de forma homogénea y no es un censo de agencias.</p>
 </div>
+</div></details>
 </div></section>
 
 <section id="recuperar"><div class="w">
@@ -485,6 +491,7 @@ footer a{color:#FFD9BF}
 <span class="eyebrow">Cómo trabajaríamos</span>
 <h2>Un alcance comprensible y un equipo identificable.</h2>
 <p class="lead">Casiopea 360 puede ser vuestro equipo externo de ejecución y mejora: web, contenidos, posicionamiento, campañas y seguimiento, coordinados con la persona o el equipo que ya lleve el marketing en Japonal. Definiremos prioridades, responsables y medición antes de ampliar cada frente. No se toca nada de vuestra web sin vuestra autorización.</p>
+<details class="capa"><summary>Ver los ocho frentes, el plan de 90 días y el equipo</summary><div class="capa-in">
 <div class="panel" id="frentes"><h3>Ocho frentes, entregables y dependencias</h3>
 <p class="fuente">Casiopea se presenta como apoyo coordinado al equipo de Japonal, no como sustituto del director de Marketing. Nada de esto implica contratación aprobada ni presupuesto cerrado.</p>
 <div class="tw"><table><thead><tr><th>Frente</th><th>Qué entregamos y demostramos</th><th>Dependencia o límite</th></tr></thead><tbody>
@@ -508,6 +515,7 @@ footer a{color:#FFD9BF}
 <p class="fuente" style="margin-top:10px">Antes de lanzar cada piloto, fijar volumen y plazo de evaluación compatibles con el ciclo de venta, coste máximo asumible y definición de éxito. Un resultado temprano con pocas reservas no demuestra rentabilidad estable.</p>
 </div>
 
+</div></details>
 </div></section>
 
 <section id="alternativa"><div class="w">
@@ -524,6 +532,7 @@ footer a{color:#FFD9BF}
 </div>
 <p class="fuente">Escenario editable de Casiopea 360, no un dato de Japonal ni el coste de dos puestos concretos: 100.000 € de salarios brutos de ejemplo, 20 % de cargas ilustrativo (no es un tipo legal) y 100.000 € en proveedores. Sin IVA, sin inversión publicitaria y sin herramientas; se pueden cambiar en la cuenta de más abajo.</p>
 <p class="tiempo"><strong>Y hay que contar el tiempo:</strong> publicar la oferta, seleccionar, incorporar y que cada persona conozca el negocio lleva un plazo que no podemos fijar desde fuera. Cualquier camino, interno o externo, necesita su periodo de puesta en marcha.</p>
+<details class="capa"><summary>Ver el cálculo editable y las hipótesis</summary><div class="capa-in">
 <h3 style="margin-top:44px;text-align:center">Muchas especialidades. Un solo equipo.</h3>
 <p class="lead" style="text-align:center;margin:0 auto">No necesitáis coordinar siete proveedores. Necesitáis que siete disciplinas trabajen juntas.</p>
 <div class="vs">
@@ -548,12 +557,14 @@ footer a{color:#FFD9BF}
 <div class="hip" role="note">Un puesto interno y un equipo externo no tienen el mismo alcance: el interno conoce el día a día y decide sobre producto, precio y operaciones. Si ya tenéis a alguien al frente, trabajamos con esa persona. La cuenta compara costes, no valía.</div>
 </div>
 <p class="fuente" style="margin-top:12px">Fuente de los puestos: anuncios públicos de Japonal en Talent, Jooble y LinkedIn, consultados el 29/11/2026. Sin fecha de publicación ni de cierre.</p>
+</div></details>
 </div></section>
 
 <section id="captacion" class="alt"><div class="w">
 <span class="eyebrow">Captación</span>
 <h2>Primero recuperar, después escalar.</h2>
 <p class="lead">Ocho propuestas para experimentar. Sus efectos deben medirse; no son previsiones de crecimiento. Japonal ya ofrece la modalidad con vuelos propios y tiene México: se trata de optimizar lo que existe, no de inventarlo.</p>
+<details class="capa"><summary>Ver las ocho propuestas y cómo se medirían</summary><div class="capa-in">
 <div class="cards" style="margin-top:26px">
 <div class="card"><span class="n">Prioridad 1 · Captación con intención</span><h3>«Ya tengo vuelos»</h3><p><strong>Entregable:</strong> landing y rama del configurador que preguntan qué está reservado y qué falta.</p><p><strong>Medir:</strong> solicitudes válidas, reservas, margen por expediente y horas de asesoría.</p><a class="go" href="../landing/ya-tengo-vuelos/">Ver el boceto de la landing</a></div>
 <div class="card"><span class="n">Prioridad 1 · Claridad de oferta</span><h3>Presupuesto que se pueda comparar</h3><p><strong>Entregable:</strong> ejemplos reales con fechas, días y noches, vuelos, hoteles, tasas y extras, y una guía de qué incluye cada opción.</p><p><strong>Medir:</strong> consultas cualificadas y motivos de pérdida por precio o por incomprensión.</p></div>
@@ -577,6 +588,7 @@ footer a{color:#FFD9BF}
 <tr><td>Pérdida</td><td>Razón aportada: precio, fecha, ruta, confianza, demora, no viaja o ya reservado</td><td>Comprobar si hubo otro operador; dejar «desconocido» cuando no se sabe</td></tr></tbody></table></div>
 <p class="fuente" style="margin-top:10px">Se mapea a los campos del CRM existente y se conserva el contrato japonal.lead.v1. Que la interfaz esté dibujada no significa que el CRM, la publicidad o las reservas estén conectados: no lo están.</p>
 </div>
+</div></details>
 </div></section>
 
 <section id="contenido"><div class="w">
@@ -590,6 +602,7 @@ footer a{color:#FFD9BF}
 <div class="cifra"><b style="color:var(--nav)">1 de 159</b><span>Artículos del blog enlazados desde la portada de la web de Japonal, el 29/11/2026.</span></div>
 </div>
 <p class="fuente">Lectura de la web pública de Japonal el 29/11/2026. Que no haya artículos nuevos no explica por sí solo la caída de visitas: es una pieza más del diagnóstico.</p>
+<details class="capa"><summary>Ver el detalle: artículos, enlaces y las dos muestras</summary><div class="capa-in">
 
 <div class="grid2" style="margin-top:26px">
 <div class="panel">
@@ -655,12 +668,14 @@ footer a{color:#FFD9BF}
 </div>
 <p class="fuente" style="margin-top:12px"><span class="pend">Pendiente: perfil de enlaces de japonal.com</span> No tenemos todavía datos de dominios que enlazan ni de autoridad de la web: la consulta de enlaces de Semrush no estaba disponible al preparar esta propuesta. Será una de las primeras salidas del diagnóstico. Los enlaces mejoran las opciones de posicionamiento, pero no garantizan posiciones concretas ni un plazo.</p>
 </div>
+</div></details>
 </div></section>
 
 <section id="ayudas" class="alt"><div class="w">
 <span class="eyebrow">Ayudas en la web · Propuesta, no desplegado</span>
-<h2>Quien lee una guía de Tokio todavía no sabe qué hacer después. Una frase útil, en el momento justo, se lo dice.</h2>
-<p class="lead">Hoy la persona termina de leer y se va: la guía no le ofrece el siguiente paso. Proponemos una tarjeta pequeña que aparece cuando ya ha leído lo que vino a buscar y le acerca a la herramienta o la guía que le sirve. No tapa el texto, no pide el correo y no se repite.</p>
+<h2>La herramienta adecuada, justo cuando la necesitas.</h2>
+<p class="lead">Una ayuda discreta sugiere la herramienta adecuada cuando aporta valor a lo que estás leyendo. Sin bloquear el texto, pedir datos ni repetir el aviso.</p>
+<details class="capa"><summary>Ver cómo funcionan las ayudas, las reglas y la medición</summary><div class="capa-in">
 
 <div class="grid2" style="margin-top:22px">
 <div class="panel">
@@ -714,6 +729,7 @@ footer a{color:#FFD9BF}
 
 <p style="margin-top:22px"><a class="btn" href="../popups/">Ver los diseños en ordenador y móvil</a></p>
 <p class="fuente">Material de propuesta. No está publicado en la web de Japonal. En la demo, los cuatro escenarios se pueden ver añadiendo <code>?nudge=ya</code> a la dirección de la guía. Fase 1: cuatro situaciones. Fase 2, según resultados: el resto de familias.</p>
+</div></details>
 </div></section>
 
 <section id="quienes" class="alt"><div class="w">
@@ -883,6 +899,10 @@ const RC=[['japonal.com',25254,1988,'Dominio'],['descubriendojapon.com',11184,59
 $('#tcomp').innerHTML='<thead><tr><th>Recurso</th><th class="num">Oct. 2025</th><th class="num">Oct. 2026</th><th class="num">Cambio</th><th>Perímetro</th></tr></thead><tbody>'+RC.map(c=>'<tr><td>'+(c===RC[0]?'<strong>'+c[0]+'</strong>':c[0])+'</td><td class="num">'+fmt(c[1])+'</td><td class="num">'+fmt(c[2])+'</td><td class="num">'+pcs(c[4])+'</td><td>'+c[3]+'</td></tr>').join('')+'</tbody>';
 setP(50);
 window.__P__={S,V1,V2,DIF,PERD,MULT,chart1,setP,show};
+</script>
+<script>
+(function(){function ab(){var h=location.hash.slice(1);if(!h)return;var t=document.getElementById(decodeURIComponent(h));if(!t)return;var d=t.closest('details'),c=false;while(d){if(!d.open){d.open=true;c=true}d=d.parentElement&&d.parentElement.closest('details')}if(c)t.scrollIntoView()}
+window.addEventListener('hashchange',ab);window.addEventListener('load',ab);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)setTimeout(ab,0)})})();
 </script>
 </body>
 </html>
