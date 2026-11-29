@@ -91,11 +91,11 @@ function hablarVoz(texto, lento, msg) {
     speechSynthesis.speak(u);
   } catch (_) { msg('No se ha podido reproducir el audio en este dispositivo.'); }
 }
-/* Primero el MP3 de demostración (voz sintética, suena en cualquier móvil); si falla, la voz del dispositivo. */
+/* Primero la voz japonesa del dispositivo, como al principio; si no tiene, el MP3 de demostración (voz sintética). */
 function hablar(texto, lento, msg) {
   ultimo = { texto, lento };
   const id = idPorTexto(texto);
-  if (!id) { hablarVoz(texto, lento, msg); return; }
+  if (voces().length || !id) { hablarVoz(texto, lento, msg); return; }
   try {
     parar();
     const url = new URL(`../audio/mp3/${id}-${lento ? 'lento' : 'normal'}.mp3`, import.meta.url).href;
@@ -104,9 +104,9 @@ function hablar(texto, lento, msg) {
     reproductor.onended = () => { msg(''); finProg(); };
     const tic = () => { if (!reproductor) return; const d = reproductor.duration; if (d > 0) progreso(reproductor.currentTime / d); raf = requestAnimationFrame(tic); };
     reproductor.addEventListener('playing', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(tic); });
-    reproductor.onerror = () => hablarVoz(texto, lento, msg);
-    const pr = reproductor.play(); if (pr && pr.catch) pr.catch(() => hablarVoz(texto, lento, msg));
-  } catch (_) { hablarVoz(texto, lento, msg); }
+    reproductor.onerror = () => msg('No se ha podido reproducir el audio en este dispositivo.');
+    const pr = reproductor.play(); if (pr && pr.catch) pr.catch(() => msg('No se ha podido reproducir el audio en este dispositivo.'));
+  } catch (_) { msg('No se ha podido reproducir el audio en este dispositivo.'); }
 }
 const parar = () => { finProg(); try { if (reproductor) { reproductor.pause(); reproductor = null; } } catch (_) { /* sin audio */ } try { speechSynthesis.cancel(); } catch (_) { /* sin síntesis */ } };
 
@@ -189,7 +189,7 @@ export function vistaJaponesCostumbres() {
     <nav class="migas" aria-label="Migas de pan"><a href="${href()}">Inicio</a> › <a href="${href('viajar-a-japon/')}">Blog y guías</a> › <span aria-current="page">Japonés y costumbres</span></nav>
     <p class="ante">Guía de viaje</p><h1>Japonés y costumbres para tu viaje</h1>
     <p class="lead">Escucha frases útiles, reconoce carteles y practica situaciones cotidianas.</p>
-    <p class="aviso-demo" role="note"><strong>Demo.</strong> El audio es una voz sintética de demostración, no una grabación de Japonal; las grabaciones revisadas por una persona nativa llegarán después. Los carteles son texto didáctico, no señales oficiales.</p>
+    <p class="aviso-demo" role="note"><strong>Demo.</strong> El audio es la voz de tu dispositivo o, si no tiene voz japonesa, una voz sintética de demostración; no es una grabación de Japonal; las grabaciones revisadas por una persona nativa llegarán después. Los carteles son texto didáctico, no señales oficiales.</p>
     <div class="jc-barra"><label class="campo-b" for="jc-q"><span class="sr">¿Qué necesitas?</span><input id="jc-q" type="search" placeholder="¿Qué necesitas? Ej.: baño, cuenta" autocomplete="off" value="${esc(E.q)}"></label>
       <button type="button" class="btn sec2" id="jc-limpiar" ${E.q || E.cat || E.tipo || E.guardados ? '' : 'hidden'}>Limpiar</button>
       <button type="button" class="jc-chip jc-guard" id="jc-solog" aria-pressed="${E.guardados ? 'true' : 'false'}">Guardados (<span id="jc-ng">${leerGuard().length}</span>)</button></div>
