@@ -1,5 +1,5 @@
 {
- "words": 1253,
+ "words": 1334,
  "ids": [
   "cab",
   "idxb",
@@ -39,6 +39,7 @@
   "demo-test",
   "demo-crm",
   "demo-experiencias",
+  "movil-primero",
   "det-muestras",
   "muestras-detalle",
   "det-plataformas",
@@ -179,6 +180,10 @@
   "../redes/",
   "../experiencias-japon/",
   "../japones-y-costumbres/",
+  "../",
+  "../",
+  "../descubre-tu-viaje/",
+  "../japon-en-el-bolsillo/",
   "../",
   "../japon-viajes/japon-al-completo/",
   "../experiencias-japon/",

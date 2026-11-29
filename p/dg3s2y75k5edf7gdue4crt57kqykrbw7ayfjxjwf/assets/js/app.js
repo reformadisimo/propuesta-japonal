@@ -31,7 +31,7 @@ const NAV0 = [
   { t: 'Conócenos', h: 'sobre-nosotros/' },
 ];
 const NAV = NAV0.map((n) => n.cols ? { ...n, sub: [[n.verTodo[0], n.verTodo[1], 'Compara duración y estilo'], ...n.cols.flatMap((c) => c[1])] } : n);
-const LOGO = (c = '') => `<img class="${c}" src="${href('assets/img/logo.png')}" width="280" height="81" alt="Japonal">`;
+const LOGO = (c = '') => `<img class="${c}" src="${href('assets/img/logo-560.webp')}" width="280" height="81" alt="Japonal">`;
 
 function pintarShell() {
   $('#shell').innerHTML = `

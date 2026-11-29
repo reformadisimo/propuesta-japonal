@@ -43,7 +43,7 @@ const editable = (e) => !!e && (e.matches?.('input:not([type=checkbox]):not([typ
 
 /* ---------- Acción principal según la plantilla ---------- */
 export function accionPrincipal(p) {
-  if (p === 'disenad-vuestro-viaje') return null;
+  if (p === 'disenad-vuestro-viaje' || p === 'descubre-tu-viaje') return null; // cuestionarios: la única acción es Siguiente
   if (ctx.accion) return ctx.accion;
   if (p === '' || p === 'japon-viajes') return { t: 'Diseña tu viaje', h: 'disenad-vuestro-viaje/' };
   if (p === 'viajar-a-japon' || p.startsWith('l/') || p.startsWith('viajar-a-japon/') || p === 'blog-viajes-japon' || p.startsWith('blog-viajes-japon/')) return { t: 'Encuentra tu ruta', h: 'encuentra-tu-ruta/' };
@@ -357,7 +357,7 @@ function pintarInicioBus() {
 }
 export function abrirBusqueda() {
   const d = dialogo('buscar', 'gp-busca');
-  d.innerHTML = `<div class="sk-b"><div class="sk-top"><img class="sk-logo" src="${href('assets/img/logo.png')}" alt="Japonal" width="140" height="40">
+  d.innerHTML = `<div class="sk-b"><div class="sk-top"><img class="sk-logo" src="${href('assets/img/logo-560.webp')}" alt="Japonal" width="140" height="40">
     <div class="sk-in">${ic('buscar', 22)}<label class="sr" for="bus-q">Busca una ruta, una ciudad o una duda</label><input id="bus-q" type="search" class="bus-q" placeholder="Busca una ruta, una ciudad o una duda" autocomplete="off" value="${esc(ctx.busq || '')}"></div>
     <button type="button" class="sk-x" data-g="cerrar" aria-label="Cerrar la búsqueda">${ic('cierra', 22)}</button></div>
     <p id="bus-msg" class="sr" role="status" aria-live="polite"></p><div id="bus-home"></div><div id="bus-res"></div></div>`;

@@ -290,3 +290,6 @@ Abierto antes de poder hablar de 9,5 (ningún P0 se declara cerrado sin esto):
 ## Propuesta privada 9,5 (29-nov, noche)
 - Hecho: seis capítulos, Aa de lectura, muestras reales enlazadas, escenario visible; evidencias y cifras en `docs/propuesta-9-5/INFORME.md`.
 - Pendiente: prueba de comprensión con tres personas, repaso manual de contraste y lector de pantalla, comparar el gráfico de 26 meses con el original.
+
+## Móvil primero (29-nov)
+Ver docs/movil/INFORME.md. Pendiente: LCP 8-9 s en portada/ficha/test (CSS bloqueante, datos al inicio, vídeo), dispositivos reales, Aa 200 % en la demo, solapes con teclado/cookies/chat, barra inferior, menú con buscador, ficha con acción única, filtros en panel inferior, búsqueda agrupada.
