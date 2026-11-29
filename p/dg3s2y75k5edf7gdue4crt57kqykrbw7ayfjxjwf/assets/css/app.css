@@ -1310,3 +1310,41 @@ article.fr{display:block;padding:0;border:0;gap:0}article.fr>.fr-h{width:100%}
 .hs .hj-ro.oyendo .jc-sil{color:rgba(255,255,255,.55)}.hs .hj-ro.oyendo .jc-sil.on{color:#ffb38a}
 .hs-b{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #fff;background:transparent;color:#fff;font:700 15px/1 var(--f-txt);cursor:pointer}
 .hs-b:hover{background:rgba(255,255,255,.16)}.hs-b:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+/* Home: Ahora en Tokio */
+.tk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);margin-top:18px;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--linea);box-shadow:0 10px 30px rgba(42,36,34,.10)}
+.tk-cielo{position:relative;overflow:hidden;color:#fff;padding:26px 24px 24px;display:flex;flex-direction:column;gap:2px;min-height:340px;isolation:isolate}
+.tk-cielo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.04),rgba(0,0,0,.30))}
+.tk-noche{background:linear-gradient(180deg,#0a1130,#1b2a5e 65%,#2b3b78)}
+.tk-alba{background:linear-gradient(180deg,#2a3768,#b9707a 60%,#f1b585)}
+.tk-dia{background:linear-gradient(180deg,#2c68a8,#4f93d0 60%,#7fb6e3)}
+.tk-ocaso{background:linear-gradient(180deg,#363a78,#c0557a 58%,#f49a5c)}
+.tk-est{position:absolute;right:-8px;bottom:-34px;font-size:200px;line-height:1;font-weight:800;color:rgba(255,255,255,.10);z-index:-1;pointer-events:none;user-select:none}
+.tk-star{position:absolute;inset:0;z-index:-1;pointer-events:none;display:none}
+.tk-noche .tk-star,.tk-alba .tk-star,.tk-ocaso .tk-star{display:block}
+.tk-alba .tk-star,.tk-ocaso .tk-star{opacity:.35}
+.tk-star i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tkb 4s ease-in-out infinite}
+@keyframes tkb{0%,100%{opacity:.25}50%{opacity:1}}
+.tk-ico{position:absolute;top:20px;right:20px;filter:drop-shadow(0 0 14px rgba(255,255,255,.25))}
+.tk-lug{margin:0;font-weight:700;font-size:15px;letter-spacing:.02em;opacity:.95}
+.tk-hora{margin:4px 0 0;font:800 clamp(44px,6.4vw,64px)/1 var(--f-tit);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.tk-hora small{font-size:.42em;font-weight:600;opacity:.75;letter-spacing:0}
+.tk-fecha{margin:4px 0 0;font-size:15px;opacity:.95}
+.tk-temp{margin:auto 0 0;padding-top:18px;display:flex;align-items:flex-start;gap:4px}
+.tk-temp b{font:800 clamp(64px,9vw,92px)/.9 var(--f-tit)}.tk-temp span{font-size:24px;font-weight:700;margin-top:6px}
+.tk-cond{margin:6px 0 0;font-size:18px;font-weight:700}
+.tk-dif{margin:6px 0 0;font-size:14px;opacity:.95}
+.tk-estl{margin:6px 0 0;font-size:14px;opacity:.9}.tk-estl>span:first-child{font-weight:800;font-size:1.15em}.tk-ro{font-style:italic}
+.tk-der{padding:24px 26px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.tk-datos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tk-datos li{background:var(--beige);border-radius:12px;padding:10px 10px 9px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tk-datos span{font-size:12.5px;color:var(--suave)}.tk-datos b{font:700 18px/1.15 var(--f-tit);color:var(--ink)}
+.tk-gt{margin:8px 0 0;font:700 14px/1 var(--f-tit);color:var(--suave);text-transform:uppercase;letter-spacing:.06em}
+.tk-graf{width:100%;height:auto;display:block;overflow:visible}
+.tk-gv{font:700 15px var(--f-tit);fill:var(--ink)}.tk-gh{font:600 12.5px var(--f-txt);fill:var(--suave)}
+.tk-pon{margin:4px 0 0}.tk-fr{margin:0;color:var(--suave)}
+.tk-botones{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 0}
+.tk-nota{margin:2px 0 0;font-size:12.5px;line-height:1.45;color:var(--suave)}
+@media (max-width:860px){.tk{grid-template-columns:1fr}.tk-cielo{min-height:0;padding-bottom:22px}.tk-der{padding:20px 18px}.tk-datos{grid-template-columns:repeat(3,minmax(0,1fr))}.tk-est{font-size:150px}}
+@media (max-width:420px){.tk-datos{grid-template-columns:repeat(2,minmax(0,1fr))}.tk-datos li:last-child{grid-column:1/-1}.tk-gv{font-size:25px}.tk-gh{font-size:22px}}
+@media (prefers-reduced-motion:reduce){.tk-star i{animation:none;opacity:.7}}

@@ -6,6 +6,7 @@ import { iniciarGlobales, alPintarRuta, pintarDock, cerrarCapas, restaurarRetorn
 
 import './dlg-x.js';
 import { homeJapones, homeJaponesPost, signoHero } from './home-japones.js';
+import { tokioAhora, tokioAhoraPost } from './home-tokio.js';
 import { BASE, esc, href, $, $$, REGISTRO, log } from './util.js';
 export { BASE, esc, href, $, $$, REGISTRO, log };
 
@@ -210,6 +211,7 @@ function vistaHomeResto() {
     </div>
     <p style="margin-top:18px"><a class="btn sec2" href="${href('descubre-japon/')}">Ver las diez experiencias</a></p>
   </div></section>
+  ${tokioAhora()}
   ${homeJapones()}
   <section class="sec alt" id="lugares"><div class="w">
     <h2>Los lugares que ya sueñas pisar.</h2><p class="lead">Por aquí empieza casi todo viaje a Japón. Dinos cuáles te llaman y construimos la ruta alrededor.</p>
@@ -482,7 +484,7 @@ function rellenarHome() {
   /* 1) Resto de la portada (texto y rejillas, sin módulos pesados): al primer momento libre tras pintar el titular. */
   ric(() => {
     const r = document.getElementById('home-resto'); if (!r || rutaActual() !== '') return;
-    r.outerHTML = vistaHomeResto(); ligarAcordeones(); ligarConversor(); homeJaponesPost();
+    r.outerHTML = vistaHomeResto(); ligarAcordeones(); ligarConversor(); homeJaponesPost(); tokioAhoraPost();
     const h = location.hash; if (h) { try { const t = document.querySelector(h); if (t) t.scrollIntoView(); } catch (e) { /* hash no válido */ } }
     /* 2) Opiniones, blog y tarjeta de muestra: módulos que se descargan después de la carga. */
     const hacer = async () => {

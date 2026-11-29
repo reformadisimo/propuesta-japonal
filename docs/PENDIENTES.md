@@ -293,3 +293,8 @@ Abierto antes de poder hablar de 9,5 (ningún P0 se declara cerrado sin esto):
 
 ## Móvil primero (29-nov)
 Ver docs/movil/INFORME.md. Pendiente: LCP 8-9 s en portada/ficha/test (CSS bloqueante, datos al inicio, vídeo), dispositivos reales, Aa 200 % en la demo, solapes con teclado/cookies/chat, barra inferior, menú con buscador, ficha con acción única, filtros en panel inferior, búsqueda agrupada.
+
+## Ahora en Tokio (29-nov, en la home)
+- HECHO en preview: módulo «Ahora en Tokio» (`assets/js/home-tokio.js`): hora real de Tokio con segundos, diferencia con España, cielo que cambia (noche, alba, día, ocaso) con luna en su fase real, amanecer y atardecer calculados, gráfica de 24 horas, qué ponerse y frase de la hora.
+- Decidido con Ig (29-nov): temperatura, lluvia, humedad y viento son valores de EJEMPLO (clima típico de Tokio por mes con variación estable). Lo dice la nota del propio módulo. En producción: conectar a un servicio meteorológico en vivo.
+- Sigue pendiente la página /tiempo-en-japon/ (ver arriba).
