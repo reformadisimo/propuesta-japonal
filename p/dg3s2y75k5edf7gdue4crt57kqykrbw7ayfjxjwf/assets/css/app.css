@@ -1194,3 +1194,11 @@ dialog.jc-dlg[open],dialog.fr-dlg[open],dialog.reg[open]{overflow:auto}
 @media(max-width:900px){.gfam.gfam{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.gfam.gfam{grid-template-columns:1fr}.gfam-f{aspect-ratio:16/8}}
 @media(prefers-reduced-motion:reduce){.gfam-f img{transition:none}.gfam-f:hover img{transform:none}}
+
+/* Rediseño editorial: ficha desarrollada */
+.fr-h{position:relative;min-height:380px;display:flex;align-items:flex-end;color:#fff;background:#203338}
+.fr-h img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fr-h::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,30,32,.92),rgba(20,30,32,.25) 70%)}
+.fr-t{position:relative;z-index:1;padding-top:60px;padding-bottom:30px}.fr-t h1{color:#fff;margin:.2em 0}.fr-t p{max-width:40em;margin:0;font-size:18px}.fr-a{font:700 12px/1 var(--f-txt);letter-spacing:.12em;text-transform:uppercase;color:#D5A361!important;font-size:12px!important}
+.fr-b{max-width:860px;padding-top:24px;padding-bottom:48px}.fr-s{margin:26px 0}.fr-s h2{font-size:26px;margin:0 0 8px}.fr-r{margin-top:22px;color:var(--suave)}
+@media(max-width:560px){.fr-h{min-height:300px}}

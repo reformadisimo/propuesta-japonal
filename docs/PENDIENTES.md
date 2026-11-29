@@ -228,3 +228,5 @@ Abierto antes de poder hablar de 9,5 (ningún P0 se declara cerrado sin esto):
 - 7 fichas de producto sin página y datos por validar (precios «desde», condiciones, fecha del Black Friday): owner Japonal.
 - P1-01 pulido visual y CTA final: sin hacer.
 - Autor «Claude» en el commit b232b75: lo corrige Ig con `git commit --amend --reset-author` y `git push --force-with-lease`; no lo hago yo.
+
+- 29-nov (tarde): Parques: hub con fotos de archivo y 10 URL propias (`experiencias-japon/parques-atracciones-tematicos/<slug>/`); cada experiencia con ficha de héroe fotográfico. Contenido solo de la ficha pública; sin horarios ni precios. Pendiente: 7 productos y 118 guías /l/.
