@@ -10,6 +10,7 @@ import { vistaFrases } from './frases.js';
 import { vistaTelefonos } from './telefonos.js';
 import { vistaTransporte } from './transporte.js';
 import { vistaJaponesCostumbres } from './japones.js';
+import { vistaDescubre } from './descubre.js';
 
 const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const demoUrl = (a) => href(a.slug + '/');
@@ -198,6 +199,7 @@ export function vistaGuias(p) {
   if (p === 'blog-viajes-japon') return archivo(1);
   const m = p.match(/^blog-viajes-japon\/pagina\/(\d+)$/); if (m) return Number(m[1]) === 1 ? null : archivo(Number(m[1]));
   if (p === 'japones-y-costumbres') return vistaJaponesCostumbres();
+  if (p === 'descubre-japon') return vistaDescubre();
   if (p === 'telefonos-utiles-japon') return vistaTelefonos();
   if (p === 'como-moverte-por-japon') return vistaTransporte();
   if (p === 'frases-en-japones') { try { history.replaceState(null, '', location.pathname + location.search + '#frases'); } catch (_) { /* sin historial */ } return vistaJaponesCostumbres(); }

@@ -268,6 +268,7 @@ const INFO = [
   ['Blog y guías de Japón', 'Todas las guías para preparar el viaje.', 'viajar-a-japon/', 'guias blog articulos informacion practica'],
   ['Japonés y costumbres para tu viaje', 'Frases para escuchar, carteles, costumbres y escenas para practicar.', 'japones-y-costumbres/', 'japones costumbres frases carteles senales costumbres practicar escenas bano aseo cuenta tren restaurante propina zapatos onsen fotos fumar'],
   ['Cómo moverte por Japón, paso a paso', 'Tarjeta IC, tren, metro, autobús, taxi y Shinkansen con dibujos.', 'como-moverte-por-japon/', 'transporte moverse tren metro autobus bus taxi shinkansen suica pasmo tarjeta ic tarifa barrera andén tranvia'],
+  ['Descubre Japón: un día en Japón', 'Experiencias interactivas sobre cómo vive, come y celebra Japón.', 'descubre-japon/', 'descubre japon cultura vida cotidiana un dia rutina horas desayuno konbini casa supermercado templo santuario festivales'],
   ['Teléfonos útiles en Japón', 'Urgencias, embajada, llamar a España y WhatsApp.', 'telefonos-utiles-japon/', 'telefonos emergencia policia ambulancia 110 119 embajada whatsapp llamar españa roaming esim internet cobertura'],
   ['Frases en japonés para tu viaje', 'Vocabulario básico con pronunciación y audio.', 'frases-en-japones/', 'frases vocabulario japones audio pronunciacion hola gracias restaurante'],
   ['Tokio, a tu gusto', 'Mapa de barrios para elegir según tus gustos.', 'seleccion/tokio-a-tu-gusto/', 'mapa barrios tokio gustos jimbocho ginza'],
