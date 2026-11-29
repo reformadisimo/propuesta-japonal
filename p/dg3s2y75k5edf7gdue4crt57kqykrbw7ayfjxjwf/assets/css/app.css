@@ -1202,3 +1202,19 @@ dialog.jc-dlg[open],dialog.fr-dlg[open],dialog.reg[open]{overflow:auto}
 .fr-t{position:relative;z-index:1;padding-top:60px;padding-bottom:30px}.fr-t h1{color:#fff;margin:.2em 0}.fr-t p{max-width:40em;margin:0;font-size:18px}.fr-a{font:700 12px/1 var(--f-txt);letter-spacing:.12em;text-transform:uppercase;color:#D5A361!important;font-size:12px!important}
 .fr-b{max-width:860px;padding-top:24px;padding-bottom:48px}.fr-s{margin:26px 0}.fr-s h2{font-size:26px;margin:0 0 8px}.fr-r{margin-top:22px;color:var(--suave)}
 @media(max-width:560px){.fr-h{min-height:300px}}
+
+/* Parques: bloques editoriales alternos */
+.pk-g{display:grid;gap:44px;margin:26px 0}
+.pk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start;scroll-margin-top:90px}
+.pk[hidden]{display:none}.pk-r figure{order:2}
+.pk figure{margin:0}.pk img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
+.pk-n{font:700 12px/1 var(--f-txt);letter-spacing:.1em;text-transform:uppercase;color:var(--accion);margin:0 0 6px}.pk-t h3{font-size:28px;margin:.1em 0}.pk-l{color:var(--suave);margin:0 0 10px}
+.pk-d{border-top:1px solid var(--linea);padding:8px 0;margin:10px 0}.pk-d summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.pk-b{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.pk-add[aria-pressed=true]{background:var(--ink);color:#fff}
+.pk-z{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px}.pk-z button{min-height:44px;padding:0 16px;border:1px solid var(--linea);background:var(--card);border-radius:999px;font:inherit;cursor:pointer}.pk-z button[aria-pressed=true]{background:var(--ink);color:#fff}
+.pk-uno .pk{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+@media(max-width:760px){.pk,.pk-uno .pk{grid-template-columns:minmax(0,1fr)}.fr-b{min-width:0}.fx-tabla-w{max-width:100%}.pk-r figure{order:0}.pk img{aspect-ratio:16/10}}
+/* Avisos de QA: solo en el panel privado (?qa=1), no a la vista del viajero */
+.pendiente,.aviso-demo{display:none!important}
+.qa .pendiente,.qa .aviso-demo{display:block!important}
+.fx-tabla-w{overflow-x:auto;max-width:100%}.fx-tabla{width:100%;border-collapse:collapse}.fx-tabla th,.fx-tabla td{text-align:left;padding:10px 8px;border-top:1px solid var(--linea);vertical-align:top;overflow-wrap:anywhere}

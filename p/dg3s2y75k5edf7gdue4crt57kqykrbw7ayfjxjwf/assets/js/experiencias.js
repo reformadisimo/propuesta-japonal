@@ -35,8 +35,74 @@ const FOTO_PARQUE = { 'universal-studios-japan': 'osaka', 'tokyo-disneysea': 'sh
 const ZONA = { 'Osaka': 'Se visita desde Osaka, que también sirve de base para Kioto y Nara.', 'Urayasu (Chiba)': 'Está en la bahía de Tokio, al este de la ciudad; se organiza como un día completo desde Tokio.', 'Fujiyoshida (Yamanashi)': 'Está junto al monte Fuji, en la región de los Cinco Lagos: encaja con una excursión al Fuji.', 'Nagakute (Aichi)': 'Está en la región de Nagoya (Aichi); conviene mirarlo según el tramo de la ruta entre Tokio y Osaka.', 'Tama (Tokio)': 'Está en el oeste del área metropolitana de Tokio; se llega desde la ciudad.', 'Shima (Mie)': 'Está en la península de Shima (Mie), lejos de las rutas clásicas: requiere dedicarle tiempo.', 'Kuwana (Mie)': 'Está en Mie, cerca de Nagoya; encaja si pasas por esa zona.', 'Nikko (Tochigi)': 'Está en Nikko (Tochigi), al norte de Tokio, una zona que se suele visitar por sus templos y su naturaleza.', 'Kioto': 'Está en Kioto, así que se combina fácilmente con el resto de la ciudad.' };
 const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').replace(/-nikko-edomura$/, '');
 const fichaRica = ({ titulo, ante, lead, foto, alt, bloques, enlaces, ctaHtml, miga }) => `<article class="fr"><header class="fr-h"><img src="${esc(FT(foto))}" alt="${esc(alt)} (imagen de archivo)" width="640" height="360"><div class="fr-t w"><p class="fr-a">${esc(ante)}</p><h1>${esc(titulo)}</h1><p>${esc(lead)}</p></div></header>
-  <div class="w fr-b">${miga}${AVISO}${bloques.map(([h, t]) => `<section class="fr-s"><h2>${esc(h)}</h2>${t}</section>`).join('')}${ctaHtml}<p class="fr-r">${enlaces}</p></div></article>`;
+  <div class="w fr-b">${miga}${bloques.map(([h, t]) => `<section class="fr-s"><h2>${esc(h)}</h2>${t}</section>`).join('')}${ctaHtml}<p class="fr-r">${enlaces}</p></div></article>`;
 const FOTO_EXP = { 'alquiler-kimono': ['kimono', 'Kioto, kimono'], 'ceremonia-te-kioto': ['koto', 'Interior japonés'], 'samurai': ['kiyomizu', 'Templo en Kioto'], 'entrenamiento-sumo': ['asakusa', 'Calle de Tokio'], 'taller-kintsugi': ['kioto-yasaka', 'Calle de Kioto'], 'buceo-okinawa': ['fuji-lago', 'Paisaje de lago y montaña'], 'esquiar': ['onsen', 'Onsen con vapor'], 'excursion-monte-fuji': ['fuji-chureito', 'Fuji y pagoda'], 'dormir-templo-budista': ['jizo', 'Estatua jizō'], 'kyudo-tiro-con-arco': ['sensoji', 'Templo en Tokio'] };
+
+/* Contenido por parque, resumido con palabras propias de la ficha pública de Japonal (consultada el 29-11-2026) y completado solo con geografía básica.
+   Sin precios ni horarios: se remite al sitio oficial del recinto. */
+const DET = {
+  'universal-studios-japan': { z: 'Osaka', tema: 'Cine y atracciones', url: 'https://www.usj.co.jp/web/en/us/', ra: 'Osaka',
+    acceso: 'Se llega a la estación Universal City, en la línea JR Yumesaki.',
+    que: 'Un parque inspirado en el cine, con áreas dedicadas a Harry Potter y a los Minions, la montaña rusa The Flying Dinosaur, espectáculos en vivo y restauración temática.',
+    para: 'Aficionados al cine y a Harry Potter, amantes de las emociones fuertes y familias.', no: 'Si buscas algo tranquilo o dispones de poco tiempo en Osaka, pide que lo valoremos contra el resto del día.',
+    consejo: 'Mira el calendario oficial antes de fijar el día. Los pases exprés dan acceso prioritario a algunas atracciones.' },
+  'tokyo-disneysea': { z: 'Tokio', tema: 'Áreas temáticas marítimas', url: 'https://www.tokyodisneyresort.jp/en/tds/', ra: 'Tokio',
+    acceso: 'Está en Urayasu (Chiba) y se llega a la estación Maihama, en la línea JR Keiyo.',
+    que: 'Un parque de temática marítima con siete áreas, entre ellas Mermaid Lagoon y Lost River Delta. Destaca Journey to the Center of the Earth y la entrada, inspirada en Venecia, con espectáculos acuáticos y fuegos artificiales.',
+    para: 'Adultos y familias que quieren una propuesta distinta al Disney clásico.', no: 'Si solo quieres ver personajes clásicos de Disney, quizá te encaje mejor Tokyo Disneyland.',
+    consejo: 'Hay pases de varios días y descuentos para grupos numerosos; consúltalos en la web oficial.' },
+  'tokyo-disneyland': { z: 'Tokio', tema: 'Parque clásico de Disney', url: 'https://www.tokyodisneyresort.jp/en/tdl/', ra: 'Tokio',
+    acceso: 'Comparte estación con DisneySea: Maihama, en Urayasu (Chiba).',
+    que: 'El parque Disney clásico, con siete áreas que van de Tomorrowland a Fantasyland. Entre sus atracciones están Pooh\'s Hunny Hunt y Enchanted Tiki Room, además de un desfile de personajes y fuegos artificiales sobre el castillo.',
+    para: 'Familias con niños y aficionados a Disney.', no: 'Si ya conoces un parque Disney y buscas algo propio de Japón, valora DisneySea u otros recintos de esta lista.',
+    consejo: 'Combina bien con DisneySea; si quieres ver los dos, conviene mirar entradas de varios días.' },
+  'fuji-q-highland': { z: 'Fuji', tema: 'Montañas rusas extremas', url: 'https://www.fujiq.jp/en/', ra: 'Fuji',
+    acceso: 'Está en Fujiyoshida (Yamanashi), al pie del monte Fuji. Se llega a la estación Fujikyu Highland, en la línea Fujikyuko.',
+    que: 'Un parque centrado en montañas rusas extremas, como Takabisha y Eejanaika, con atracciones temáticas como una casa encantada y un laberinto de Evangelion.',
+    para: 'Aficionados a la adrenalina y a la ingeniería de montañas rusas.', no: 'Si no te gustan las alturas ni las velocidades fuertes, no es tu parque.',
+    consejo: 'Las vistas del Fuji dependen del tiempo: elige, si puedes, un día despejado. Hay descuentos para grupos.' },
+  'ghibli-park': { z: 'Nagoya', tema: 'Cine y escenarios Ghibli', url: 'https://ghibli-park.jp/en/', ra: 'Nagoya',
+    acceso: 'Está en Nagakute (Aichi), cerca de Nagoya. No es el Museo Ghibli, que se encuentra en Mitaka (Tokio).',
+    que: 'Recreaciones a tamaño real de escenarios de las películas de Miyazaki, como Mi vecino Totoro, El viaje de Chihiro o La princesa Mononoke, con talleres, exposiciones interactivas y comida inspirada en las películas.',
+    para: 'Aficionados al anime y al estudio Ghibli, y fotógrafos.', no: 'Queda lejos de las rutas clásicas Tokio-Kioto-Osaka: requiere dedicarle un tramo.',
+    consejo: 'Revisa el calendario oficial y la disponibilidad de los talleres. Hay descuentos para personas mayores.' },
+  'sanrio-puroland': { z: 'Tokio', tema: 'Personajes y espectáculos', url: 'https://www.puroland.jp/', ra: 'Tokio',
+    acceso: 'Está en Tama (Tokio). Se llega a la estación Tama-Center, en las líneas Keio y Odakyu.',
+    que: 'Un parque cubierto dedicado a personajes de Sanrio como Hello Kitty, My Melody y Cinnamoroll, con un árbol de deseos, zonas temáticas, espectáculos en vivo y una gran tienda de recuerdos.',
+    para: 'Aficionados a Sanrio y al estilo kawaii, familias con niños pequeños y quien quiere una opción bajo techo.', no: 'Si no te interesan los personajes de Sanrio, no te dará mucho.',
+    consejo: 'Conviene comprar las entradas con antelación y mirar los espectáculos del día. El horario cambia entre semana y fin de semana.' },
+  'shima-spain-village': { z: 'Nagoya', tema: 'Parque temático español', url: 'https://www.parque-net.com/', ra: 'Nagoya',
+    acceso: 'Está en Shima (Mie). La estación más cercana es Ugata, en la línea Kintetsu Shima, y de allí hay autobuses al parque.',
+    que: 'Un parque que recrea la arquitectura y el ambiente de España en zonas regionales, con flamenco, fiestas tradicionales, gastronomía española y las montañas rusas Gran Montserrat y Pirate\'s Blast.',
+    para: 'Quien busca algo temático y cultural y disfruta de la gastronomía española.', no: 'Queda lejos de las rutas habituales y depende de autobuses desde la estación.',
+    consejo: 'Hay espectáculos en directo durante el día. Planifica el transporte desde la estación.' },
+  'nagashima-spa-land': { z: 'Nagoya', tema: 'Atracciones y balneario', url: 'https://www.nagashima-onsen.co.jp/', ra: 'Nagoya',
+    acceso: 'Está en Kuwana (Mie), bien comunicado con las ciudades de la región por autobús y tren.',
+    que: 'Un parque de atracciones con montañas rusas y un balneario termal. Destaca Steel Dragon 2000, durante años la montaña rusa más larga del mundo, además de carruseles, casas encantadas y atracciones acuáticas.',
+    para: 'Quien busca emociones fuertes y, después, descanso en un balneario.', no: 'Si prefieres un día solo de parque o solo de spa, valora el tiempo que cada cosa te quita.',
+    consejo: 'Los paquetes que combinan parque y spa suelen salir más económicos. El horario cambia entre semana y fin de semana.' },
+  'edo-wonderland': { z: 'Nikko', tema: 'Período Edo', url: 'https://edowonderland.net/en/', ra: 'Nikko',
+    acceso: 'Está en Nikko (Tochigi), a unas horas de Tokio, y se llega en tren y autobús.',
+    que: 'Una recreación de la época Edo, con calles y casas tradicionales, samuráis y ninjas, tiro con arco, juegos tradicionales, teatro kabuki y una experiencia de entrenamiento ninja. Se pueden alquilar kimonos y trajes de época.',
+    para: 'Interesados en la historia de Japón, familias y quien quiere actividades interactivas.', no: 'Si dispones de pocos días en Tokio, el desplazamiento a Nikko puede comerte la jornada.',
+    consejo: 'Los actores representan escenas a diario: consulta el calendario oficial para saber cuándo.' },
+  'toei-kyoto-studio-park': { z: 'Kioto', tema: 'Cine de época y decorados', url: 'https://www.toei-eigamura.com/', ra: 'Kioto',
+    acceso: 'Está en el distrito de Ukyo, en Kioto, cerca de varias estaciones de tren.',
+    que: 'Un parque con decorados reales de rodaje de dramas de época (jidaigeki), espectáculos de batallas samuráis y acrobacias ninja, sesiones de maquillaje y vestuario y museos sobre cine y efectos especiales.',
+    para: 'Cinéfilos, aficionados a los dramas históricos y quien quiere ver el detrás de cámaras del cine japonés.', no: 'Si ya vas justo de días en Kioto, compite con templos y barrios de la ciudad.',
+    consejo: 'Revisa los espectáculos y las sesiones de vestuario, que pueden tener horarios limitados. Hay descuentos para grupos.' },
+};
+const ZONAS = ['Osaka', 'Tokio', 'Fuji', 'Nagoya', 'Kioto', 'Nikko'];
+const COMPARA = [['Cine y dramas históricos', ['toei-kyoto-studio-park']], ['Cultura tradicional e historia', ['edo-wonderland']], ['Emociones extremas', ['fuji-q-highland', 'nagashima-spa-land']], ['Magia y familia', ['tokyo-disneysea', 'tokyo-disneyland']], ['Anime y cultura pop', ['ghibli-park', 'sanrio-puroland']], ['Una experiencia temática única', ['shima-spain-village']]];
+const ruta = []; // interés guardado solo en memoria (la demo no usa almacenamiento del navegador)
+export const bloqueParque = (q, i, alt) => { const k = slug(q.n), d = DET[k], f = FT(FOTO_PARQUE[k]);
+  return `<article class="pk ${alt ? 'pk-r' : ''}" id="${k}" data-z="${d.z}"><figure><img src="${esc(f)}" alt="${esc(q.l)} (imagen de archivo)" loading="lazy" width="640" height="800"><figcaption class="peq suave">${esc(d.z)}: imagen de archivo, no es del parque.</figcaption></figure>
+  <div class="pk-t"><p class="pk-n">${String(i + 1).padStart(2, '0')} · ${esc(d.z)} · ${esc(d.tema)}</p><h3>${esc(q.n)}</h3><p class="pk-l">${esc(q.l)}</p>
+  <p>${esc(d.que)}</p><p><b>Para quién encaja.</b> ${esc(d.para)}</p><p><b>Cuándo no conviene.</b> ${esc(d.no)}</p><p><b>Cómo llegar.</b> ${esc(d.acceso)}</p>
+  <details class="pk-d"><summary>Ficha práctica</summary><ul><li>${esc(d.consejo)}</li><li>Entradas, precios, horarios y días de cierre: consúltalos el día en la web oficial del recinto.</li></ul></details>
+  <p class="pk-b"><a class="btn sec2" href="${esc(d.url)}" target="_blank" rel="noopener">Sitio oficial<span class="sr"> de ${esc(q.n)} (se abre en otra pestaña)</span></a> <button type="button" class="btn sec2 pk-add" data-k="${k}" aria-pressed="false">Añadir a mi ruta</button> <a class="enlace" href="${href('experiencias-japon/parques-atracciones-tematicos/' + k + '/')}">Ver solo este parque</a></p></div></article>`; };
+export const ligarParques = () => { document.querySelectorAll('.pk-add').forEach((b) => { const k = b.dataset.k; b.setAttribute('aria-pressed', ruta.includes(k)); b.textContent = ruta.includes(k) ? 'En mi ruta' : 'Añadir a mi ruta'; b.addEventListener('click', () => { const i = ruta.indexOf(k); if (i < 0) ruta.push(k); else ruta.splice(i, 1); document.querySelectorAll('.pk-add').forEach((x) => { const on = ruta.includes(x.dataset.k); x.setAttribute('aria-pressed', on); x.textContent = on ? 'En mi ruta' : 'Añadir a mi ruta'; }); const c = document.getElementById('pk-n'); if (c) c.textContent = ruta.length ? `${ruta.length} parque${ruta.length > 1 ? 's' : ''} en tu ruta` : 'Aún no has añadido ninguno'; }); });
+  document.querySelectorAll('.pk-z button').forEach((b) => b.addEventListener('click', () => { const z = b.dataset.z; const on = b.getAttribute('aria-pressed') !== 'true'; document.querySelectorAll('.pk-z button').forEach((x) => x.setAttribute('aria-pressed', 'false')); if (on) b.setAttribute('aria-pressed', 'true'); document.querySelectorAll('.pk').forEach((a) => { a.hidden = on && a.dataset.z !== z; }); const f = document.querySelector('.pk:not([hidden])'); if (on && f) f.scrollIntoView({ block: 'start' }); })); };
 const AVISO = '<p class="aviso-demo" role="note"><strong>Demo.</strong> Resumen basado en la ficha pública de Japonal consultada el 29 de noviembre de 2026. La ficha original conserva su dirección y su contenido; precios, duraciones y condiciones se consultan allí y no se reproducen en esta maqueta.</p>';
 const img = (k) => k ? `<figure class="jc-amb"><img src="${esc(new URL('../img/f/' + k + '-640.webp', import.meta.url).href)}" alt="Imagen de archivo relacionada con la experiencia" loading="lazy" width="640"><figcaption class="peq suave">Imagen de archivo, no es de Japonal.</figcaption></figure>` : '';
 const cta = (x) => `<p class="acciones"><a class="btn" href="${href('disenad-vuestro-viaje/')}">Diseña tu viaje con esta experiencia</a> <a class="btn sec2" href="${ORIGEN}${x ? x + '/' : ''}" target="_blank" rel="noopener noreferrer">Ver la ficha original en japonal.com</a></p>`;
@@ -58,18 +124,28 @@ export function vistaExperiencias(p) {
   }
   if (s === 'parques-atracciones-tematicos') {
     const ps = p.split('/')[2];
+    const miga = (extra) => `<nav class="migas" aria-label="Migas de pan"><a href="${href()}">Inicio</a> › <a href="${href('experiencias-japon/')}">Experiencias</a> › ${extra}</nav>`;
     if (ps) {
-      const q = PARQUES.find((z) => slug(z.n) === ps);
+      const i = PARQUES.findIndex((z) => slug(z.n) === ps), q = PARQUES[i];
       if (!q) return { titulo: 'Parque no encontrado | Japonal', post: null, html: `<section class="sec"><div class="w">${migas('No encontrado', true)}<h1>No encontramos ese parque</h1><p><a class="btn" href="${href('experiencias-japon/parques-atracciones-tematicos/')}">Ver los diez parques</a></p></div></section>` };
-      const otros = PARQUES.filter((z) => z !== q).slice(0, 3).map((z) => `<a href="${href('experiencias-japon/parques-atracciones-tematicos/' + slug(z.n) + '/')}">${esc(z.n)}</a>`).join(' · ');
-      return { titulo: `${q.n}: qué es y cómo encaja en tu ruta | Japonal`, post: null, html: fichaRica({ titulo: q.n, ante: 'Parques de atracciones y temáticos · ' + q.l, lead: q.d, foto: FOTO_PARQUE[slug(q.n)], alt: q.l,
-        miga: `<nav class="migas" aria-label="Migas de pan"><a href="${href()}">Inicio</a> › <a href="${href('experiencias-japon/')}">Experiencias</a> › <a href="${href('experiencias-japon/parques-atracciones-tematicos/')}">Parques</a> › <span aria-current="page">${esc(q.n)}</span></nav>`,
-        bloques: [['Qué es', `<p>${esc(q.d)} Es uno de los diez parques que reúne la ficha original de Japonal.</p>`], ['Dónde está y cómo encaja en tu ruta', `<p><b>${esc(q.l)}.</b> ${esc(ZONA[q.l] || '')}</p><p>Si lo quieres añadir, lo decidimos con el resto del viaje: qué día, cuánto tiempo dedicarle y qué se deja fuera.</p>`], ['Antes de decidir', '<ul><li>Horarios, entradas, precios y días de cierre: se confirman en la web oficial del parque; aquí no se muestran.</li><li>Consulta las condiciones de la ficha original de Japonal antes de reservar.</li><li>Un día de parque ocupa casi toda la jornada: cuenta con ello al repartir los días.</li></ul>']],
-        enlaces: `Otros parques: ${otros}. <a href="${href('experiencias-japon/parques-atracciones-tematicos/')}">Ver los diez</a>`, ctaHtml: cta('parques-atracciones-tematicos') }) };
+      const k = slug(q.n), d = DET[k];
+      const otros = PARQUES.filter((z) => z !== q && DET[slug(z.n)].z === d.z).concat(PARQUES.filter((z) => z !== q && DET[slug(z.n)].z !== d.z)).slice(0, 3).map((z) => `<a href="${href('experiencias-japon/parques-atracciones-tematicos/' + slug(z.n) + '/')}">${esc(z.n)}</a>`).join(' · ');
+      return { titulo: `${q.n}: dónde está, para quién encaja y cómo llegar | Japonal`, post: ligarParques, html: `<article class="fr"><header class="fr-h"><img src="${esc(new URL('../img/f/' + FOTO_PARQUE[k] + '.webp', import.meta.url).href)}" alt="${esc(q.l)} (imagen de archivo)" width="1400" height="788"><div class="fr-t w"><p class="fr-a">Parques de atracciones y temáticos · ${esc(d.z)}</p><h1>${esc(q.n)}</h1><p>${esc(q.l)} · ${esc(d.tema)}</p></div></header>
+      <div class="w fr-b">${miga(`<a href="${href('experiencias-japon/parques-atracciones-tematicos/')}">Parques</a> › <span aria-current="page">${esc(q.n)}</span>`)}<div class="pk-uno">${bloqueParque(q, i, false)}</div>
+      <section class="fr-s"><h2>Cómo encaja en tu ruta</h2><p>Se coloca en el tramo del viaje que pasa por ${esc(d.ra)}: lo decidimos contigo según los días que tengas y lo que ya quieras ver en la zona, sin forzar el calendario.</p></section>
+      ${cta('parques-atracciones-tematicos')}<p class="fr-r">Otros parques: ${otros}. <a href="${href('experiencias-japon/parques-atracciones-tematicos/')}">Ver los diez, con comparativa</a></p></div></article>` };
     }
-    const tp = PARQUES.map((z) => `<a class="px" href="${href('experiencias-japon/parques-atracciones-tematicos/' + slug(z.n) + '/')}"><img src="${esc(FT(FOTO_PARQUE[slug(z.n)]))}" alt="${esc(z.l)} (imagen de archivo)" loading="lazy" width="640" height="800"><span class="px-c"><b>${esc(z.n)}</b><span>${esc(z.l)} · ${esc(z.d)}</span><i>Ver el parque<span class="sr">: ${esc(z.n)}</span></i></span></a>`).join('');
-    return { titulo: 'Parques de atracciones y temáticos de Japón | Japonal', post: null, html: `<section class="sec"><div class="w">${migas('Parques de atracciones y temáticos', true)}<p class="ante">Experiencias</p><h1>Parques de atracciones y temáticos de Japón</h1>
-      <p class="lead">Los diez parques que desarrolla la ficha original de Japonal, cada uno con su página.</p>${AVISO}<p class="peq suave">Fotos de archivo orientativas, no de cada parque.</p><div class="px-g" style="margin-top:20px">${tp}</div>${cta('parques-atracciones-tematicos')}</div></section>` };
+    const anc = ZONAS.map((z) => `<button type="button" data-z="${z}" aria-pressed="false">${z}</button>`).join('');
+    const cmp = COMPARA.map(([t, ks]) => `<tr><th scope="row">${t}</th><td>${ks.map((k) => { const q = PARQUES.find((z) => slug(z.n) === k); return `<a href="#${k}">${esc(q.n)}</a>`; }).join(' · ')}</td></tr>`).join('');
+    return { titulo: '10 parques de atracciones y temáticos para descubrir en Japón | Japonal', post: ligarParques, html: `<article class="fr"><header class="fr-h"><img src="${esc(new URL('../img/f/tokio.webp', import.meta.url).href)}" alt="Tokio de noche (imagen de archivo)" width="1400" height="788"><div class="fr-t w"><p class="fr-a">Experiencias</p><h1>10 parques para descubrir en Japón</h1><p>Elige según tu ruta, tus intereses y los días que tengas.</p></div></header>
+    <div class="w fr-b">${miga('<span aria-current="page">Parques</span>')}
+    <p class="lead">Del cine de Osaka a las montañas rusas junto al Fuji, de los decorados de samuráis de Kioto al parque de España en Mie. Elige tu zona y mira qué te encaja.</p>
+    <div class="pk-z" role="group" aria-label="Filtrar por zona"><span class="peq suave">Filtra por zona:</span> ${anc}</div>
+    <p class="peq suave" id="pk-n" aria-live="polite">Aún no has añadido ninguno</p>
+    <div class="pk-g">${PARQUES.map((q, i) => bloqueParque(q, i, i % 2 === 1)).join('')}</div>
+    <section class="fr-s" id="comparativa"><h2>¿Cuál te conviene según lo que buscas?</h2><div class="fx-tabla-w"><table class="fx-tabla"><tbody>${cmp}</tbody></table></div><p>El mejor parque depende de tus gustos, del tiempo que tengas y de cuánto quieras desplazarte.</p></section>
+    <section class="fr-s"><h2>Por qué hacerlo con Japonal</h2><p>Un equipo especializado en Japón te acompaña en todo el proceso, propone experiencias auténticas y te atiende durante el viaje, también por WhatsApp una vez estés allí.</p></section>
+    ${cta('parques-atracciones-tematicos')}<p class="fr-r">Los datos de entradas, horarios y cierres cambian: compruébalos siempre en la web oficial de cada parque.</p></div></article>` };
   }
   const x = EXPERIENCIAS_J.find((e) => e.s === s);
   if (!x) return { titulo: 'Experiencia no encontrada | Japonal', post: null, html: `<section class="sec"><div class="w">${migas('No encontrada', true)}<h1>No encontramos esa experiencia</h1><p><a class="btn" href="${href('experiencias-japon/')}">Ver todas las experiencias</a></p></div></section>` };

@@ -1,5 +1,6 @@
 import { FILTROS, ORDEN_FILTROS, RUTAS, OPCIONES_CONFIGURADOR, INCLUIDO, NO_INCLUIDO, EXPERIENCIAS, FAQ_FICHA, FAQ_HOME, FAQ_EXPLORADOR, FAQ_PROCESO, FAQ_SOLICITUD, PASOS_PROCESO, FORMATO_EUR, VERIFICADO } from './data.js';
 import { art, icono } from './art.js';
+if (/[?&]qa=1/.test(location.search)) document.documentElement.classList.add('qa');
 import { VISTAS_AUX, opinionesHome } from './aux.js';
 import { vistaMuestra, tarjetaMuestra } from './muestra.js';
 import { vistaGuias, blogHome } from './guias.js';
