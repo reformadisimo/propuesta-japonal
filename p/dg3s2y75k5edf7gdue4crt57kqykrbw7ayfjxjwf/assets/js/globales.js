@@ -405,7 +405,7 @@ export function revelar() {
   const d = document.documentElement;
   if (!('IntersectionObserver' in window) || sinMov.matches) { d.classList.remove('rv-on'); return; }
   if (io) io.disconnect();
-  io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('vis'); io.unobserve(x.target); } }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  $$(SEL_REV).forEach((n) => { if (n.closest('.hero') || n.closest('[hidden]') || n.tagName === 'SCRIPT') return; n.classList.add('rv'); io.observe(n); });
+  io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('vis'); io.unobserve(x.target); } }), { threshold: 0, rootMargin: '0px 0px -6% 0px' });
+  $$(SEL_REV).forEach((n) => { if (n.closest('.hero') || n.closest('[hidden]') || n.tagName === 'SCRIPT') return; n.classList.add('rv'); if (n.offsetHeight > innerHeight * 1.2) { n.classList.add('vis'); return; } io.observe(n); });
   d.classList.add('rv-on');
 }
