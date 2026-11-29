@@ -879,3 +879,13 @@ body.en-muestra .evf,body.en-muestra .evf-x{display:none!important}
 /* Botones seguidos con aire entre ellos, también al partirse en dos líneas */
 .btn-fila{display:flex;flex-wrap:wrap;gap:14px}
 .btn-fila .btn{margin:0}
+
+/* Auditoria UX: reglas genericas para que estos fallos no vuelvan a aparecer */
+p:has(>.btn+.btn){display:flex;flex-wrap:wrap;gap:14px}
+p:has(>.btn+.btn)>.btn{margin:0}
+.car-b,#gfiltrar,.gbus-fila button{white-space:nowrap}
+.gbus-fila button{flex:none}
+/* una fecha como 29-11-2026 no se parte por los guiones */
+.nobr{white-space:nowrap}
+/* Migas de pan: objetivo tactil de 44 px en movil */
+@media(max-width:759px){.migas{align-items:center}.migas a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}}
