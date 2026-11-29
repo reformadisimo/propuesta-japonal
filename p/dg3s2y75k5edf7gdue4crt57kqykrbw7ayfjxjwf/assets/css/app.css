@@ -1405,4 +1405,5 @@ html.aa-on .stepper{flex-wrap:wrap;gap:6px}html.aa-on .stepper button{width:44px
 @media(max-width:400px){html.aa-on .panel{padding:14px}}
 .aa-dlg{font-family:var(--f-txt);font-size:16px}
 .m-mv{margin:14px 0 4px}.m-mv .link-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:700 16px var(--f-txt)}
-.hero-foto h1 .hanko{display:inline-block;width:.78em;height:.78em;margin-left:.12em;vertical-align:-.08em;transform:rotate(5deg);filter:drop-shadow(0 1px 2px rgba(0,0,0,.4));pointer-events:none;opacity:.94}
+.hero-foto h1 .hanko{display:inline-block;width:.6em;height:.6em;margin-left:.1em;vertical-align:-.02em;transform:rotate(5deg);filter:drop-shadow(0 1px 2px rgba(0,0,0,.4));pointer-events:none;opacity:.94}
+@media(min-width:760px){.hero-foto h1 .hanko{width:.78em;height:.78em;vertical-align:-.08em}}
