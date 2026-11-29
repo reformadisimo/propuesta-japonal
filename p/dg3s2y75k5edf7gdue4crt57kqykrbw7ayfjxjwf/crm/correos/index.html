@@ -72,6 +72,8 @@ select{font:600 15px var(--f-txt);padding:10px;border-radius:8px;border:1px soli
 <p class="lead">Los siete correos salen de un solo modelo: los datos del caso deciden el asunto, el texto, la imagen y el botón. Al cambiar de perfil cambia todo a la vez. El CRM, esta página, el HTML y el texto plano usan el mismo modelo. Todo es simulación local.</p>
 <p class="grp" id="gp">Perfil del caso (ficticio)</p>
 <div class="tabs" id="prof" role="group" aria-labelledby="gp"></div>
+<div class="row" style="margin:6px 0 2px"><label for="stg" style="font-size:14.5px;color:var(--suave)">Punto de decisión del caso</label><select id="stg"></select></div>
+<p style="font-size:13.5px;color:var(--suave);margin:2px 0 8px" id="stgn"></p>
 <p class="grp" id="gh">Correo</p>
 <div class="tabs" id="tabs" role="group" aria-labelledby="gh"></div>
 <div class="grid">
@@ -105,11 +107,21 @@ select{font:600 15px var(--f-txt);padding:10px;border-radius:8px;border:1px soli
  </div>
 </div>
 
+<details class="panel" style="margin-top:8px"><summary>Qué hizo Japonal con un duplicado, y qué haríamos</summary>
+<p style="font-size:14.5px;color:var(--suave);margin-top:10px">Tercer correo automático real, recibido al volver a usar su configurador con el mismo correo (29-nov-2026). Se leen aquí los fallos, no se copia su texto.</p>
+<ul style="font-size:14.5px;line-height:1.55;padding-left:20px">
+<li>Habla de «negocio» a quien pide un viaje y falta una tilde.</li>
+<li>Mezcla tú y vosotros en el mismo mensaje.</li>
+<li>No dice quién es el asesor, ni cuándo va a responder, ni lleva un enlace útil.</li>
+<li>Avisa del duplicado como si fuera un error de quien escribe.</li>
+</ul>
+<p style="font-size:14.5px;line-height:1.55">Nuestra regla: si ya hay una consulta abierta, no sale un acuse nuevo. Responde el asesor asignado por el hilo existente y el CRM une la solicitud nueva a la ficha. El punto de decisión (decidido, valorando, buscando información) cambia el párrafo central de E01 y las razones de E03 y E04, pero es un dato de presentación y no entra en japonal.lead.v1.</p></details>
+
 <details class="panel" style="margin-top:8px"><summary>Imágenes: lugar, estación y licencia</summary>
 <p style="font-size:14.5px;color:var(--suave);margin-top:10px">Cada imagen se elige por este catálogo, no por palabras libres. El nombre del archivo no basta para validarla. No hay GIF ni vídeo autorizado: los correos llevan fotografía fija.</p>
 <div class="tw"><table class="ck" id="media"></table></div></details>
 
-<details class="panel"><summary>Pruebas C01 a C12</summary>
+<details class="panel"><summary>Pruebas C01 a C12, X1 y X2</summary>
 <p style="font-size:14.5px;color:var(--suave);margin-top:10px">Las pruebas del modelo se ejecutan aquí, ahora, sobre los casos de arriba. Las que dependen del navegador real o de un cliente de correo no se pueden certificar desde la propia página: se marcan como externas.</p>
 <div class="row"><button class="btn" id="runt">Ejecutar pruebas</button></div>
 <div class="tw"><table class="ck" id="tests" style="margin-top:10px"></table></div></details>
@@ -191,16 +203,26 @@ const BASE_NEUTRO=()=>({"schema_version":"japonal.lead.v1","mode":"demo","brand"
  "consent":{"privacy_acknowledged":null,"privacy_notice_version":null,"marketing_opt_in":false,"marketing_notice_version":null,"attribution_consent":false},
  "source":{"origin":"home","utm":null,"referrer_domain":null},"route_selection":{"catalog_route_id":null,"recommendation_ids":[],"is_quote":false}});
 function pFam(){const p=BASE_NEUTRO();Object.assign(p,{demo_case_id:'DEMO-MAIL-FAM-01',request_id:'req-demo-mail-fam-01-v1',journey_id:'journey-demo-mail-fam-01',companionship:'family',travelers:{adults:2,children:2,infants:0},date_precision:'season',pace:'relaxed'});p.travel_dates={year:2027,season:'summer',month:null,exact_start:null,exact_end:null,flexible:true};return p}
-function pAlp(){const p=BASE_NEUTRO();Object.assign(p,{demo_case_id:'DEMO-MAIL-ALP-01',request_id:'req-demo-mail-alp-01-v1',journey_id:'journey-demo-mail-alp-01',travelers:{adults:2,children:0,infants:0},interests:['culture','nature']});p.route_selection={catalog_route_id:'japon-al-completo',recommendation_ids:[],is_quote:false};return p}
+function pAlp(){const p=BASE_NEUTRO();Object.assign(p,{demo_case_id:'DEMO-MAIL-ALP-01',request_id:'req-demo-mail-alp-01-v1',journey_id:'journey-demo-mail-alp-01',travelers:{adults:2,children:0,infants:0},interests:['culture','nature']});p.route_selection={catalog_route_id:'alpes',recommendation_ids:[],is_quote:false};p.source=Object.assign({},p.source,{origin:'trip_detail'});return p}
 function pNeu(){const p=BASE_NEUTRO();Object.assign(p,{demo_case_id:'DEMO-MAIL-NEU-01',request_id:'req-demo-mail-neu-01-v1',journey_id:'journey-demo-mail-neu-01'});return p}
 /* Datos derivados de presentación (no forman parte del contrato): nombres ficticios, variante de ruta, etapa sugerida */
 const CASES={
- LD:{key:'LD',label:'Pareja · gastronomía',short:'Pareja',names:'Lucía y Diego',payload:PAYLOAD_LD,derived:{variant:null,agesKnown:true,suggest:{place:'Kioto',reason:'culture'}}},
- FAM:{key:'FAM',label:'Familia · ritmo tranquilo',short:'Familia',names:null,payload:pFam(),derived:{variant:null,agesKnown:false,suggest:null}},
- ALP:{key:'ALP',label:'Alpes · cultura y naturaleza',short:'Alpes',names:null,payload:pAlp(),derived:{variant:'alpes',agesKnown:true,suggest:{place:'Takayama',reason:'route'}}},
- NEU:{key:'NEU',label:'Sin datos',short:'Sin datos',names:null,payload:pNeu(),derived:{variant:null,agesKnown:true,suggest:null}}
+ LD:{key:'LD',label:'Pareja · gastronomía',short:'Pareja',names:'Lucía y Diego',payload:PAYLOAD_LD,derived:{variant:null,agesKnown:true,stage:'unknown',suggest:{place:'Kioto',reason:'culture'}}},
+ FAM:{key:'FAM',label:'Familia · ritmo tranquilo',short:'Familia',names:null,payload:pFam(),derived:{variant:null,agesKnown:false,stage:'unknown',suggest:null}},
+ ALP:{key:'ALP',label:'Alpes · cultura y naturaleza',short:'Alpes',names:null,payload:pAlp(),derived:{variant:'alpes',agesKnown:true,stage:'unknown',suggest:{place:'Takayama',reason:'route'}}},
+ NEU:{key:'NEU',label:'Sin datos',short:'Sin datos',names:null,payload:pNeu(),derived:{variant:null,agesKnown:true,stage:'unknown',suggest:null}}
 };
 const CASE_KEYS=['LD','FAM','ALP','NEU'];
+/* Punto de decisión: dato operativo derivado de presentación (paso 2 del configurador de Japonal, observado el 29-nov-2026).
+   NO forma parte de japonal.lead.v1: añadirlo al contrato exige versionarlo. Hoy vive solo en la capa de presentación. */
+const STAGES={unknown:'Sin dato',decided:'Decidido',evaluating:'Lo estamos valorando',researching:'Buscando información'};
+const STAGE_ORDER=['unknown','decided','evaluating','researching'];
+const STAGE_ATTR={nombre:'decision_stage',version:'presentacion.v1',contrato:'fuera de japonal.lead.v1',fuente:'Pregunta «¿En qué punto estáis?» del configurador de Japonal: Decidido («ya sabemos que vamos, falta diseñar el viaje»), Lo estamos valorando («mirando varias rutas o agencias») y Buscando información («empezando a informarnos»).'};
+const STAGE_RULE={
+ unknown:'Sin dato: versión neutral, sin suponer qué quiere la persona.',
+ decided:'Decidido: el texto va directo a hablar con el especialista. El seguimiento puede proponer cerrar detalles.',
+ evaluating:'Lo estamos valorando: se dice que no hace falta decidir nada ahora. El seguimiento reconoce que compara opciones y pregunta qué falta, sin presionar.',
+ researching:'Buscando información: no se les pide ninguna decisión ni se les propone un lugar concreto. E03 y E04 quedan para una acción razonada del asesor.'};
 
 /* ===== Catálogo de medios ===== */
 const LIC='Fotografía de archivo (Artlist/ArtGrid) con licencia de Casiopea 360. No es de Japonal ni de sus viajes. Uso en los correos de Japonal pendiente de validar.';
@@ -295,6 +317,10 @@ function e01(c){
    sg?c.derived.suggest.place+' es una idea que podemos valorar juntos: qué lugares os despiertan curiosidad y cuánto tiempo os gustaría dedicarles. Podéis revisar vuestro resumen y añadir ese detalle que haría el viaje más vuestro.':'Podéis revisar vuestro resumen y añadir cualquier detalle que haría el viaje más vuestro.'];
   close='Podéis responder a este correo para añadir un detalle.';
  }
+ const stg=(c.derived&&c.derived.stage)||'unknown';
+ if(stg==='decided')paras[1]+=' Si ya lo tenéis decidido, el siguiente paso es hablar con vuestro especialista.';
+ else if(stg==='evaluating')paras[1]+=' No hace falta decidir nada ahora: podéis tomaros el tiempo que necesitéis.';
+ else if(stg==='researching')paras[1]='Estáis empezando a informaros y no os pedimos ninguna decisión. Podéis revisar vuestro resumen y, cuando queráis dar un paso más, respondernos aquí.';
  return{subject:sub,pre,kick,greet:greet(c),paras,close,sig:['Equipo Japonal'],sigKind:'equipo'};
 }
 function summaryOf(c){
@@ -317,6 +343,7 @@ function e07(c,iso){
 }
 function adviserBlock(c,id){
  const p=c.payload,idea=ideaShort(p),g=greet(c);
+ const stg=(c.derived&&c.derived.stage)||'unknown';const pre4=stg==='evaluating'?'Sé que estáis valorando varias opciones, y es lo normal. ':stg==='decided'?'Si ya lo tenéis decidido, podemos cerrar los detalles. ':'';
  const likes=(p.interests||[]).length?'vuestro interés por '+listY((p.interests||[]).map(x=>ART[x]))+(ritmo(p)?' y de '+ritmo(p):''):'lo que nos contasteis';
  const B={
  E02:{subject:'Una pregunta para afinar vuestro Japón',pre:'Os consultamos solo un detalle que todavía no tenemos resuelto.',kick:'Una pregunta',
@@ -326,7 +353,7 @@ function adviserBlock(c,id){
   paras:['Ya podéis revisar la propuesta preparada a partir de vuestra idea de '+idea+'. La versión que os comparto recoge el recorrido, los alojamientos y transportes previstos, lo incluido y lo que se valora aparte.','Hemos dado forma a estas decisiones: '+mk('RESUMEN_DE_LA_PROPUESTA_VALIDADA')+'. En el documento encontraréis también el importe validado y las condiciones de esta propuesta; vuestro presupuesto inicial sigue siendo la referencia con la que contrastarla.','Os propongo empezar por dos cosas: si el ritmo os encaja y si los lugares elegidos se parecen al viaje que os apetece vivir. Después podemos resolver los detalles y revisar juntos cualquier cambio.'],
   close:'Podéis responder a este correo con vuestras dudas. Ver la propuesta no confirma una reserva; antes acordaremos la versión que queréis contratar y sus condiciones.'},
  E04:{subject:'¿Qué os falta para decidir vuestro Japón?',pre:'Podemos revisar la ruta, el ritmo o las condiciones, sin empezar otra vez.',kick:'Seguimiento',
-  paras:['Retomo la propuesta de Japón que os compartimos para saber si hay algo en lo que pueda ayudaros. No hace falta que tengáis una decisión cerrada para seguir hablando.','Partimos de '+likes+'. Si lo pendiente es cómo se traduce eso en el recorrido, o cómo encaja la propuesta en vuestras fechas y presupuesto, decidme qué punto queréis revisar y lo trabajamos desde ahí.','Os dejo el acceso a la versión vigente para que no tengáis que buscarla entre varios mensajes. Podemos continuar desde ahí, conservando lo que ya habíamos definido.'],
+  paras:['Retomo la propuesta de Japón que os compartimos para saber si hay algo en lo que pueda ayudaros. No hace falta que tengáis una decisión cerrada para seguir hablando.',pre4+'Partimos de '+likes+'. Si lo pendiente es cómo se traduce eso en el recorrido, o cómo encaja la propuesta en vuestras fechas y presupuesto, decidme qué punto queréis revisar y lo trabajamos desde ahí.','Os dejo el acceso a la versión vigente para que no tengáis que buscarla entre varios mensajes. Podemos continuar desde ahí, conservando lo que ya habíamos definido.'],
   close:'Si preferís retomarlo más adelante, decidme cuándo os vendría bien. Y si habéis cambiado de planes, también podéis decírmelo: dejaremos la consulta en pausa o la cerraremos, según prefiráis.'},
  E05:{subject:'Vuestro Japón, preparado para llevarlo con vosotros',pre:'Revisad la documentación y tened localizado el contacto de vuestro viaje.',kick:'Preparación del viaje',
   paras:['Ya podéis consultar la documentación que hemos preparado para vuestra reserva. En el acceso de abajo encontraréis la versión vigente del itinerario y los documentos de los servicios contratados.','Os proponemos revisarlos con calma antes de salir: nombres de los viajeros, fechas, vuelos y los horarios o puntos de encuentro que aparezcan en vuestra documentación. Si algo no coincide con lo acordado o no se entiende, responded a este correo para que podamos revisarlo.','Tened también localizado vuestro canal de asistencia durante el viaje: '+mk('CANAL_ASISTENCIA_CONTRATADO')+'. Su alcance y las indicaciones de uso son los que figuran en la documentación de vuestra reserva.'],
@@ -384,9 +411,9 @@ function flat(x){return{subject:x.subject,pre:x.pre,body:[x.greet].concat(x.para
 const CTX0={recepcionPersistida:false,recepcionFallida:false,reintentoDuplicado:false,acuseExistente:false,respuestaPersonalConfirma:false,destinatarioValido:false,conflictoDatos:false,
  preguntaPendiente:false,preguntaRespondida:false,preguntadoOtroCanal:false,propuestaValidada:false,enlaceValidado:false,propuestaSustituida:false,cambioCondicionesSinRevisar:false,
  propuestaVigente:false,respuestaPendiente:false,nuevaPropuestaEnPreparacion:false,reserva:false,pausa:false,cierre:false,noSeguir:false,incidencia:false,contactoReciente:false,
- plazoCorto:false,sinAccionAsesor:true,docsRevisados:false,cambioPendiente:false,enlaceDocValido:false,cancelacion:false,regresoConfirmado:false,valoracionRecibida:false};
+ plazoCorto:false,consultaActiva:false,sinAccionAsesor:true,docsRevisados:false,cambioPendiente:false,enlaceDocValido:false,cancelacion:false,regresoConfirmado:false,valoracionRecibida:false};
 const CTXLAB={recepcionPersistida:'Recepción real persistida',recepcionFallida:'Recepción fallida',reintentoDuplicado:'Reintento duplicado',acuseExistente:'Acuse ya enviado por otra herramienta',respuestaPersonalConfirma:'Respuesta personal ya confirmó la recepción',destinatarioValido:'Destinatario válido',conflictoDatos:'Datos contradictorios',
- preguntaPendiente:'Hay una duda necesaria sin responder',preguntaRespondida:'La duda ya está respondida',propuestaValidada:'Propuesta validada',enlaceValidado:'Enlace comprobado',propuestaSustituida:'Versión sustituida',propuestaVigente:'Propuesta compartida y vigente',respuestaPendiente:'Respuesta pendiente de atender',nuevaPropuestaEnPreparacion:'Nueva propuesta en preparación',reserva:'Reserva confirmada',pausa:'Consulta en pausa',cierre:'Consulta cerrada',noSeguir:'Petición de no continuar',incidencia:'Incidencia activa',contactoReciente:'Contacto reciente por otro canal',docsRevisados:'Documentación revisada por operaciones',regresoConfirmado:'Regreso confirmado',valoracionRecibida:'Valoración ya recibida',cancelacion:'Cancelación',plazoCorto:'Plazo corto (menos de 45 días)'};
+ preguntaPendiente:'Hay una duda necesaria sin responder',preguntaRespondida:'La duda ya está respondida',propuestaValidada:'Propuesta validada',enlaceValidado:'Enlace comprobado',propuestaSustituida:'Versión sustituida',propuestaVigente:'Propuesta compartida y vigente',respuestaPendiente:'Respuesta pendiente de atender',nuevaPropuestaEnPreparacion:'Nueva propuesta en preparación',reserva:'Reserva confirmada',pausa:'Consulta en pausa',cierre:'Consulta cerrada',noSeguir:'Petición de no continuar',incidencia:'Incidencia activa',contactoReciente:'Contacto reciente por otro canal',docsRevisados:'Documentación revisada por operaciones',regresoConfirmado:'Regreso confirmado',valoracionRecibida:'Valoración ya recibida',cancelacion:'Cancelación',plazoCorto:'Plazo corto (menos de 45 días)',consultaActiva:'Ya hay una consulta abierta con este correo'};
 function markersIn(text){return text.match(/\[\[[A-Z_]+\]\]/g)||[]}
 function markersOf(c,id,o){const x=content(c,id,o),m=EM.find(z=>z.id===id);return markersIn(x.paras.join(' ')+' '+x.close+' '+x.sig.join(' ')+' '+m.dest+' '+m.cta)}
 function evaluateEmail(c,id,ctx,mode,o){
@@ -395,7 +422,11 @@ function evaluateEmail(c,id,ctx,mode,o){
  if(!cx.destinatarioValido)r.push('Sin destinatario válido');
  const mkn=markersOf(c,id,o).length;if(mkn)r.push(mkn+' marcador(es) [[...]] pendiente(s)');
  if(cx.conflictoDatos)r.push('Datos contradictorios');
- if(cx.noSeguir&&id!=='E01')r.push('Petición de no continuar');
+if(cx.noSeguir&&id!=='E01')r.push('Petición de no continuar');
+ const stg=(c.derived&&c.derived.stage)||'unknown';
+ if((id==='E01'||id==='E07')&&cx.consultaActiva)r.push('Ya hay una consulta abierta con este correo: el asesor asignado responde por el hilo existente, sin acuse nuevo');
+ if(id==='E03'&&stg==='researching')r.push('Está buscando información: el asesor confirma con la persona antes de enviar una propuesta');
+ if(id==='E04'&&stg==='researching')r.push('Está buscando información: seguimiento solo con una acción razonada del asesor');
  if(cx.pausa&&id!=='E03'&&id!=='E04')r.push('Consulta en pausa: el seguimiento pasa a revisión del equipo');
  if(id==='E01'){if(!cx.recepcionPersistida)r.push('Recepción real no validada ni persistida');if(cx.recepcionFallida)r.push('Recepción fallida');if(cx.reintentoDuplicado)r.push('Reintento duplicado');if(cx.acuseExistente)r.push('Ya existe un acuse en otra herramienta');if(cx.respuestaPersonalConfirma)r.push('Una respuesta personal ya confirmó la recepción');if(cx.plazoCorto)r.push('Plazo corto: lo sustituye E07, para no enviar dos acuses');}
  if(id==='E02'){if(!cx.preguntaPendiente)r.push('No hay una duda necesaria: el correo no existe');if(cx.preguntaRespondida)r.push('La respuesta ya existe');if(cx.preguntadoOtroCanal)r.push('Ya se preguntó por otro canal');}
@@ -457,6 +488,7 @@ function why(c,M){
  dat.push(intsList(p).length?listY(intsList(p)):'sin intereses');dat.push(p.pace&&p.pace!=='unknown'?'ritmo '+L[p.pace]:'sin ritmo');
  if(c.derived.variant)dat.push('ruta preferida: '+cap(c.derived.variant));
  w.push(['Datos declarados',dat.join('; ')+'. Lo que falta se queda como desconocido: no se infiere estación, edad, presupuesto ni actividad.']);
+ w.push(['Punto de decisión',STAGES[(c.derived&&c.derived.stage)||'unknown']+'. '+STAGE_RULE[(c.derived&&c.derived.stage)||'unknown']+' Dato de presentación (decision_stage), fuera de japonal.lead.v1.']);
  w.push(['Contenido',M.id==='E01'?(tipo(c)==='route'?'La ruta preferida gobierna el texto. Es una preferencia, no una propuesta ni una reserva.':tipo(c)==='family'?'Familia cambia el enfoque a organización y tiempo compartido. '+(c.derived.agesKnown?'':'Las edades no se deducen del número de menores: se preguntarán si siguen pendientes.'):(c.derived.suggest&&(p.interests||[]).includes('culture')?c.derived.suggest.place+' se ofrece como una posibilidad que valorar juntos, no como etapa contratada.':'Sin intereses ni ruta suficientes: versión neutral, sin recomendación.')):'Texto de este hito con los datos que constan; lo pendiente va como marcador.']);
  w.push(['Imagen',M.media?M.media.lugar+' ('+M.media.id+'). '+M.mediaWhy+' '+M.media.fuente:M.mediaWhy+(M.mediaPlanned&&!M.media?' Estado del medio previsto: '+M.mediaPlanned.estado+'.':'')]);
  w.push(['Botón','Abre «'+M.cta.dest.t+'»: '+M.cta.dest.d+' Conserva el caso ('+c.key+') y el hito ('+M.id+') en la dirección.']);
@@ -518,7 +550,7 @@ function simulateSend(log,c,id,ctx,o){
  if(!ev.usable){ent.result='bloqueado';ent.reason=ev.reasons.join('; ');log.push(ent);return ent}
  ent.result='registrado';ent.reason='Registrado en local. No se ha enviado nada.';log.push(ent);return ent;
 }
-return{mk,L,MONTHS,fmtN,esc,MIN_DAYS,RECEIVED,daysBetween,addDays,fmtDate,leadExact,leadOf,PAYLOAD_LD,CASES,CASE_KEYS,MEDIA,seasonOk,mediaFor,DESTS,ctaHref,EM,CTX0,CTXLAB,
+return{mk,L,MONTHS,fmtN,esc,MIN_DAYS,RECEIVED,daysBetween,addDays,fmtDate,leadExact,leadOf,PAYLOAD_LD,CASES,CASE_KEYS,STAGES,STAGE_ORDER,STAGE_ATTR,STAGE_RULE,MEDIA,seasonOk,mediaFor,DESTS,ctaHref,EM,CTX0,CTXLAB,
  content,flat,e01,e07,summaryOf,model,renderHtml,renderText,why,checks,evaluateEmail,markersOf,markersIn,simulateSend,dedupKey,greet,dateTxt,ideaShort};
 })();
 
@@ -532,10 +564,11 @@ function writeHash(){history.replaceState(null,'','#caso='+st.caso+'&hito='+st.h
 const C=()=>JM.CASES[st.caso];
 const baseHere=()=>new URL('destino/',location.href).href;
 const prevOpts=()=>({base:baseHere(),logo:LOGO,blank:true,imgSrc:m=>IMGS[m.file]});
+function drawStage(){const s=$('#stg');s.innerHTML=JM.STAGE_ORDER.map(k=>'<option value="'+k+'"'+(C().derived.stage===k?' selected':'')+'>'+esc(JM.STAGES[k])+'</option>').join('');$('#stgn').textContent=JM.STAGE_ATTR.nombre+' ('+JM.STAGE_ATTR.contrato+'). '+JM.STAGE_RULE[C().derived.stage||'unknown']}
 function modelNow(){return JM.model(C(),st.hito,{e07date:st.e07,base:baseHere()})}
 function ctxNow(){const c=Object.assign({},st.ctx);if(st.hito==='E07')c.plazoCorto=JM.leadExact(st.e07).short;return c}
 function draw(){
- const c=C(),M=modelNow(),m=M.meta;
+ const c=C(),M=modelNow(),m=M.meta;drawStage();
  $('#prof').innerHTML=JM.CASE_KEYS.map(k=>'<button type="button" data-caso="'+k+'" aria-pressed="'+(k===st.caso)+'">'+esc(JM.CASES[k].short)+'<small>'+esc(JM.CASES[k].label)+'</small></button>').join('');
  $('#tabs').innerHTML=JM.EM.map(e=>'<button type="button" data-id="'+e.id+'" aria-pressed="'+(e.id===st.hito)+'">'+e.id+'<small>'+esc(e.name)+'</small></button>').join('');
  const html=JM.renderHtml(M,prevOpts());
@@ -629,6 +662,17 @@ function runTests(){
  /* C12 */
  {const noC=JM.CASE_KEYS.every(k=>JM.CASES[k].payload.contact===null);const noidx=!!document.querySelector('meta[name=robots][content*=noindex]');
   add('C12','Demo sin envíos, sin contactos y con noindex',NET.attempts===0&&noC&&noidx?'pasa':'falla','Cero peticiones de red, contact = null en los cuatro casos y noindex. Gmail, Outlook y Apple Mail: pendiente, no probados.');}
+
+ /* X1 y X2 */
+ {const k='FAM',cs=JM.CASES[k],orig=cs.derived.stage,pl0=JSON.stringify(cs.payload);const out={};
+  JM.STAGE_ORDER.forEach(s=>{cs.derived.stage=s;out[s]=JM.renderText(JM.model(cs,'E01',{base:'x/'}))});
+  const pl1=JSON.stringify(cs.payload);cs.derived.stage=orig;
+  const dist=new Set(Object.values(out)).size;
+  add('X1','El punto de decisión cambia el texto y no toca el contrato',dist>=3&&pl0===pl1&&!('decision_stage' in cs.payload)?'pasa':'falla','Cuatro valores dan al menos tres textos distintos de E01; el payload japonal.lead.v1 queda idéntico y no contiene decision_stage.');
+  const c2=JM.CASES.LD,ok={destinatarioValido:true,recepcionPersistida:true};
+  const e1=JM.evaluateEmail(c2,'E01',Object.assign({consultaActiva:true},ok),'production',{}),e7=JM.evaluateEmail(c2,'E07',Object.assign({consultaActiva:true,plazoCorto:true},ok),'production',{e07date:'2026-12-20'});
+  const sin=JM.evaluateEmail(c2,'E01',ok,'production',{});
+  add('X2','Consulta abierta: no sale acuse nuevo (caso duplicado)',e1.reasons.some(x=>/consulta abierta/i.test(x))&&e7.reasons.some(x=>/consulta abierta/i.test(x))&&!sin.reasons.some(x=>/consulta abierta/i.test(x))?'pasa':'falla','Con consultaActiva, E01 y E07 quedan bloqueados con motivo; sin ella, no.');}
  return R;
 }
 function drawTests(){const R=runTests();
@@ -650,7 +694,8 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{const t=e.target;
  if(t.dataset&&t.dataset.c){st.ctx[t.dataset.c]=t.checked;draw()}
- if(t.id==='e07sel'){st.e07=t.value;draw()}});
+ if(t.id==='e07sel'){st.e07=t.value;draw()}
+ if(t.id==='stg'){C().derived.stage=t.value;draw()}});
 readHash();draw();
 window.__V__={JM,st,modelNow,exportHtml,runTests,NET,draw};
 </script>
