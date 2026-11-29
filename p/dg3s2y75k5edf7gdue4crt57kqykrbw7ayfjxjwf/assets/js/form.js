@@ -302,7 +302,7 @@ function seleccionLocal() {
 function pintarCierre() {
   $('#panel-form').hidden = true; $('#prog').hidden = true; pintarProgreso(); const c = $('#cierre'); c.hidden = false;
   const p = S.payload, r = S.recibo;
-  c.innerHTML = `<div class="cierre"><h2 id="cierre-h" tabindex="-1">Simulación completada. No se ha enviado ninguna solicitud.</h2><p style="margin:0">Así quedaría el resumen de tu idea. Esta solicitud no confirma una reserva, y la demo no conecta con ningún sistema.</p></div>
+  c.innerHTML = `<div class="cierre"><span class="sello-fin" aria-hidden="true" lang="ja">完</span><h2 id="cierre-h" tabindex="-1">Simulación completada. No se ha enviado ninguna solicitud.</h2><p style="margin:0">Así quedaría el resumen de tu idea. Esta solicitud no confirma una reserva, y la demo no conecta con ningún sistema.</p></div>
   <div class="panel"><h3>Resumen de demostración</h3>${resumenHtml(false)}</div>
   ${resumenEquipo(p, brief)}
   <details class="panel" style="margin-top:16px"><summary style="font-weight:700;cursor:pointer">Ver qué recibiría el sistema (contrato japonal.lead.v1)</summary><p class="peq suave">Sin datos de contacto: en la demo no se transmiten.</p><pre class="json" tabindex="0">${esc(JSON.stringify(p, null, 2))}</pre><p class="peq suave" style="margin-bottom:6px">Recibo simulado</p><pre class="json" tabindex="0">${esc(JSON.stringify(r, null, 2))}</pre></details>

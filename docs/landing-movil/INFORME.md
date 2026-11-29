@@ -176,3 +176,11 @@ Probado a 1280 y 390 px sin desbordes ni errores.
 - Afecta a las tarjetas de solo texto (experiencias, Descubre Japón, herramientas, categorías sin foto) y a las cifras de opiniones: franja de color arriba que se dibuja, kanji grande y tenue en la esquina elegido por el título (着 kimono, 山 Fuji, 寺 templo, 食 comer, 季 época…), aparición escalonada al verse, y levantarse con sombra al pasar el ratón.
 - Las tarjetas con foto no se tocan. Con «Reducir movimiento» se ven ya colocadas y sin transiciones.
 - Probado en Chromium a 1280 y 390 px: 22 tarjetas, sin desbordes ni errores. Capturas: `vidilla-tarjetas-390.png` y `vidilla-tarjetas-1280.png`.
+
+## Kanji gigante, números que cuentan, sello 完 y arreglo del hanko (30-nov)
+
+- Kanji gigante y tenue detrás del titular de la home (旅) y de cinco secciones (験, 発, 街, 季, 縁), que sube un poco al bajar (`gigantes()` en `vidilla-jp.js`). Quieto con «Reducir movimiento».
+- Las cifras de opiniones (4,8 ★, +5.000) cuentan hasta su valor al verse. El precio no cuenta.
+- Al terminar el formulario, sello 完 que se estampa en la caja de «Simulación completada» (`.sello-fin`, `form.js`).
+- Kanji de las tarjetas más visibles (opacidad .34, 68 px) y también en los paneles de texto («Antes de salir», «Todo a mano», «Ya en Japón»).
+- ERROR CORREGIDO: el efecto de letras que caen (`aparece-jp.js`) cogía el 旅 del hanko de la portada (un `<text lang="ja">` dentro de un SVG) y lo descomponía; solo se veía el cuadrado rojo. Ahora ignora SVG y elementos decorativos (`aria-hidden`).

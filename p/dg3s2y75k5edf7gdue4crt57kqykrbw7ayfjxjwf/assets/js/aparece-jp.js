@@ -1,6 +1,6 @@
 /* Los signos japoneses (carteles y frases de «Japonés y costumbres» y las frases de la home) aparecen con un «pum» al llegar a la pantalla. */
 const SEL = '[lang="ja"]';
-const vale = (el) => !el.closest('dialog, .hs, header, nav, .jp-pre') && getComputedStyle(el).display !== 'inline';
+const vale = (el) => !el.closest('dialog, .hs, header, nav, .jp-pre, svg') && !el.matches('.vd-k, .gk, .sello-fin, [aria-hidden="true"]') && getComputedStyle(el).display !== 'inline';
 /* Con «Reducir movimiento» activado en el dispositivo no se anima; con ?mov=1 en la dirección se fuerza la animación para enseñar la demo. */
 try { if (/[?&]mov=1/.test(location.search)) sessionStorage.setItem('jp-mov', '1'); if (/[?&]mov=0/.test(location.search)) sessionStorage.removeItem('jp-mov'); if (sessionStorage.getItem('jp-mov')) document.documentElement.classList.add('mov'); } catch (_) { /* sin almacenamiento */ }
 const quieto = () => !document.documentElement.classList.contains('mov') && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;

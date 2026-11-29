@@ -1487,21 +1487,39 @@ html.ef-quieto .rt .rt-p,html.ef-quieto .rt .rt-t{opacity:1;animation:none}
 .vd.vd-pre::before{transform:scaleX(0)}.vd.vd-pre.vd-on::before{transform:scaleX(1)}
 .vd.vd-pre{opacity:0;transform:translateY(18px)}
 .vd.vd-pre.vd-on{opacity:1;transform:none;transition:opacity .7s ease var(--vd,0s),transform .8s cubic-bezier(.2,.9,.3,1.1) var(--vd,0s),box-shadow .28s,border-color .28s}
-.vd-k{position:absolute;right:12px;top:14px;font:700 52px/1 "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color:var(--vc,var(--accion));opacity:.14;pointer-events:none;user-select:none;transition:opacity .3s,transform .5s cubic-bezier(.2,.9,.3,1.3)}
+.vd-k{position:absolute;right:12px;top:14px;font:700 68px/1 "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color:var(--vc,var(--accion));opacity:.34;pointer-events:none;user-select:none;transition:opacity .3s,transform .5s cubic-bezier(.2,.9,.3,1.3)}
 .vd.vd-pre .vd-k{opacity:0;transform:translateY(-14px) rotate(-12deg) scale(.7)}
-.vd.vd-pre.vd-on .vd-k{opacity:.14;transform:none;transition:opacity .9s ease calc(var(--vd,0s) + .25s),transform 1s cubic-bezier(.2,.9,.3,1.3) calc(var(--vd,0s) + .25s)}
+.vd.vd-pre.vd-on .vd-k{opacity:.34;transform:none;transition:opacity .9s ease calc(var(--vd,0s) + .25s),transform 1s cubic-bezier(.2,.9,.3,1.3) calc(var(--vd,0s) + .25s)}
 .vd.tarj,.vd.gfam-a{padding-top:5px}
-.vd.tarj h3,.vd.gfam-a b{padding-right:54px}
+.vd.tarj h3,.vd.gfam-a b,.vd.panel h3{padding-right:70px}
 .vd.tarj .cuerpo{padding-top:20px}
 .vd.gfam-a{padding-top:22px}
-.opi-mini li.vd{padding:20px 22px 14px;min-width:150px}.opi-mini li.vd .vd-k{font-size:44px;top:10px}
+.opi-mini li.vd{padding:20px 22px 14px;min-width:150px}.opi-mini li.vd .vd-k{font-size:50px;top:10px}
 .opi-mini li.vd b{padding-right:36px}
 @media(hover:hover){
   .vd:hover{transform:translateY(-5px);box-shadow:0 14px 28px -14px rgba(42,36,34,.4);border-color:var(--vc,var(--accion))}
-  .vd:hover .vd-k{opacity:.3;transform:rotate(-6deg) scale(1.08)}
+  .vd:hover .vd-k{opacity:.55;transform:rotate(-6deg) scale(1.08)}
 }
 .vd:focus-within{border-color:var(--vc,var(--accion))}
-@media(max-width:560px){.vd-k{font-size:48px;right:10px}.vd.tarj h3,.vd.gfam-a b{padding-right:46px}}
+@media(max-width:560px){.vd-k{font-size:56px;right:10px}.vd.tarj h3,.vd.gfam-a b,.vd.panel h3{padding-right:58px}}
+.vd.panel{padding-top:24px}.vd.panel .vd-k{top:16px}
 html.vd-quieto .vd,html.vd-quieto .vd::before,html.vd-quieto .vd-k{transition:none!important}
 html.vd-quieto .vd:hover{transform:none}
 @media(prefers-reduced-motion:reduce){html:not(.mov) .vd:hover{transform:none}}
+
+/* ===== Kanji gigante, números y sello de fin ===== */
+.gk-host{position:relative;overflow:hidden}
+.gk-host>.w,.gk-host>.hero-txt>*{position:relative;z-index:1}
+.gk{position:absolute;right:-1%;top:50%;font:700 min(60vw,520px)/1 "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color:var(--accion);opacity:.06;pointer-events:none;user-select:none;transform:translateY(calc(-50% + var(--gy,0px)));z-index:0;will-change:transform}
+.gk-hero{color:#fff;opacity:.09;right:2%}
+@media(max-width:700px){.gk{font-size:min(80vw,340px);right:-8%}}
+.opi-mini b{font-variant-numeric:tabular-nums}
+.cierre{position:relative;overflow:hidden}
+.cierre h2,.cierre p{position:relative;z-index:1;padding-right:96px}
+.sello-fin{position:absolute;right:18px;top:14px;width:72px;height:72px;display:grid;place-items:center;border:4px solid var(--accion);border-radius:10px;color:var(--accion);font:700 44px/1 "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;transform:rotate(-8deg);background:rgba(255,253,248,.7);animation:sello-fin 1s cubic-bezier(.2,.9,.3,1.1) .5s both}
+@keyframes sello-fin{0%{opacity:0;transform:rotate(-24deg) scale(2.6)}55%{opacity:1;transform:rotate(-6deg) scale(.92)}75%{transform:rotate(-9deg) scale(1.04)}100%{opacity:1;transform:rotate(-8deg) scale(1)}}
+@media(max-width:560px){.sello-fin{width:56px;height:56px;font-size:34px}.cierre h2,.cierre p{padding-right:72px}}
+html.vd-quieto .sello-fin,html.ef-quieto .sello-fin{animation:none}
+@media(prefers-reduced-motion:reduce){html:not(.mov) .sello-fin{animation:none}}
+.vd.panel>p:first-of-type,.vd.tarj .cuerpo>p:first-of-type{padding-right:46px}
+@media(max-width:560px){.vd.panel>p:first-of-type,.vd.tarj .cuerpo>p:first-of-type{padding-right:0}}

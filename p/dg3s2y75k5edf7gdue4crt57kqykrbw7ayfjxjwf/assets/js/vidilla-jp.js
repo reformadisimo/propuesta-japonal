@@ -2,6 +2,7 @@
 const quieto = () => !document.documentElement.classList.contains('mov') && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sin = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const KANJI = [
+  [/antes de salir/, '発'], [/todo a mano/, '手'], [/ya en japon/, '着'], [/ayuda|apoyo|equipo/, '縁'],
   [/kimono|yukata/, '着'], [/fuji|monte|volcan/, '山'], [/templo|santuario|budis/, '寺'], [/un dia en|dia corriente/, '日'], [/objetos|museo/, '物'],
   [/comer|comida|restaur|mercado|ramen|sushi/, '食'], [/epoca|estacion|cuando|flor|otono|primavera/, '季'], [/excursion|ruta|recorrido/, '道'],
   [/zona|dormir|alojamiento|ryokan|hotel/, '宿'], [/bolsillo|problemas|herramienta/, '袋'], [/japones|frases|costumbres|hablar/, '話'], [/60 segundos|segundos|descubre tu/, '秒'],
@@ -13,10 +14,37 @@ const RESERVA = ['旅', '和', '桜', '福', '縁', '波', '月', '花'];
 const COLORES = ['#A83A2A', '#2F4A6B', '#5F7F4F', '#B8892D'];
 const pilla = (txt, i) => { const t = sin(txt); for (const [r, k] of KANJI) if (r.test(t)) return k; return RESERVA[i % RESERVA.length]; };
 
+/* Kanji gigante y tenue detrás del titular de la portada y de algunas secciones; sube un poco al bajar. */
+const GIGANTES = [['.hero-foto .hero-txt', '旅'], ['#experiencias-home', '験'], ['#descubre-home', '発'], ['#lugares', '街'], ['#cuando', '季'], ['#cambio', '縁']];
+const gigantes = (q) => {
+  const hechos = [];
+  GIGANTES.forEach(([sel, k]) => {
+    const e = document.querySelector(sel); if (!e || e.dataset.gk) return; e.dataset.gk = '1';
+    const host = sel.startsWith('.hero') ? e : e; host.classList.add('gk-host');
+    const g = document.createElement('span'); g.className = `gk${sel.startsWith('.hero') ? ' gk-hero' : ''}`; g.setAttribute('aria-hidden', 'true'); g.setAttribute('lang', 'ja'); g.textContent = k; host.prepend(g); hechos.push([host, g]);
+  });
+  if (q || !hechos.length) return hechos;
+  let espera = false;
+  const mover = () => { espera = false; const h = innerHeight; hechos.forEach(([host, g]) => { const r = host.getBoundingClientRect(); if (r.bottom < -100 || r.top > h + 100) return; g.style.setProperty('--gy', `${(((r.top + r.height / 2) - h / 2) * -0.12).toFixed(1)}px`); }); };
+  addEventListener('scroll', () => { if (!espera) { espera = true; requestAnimationFrame(mover); } }, { passive: true }); mover();
+  return hechos;
+};
+
+/* Números que cuentan: solo las cifras de opiniones (nunca el precio). */
+const cuenta = (b) => {
+  const txt = b.textContent.trim(); const m = txt.match(/^(\+?)([\d.,]+)(.*)$/); if (!m) return;
+  const dec = m[2].includes(',') ? m[2].split(',')[1].length : 0; const fin = parseFloat(m[2].replace(/\./g, '').replace(',', '.')); if (!isFinite(fin)) return;
+  b.setAttribute('aria-label', txt); const t0 = performance.now(), dur = 1600;
+  const f = (n) => n.toLocaleString('es-ES', { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: fin >= 1000 });
+  const paso = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); b.textContent = `${m[1]}${f(fin * e)}${m[3]}`; if (k < 1) requestAnimationFrame(paso); else b.textContent = txt; };
+  b.textContent = `${m[1]}${f(0)}${m[3]}`; requestAnimationFrame(paso);
+};
+
 const iniciar = () => {
   const q = quieto(); if (q) document.documentElement.classList.add('vd-quieto');
-  const io = !q && 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('vd-on'); io.unobserve(e.target); } }), { threshold: 0.35 }) : null;
-  const SEL = '.tarj:not(:has(.img)):not(.ayuda), .gfam-a:not(.gfam-f), .opi-mini li';
+  const gk = () => gigantes(q); gk();
+  const io = !q && 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('vd-on'); io.unobserve(e.target); const b = e.target.matches('.opi-mini li') && e.target.querySelector('b'); if (b) setTimeout(() => cuenta(b), 400); } }), { threshold: 0.35 }) : null;
+  const SEL = '.tarj:not(:has(.img)):not(.ayuda), .gfam-a:not(.gfam-f), .opi-mini li, .panel:has(> h3:first-child):not(:has(ul, ol, table, pre, details, input, button, select, textarea, img, svg, canvas, form, a.btn))';
   const marcar = (raiz) => {
     const lista = [...(raiz.matches && raiz.matches(SEL) ? [raiz] : []), ...raiz.querySelectorAll(SEL)];
     lista.forEach((c) => {
@@ -29,6 +57,6 @@ const iniciar = () => {
     });
   };
   marcar(document.body);
-  new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) marcar(n); }))).observe(document.body, { childList: true, subtree: true });
+  new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) { marcar(n); gk(); } }))).observe(document.body, { childList: true, subtree: true });
 };
 if (document.body) iniciar(); else document.addEventListener('DOMContentLoaded', iniciar);
