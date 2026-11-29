@@ -24,10 +24,59 @@ export const VISTAS_AUX = {
     <div class="horario"><b>Horario de atención</b><ul>${CANALES.horario.map((h) => `<li>${h}</li>`).join('')}</ul></div>
     <p class="peq suave">Teléfono y correo son los datos publicados por Japonal, comprobados el 29-11-2026. El canal de WhatsApp y la asistencia durante el viaje están pendientes de confirmar con Japonal: no se muestran como disponibles.</p>
     <p>Si tu itinerario requiere un diseño especial, te explicaremos las condiciones antes de empezar.</p><p><a class="btn" href="${href('disenad-vuestro-viaje/')}">Cuéntanos tu viaje</a></p>`) }),
-  privacidad: ({ href }) => ({ titulo: 'Política de privacidad', html: pag('Legal', 'Política de privacidad', 'Se mantiene el texto vigente publicado por Japonal.',
-    `${nota('Esta vista no sustituye el texto legal. El tratamiento de datos del nuevo flujo de solicitud debe revisarse con Japonal y su asesoría antes de producción. En la demo no se envía ningún dato.')}<p><a class="enlace" href="${href('disenad-vuestro-viaje/')}">Volver a la solicitud</a></p>`) }),
-  'aviso-legal': ({ href }) => ({ titulo: 'Aviso legal', html: pag('Legal', 'Aviso legal', 'Se mantiene el texto vigente publicado por Japonal.',
-    `${nota('Esta vista no sustituye el aviso legal real. Se revisa con Japonal antes de producción.')}<p><a class="enlace" href="${href()}">Volver a la portada</a></p>`) }),
+  'privacidad': ({ href }) => ({ titulo: 'Política de privacidad', html: pag('Legal', 'Política de privacidad', 'Texto vigente publicado por Japonal.',
+    `${nota('Es el texto actual de japonal.com, sin cambios. La demo no recoge ni envía ningún dato. Si el nuevo flujo de solicitud llega a producción, Japonal y su asesoría deben revisar este texto.')}<div class="prosa-legal"><h2>Normas generales</h2>
+<p>1. El controlador de datos personales, en conformidad con la RGPD (en lo sucesivo llamado “Reglamento”) es JAPONAL VIAJES, S.L.U. con CIF B13850847 y número de licencia CALR101TL (en lo sucesivo denominado “Controlador”);</p>
+<p>2. Los detalles de contacto del Controlador son: e-mail: info@japonal.com</p>
+<p>3. Los datos personales se refieren a cualquier información que se relacione con una persona física identificada o identificable.</p>
+<h2>La fuente de los datos personales</h2>
+<p>1. El controlador procesa los datos personales obtenidos con el consentimiento del Cliente y son recopilados a través de la orden de compra y del cumplimiento del pedido creado en la agencia de viajes online Japonal.</p>
+<p>2. El controlador procesa solo los datos de identificación y contacto del Cliente que son necesarios para el cumplimiento del contrato de compra;</p>
+<p>3. El controlador procesa los datos personales para fines de envío del pedido y de contabilidad, y para la comunicación necesaria entre las partes contratantes por el tiempo estipulado por la ley. Los datos personales no se harán públicos y no se transferirán a otros países.</p>
+<h2>Propósito del procesamiento de datos</h2>
+<p>El controlador procesa los datos personales del Cliente para los siguientes propósitos:</p>
+<p>1. Registro en el sitio web https://www.japonal.com/ de acuerdo con el Capítulo 4, Sección 2 del RGPD;</p>
+<p>2. Para el cumplimiento del pedido online creado por el Cliente (nombre, dirección, correo electrónico, número de teléfono);</p>
+<p>3. Para observar la ley y las regulaciones que surgen de la relación contractual entre el Cliente y el Controlador;</p>
+<p>4. Los datos personales son necesarios para el cumplimiento del contrato de compra. El contrato no puede concluirse sin los datos personales.</p>
+<h2>Duración del almacenamiento de datos personales</h2>
+<p>1. El controlador almacena los datos personales durante el período necesario para el cumplimiento de los derechos y obligaciones derivados de la relación contractual entre el controlador y el cliente y durante los 3 años siguientes a la conclusión de la relación contractual;</p>
+<p>2. El controlador debe eliminar todos los datos personales después de la expiración del período estipulado para el almacenamiento de datos personales.</p>
+<h2>Destinatarios y procesadores de datos personales</h2>
+<p>Los terceros que procesan datos personales del Cliente son subcontratistas del Controlador. Los servicios de estos subcontratistas son indispensables para el cumplimiento exitoso del contrato de compra y el procesamiento del pedido online entre el Controlador y el Cliente.</p>
+<p>Los subcontratistas del controlador son:</p>
+<ul><li>Webnode AG (Plataforma web online);</li><li>Dit Gestión (Grupo de gestión);</li></ul>
+<h2>Derechos del cliente</h2>
+<p>En conformidad con el Reglamento, el Cliente tiene derecho a:</p>
+<p>1. el derecho de acceso a los datos personales;</p>
+<p>2. el derecho a la rectificación de datos personales;</p>
+<p>3. el derecho a borrar datos personales;</p>
+<p>4. el derecho a oponerse al procesamiento de datos personales;</p>
+<p>5. el derecho a la portabilidad de datos;</p>
+<p>6. el derecho a retirar el consentimiento para el procesamiento de datos personales por escrito o por correo electrónico enviado a: info@japonal.com;</p>
+<p>7. el derecho a presentar una queja ante la autoridad supervisora en caso de sospecha de incumplimiento del Reglamento.</p>
+<h2>Seguridad de datos personales</h2>
+<p>1. El controlador declara tomar todas las precauciones técnicas y organizativas necesarias para la protección de los datos personales;</p>
+<p>2. El controlador ha tomado precauciones técnicas para proteger los espacios donde se almacena los datos, en particular, para asegurar el acceso a la computadora con una contraseña, el uso de un software antivirus y el mantenimiento regular de los ordenadores.</p>
+<h2>Disposiciones finales</h2>
+<p>1. Al realizar un pedido electrónico en el sitio web www.japonal.com El cliente confirma estar informado sobre todas las condiciones de protección de datos personales y los acepta en toda su totalidad;</p>
+<p>2. El cliente acepta estas reglas marcando la casilla de verificación en el formulario de compra del pedido;</p>
+<p>3. El controlador puede actualizar estas Reglas en cualquier momento. La nueva versión actualizada deberá ser publicada en su sitio web.</p>
+<p>Estas Reglas entrarán en vigencia en 01/01/2019</p></div><p class="peq suave">Texto vigente publicado por Japonal en <a href="https://www.japonal.com/privacidad/" target="_blank" rel="noopener">japonal.com/privacidad/</a><span class="sr"> (se abre en otra pestaña)</span>, reproducido sin cambios. Consultado el 29-11-2026.</p><p><a class="enlace" href="${href('disenad-vuestro-viaje/')}">Volver a la solicitud</a></p>`) }),
+  'aviso-legal': ({ href }) => ({ titulo: 'Aviso legal', html: pag('Legal', 'Aviso legal', 'Texto vigente publicado por Japonal.',
+    `${nota('Es el texto actual de japonal.com, sin cambios. La demo no recoge ni envía ningún dato. Si el nuevo flujo de solicitud llega a producción, Japonal y su asesoría deben revisar este texto.')}<div class="prosa-legal"><p>De acuerdo con el cumplimiento de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico, informamos:</p>
+<h2>1. OBJETO</h2>
+<p>Art. 10 LSSI: https://www.japonal.com/ es un dominio de internet de propiedad de JAPONAL VIAJES, S.L.U., con Domicilio Social en Paseo San Julian 9 6D, 26300 La Rioja, CIF B13850847 y número de licencia CALR101TL. Para este documento, el método de contacto es por correo electrónico bajo la dirección de info@japonal.com. Este Aviso Legal regula la utilización de dicho dominio. El uso de este sitio web implica la aceptación por parte del Usuario de las condiciones de uso incluidas en este Aviso, así como nuestras políticas sobre 'Protección de Datos y Privacidad' y 'Política de uso de Cookies'. En caso de que ciertos servicios contenidos y/o herramientas ofrecidos a través de este "Portal" requieran de condiciones particulares, éstas se pondrán a disposición del Usuario. Además, JAPONAL VIAJES, S.L.U. advierte que, tanto los contenidos y servicios de esta página web como las propias condiciones de utilización, pueden ser modificados sin notificación previa.</p>
+<h2>2. CONDICIONES DE UTILIZACIÓN</h2>
+<p>El Usuario se compromete a que, en los apartados que requieren registro para poder acceder a los mismos, proporcionará datos veraces, exactos y completos sobre su identidad. Además, se compromete a mantener actualizados los datos personales que pudieran ser proporcionados al titular del dominio, siendo éste, por lo tanto, el único responsable de las falsedades o inexactitudes que realice. Se informa que en caso de ser menor de edad, deberá obtener el permiso de sus padres, tutores o representantes legales para poder acceder a los servicios prestados.</p>
+<p>JAPONAL VIAJES S.L.U. no responde de los Enlaces a otras páginas de Internet de terceros y su existencia no implica que JAPONAL VIAJES S.L.U. apruebe o acepte sus contenidos y servicios. Estas otras páginas web no están controladas ni cubiertas por la presente Política de Privacidad.</p>
+<h2>3. LEGISLACIÓN APLICABLE.</h2>
+<p>Las presentes Condiciones se regirán en todo momento por lo dispuesto en la legislación española.</p>
+<p>© 2023 JAPONAL VIAJES, S.L.U.</p></div><p class="peq suave">Texto vigente publicado por Japonal en <a href="https://www.japonal.com/aviso-legal/" target="_blank" rel="noopener">japonal.com/aviso-legal/</a><span class="sr"> (se abre en otra pestaña)</span>, reproducido sin cambios. Consultado el 29-11-2026.</p><p><a class="enlace" href="${href()}">Volver a la portada</a></p>`) }),
+  'cookies': ({ href }) => ({ titulo: 'Uso de cookies', html: pag('Legal', 'Uso de cookies', 'Texto vigente publicado por Japonal.',
+    `${nota('Es el texto actual de japonal.com, sin cambios. La demo no recoge ni envía ningún dato. Si el nuevo flujo de solicitud llega a producción, Japonal y su asesoría deben revisar este texto.')}<div class="prosa-legal"><p>En Japonal nos preocupamos por garantizar tu privacidad cuando utilizas nuestros servicios. En este sentido, hemos desarrollado esta Política de Cookies para que puedas entender qué son las cookies, cuáles utilizamos, para qué las usamos y por qué, y también para ayudarte a gestionarlas según tus preferencias.</p>
+<p>Fecha de última actualización: 01/07/2023</p>
+<p>© 2023 Japonal Viajes S.L.U. Todos los derechos reservados.</p></div><p class="peq suave">Texto vigente publicado por Japonal en <a href="https://www.japonal.com/cookies/" target="_blank" rel="noopener">japonal.com/cookies/</a><span class="sr"> (se abre en otra pestaña)</span>, reproducido sin cambios. Consultado el 29-11-2026.</p><p><a class="enlace" href="${href()}">Volver a la portada</a></p>`) }),
   'japon-viajes/familia': ({ href }) => ({ titulo: 'Japón en familia', html: pag('Japón en familia', 'Una ruta que tenga en cuenta a quienes viajáis.', 'La landing de viajes en familia de Japonal se conserva con su URL.',
     `${nota('Se mantiene la página actual de Japonal. En el explorador no hay todavía una ruta etiquetada para familia en los datos de ejemplo: se valida con Japonal.')}<div class="acciones"><a class="btn" href="${href('disenad-vuestro-viaje/')}">Cuéntanos tu viaje en familia</a><a class="enlace" href="${href('japon-viajes/')}">Explorar las rutas</a></div>`) }),
   demo: ({ href, esc }) => ({ titulo: 'Acerca de esta demo', html: pag('Demo privada de Casiopea 360', 'Qué es y qué no es esta demo.', 'Un rediseño propuesto para Japonal, navegable y sin conexiones. Sirve para revisar el recorrido, no para medir resultados.',

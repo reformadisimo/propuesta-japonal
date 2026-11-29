@@ -703,3 +703,9 @@ dialog.gp-busca::backdrop{background:rgba(42,36,34,.72);backdrop-filter:blur(5px
 body:has(dialog[open]) .evf,body:has(dialog[open]) .evf-x,body:has(.mpanel:not([hidden])) .evf,body:has(.mpanel:not([hidden])) .evf-x{display:none!important}
 @media(prefers-reduced-motion:reduce){.evf,.evf.up:before,.evf.dk{transition:none;animation:none}}
 @media print{.evf,.evf-x{display:none!important}}
+
+/* Textos legales de Japonal reproducidos tal cual */
+.prosa-legal{margin:18px 0 8px;line-height:1.65}
+.prosa-legal h2{font-size:1.25rem;margin:26px 0 8px}
+.prosa-legal p{margin:0 0 10px}
+.prosa-legal ul{margin:0 0 12px;padding-left:22px}
