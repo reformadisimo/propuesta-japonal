@@ -1,8 +1,12 @@
 /* Capa común de la demo: canales, dock, ayuda, búsqueda, lectura, volver arriba y puente a la propuesta de Casiopea.
    Una sola configuración de canales, una sola capa modal abierta, nada en localStorage ni cookies. */
 import { RUTAS } from './data.js';
-import { EXPERIENCIAS_J, PARQUES, slug as slugPq } from './experiencias.js';
-import { ARTICULOS, SINONIMOS, FAMILIAS, EMPIEZA } from './guias-datos.js';
+/* Datos del buscador: se descargan al abrir la búsqueda o cuando el navegador está libre, no en la carga inicial. */
+let EXPERIENCIAS_J = [], PARQUES = [], slugPq = (x) => String(x), ARTICULOS = [], SINONIMOS = {}, FAMILIAS = [], EMPIEZA = [];
+let datosProm = null;
+const datosBusqueda = () => datosProm || (datosProm = Promise.all([import('./experiencias.js'), import('./guias-datos.js')]).then(([e, g]) => {
+  ({ EXPERIENCIAS_J, PARQUES } = e); slugPq = e.slug; ({ ARTICULOS, SINONIMOS, FAMILIAS, EMPIEZA } = g); indiceBusq = null;
+}));
 import { BASE, esc, href, $, $$, log } from './util.js';
 import { ctx, guardarRetorno } from './ctx.js';
 
@@ -355,7 +359,8 @@ function pintarInicioBus() {
     <div><h3 class="sk-h">${pestBus === 'Viajes' ? 'Rutas de referencia' : pestBus === 'Guías' ? 'Guías más consultadas' : 'Lo esencial'}</h3><ul class="sk-g">${pop[pestBus].map(([t, d, h], i) => tarjetaBus(pestBus, t, d, h, i)).join('')}</ul></div></div>
     <div class="sk-foot"><strong>Explora por temas</strong>${TEMAS.map(([t, q]) => `<button type="button" class="sk-t" data-q="${q}">${t}</button>`).join('')}<a class="sk-todo" href="${href('viajar-a-japon/')}" data-g="resultado" data-grupo="Guías">Ver todo el blog</a></div>`;
 }
-export function abrirBusqueda() {
+export async function abrirBusqueda() {
+  try { await datosBusqueda(); } catch (e) { /* sin red: búsqueda parcial */ }
   const d = dialogo('buscar', 'gp-busca');
   d.innerHTML = `<div class="sk-b"><div class="sk-top"><img class="sk-logo" src="${href('assets/img/logo-560.webp')}" alt="Japonal" width="140" height="40">
     <div class="sk-in">${ic('buscar', 22)}<label class="sr" for="bus-q">Busca una ruta, una ciudad o una duda</label><input id="bus-q" type="search" class="bus-q" placeholder="Busca una ruta, una ciudad o una duda" autocomplete="off" value="${esc(ctx.busq || '')}"></div>

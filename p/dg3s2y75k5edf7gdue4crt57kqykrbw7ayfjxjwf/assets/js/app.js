@@ -1,14 +1,7 @@
 import { FILTROS, ORDEN_FILTROS, RUTAS, OPCIONES_CONFIGURADOR, INCLUIDO, NO_INCLUIDO, EXPERIENCIAS, FAQ_FICHA, FAQ_HOME, FAQ_EXPLORADOR, FAQ_PROCESO, FAQ_SOLICITUD, PASOS_PROCESO, FORMATO_EUR, VERIFICADO } from './data.js';
 import { art, icono } from './art.js';
 if (/[?&]qa=1/.test(location.search)) document.documentElement.classList.add('qa');
-import { VISTAS_AUX, opinionesHome } from './aux.js';
-import { vistaMuestra, tarjetaMuestra } from './muestra.js';
-import { vistaGuias, blogHome } from './guias.js';
-import { vistaRedes } from './redes.js';
-import { initForm, vistaSolicitud, resetBrief, brief } from './form.js';
-import { vistaConfigurador } from './config.js';
 import { ctx } from './ctx.js';
-import { vistaTest } from './test-viaje.js';
 import { iniciarGlobales, alPintarRuta, pintarDock, cerrarCapas, restaurarRetorno, abrirBusqueda, CANALES, ic } from './globales.js';
 
 import './dlg-x.js';
@@ -127,6 +120,12 @@ const TITULOS = {
   'descubre-tu-viaje': 'Descubre tu Japón en 60 segundos | Japonal',
   'encuentra-tu-ruta': 'Encuentra tu ruta: dos formas de imaginar tu Japón | Japonal',
 };
+/* Carga por ruta: los módulos de cada vista se descargan cuando se necesitan (la portada solo trae lo imprescindible). */
+const M = {};
+const MOD = { aux: () => import('./aux.js'), muestra: () => import('./muestra.js'), guias: () => import('./guias.js'), redes: () => import('./redes.js'), form: () => import('./form.js'), config: () => import('./config.js'), test: () => import('./test-viaje.js') };
+const mod = async (n) => M[n] || (M[n] = await MOD[n]());
+let tokenPintar = 0;
+const tarjetaMuestra = (h) => M.muestra.tarjetaMuestra(h);
 export function rutaActual() { let p = location.pathname; if (p.startsWith(BASE)) p = p.slice(BASE.length); return p.replace(/^\/+|\/+$/g, ''); }
 export function irA(url, { reemplazar = false, restaurar = false } = {}) {
   if (!restaurar) { history.replaceState({ y: window.scrollY }, ''); history[reemplazar ? 'replaceState' : 'pushState']({ y: 0 }, '', url); }
@@ -161,7 +160,7 @@ const ITEM = (t) => `<li>${icono('check')}<span>${t}</span></li>`;
 function vistaHome() {
   return `
   <section class="hero hero-foto">
-    <video class="hero-video" id="hv" muted loop playsinline preload="none" poster="${BASE}assets/img/f/fuji-chureito.webp" aria-hidden="true" tabindex="-1"><source src="${BASE}assets/img/f/hero.mp4" type="video/mp4"></video>
+    <video class="hero-video" id="hv" muted loop playsinline preload="none" poster="${BASE}assets/img/f/fuji-chureito${innerWidth < 760 ? '-640' : ''}.webp" aria-hidden="true" tabindex="-1"><source src="${BASE}assets/img/f/hero.mp4" type="video/mp4"></video>
     <div class="hero-vel"></div>
     <div class="w hero-txt">
       <p class="ante">Viajes a Japón a medida</p>
@@ -176,13 +175,18 @@ function vistaHome() {
   </section>
   <section class="momento" aria-labelledby="mom-t"><div class="w"><h2 id="mom-t">¿En qué momento estás?</h2><div class="mom-g"><a class="mom" href="${href('descubre-tu-viaje/')}"><strong>Voy a viajar</strong><span>Test, rutas y guías.</span></a><a class="mom" href="${href('japon-en-el-bolsillo/')}"><strong>Ya estoy en Japón</strong><span>Comer, moverte y pedir ayuda.</span></a></div></div></section>
   <div class="franja"><div class="w"><ul><li>${icono('ruta')}Ruta a medida</li><li>${icono('kit')}Kit de viaje</li><li>${icono('tokio')}Equipo en Tokio</li></ul></div></div>
+  <div id="home-resto" style="min-height:1400px"></div>`;
+}
+
+function vistaHomeResto() {
+  return `
   <section class="sec alt" id="video"><div class="w dos vid-dos">
     <div><p class="ante">Así es viajar con Japonal</p><h2>Tu viaje, hecho a tu medida.</h2><p class="lead">Cultura, sabores y sorpresas, con tu ruta diseñada contigo y un equipo a tu lado. Míralo en menos de medio minuto.</p>
       <p><a class="btn sec2" href="${href('japon-viajes/')}">Explora las rutas</a></p>
       <p class="peq suave">Vídeo de demostración de Casiopea 360 con imágenes de archivo, que no son de Japonal, y música provisional. Pendiente de la voz y del material propio de Japonal.</p></div>
     <div class="vid">
-      <video class="v-v" controls playsinline preload="none" poster="${BASE}assets/video/poster-vertical.webp?v=2" aria-label="Vídeo de 23 segundos: así es viajar a Japón con Japonal"><source src="${BASE}assets/video/japonal-vertical.mp4?v=2" type="video/mp4"></video>
-      <video class="v-h" controls playsinline preload="none" poster="${BASE}assets/video/poster-horizontal.webp?v=2" aria-label="Vídeo de 23 segundos: así es viajar a Japón con Japonal"><source src="${BASE}assets/video/japonal-horizontal.mp4?v=2" type="video/mp4"></video>
+      <video class="v-v" controls playsinline preload="none" ${innerWidth < 760 ? 'poster="' + BASE + 'assets/video/poster-vertical.webp?v=2"' : ''} aria-label="Vídeo de 23 segundos: así es viajar a Japón con Japonal"><source src="${BASE}assets/video/japonal-vertical.mp4?v=2" type="video/mp4"></video>
+      <video class="v-h" controls playsinline preload="none" ${innerWidth >= 760 ? 'poster="' + BASE + 'assets/video/poster-horizontal.webp?v=2"' : ''} aria-label="Vídeo de 23 segundos: así es viajar a Japón con Japonal"><source src="${BASE}assets/video/japonal-horizontal.mp4?v=2" type="video/mp4"></video>
     </div>
   </div></section>
   <section class="sec"><div class="w">
@@ -214,8 +218,8 @@ function vistaHome() {
     </div>
     <p class="credito">Fotos de archivo de Casiopea 360, no son de Japonal.</p>
   </div></section>
-  ${opinionesHome(href)}
-  ${blogHome()}
+  <div id="opiniones-home" data-lz="opiniones"></div>
+  <div id="blog" data-lz="blog" style="min-height:480px"></div>
   <section class="sec" id="cuando"><div class="w">
     <h2>Cuándo viajar a Japón.</h2><p class="lead">Cada estación tiene su Japón. Estas son orientaciones generales; tu especialista te ayuda a elegir según lo que quieras ver.</p>
     <div class="rejilla cuatro" style="margin-top:24px">
@@ -251,7 +255,7 @@ function vistaHome() {
     <div><h2>Personas que conocen Japón y escuchan tu idea.</h2><p class="lead">Cuéntanos qué te ilusiona, cuánto tiempo tienes y cómo te gusta viajar. Ahí empieza tu ruta.</p><p><a class="btn sec2" href="${href('sobre-nosotros/')}">Conoce Japonal</a></p></div>
     <div><h2>Empieza a ponerle forma.</h2><ul class="listado"><li><a class="enlace" href="${href('viajar-a-japon/cuando-viajar-a-japon/')}">Cuándo viajar a Japón</a></li><li><a class="enlace" href="${href('viajar-a-japon/cual-es-el-precio-de-un-viaje-a-japon/')}">Cuánto puede costar</a></li><li><a class="enlace" href="${href('viajar-a-japon/que-ver-en-japon/')}">Qué ver y hacer</a></li></ul></div>
   </div></section>
-  ${tarjetaMuestra(href)}
+  <div data-lz="muestra"></div>
   <section class="sec"><div class="w" style="max-width:860px"><h2>Dudas habituales</h2>${acordeon(FAQ_HOME, 'fh')}</div></section>
   <section class="sec alt"><div class="w" style="text-align:center"><h2>¿Cómo imaginas tu Japón?</h2><p class="lead" style="margin-inline:auto">Cuéntanos tu idea y demos forma al viaje.</p><p style="margin-top:20px"><a class="btn" href="${href('disenad-vuestro-viaje/')}">Diseña tu viaje</a></p></div></section>`;
 }
@@ -426,7 +430,7 @@ function vistaProceso() {
     <div class="nota-fuerte"><strong>Empecemos por tu idea.</strong><span>No necesitas tener decidido cada detalle.</span><a class="btn" style="justify-self:start;margin-top:8px" href="${href('disenad-vuestro-viaje/')}">Cuéntanos tu viaje</a></div></div></section>`;
 }
 
-function ligarHome() {
+function ligarConversor() {
   const e = $('#cv-eur'), t = $('#cv-tc'), o = $('#cv-out');
   const err = $('#cv-err'), num = (x) => { const s = String(x.value).trim().replace(',', '.'); return s === '' ? NaN : Number(s); };
   const calc = () => { const v = num(e), r = num(t); let m = '';
@@ -434,8 +438,10 @@ function ligarHome() {
     e.setAttribute('aria-invalid', !isFinite(v) || v < 0 ? 'true' : 'false'); t.setAttribute('aria-invalid', !isFinite(r) || r <= 0 ? 'true' : 'false');
     err.hidden = !m; err.textContent = m; o.textContent = m ? '—' : new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0 }).format(v * r); };
   if (e && t) { e.addEventListener('input', calc); t.addEventListener('input', calc); calc(); }
+}
+function ligarHome() {
   const v = $('#hv'); const c = navigator.connection || {};
-  if (v && !matchMedia('(prefers-reduced-motion: reduce)').matches && !c.saveData && !/2g/.test(c.effectiveType || '')) { v.preload = 'auto'; v.play().catch(() => {}); }
+  if (v && !matchMedia('(prefers-reduced-motion: reduce)').matches && !c.saveData && !/2g/.test(c.effectiveType || '')) { const ini = () => { v.preload = 'auto'; v.play().catch(() => {}); }; const dif = () => setTimeout(ini, 2500); if (document.readyState === 'complete') dif(); else window.addEventListener('load', dif, { once: true }); }
 }
 
 function vistaNoEncontrada() {
@@ -469,20 +475,49 @@ function migasGlobales(main, p) {
   main.insertBefore(fila, sec);
 }
 
-export function pintarRuta({ restaurar = false } = {}) {
+
+/* Bajo el pliegue de la portada: se rellena cuando el navegador está libre, sin bloquear titular, precio y botones. */
+function rellenarHome() {
+  const ric = window.requestIdleCallback || ((f) => setTimeout(f, 200));
+  /* 1) Resto de la portada (texto y rejillas, sin módulos pesados): al primer momento libre tras pintar el titular. */
+  ric(() => {
+    const r = document.getElementById('home-resto'); if (!r || rutaActual() !== '') return;
+    r.outerHTML = vistaHomeResto(); ligarAcordeones(); ligarConversor(); homeJaponesPost();
+    const h = location.hash; if (h) { try { const t = document.querySelector(h); if (t) t.scrollIntoView(); } catch (e) { /* hash no válido */ } }
+    /* 2) Opiniones, blog y tarjeta de muestra: módulos que se descargan después de la carga. */
+    const hacer = async () => {
+      if (!document.querySelector('[data-lz]')) return;
+      try {
+        const [aux, guias, mu] = await Promise.all([mod('aux'), mod('guias'), mod('muestra')]);
+        document.querySelectorAll('[data-lz]').forEach((el) => {
+          const k = el.dataset.lz; el.outerHTML = k === 'opiniones' ? aux.opinionesHome(href) : k === 'blog' ? guias.blogHome() : mu.tarjetaMuestra(href);
+        });
+        ligarAcordeones();
+        if (h) { try { const t = document.querySelector(h); if (t) t.scrollIntoView(); } catch (e) { /* hash no válido */ } }
+      } catch (e) { /* sin red: las secciones inferiores quedan vacías */ }
+    };
+    const lanzar = () => ric(hacer, { timeout: 3000 });
+    if (document.readyState === 'complete') lanzar(); else window.addEventListener('load', lanzar, { once: true });
+  }, { timeout: 1500 });
+}
+
+export async function pintarRuta({ restaurar = false } = {}) {
   limpiarOverlays(); ctx.accion = null;
-  const p = rutaActual(); document.body.classList.toggle('en-muestra', p === 'asi-preparamos-tu-viaje' || p === 'disenad-vuestro-viaje'); const main = $('#main'); let html, titulo = TITULOS[p]; let post = null;
-  if (p === '') html = vistaHome(), post = () => { ligarAcordeones(); ligarHome(); homeJaponesPost(); };
+  const p = rutaActual(); const mi = ++tokenPintar;
+  const necesarios = p === '' ? [] : p === 'disenad-vuestro-viaje' ? ['form'] : p === 'asi-preparamos-tu-viaje' ? ['muestra'] : p === 'descubre-tu-viaje' ? ['test'] : p === 'encuentra-tu-ruta' ? ['config'] : p === 'como-trabajamos' ? ['muestra'] : (p === 'japon-viajes' || FICHAS[p]) ? [] : ['redes', 'guias', 'aux'];
+  if (necesarios.length) { try { await Promise.all(necesarios.map(mod)); } catch (e) { log('error_modulo', { p }); } if (mi !== tokenPintar) return; }
+ document.body.classList.toggle('en-muestra', p === 'asi-preparamos-tu-viaje' || p === 'disenad-vuestro-viaje'); const main = $('#main'); let html, titulo = TITULOS[p]; let post = null;
+  if (p === '') html = vistaHome(), post = () => { ligarAcordeones(); ligarHome(); rellenarHome(); };
   else if (p === 'japon-viajes') html = vistaExplorador(), post = ligarExplorador;
   else if (FICHAS[p]) { html = vistaFicha(FICHAS[p]); { const F = resolverFicha(FICHAS[p]); titulo = F.desconocida ? 'Variante no encontrada | Japonal' : (F.alpes ? 'Japón por los Alpes, en 15 días' : F.r.titulo) + ' | Japonal'; } post = () => { ligarAcordeones(); ligarTabs(); log('trip_opened', { ruta: FICHAS[p] }); }; }
   else if (p === 'como-trabajamos') html = vistaProceso(), post = () => ligarAcordeones();
-  else if (p === 'disenad-vuestro-viaje') { html = vistaSolicitud(); post = () => { initForm(); ligarAcordeones(); }; }
-  else if (p === 'asi-preparamos-tu-viaje') { const v = vistaMuestra({ href, art }); html = v.html; post = v.post; }
-  else if (p === 'descubre-tu-viaje') { const v = vistaTest(); html = v.html; post = v.post; }
-  else if (p === 'encuentra-tu-ruta') { const v = vistaConfigurador(); html = v.html; post = v.post; }
-  else if (vistaRedes(p)) { const v = vistaRedes(p); html = v.html; titulo = v.titulo; post = v.post || null; }
-  else if (vistaGuias(p)) { const v = vistaGuias(p); html = v.html; titulo = v.titulo; post = v.post || null; }
-  else if (VISTAS_AUX[p]) { const v = VISTAS_AUX[p]({ esc, href, art, icono, acordeon }); html = v.html; titulo = v.titulo + ' | Japonal'; post = v.post || null; }
+  else if (p === 'disenad-vuestro-viaje') { html = M.form.vistaSolicitud(); post = () => { M.form.initForm(); ligarAcordeones(); }; }
+  else if (p === 'asi-preparamos-tu-viaje') { const v = M.muestra.vistaMuestra({ href, art }); html = v.html; post = v.post; }
+  else if (p === 'descubre-tu-viaje') { const v = M.test.vistaTest(); html = v.html; post = v.post; }
+  else if (p === 'encuentra-tu-ruta') { const v = M.config.vistaConfigurador(); html = v.html; post = v.post; }
+  else if (M.redes.vistaRedes(p)) { const v = M.redes.vistaRedes(p); html = v.html; titulo = v.titulo; post = v.post || null; }
+  else if (M.guias.vistaGuias(p)) { const v = M.guias.vistaGuias(p); html = v.html; titulo = v.titulo; post = v.post || null; }
+  else if (M.aux.VISTAS_AUX[p]) { const v = M.aux.VISTAS_AUX[p]({ esc, href, art, icono, acordeon }); html = v.html; titulo = v.titulo + ' | Japonal'; post = v.post || null; }
   else html = vistaNoEncontrada(), titulo = 'Página no encontrada | Japonal';
   main.innerHTML = html; ordenarTitulos(main); document.title = (titulo || 'Japonal') + (titulo && titulo.includes('Demo') ? '' : '');
   $$('.nav a.nl').forEach((a) => { const r = a.dataset.r.replace(/\/$/, ''); if (p === r || p.startsWith(r + '/') && r !== '') a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -512,7 +547,7 @@ function interceptar() {
   window.addEventListener('popstate', () => pintarRuta({ restaurar: true }));
 }
 
-export function reiniciarDemo() { resetBrief(); ctx.conf = {}; }
+export function reiniciarDemo() { if (M.form) M.form.resetBrief(); ctx.conf = {}; }
 
 ctx.ir = irA; ctx.cerrarMovil = cerrarMovil;
 history.scrollRestoration = 'manual';
