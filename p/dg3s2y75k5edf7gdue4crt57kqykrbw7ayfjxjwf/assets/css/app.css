@@ -323,3 +323,12 @@ dialog.reg pre{white-space:pre-wrap;font:14px/1.5 ui-monospace,monospace;backgro
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media print{.cab,.demo-banner,.pie-sitio,.barra-movil,.no-print{display:none!important}}
+
+.lugares{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin-top:24px}
+.lug{position:relative;display:block;border-radius:14px;overflow:hidden;aspect-ratio:4/5;color:#fff;text-decoration:none}
+.lug .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.lug:hover .art,.lug:focus-visible .art{transform:scale(1.05)}
+.lug span{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.72));display:flex;flex-direction:column;gap:2px}
+.lug b{font-size:16px}.lug small{font-size:13px;opacity:.9}
+@media(min-width:760px){.lugares{grid-template-columns:repeat(3,1fr)}.lug{aspect-ratio:4/3}.lug b{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.lug .art{transition:none}}
