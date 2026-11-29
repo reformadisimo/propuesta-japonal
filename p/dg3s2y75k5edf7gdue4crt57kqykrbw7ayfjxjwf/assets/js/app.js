@@ -10,6 +10,7 @@ import { ctx } from './ctx.js';
 import { vistaTest } from './test-viaje.js';
 import { iniciarGlobales, alPintarRuta, pintarDock, cerrarCapas, restaurarRetorno, abrirBusqueda, CANALES, ic } from './globales.js';
 
+import './dlg-x.js';
 import { BASE, esc, href, $, $$, REGISTRO, log } from './util.js';
 export { BASE, esc, href, $, $$, REGISTRO, log };
 

@@ -1142,3 +1142,10 @@ p:has(>.btn+.btn)>.btn{margin:0}
 .dk-pi.dk-tel{display:flex}
 #lugares{position:relative}#lugares .credito{padding-bottom:2px}
 .credito{opacity:.85}
+
+/* X de cierre fija en las ventanas emergentes (js/dlg-x.js) */
+.dlg-xw{position:sticky;top:0;z-index:20;display:flex;justify-content:flex-end;height:48px;margin-bottom:-4px;pointer-events:none}
+.dlg-x{pointer-events:auto;display:inline-grid;place-items:center;width:44px;height:44px;margin:6px 8px 0 0;border-radius:50%;border:1.5px solid var(--linea);background:var(--card,#fff);color:var(--ink,#2a2422);cursor:pointer;box-shadow:0 2px 8px rgba(42,36,34,.18)}
+.dlg-x:focus-visible{outline:3px solid #1a56db;outline-offset:2px}
+dialog.jc-dlg[open],dialog.fr-dlg[open],dialog.reg[open]{overflow:auto}
+.jc-dlg .jc-d{padding-top:0}.fr-dlg{padding-top:0}dialog.reg{padding-top:0}
