@@ -889,3 +889,13 @@ p:has(>.btn+.btn)>.btn{margin:0}
 .nobr{white-space:nowrap}
 /* Migas de pan: objetivo tactil de 44 px en movil */
 @media(max-width:759px){.migas{align-items:center}.migas a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}}
+
+/* Barra de abajo en escritorio: a todo el ancho, como la de Klinik (antes, pastilla flotante que tapaba contenido) */
+@media(min-width:1000px){
+  .dock{left:0;right:0;transform:none;bottom:0;width:auto;max-width:none;border:0;border-top:1px solid var(--linea);border-radius:0;box-shadow:0 -4px 20px rgba(42,36,34,.08);padding:10px 24px 10px 380px}
+  .dock-in{justify-content:center}
+  body.con-barra{padding-bottom:84px}
+  body.con-barra .evf{bottom:calc((var(--dock-h,72px) - 50px)/2)}
+  body.en-muestra .dock{padding-left:24px}
+}
+@media(min-width:1560px){.dock{padding-left:24px}}
