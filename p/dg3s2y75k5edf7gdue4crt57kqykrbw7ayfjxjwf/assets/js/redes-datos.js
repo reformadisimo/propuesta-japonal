@@ -68,7 +68,7 @@ export const PIEZAS = [
     titulo_largo: 'Un lugar, una decisión, una invitación (reel de 24 segundos)',
     nota: 'Reel propuesto de 24 segundos, vertical de 1080 × 1920 px. Aquí se enseñan fotogramas estáticos: no hay clip ni película terminada. Preparar subtítulos, primer fotograma legible y versión sin sonido.',
     slides: [
-      { asset: 'takayama', eyebrow: '00-07 s · PLANO DE LUGAR', title: '¿Cabe Takayama en tu Japón?', body: 'Vídeo real autorizado del casco histórico. Voz: «Hay viajes que piden cambiar de ritmo». Rótulo breve, sonido ambiente y subtítulos.' },
+      { asset: 'takayama', eyebrow: '00-07 s · PLANO DE LUGAR', title: '¿Cabe Takayama en tu Japón?', body: 'Plano real del casco histórico (clip por producir; falta validar origen y permisos). Voz: «Hay viajes que piden cambiar de ritmo». Rótulo breve, sonido ambiente y subtítulos.' },
       { asset: 'kit', eyebrow: '07-16 s · EXPLICACIÓN', title: 'Antes de añadir una parada, mira el conjunto.', body: 'Plano de la guía o del especialista revisando una ruta. Explicar una decisión: fechas, noches y conexiones. Esta foto es referencia de preparación; grabar el plano real para producción.' },
       { asset: 'takayama', eyebrow: '16-24 s · CIERRE', title: 'Conoce Takayama antes de encajarlo en la ruta.', body: 'Voz: «Te contamos qué encontrarás y cómo pensar esta parada». Rótulo final: «Guía de Takayama en nuestro enlace». Una acción clara.' },
     ] },
