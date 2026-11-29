@@ -143,7 +143,7 @@ function chips(opciones, actual, nombre) {
 function listaTab() {
   const guard = leerGuard();
   const filtraGuard = (l) => (E.guardados ? l.filter((x) => guard.includes(x.id)) : l);
-  if (E.tab === 'practica') return `<div class="jc-esc">${ESCENAS.map((s) => `<article class="jc-esc-c"><h3>${esc(s.titulo)}</h3><p class="suave">${esc(s.intro)}</p>
+  if (E.tab === 'practica') return `<div class="jc-pr">${ESCENAS.map((s) => `<article class="jc-pr-c"><h3>${esc(s.titulo)}</h3><p class="suave">${esc(s.intro)}</p>
     <p class="peq suave">3 pasos. Sin nota ni examen.</p><button type="button" class="btn" data-esc="${s.id}">Empezar la escena</button></article>`).join('')}</div>`;
   let base;
   if (E.tab === 'frases') base = ITEMS.filter((x) => x.tipo === 'frase' || x.tipo === 'respuesta');

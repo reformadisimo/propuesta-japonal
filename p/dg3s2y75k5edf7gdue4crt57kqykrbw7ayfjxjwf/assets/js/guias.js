@@ -96,6 +96,15 @@ function hub() {
     bf.addEventListener('click', () => abrir(!pan.classList.contains('abierto')));
     $('#gcerrar').addEventListener('click', () => { abrir(false); cuenta.scrollIntoView({ block: 'start' }); bf.focus({ preventScroll: true }); });
     pan.addEventListener('keydown', (e) => { if (e.key === 'Escape' && pan.classList.contains('abierto')) { abrir(false); bf.focus(); } });
+    /* Elige por tema: salto explícito a la sección (el ancla nativa fallaba en algunos móviles) */
+    $$('.gfam-a').forEach((l) => l.addEventListener('click', (e) => {
+      const t = document.getElementById((l.getAttribute('href') || '').slice(1)); if (!t) return;
+      e.preventDefault(); e.stopPropagation();
+      history.replaceState(history.state, '', location.pathname + location.search + '#' + t.id);
+      const h = (document.querySelector('header') || { offsetHeight: 0 }).offsetHeight;
+      window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - h - 12, behavior: 'instant' });
+      t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true });
+    }));
     pintar(false);
   };
   return { titulo: 'Guías para viajar a Japón | Japonal', html, post };
