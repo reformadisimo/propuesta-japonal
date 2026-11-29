@@ -176,6 +176,13 @@ function vistaHome() {
     </div>
     <p style="margin-top:20px">¿Todavía no lo tienes claro? <a class="enlace" href="${href('encuentra-tu-ruta/')}">Encuentra tu ruta</a></p>
   </div></section>
+  <section class="sec" id="descubre-home"><div class="w">
+    <p class="ante">Cultura y vida cotidiana</p><h2>Descubre Japón antes de viajar.</h2><p class="lead">Diez experiencias interactivas para entender cómo vive, come y celebra el país. Sin registro y sin enviar datos.</p>
+    <div class="rejilla" style="margin-top:24px">
+      ${[['Un día en Japón', 'Sigue las horas de un día corriente y compara tres perfiles.', 'un-dia'], ['¿Templo o santuario?', 'Aprende a distinguirlos con pistas y sin puntuación.', 'templo-santuario'], ['Japón en 20 objetos', 'Un museo en miniatura de la vida cotidiana.', 'veinte-objetos']].map((c) => `<article class="tarj"><div class="cuerpo"><h3>${esc(c[0])}</h3><p class="suave" style="margin:0">${esc(c[1])}</p><div class="pie"><a class="enlace" href="${href('descubre-japon/')}#${c[2]}">Probar<span class="sr">: ${esc(c[0])}</span></a></div></div></article>`).join('')}
+    </div>
+    <p style="margin-top:18px"><a class="btn sec2" href="${href('descubre-japon/')}">Ver las diez experiencias</a></p>
+  </div></section>
   <section class="sec alt" id="lugares"><div class="w">
     <h2>Los lugares que ya sueñas pisar.</h2><p class="lead">Por aquí empieza casi todo viaje a Japón. Dinos cuáles te llaman y construimos la ruta alrededor.</p>
     <div class="lugares">

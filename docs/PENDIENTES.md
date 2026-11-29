@@ -12,7 +12,7 @@ Regla de Ig: todo lo que envía se apunta aquí. Cuando pregunte qué falta, se 
 - [~] 08 Aficiones (lote D, hecho, pendiente revisión de lugares)
 - [~] 07 Doce meses (lote E, hecho, pendiente revisión)
 - [~] 09 ¿Sabrías reaccionar? (lote E, hecho con fuentes oficiales revisadas el 29-nov; falta revisión editorial y comprobar teléfonos vigentes)
-- [ ] Lote F: bloque en la home con 3 tarjetas, SEO (H1/H2, meta), accesibilidad, móvil, eventos de medición, entrada en api/_conocimiento.js, QA, documento de entrega
+- [~] Lote F: bloque en la home (hecho), entrada del asistente (hecha), QA básico (hecho), documento de entrega docs/ENTREGA-DESCUBRE-JAPON.md (hecho). Falta: meta description por vista, eventos reales, pruebas en móvil real, accesibilidad con lector de pantalla
 - [ ] Revisión editorial, fuentes y derechos de fotos de todas (hoy: borrador, sin fotos)
 
 ## B. Auditoría Sitemap 224 URLs y rediseño visual (PDF 29-nov, P0)
