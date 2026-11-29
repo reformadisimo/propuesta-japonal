@@ -92,3 +92,8 @@ Clasificación: PRESENTABLE CON RESERVAS.
 ## Actualización 29/11 (22:58): opiniones reales
 - Sección `#opiniones` entre la barra de confianza y el Kit: 7 opiniones reales de la página pública de Japonal (Iris y Hamid, Héctor, Cristina y Adrián, Marc, Dani y María, María, Sara), en fragmentos cortos como los publica su web, con fecha y fuente (Google o bodas.net). Tres a la vista y cuatro tras «Ver más opiniones». Enlace a la página de opiniones de Japonal. Sin las fotos de clientes.
 - Prueba del CTA sticky: espera ampliada (la página es más larga y el desplazamiento suave tarda más). 65/65, sin desbordes.
+
+## Actualización 29/11 (23:05): reconciliación
+- Otra sesión había reescrito la landing (3.200 €, ruta clásica con Hakone, alternativa de los Alpes enlazada) y había quitado la barra de confianza y los valores. Se conservan su precio y su ruta, y se restauran: barra de confianza con los cuatro datos, tarjetas おもてなし / 改善 / 生き甲斐 y la sección de opiniones reales.
+- Retirados el recuadro «Aquí irán dos reseñas», la nota de «pendiente de autorización» de Roberto y los datos duplicados de valoración (ya salen en la barra y en las opiniones).
+- Pruebas: sin desbordes a 320, 375, 390 y 1440 px. `/tmp/jp/lm.py` ya no encaja con el formulario nuevo de la otra sesión y no se ha vuelto a pasar entero.
