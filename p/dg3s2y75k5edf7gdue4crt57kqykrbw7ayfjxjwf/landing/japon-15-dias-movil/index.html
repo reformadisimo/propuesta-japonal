@@ -409,6 +409,21 @@ details.q[open] .qk{background:var(--vc);color:#fff}
 .omk .pap p{margin:0;font-size:1rem;line-height:1.5;color:var(--tinta)}
 .omk .acc{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 @media(prefers-reduced-motion:reduce){.dar::before,.dar.pinta .ojo,.dar.pinta svg,.omk .cil.sac,.omk .pap.on,.omk .pap.on .sl{animation:none}.omk::before{transform:none;transition:none}}
+
+/* los dos regalos en un solo cajón */
+.regs{position:relative;overflow:hidden;max-width:1040px;margin:0 auto;background:#fff;border:1px solid #ecd5cd;border-radius:16px;box-shadow:0 6px 24px rgba(167,58,41,.08);display:grid;grid-template-columns:minmax(0,1fr)}
+.regs::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;z-index:3;background:linear-gradient(90deg,var(--acento),#e0634d,var(--acento));transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1) .1s}
+.regs.on::before{transform:none}
+.regs .jpc,.regs .omk{border:0;box-shadow:none;border-radius:0;max-width:none;margin:0;background:transparent}
+.regs .jpc::before,.regs .omk::before,.regs .jpc .gl{display:none}
+.regs .omk{border-top:1px solid #f0e0da}
+@media(min-width:900px){.regs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.regs .omk{border-top:0;border-left:1px solid #f0e0da}.regs .jpc,.regs .omk{padding:32px}}
+.regs .jpc{align-self:start}
+.regs .omk h3{font-size:clamp(1.5rem,6.5vw,1.9rem);line-height:1.2;margin-bottom:12px;font-weight:400}
+.trz{display:block;width:min(100%,250px);height:10px;margin:4px 0 0;overflow:visible}
+.trz path{fill:none;stroke:var(--acento);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:260;stroke-dashoffset:260;transition:stroke-dashoffset 1s cubic-bezier(.4,.1,.2,1) .7s}
+.pr.on .trz path{stroke-dashoffset:0}
+@media(prefers-reduced-motion:reduce){.trz path{stroke-dashoffset:0;transition:none}.regs::before{transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -590,7 +605,7 @@ details.q[open] .qk{background:var(--vc);color:#fff}
 </div></section>
 
 <section class="s jp" id="japones" aria-labelledby="t-jp"><div class="w">
- <div class="jpc">
+ <div class="regs"><div class="jpc">
   <span class="ey">Un pequeño regalo para tu viaje</span>
   <h2 id="t-jp">¿Sabrías decir «buenos días» en Japón?</h2>
   <p class="lead" style="margin-bottom:14px">Escucha dos saludos y aprende a reconocer cuatro señales que verás en estaciones y edificios.</p>
@@ -620,7 +635,7 @@ details.q[open] .qk{background:var(--vc);color:#fff}
     <button type="button" class="lnk" id="jp-cerrar">Seguir viendo el itinerario</button>
    </div>
   </div>
- </div>
+ </div></div>
 </div></section>
 
 <section class="s g" id="preferencias" aria-labelledby="t-pref"><div class="w"><div class="formw">
@@ -1035,6 +1050,14 @@ if(jpc){const FOR=[
  b.onclick=()=>{if(quieto){sacar();return}cil.style.display='';cil.classList.remove('sac');void cil.offsetWidth;cil.classList.add('sac');setTimeout(sacar,750)};
  u.onclick=()=>{const v=FOR[n][0];document.querySelectorAll('input[name="int"]').forEach(i=>{const want=i.value===v;if(i.checked!==want){i.checked=want;i.dispatchEvent(new Event('change',{bubbles:true}))}});const f=document.getElementById('preferencias');if(f)f.scrollIntoView({behavior:quieto?'auto':'smooth',block:'start'})};
  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){o.classList.add('on');io.unobserve(o)}}),{threshold:.3});quieto?o.classList.add('on'):io.observe(o)}
+})();
+</script>
+<script>
+(()=>{'use strict';
+const pr=document.querySelector('.pr'),b=pr&&pr.querySelector('b');
+if(b&&!pr.querySelector('.trz')){b.insertAdjacentHTML('afterend','<svg class="trz" viewBox="0 0 250 10" aria-hidden="true"><path d="M3 6C40 1 78 9 120 4S200 2 247 6"/></svg>')}
+const r=document.querySelector('.regs');
+if(r){const q=matchMedia('(prefers-reduced-motion: reduce)').matches;const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){r.classList.add('on');io.unobserve(r)}}),{threshold:.2});q?r.classList.add('on'):io.observe(r)}
 })();
 </script>
 </body>
