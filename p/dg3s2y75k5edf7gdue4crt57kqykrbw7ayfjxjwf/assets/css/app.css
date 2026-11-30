@@ -1840,3 +1840,8 @@ dialog.gpanel{overflow-x:clip}
 .gt-sin::after{content:"";margin-left:auto;width:42px;height:42px;border-radius:50%;background:#b3262a;opacity:.9}
 .foto-vacia{background:linear-gradient(120deg,#1f2a44,#2c3a5e);position:relative}
 .foto-vacia::after{content:"";position:absolute;right:14px;bottom:14px;width:38px;height:38px;border-radius:50%;background:#b3262a;opacity:.9}
+
+/* Miyako animada */
+.miy-hero{display:none}
+@media(min-width:900px){.miy-hero{display:block;position:absolute;right:max(24px,5vw);bottom:0;width:min(260px,19vw);z-index:3;background:rgba(251,246,238,.96);border-radius:26px 26px 0 0;padding:34px 14px 0;box-shadow:0 -6px 30px rgba(0,0,0,.25)}.miy-hero img{display:block;width:100%;height:auto;mix-blend-mode:multiply}.miy-bub{position:absolute;top:-22px;left:14px;margin:0;background:#9e3f30;color:#fff;font-weight:700;font-size:15px;padding:8px 14px;border-radius:18px 18px 18px 4px;box-shadow:0 4px 12px rgba(0,0,0,.25)}}
+.miy-img{display:block;width:100%;max-width:340px;height:auto;margin:14px auto 0;mix-blend-mode:multiply}
