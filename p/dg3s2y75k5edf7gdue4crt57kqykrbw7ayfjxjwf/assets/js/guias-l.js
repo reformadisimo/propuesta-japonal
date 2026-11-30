@@ -3,6 +3,7 @@
 import { esc, href } from './util.js';
 import { FAMILIAS } from './guias-datos.js';
 import { KANJI, petalos, bloqueFuentes, enlazar, minutosLectura, graciaBlog } from './blog-gracia.js';
+import gx from './gl/11.js';
 import g1 from './gl/1.js'; import g2 from './gl/2.js'; import g3 from './gl/3.js'; import g4 from './gl/4.js'; import g5 from './gl/5.js';
 import g6 from './gl/6.js'; import g7 from './gl/7.js'; import g8 from './gl/8.js'; import g9 from './gl/9.js'; import g10 from './gl/10.js';
 
@@ -11,6 +12,7 @@ const FT = (k) => new URL('../img/f/' + k + '-640.webp', import.meta.url).href;
 const SIG = { plan: ['Pedir una propuesta con tus fechas', 'disenad-vuestro-viaje/'], cuando: ['Pedir una propuesta con tus fechas', 'disenad-vuestro-viaje/'], comer: ['Seguir al configurador', 'disenad-vuestro-viaje/'], ciudades: ['Encuentra la ruta que encaje', 'encuentra-tu-ruta/'], rutas: ['Encuentra la ruta que encaje', 'encuentra-tu-ruta/'], exp: ['Ver experiencias', 'experiencias-japon/'] };
 
 export const guiasL = Object.keys(DATOS);
+Object.assign(DATOS, gx); /* guías principales de /viajar-a-japon/: no entran en guiasL (no cuelgan de /l/) */
 
 /* Enlaces a páginas de la propia web (todas existen en la demo), por familia de guía. */
 const WEB = {
@@ -39,8 +41,9 @@ const ENCAJE = {
 };
 
 export function vistaGuiaL(p) {
-  const m = p.match(/^l\/([^/]+)$/); if (!m) return null;
+  const m = p.match(/^l\/([^/]+)$/) || p.match(/^viajar-a-japon\/([^/]+)$/); if (!m) return null;
   const s = m[1], d = DATOS[s]; if (!d) return null;
+  const base = /^viajar-a-japon\//.test(p) ? 'viajar-a-japon/' : 'l/';
   const f = FAMILIAS.find((x) => x.id === d.f) || { id: d.f, t: 'Guías' };
   const rel = guiasL.filter((k) => k !== s && DATOS[k].f === d.f);
   const i0 = Math.max(0, guiasL.indexOf(s) % Math.max(1, rel.length));
@@ -50,7 +53,7 @@ export function vistaGuiaL(p) {
   const indice = d.s.length > 2 ? `<nav class="gindice-l" aria-label="En esta guía"><b>En esta guía</b><ol>${d.s.map(([h], i) => `<li><a href="#s${i}">${esc(h)}</a></li>`).join('')}</ol></nav>` : '';
   const html = `<article class="fr"><header class="fr-h"><img src="${esc(FT(d.ph))}" alt="Imagen de archivo orientativa (no es del lugar)" width="640" height="360">${petalos(7)}<span class="bg-kj" aria-hidden="true">${KANJI[d.f] || '旅'}</span><div class="fr-t w"><p class="fr-a">${esc(f.t)}</p><h1>${esc(d.h1)}</h1><p>${esc(d.lead)}</p><p class="bg-lec">Lectura de ${minutosLectura(d.s.reduce((n, [h, t]) => n + String(t).split(/\s+/).length, 0) + String(d.lead).split(/\s+/).length)} min</p></div></header>
   <div class="w fr-b"><nav class="migas" aria-label="Migas de pan"><a href="${href()}">Inicio</a> › <a href="${href('viajar-a-japon/')}">Guías de Japón</a> › <a href="${href('viajar-a-japon/')}#fam-${f.id}">${esc(f.t)}</a> › <span aria-current="page">${esc(d.h1)}</span></nav>
-  ${indice}${d.s.map(([h, t], i) => `<section class="fr-s" id="s${i}" style="scroll-margin-top:90px"><h2>${esc(h)}</h2><p>${enlazar(esc(t), 'l/' + s + '/', 2 + (i < 2 ? 1 : 0), usados)}</p></section>`).join('')}
+  ${indice}${d.s.map(([h, t], i) => `<section class="fr-s" id="s${i}" style="scroll-margin-top:90px"><h2>${esc(h)}</h2><p>${enlazar(esc(t), base + s + '/', 2 + (i < 2 ? 1 : 0), usados)}</p></section>`).join('')}
   <section class="fr-s"><h2>Cómo encaja en tu viaje</h2><p>${esc(enc)}</p></section>
   <p class="peq suave">Resumen con palabras propias de la guía pública de Japonal. Los datos que cambian (fechas, tarifas, horarios, previsiones) se comprueban en la fuente oficial antes de viajar. Imagen de archivo.</p>
   <nav class="bg-web" aria-label="Sigue por la web"><h2>Sigue por la web</h2><ul>${(WEB[d.f] || WEB.plan).map(([t, r]) => `<li><a href="${href(r)}">${esc(t)}</a></li>`).join('')}</ul></nav>

@@ -26,6 +26,8 @@ export function vistaIdioma() {
     <ul><li><b>Una aplicación de traducción</b> en el móvil, con el paquete de japonés descargado para usarla sin cobertura. La traducción con la cámara ayuda con carteles y cartas.</li>
     <li><b>Direcciones en japonés</b>: guarda el nombre y la dirección del alojamiento y de los sitios clave escritos en japonés, para enseñarlos a un taxista o a un empleado.</li>
     <li><b>Unas pocas frases</b>: saludar, dar las gracias y pedir disculpas abren muchas puertas. Tienes una selección en <a href="${href('frases-en-japones/')}">frases en japonés</a>.</li>
+    <li><b>Ruta planificada y mapas</b>: llega sabiendo cómo ir a cada sitio, usa Google Maps con datos móviles y pregunta en las oficinas JR de las estaciones, donde el personal suele ayudar mucho.</li>
+    <li><b>En español</b>: en Tokio y Kioto hay visitas guiadas en español, tanto privadas como free tours, y se puede contratar un guía o un asistente en el aeropuerto si prefieres no improvisar.</li>
     <li><b>Si algo va mal</b>: el JNTO tiene un teléfono para turistas, 24 horas, con atención en inglés, chino y coreano (no se indica español). Está en <a href="${href('telefonos-utiles-japon/')}">teléfonos útiles en Japón</a>.</li></ul>
     <p class="peq suave">Es un teléfono de orientación: no llama por ti ni negocia con un restaurante o un alojamiento.</p>
     <h2 id="y-japonal" style="scroll-margin-top:90px">Y si prefieres ir acompañado</h2>
@@ -55,6 +57,11 @@ export function vistaDinero() {
     <p class="peq suave">No damos límites ni comisiones: cambian por entidad, tarjeta y fecha. Pregunta a tu banco por las comisiones de cambio de divisa y por el límite diario de retirada.</p>
     <h2 id="cambiar" style="scroll-margin-top:90px">Cambiar euros a yenes</h2>
     <p>Tienes dos caminos: cambiar una parte antes de salir (así llegas con algo de efectivo) o retirar yenes con tarjeta al llegar. Compara en cada caso el cambio aplicado y las comisiones, porque suelen pesar más que el cartel de «sin comisión». En Japón también puedes cambiar en bancos, que suelen cerrar a media tarde.</p>
+    <h2 id="monedas" style="scroll-margin-top:90px">Monedas y billetes</h2>
+    <p>La moneda es el yen. Hay monedas de 1, 5, 10, 50, 100 y 500 yenes (las de 5 y 50 tienen un agujero en el centro) y billetes de 1.000, 5.000 y 10.000 yenes, además del raro billete de 2.000. Conviene tener monedas sueltas para máquinas, taquillas y templos.</p>
+    <h2 id="propinas" style="scroll-margin-top:90px">Propinas</h2>
+    <p>No se dejan: en Japón el buen servicio forma parte del trabajo y la propina puede resultar incómoda. La excepción es el ryokan, donde a veces se da una propina al personal que te acompaña a la habitación, en un sobre especial y con las dos manos.</p>
+    <p class="peq suave">Las ayudas de pago móvil, como Apple Pay o Google Pay, funcionan mejor en las grandes ciudades que en el campo. El detalle del tax free no está cubierto en esta guía: se consulta en la fuente oficial.</p>
     <h2 id="tarjetas-viaje" style="scroll-margin-top:90px">Tarjetas de viaje y neobancos</h2>
     <p>Algunas tarjetas de viaje o de neobancos reducen o eliminan la comisión por cambio de divisa. Revisa las condiciones de la tuya (límites mensuales, comisiones en cajero y horarios de bloqueo) antes de depender de ella. Aquí no recomendamos ninguna entidad concreta.</p>
     ${fuentes(['JNTO (Organización Nacional de Turismo de Japón): moneda, cajeros y pagos', 'Seven Bank y Japan Post Bank: información para tarjetas extranjeras', 'Guías de apoyo de agencias especializadas (no oficiales; consultadas como contraste)'])}
