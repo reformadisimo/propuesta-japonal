@@ -1573,3 +1573,18 @@ nav[aria-label="Principal (móvil)"] .mn-k{left:8px;margin-top:-15px;width:30px;
 .lbl .lk{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;margin-right:10px;border-radius:8px;background:#F3E6DC;color:var(--accion);font:700 15px/1 var(--f-tit);vertical-align:middle}
 .stepper output{animation:ok-pop .3s ease}
 @media(prefers-reduced-motion:reduce){.opt input:checked+.caja .ok,.stepper output{animation:none}}
+
+/* signos y pétalos sobre el vídeo */
+.vid{position:relative}
+.vsg{position:absolute;inset:0 0 56px 0;pointer-events:none;overflow:hidden;transition:opacity .6s}
+.vid.on-play .vsg{opacity:.4}
+.sg{position:absolute;font:700 var(--sz,54px)/1 'Hiragino Sans','Noto Sans JP','Yu Gothic','Meiryo',sans-serif;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55);opacity:.85;animation:sg-flota var(--t,7s) ease-in-out infinite}
+.sg.g1{left:6%;top:20%;--sz:64px;--t:7s;color:#ff8a76}
+.sg.g2{right:9%;top:14%;--sz:48px;--t:8.5s;animation-delay:-2s;color:#ffc2cf}
+.sg.g3{right:30%;top:46%;--sz:40px;--t:9s;animation-delay:-4s}
+.sg.g4{right:7%;bottom:30%;white-space:nowrap;--sz:34px;--t:6.5s;animation-delay:-1s;letter-spacing:.06em}
+@keyframes sg-flota{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+.pt{position:absolute;top:-16px;left:var(--x);width:var(--s);height:calc(var(--s)*1.25);background:#f7b9c8;border-radius:80% 0 80% 0;opacity:.9;animation:pt-cae var(--t) linear var(--d) infinite}
+@keyframes pt-cae{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(30px,170px) rotate(200deg)}100%{transform:translate(-20px,360px) rotate(420deg);opacity:0}}
+.pt-b{position:absolute;width:12px;height:15px;background:#f7b9c8;border-radius:80% 0 80% 0;pointer-events:none;z-index:3;transition:transform 1.3s cubic-bezier(.15,.7,.3,1),opacity 1.3s}
+@media(prefers-reduced-motion:reduce){.sg,.pt{animation:none}.pt{display:none}}

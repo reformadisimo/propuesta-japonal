@@ -318,6 +318,33 @@ details.q[open] .qk{background:var(--vc);color:#fff}
 .visita i{font:700 .6875rem/1 var(--sans);font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:#bfd6c4}
 .visita::after{content:"";position:absolute;left:12%;right:12%;bottom:14px;height:3px;border-radius:3px;background:#c2563f;opacity:.8}
 
+
+/* signos y pétalos sobre el vídeo */
+.vid{position:relative}
+.vsg{position:absolute;inset:0 0 56px 0;pointer-events:none;overflow:hidden;transition:opacity .6s}
+.vid.on-play .vsg{opacity:.4}
+.sg{position:absolute;font:700 var(--sz,54px)/1 'Hiragino Sans','Noto Sans JP','Yu Gothic','Meiryo',sans-serif;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55);opacity:.85;animation:sg-flota var(--t,7s) ease-in-out infinite}
+.sg.g1{left:6%;top:20%;--sz:64px;--t:7s;color:#ff8a76}
+.sg.g2{right:9%;top:14%;--sz:48px;--t:8.5s;animation-delay:-2s;color:#ffc2cf}
+.sg.g3{right:30%;top:46%;--sz:40px;--t:9s;animation-delay:-4s}
+.sg.g4{right:7%;bottom:30%;white-space:nowrap;--sz:34px;--t:6.5s;animation-delay:-1s;letter-spacing:.06em}
+@keyframes sg-flota{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+.pt{position:absolute;top:-16px;left:var(--x);width:var(--s);height:calc(var(--s)*1.25);background:#f7b9c8;border-radius:80% 0 80% 0;opacity:.9;animation:pt-cae var(--t) linear var(--d) infinite}
+@keyframes pt-cae{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(30px,170px) rotate(200deg)}100%{transform:translate(-20px,360px) rotate(420deg);opacity:0}}
+.pt-b{position:absolute;width:12px;height:15px;background:#f7b9c8;border-radius:80% 0 80% 0;pointer-events:none;z-index:3;transition:transform 1.3s cubic-bezier(.15,.7,.3,1),opacity 1.3s}
+@media(prefers-reduced-motion:reduce){.sg,.pt{animation:none}.pt{display:none}}
+.vidw{max-width:900px}.vid{border-radius:18px;overflow:hidden;background:#141a2b;max-width:340px;margin:18px auto 0}.vid video{display:block;width:100%;height:auto}.vid .v-h{display:none}.vid .v-v{background:#000}
+@media(min-width:760px){.vid{max-width:none}.vid .v-v{display:none}.vid .v-h{display:block}}
+.hanko{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}.hanko.sello{animation:hk-sello .45s ease}
+@keyframes hk-sello{40%{transform:rotate(-6deg) scale(.82)}70%{transform:rotate(-2deg) scale(1.12)}}
+.g label .lk,.g .lb .lk{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 6px;margin-right:8px;border-radius:8px;background:#f3e6dc;color:var(--acento);font:700 14px/1 var(--jp);vertical-align:middle}
+.pop{animation:ok-pop .3s ease}
+.btn .sk{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:10px;border-radius:6px;background:#fff;color:var(--acento);font:700 17px/1 var(--jp);box-shadow:0 1px 3px rgba(0,0,0,.25);transform:rotate(-6deg);animation:sk-late 4.5s ease-in-out infinite;flex:none}
+.cierre .btn .sk,.btn.sec .sk{background:var(--acento);color:#fff}
+@keyframes sk-late{0%,86%,100%{transform:rotate(-6deg) scale(1)}90%{transform:rotate(-2deg) scale(.82)}95%{transform:rotate(-8deg) scale(1.14)}}
+.pet{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.cierre .w,.hero .cu>*{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.btn .sk{animation:none}}
 </style>
 </head>
 <body>
@@ -371,6 +398,18 @@ details.q[open] .qk{background:var(--vc);color:#fff}
   <div><small>Durante</small><b>Apoyo del equipo de Tokio, a distancia</b><p>Atiende tus dudas en español. El canal y el horario los confirma Japonal para tu viaje.</p></div>
   <div class="no"><small>Qué no es</small><b>No es un guía acompañante</b><p>Viajas por tu cuenta. El apoyo en destino no equivale a un guía privado durante todo el recorrido.</p></div>
  </div>
+</div></section>
+
+<section class="s g" id="video" aria-labelledby="t-vid"><div class="w vidw">
+ <span class="ey">Así es viajar con Japonal</span>
+ <h2 id="t-vid">Tu viaje, <em>hecho a tu medida.</em></h2>
+ <p class="lead">Cultura, sabores y sorpresas, con tu ruta diseñada contigo y un equipo a tu lado. Míralo en menos de medio minuto.</p>
+ <div class="vid">
+  <video class="v-v" controls playsinline preload="none" poster="../../assets/video/poster-vertical.webp?v=2" aria-label="Vídeo de 23 segundos: así es viajar a Japón con Japonal"><source src="../../assets/video/japonal-vertical.mp4?v=2" type="video/mp4"></video>
+  <video class="v-h" controls playsinline preload="none" poster="../../assets/video/poster-horizontal.webp?v=2" aria-label="Vídeo de 23 segundos: así es viajar a Japón con Japonal"><source src="../../assets/video/japonal-horizontal.mp4?v=2" type="video/mp4"></video>
+  <div class="vsg" aria-hidden="true"><span class="sg g1" lang="ja">旅</span><span class="sg g2" lang="ja">桜</span><span class="sg g3" lang="ja">夢</span><span class="sg g4" lang="ja">日本</span><i class="pt" style="--x:8%;--d:0s;--t:9s;--s:11px"></i><i class="pt" style="--x:22%;--d:3s;--t:11s;--s:9px"></i><i class="pt" style="--x:36%;--d:6s;--t:10s;--s:12px"></i><i class="pt" style="--x:51%;--d:1.5s;--t:12s;--s:8px"></i><i class="pt" style="--x:64%;--d:4.5s;--t:9.5s;--s:11px"></i><i class="pt" style="--x:78%;--d:7.5s;--t:11.5s;--s:10px"></i><i class="pt" style="--x:90%;--d:2.5s;--t:10.5s;--s:9px"></i><i class="pt" style="--x:15%;--d:8.5s;--t:12s;--s:8px"></i></div>
+ </div>
+ <p class="nota" style="margin-top:12px">Vídeo de demostración de Casiopea 360 con imágenes de archivo, que no son de Japonal, y música provisional.</p>
 </div></section>
 
 <section class="s" id="ruta" aria-labelledby="t-ruta"><div class="w">
@@ -811,7 +850,7 @@ document.querySelectorAll('.st > span[aria-hidden="true"]').forEach(sp=>{const t
 const q=(s,r=document)=>[...r.querySelectorAll(s)];
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const COL=['#a73a29','#2f4a6b','#5f7f4f','#b8892d'];
-const K={confianza:'人',ruta:'道',incluye:'含',opiniones:'声',kit:'旅',japones:'話',preferencias:'縁',dudas:'問'};
+const K={video:'映',confianza:'人',ruta:'道',incluye:'含',opiniones:'声',kit:'旅',japones:'話',preferencias:'縁',dudas:'問'};
 q('section.s').forEach(e=>{const k=K[e.id];if(k&&!e.dataset.k)e.dataset.k=k});
 /* ruta: sello por parada */
 const CIU={osaka:'阪',nara:'奈',kioto:'京',hakone:'箱',tokio:'東'};
@@ -827,7 +866,7 @@ q('.opc label').forEach(l=>{const i=l.querySelector('input'),sp=l.querySelector(
 /* 15 que cuenta */
 const h=document.getElementById('h1');
 if(h&&h.firstChild&&/15/.test(h.firstChild.textContent)){const t=h.firstChild;const m=t.textContent.split('15');const sp=document.createElement('span');sp.className='n15';sp.textContent='15';t.textContent=m[0];t.after(sp);sp.after(document.createTextNode(m.slice(1).join('15')));
- if(!quieto){let n=0;const t0=performance.now();sp.textContent='0';const f=now=>{const p=Math.min(1,(now-t0)/1100);sp.textContent=Math.round(15*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};setTimeout(()=>requestAnimationFrame(f),400)}}
+}
 /* aparición al verse */
 const rv=q('.s .lead, .s .ey, .sumas, .ops, .kitw>*');rv.forEach(e=>{if(!quieto)e.classList.add('rv')});
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.2});
@@ -837,6 +876,42 @@ if(quieto)q('article.base, .inc .caja').forEach(e=>e.classList.add('on'));
 if(!quieto){const ks=[...q('.s[data-k]'),...q('.hero .cu')];let tk=0;
  const mv=()=>{tk=0;const vh=innerHeight;ks.forEach(e=>{const r=e.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;e.style.setProperty('--gy',((r.top+r.height/2-vh/2)*-.1).toFixed(1)+'px')})};
  addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(mv)},{passive:true});mv()}
+})();
+</script>
+<script>
+(()=>{'use strict';
+const q=(s,r=document)=>[...r.querySelectorAll(s)];const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* 15 que corre por los packs: 10, 12 y 15 */
+const n=document.querySelector('.n15');
+if(n&&!quieto){n.textContent='10';const T=[[10,12,1500],[12,15,1900]];let i=0;
+ const paso=()=>{if(i>=T.length)return;const[a,b,d]=T[i],t0=performance.now();
+  const f=now=>{const p=Math.min(1,(now-t0)/d),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;n.textContent=Math.round(a+(b-a)*e);if(p<1)requestAnimationFrame(f);else{i++;setTimeout(paso,650)}};requestAnimationFrame(f)};
+ setTimeout(paso,900)}
+/* vídeo: signos más suaves al reproducir */
+q('.vid video').forEach(v=>{const b=v.closest('.vid');v.addEventListener('play',()=>b.classList.add('on-play'));v.addEventListener('pause',()=>b.classList.remove('on-play'))});
+/* hanko: pétalos al tocar y una vez al caer */
+const hk=document.querySelector('.hanko'),im=hk&&hk.closest('.im');
+const burst=()=>{if(!hk||!im||quieto)return;const a=hk.getBoundingClientRect(),r=im.getBoundingClientRect();hk.classList.remove('sello');void hk.getBoundingClientRect();hk.classList.add('sello');
+ for(let i=0;i<16;i++){const p=document.createElement('i');p.className='pt-b';p.style.left=(a.left-r.left+a.width/2-6)+'px';p.style.top=(a.top-r.top+a.height/2-7)+'px';im.appendChild(p);
+  const ang=Math.PI*(1+Math.random()*.9),d=60+Math.random()*120;requestAnimationFrame(()=>{p.style.transform=`translate(${Math.cos(ang)*d}px,${Math.sin(ang)*d-20+Math.random()*60}px) rotate(${Math.random()*540}deg)`;p.style.opacity='0'});setTimeout(()=>p.remove(),1500)}};
+if(hk){hk.addEventListener('click',burst);if(!quieto)setTimeout(burst,3400)}
+/* formulario: sellos y saltos */
+const LK={'f-mes':'季','f-con':'友','lb-ad':'大人','lb-mn':'子','f-ori':'発'};
+Object.entries(LK).forEach(([id,k])=>{const e=document.getElementById(id)?(document.querySelector(`label[for="${id}"]`)||document.getElementById(id)):null;
+ const t=document.querySelector(`label[for="${id}"]`)||document.getElementById(id);if(!t||t.tagName==='SELECT')return;const s=document.createElement('span');s.className='lk';s.lang='ja';s.setAttribute('aria-hidden','true');s.textContent=k;t.insertBefore(s,t.firstChild)});
+q('.cont output').forEach(o=>new MutationObserver(()=>{o.classList.remove('pop');void o.offsetWidth;o.classList.add('pop')}).observe(o,{childList:true,characterData:true,subtree:true}));
+})();
+</script>
+<script>
+(()=>{'use strict';
+const q=(s,r=document)=>[...r.querySelectorAll(s)];
+/* sello 旅 junto a los botones de diseñar el viaje */
+q('a.btn[href="#preferencias"], #usar-ruta, .cierre .btn, .fijo .btn').forEach(b=>{if(b.querySelector('.sk'))return;const s=document.createElement('span');s.className='sk';s.lang='ja';s.setAttribute('aria-hidden','true');s.textContent='旅';b.insertBefore(s,b.firstChild)});
+/* pétalos en portada, incluye, formulario y cierre */
+const R=(a,b)=>a+Math.random()*(b-a);
+['.hero .cu','#incluye','#preferencias','.cierre'].forEach(sel=>{const h=document.querySelector(sel);if(!h)return;const d=document.createElement('div');d.className='pet';d.setAttribute('aria-hidden','true');
+ for(let i=0;i<7;i++){const p=document.createElement('i');p.className='pt';p.style.cssText=`--x:${R(4,94).toFixed(0)}%;--d:${R(0,9).toFixed(1)}s;--t:${R(9,13).toFixed(1)}s;--s:${R(8,13).toFixed(0)}px`;d.appendChild(p)}
+ h.insertBefore(d,h.firstChild)});
 })();
 </script>
 </body>

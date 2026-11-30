@@ -191,6 +191,7 @@ function vistaHomeResto(tk) {
     <div class="vid">
       <video class="v-v" controls playsinline preload="none" ${innerWidth < 760 ? 'poster="' + BASE + 'assets/video/poster-vertical.webp?v=2"' : ''} aria-label="Vídeo de 23 segundos: así es viajar a Japón con Japonal"><source src="${BASE}assets/video/japonal-vertical.mp4?v=2" type="video/mp4"></video>
       <video class="v-h" controls playsinline preload="none" ${innerWidth >= 760 ? 'poster="' + BASE + 'assets/video/poster-horizontal.webp?v=2"' : ''} aria-label="Vídeo de 23 segundos: así es viajar a Japón con Japonal"><source src="${BASE}assets/video/japonal-horizontal.mp4?v=2" type="video/mp4"></video>
+      <div class="vsg" aria-hidden="true"><span class="sg g1" lang="ja">旅</span><span class="sg g2" lang="ja">桜</span><span class="sg g3" lang="ja">夢</span><span class="sg g4" lang="ja">日本</span><i class="pt" style="--x:8%;--d:0s;--t:9s;--s:11px"></i><i class="pt" style="--x:22%;--d:3s;--t:11s;--s:9px"></i><i class="pt" style="--x:36%;--d:6s;--t:10s;--s:12px"></i><i class="pt" style="--x:51%;--d:1.5s;--t:12s;--s:8px"></i><i class="pt" style="--x:64%;--d:4.5s;--t:9.5s;--s:11px"></i><i class="pt" style="--x:78%;--d:7.5s;--t:11.5s;--s:10px"></i><i class="pt" style="--x:90%;--d:2.5s;--t:10.5s;--s:9px"></i><i class="pt" style="--x:15%;--d:8.5s;--t:12s;--s:8px"></i></div>
     </div>
   </div></section>
   <section class="sec"><div class="w">
@@ -448,6 +449,7 @@ function ligarConversor() {
   if (e && t) { e.addEventListener('input', calc); t.addEventListener('input', calc); calc(); }
 }
 function ligarHome() {
+  document.querySelectorAll('.vid video').forEach((vd) => { const b = vd.closest('.vid'); vd.addEventListener('play', () => b.classList.add('on-play')); vd.addEventListener('pause', () => b.classList.remove('on-play')); });
   const v = $('#hv'); const c = navigator.connection || {};
   if (v && !matchMedia('(prefers-reduced-motion: reduce)').matches && !c.saveData && !/2g/.test(c.effectiveType || '')) { const ini = () => { v.preload = 'auto'; v.play().catch(() => {}); }; const dif = () => setTimeout(ini, 2500); if (document.readyState === 'complete') dif(); else window.addEventListener('load', dif, { once: true }); }
 }
