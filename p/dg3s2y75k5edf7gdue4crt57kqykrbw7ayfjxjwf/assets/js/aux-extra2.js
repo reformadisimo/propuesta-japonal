@@ -62,7 +62,7 @@ export const VISTAS_EXTRA2 = {
 @media(max-width:700px){.rc-hero h1,.rc-hero .lead,.rc-hero .ante{padding-right:0}.rc-pasos li::after{display:none}.rc-hero>.rc-sello{position:static;margin:0 0 14px;transform:rotate(-4deg)}.rc-hero{padding:22px 18px}}
 .rc-cond{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:10px}
 .rc-cond>div{background:#fff;border:1px solid var(--linea);border-left:4px solid #a83a2a;border-radius:12px;padding:12px 14px}
-.rc-ilu{display:none}
+.rc-ilu{display:block;width:100%;max-width:340px;height:auto;margin:18px auto 0;filter:drop-shadow(0 8px 18px rgba(168,58,42,.18))}
 @media(min-width:820px){.rc-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:center}.rc-hero>.rc-sello{display:none}.rc-hero h1,.rc-hero .lead,.rc-hero .ante{padding-right:0}.rc-ilu{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 18px rgba(168,58,42,.18))}.rc-txt{min-width:0}}
 .rc-hero .btn-fila a,.rc-hero .btn-fila button{min-height:48px}
 @media(prefers-reduced-motion:no-preference){.rc-sello{animation:rc-b 3.2s ease-in-out infinite}@keyframes rc-b{50%{transform:rotate(3deg) translateY(-4px)}}}
