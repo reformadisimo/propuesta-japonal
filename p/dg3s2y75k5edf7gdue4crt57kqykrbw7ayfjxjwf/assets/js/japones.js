@@ -6,6 +6,7 @@
 import { karaoke, karaokeStop } from './karaoke.js';
 import { esc, href, $, $$, log } from './util.js';
 import { FRASES, RESPUESTAS, SENALES, COSTUMBRES, ESCENAS, FUENTES } from './japones-datos.js';
+const guFoto = (k, alt) => `<figure class="gu-foto"><img src="${new URL('../img/f/' + k + '-640.webp', import.meta.url).href}" srcset="${new URL('../img/f/' + k + '-640.webp', import.meta.url).href} 640w, ${new URL('../img/f/' + k + '.webp', import.meta.url).href} 1400w" sizes="(max-width:900px) 100vw, 900px" alt="${alt} (imagen de archivo)" width="900" height="300" loading="lazy"></figure><style>.gu-foto{margin:0 0 18px}.gu-foto img{display:block;width:100%;height:clamp(150px,26vw,300px);object-fit:cover;border-radius:16px}</style>`;
 
 const ESENCIALES = ['p01', 'p04', 'p05', 'p16', 'p35', 'p36', 'S01', 'S02', 'S07', 'S20', 'S30', 'S38', 'C01', 'C03', 'C06'];
 const FCAT = { saludos: 'Saludos y cortesía', restaurante: 'En el restaurante', transporte: 'Moverte', hotel: 'En el alojamiento', compras: 'De compras', comunicacion: 'Para entenderte', personal: 'Lo que te pueden decir' };
@@ -193,7 +194,7 @@ export function vistaJaponesCostumbres() {
   if (TABS.some((t) => t.id === h)) E.tab = h;
   const html = `<section class="sec jc"><div class="w" style="max-width:1000px">
     <nav class="migas" aria-label="Migas de pan"><a href="${href()}">Inicio</a> › <a href="${href('viajar-a-japon/')}">Blog y guías</a> › <span aria-current="page">Japonés y costumbres</span></nav>
-    <p class="ante">Guía de viaje</p><h1>Japonés y costumbres para tu viaje</h1>
+    ${guFoto('izakaya', 'Callejón con farolillo de una izakaya, Tokio')}<p class="ante">Guía de viaje</p><h1>Japonés y costumbres para tu viaje</h1>
     <p class="lead">Escucha frases útiles, reconoce carteles y practica situaciones cotidianas.</p>
     <p class="aviso-demo" role="note"><strong>Demo.</strong> El audio es la voz de tu dispositivo o, si no tiene voz japonesa, una voz sintética de demostración; no es una grabación de Japonal; las grabaciones revisadas por una persona nativa llegarán después. Los carteles son texto didáctico, no señales oficiales.</p>
     <div class="jc-barra"><label class="campo-b" for="jc-q"><span class="sr">¿Qué necesitas?</span><input id="jc-q" type="search" placeholder="¿Qué necesitas? Ej.: baño, cuenta" autocomplete="off" value="${esc(E.q)}"></label>
