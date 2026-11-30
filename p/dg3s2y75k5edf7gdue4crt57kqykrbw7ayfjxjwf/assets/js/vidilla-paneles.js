@@ -14,6 +14,9 @@ function petalos(host) {
 }
 function fondo(host, k) { if (host.querySelector(':scope > .pn-gk')) return; const s = sello(k, 'pn-gk'); host.appendChild(s); }
 
+let ioF = null;
+function ioFr() { return ioF || (ioF = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('pn-on'); ioF.unobserve(x.target); } }), { threshold: 0.3 })); }
+
 function paneles() {
   /* Búsqueda */
   $$('dialog#buscar').forEach((d) => {
@@ -32,6 +35,23 @@ function paneles() {
     const KB = [[/disena|prepar/, '旅'], [/encuentra/, '道'], [/explora/, '探'], [/blog|gu[ií]a|kit/, '本'], [/chat|asistente/, '話']];
     $$('.gp-enl .btn', c).forEach((b, i) => { if (b.dataset.pn) return; b.dataset.pn = 1; b.classList.add('pn-b'); b.style.setProperty('--i', i); const t = sin(b.textContent); const m = KB.find(([r]) => r.test(t)); b.prepend(sello(m ? m[1] : ['旅', '道', '縁'][i % 3], 'pn-bs')); });
     fondo(c, '助');
+  });
+  /* Tarjetas de frases de la home: línea que se dibuja, kanji y sello 声 */
+  $$('.hj-f').forEach((f, i) => {
+    if (f.dataset.pn) return; f.dataset.pn = 1; f.classList.add('pn-fr'); f.style.setProperty('--vc', COL[i % 4]); f.style.setProperty('--i', i);
+    f.append(sello('声', 'pn-frs'));
+    const hb = f.querySelector('.hj-b'); if (hb && !quieto()) { const eq = document.createElement('span'); eq.className = 'pn-eq'; eq.setAttribute('aria-hidden', 'true'); eq.innerHTML = '<i></i><i></i><i></i><i></i><i></i>'; hb.append(eq); }
+    if (quieto()) f.classList.add('pn-on'); else ioFr().observe(f);
+  });
+  /* Ficha de frase o cartel (diálogo): línea, kanji de fondo, pétalos, ecualizador y sello */
+  $$('dialog#jc-dlg .jc-d').forEach((d) => {
+    if (d.dataset.pn) return; d.dataset.pn = 1; d.classList.add('pn-fi');
+    const ln = document.createElement('i'); ln.className = 'pn-ln'; ln.setAttribute('aria-hidden', 'true'); d.prepend(ln);
+    d.append(sello(/cartel/i.test(d.textContent.slice(0, 20)) ? '標' : '話', 'pn-fik'));
+    petalos(d);
+    const ante = d.querySelector('.ante'); if (ante) ante.prepend(sello('声', 'pn-t'));
+    const oir = d.querySelector('.jc-d-oir');
+    if (oir && !quieto()) { const eq = document.createElement('span'); eq.className = 'pn-eq'; eq.setAttribute('aria-hidden', 'true'); eq.innerHTML = '<i></i><i></i><i></i><i></i><i></i>'; oir.append(eq); }
   });
   /* Menú móvil: las cuatro tarjetas */
   $$('a.mc').forEach((a, i) => { if (a.dataset.pn) return; a.dataset.pn = 1; a.classList.add('pn-mc'); a.style.setProperty('--i', i); a.append(sello(['旅', '道', '本', '話'][i % 4], 'pn-mk')); });

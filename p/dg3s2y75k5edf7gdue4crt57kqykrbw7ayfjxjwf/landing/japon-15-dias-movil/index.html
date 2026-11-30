@@ -345,6 +345,34 @@ details.q[open] .qk{background:var(--vc);color:#fff}
 .pet{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .cierre .w,.hero .cu>*{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){.btn .sk{animation:none}}
+
+/* gracia: precio y regalo de japonés (línea que se dibuja, kanji, sello) */
+.pr,.jpc{position:relative;overflow:hidden}
+.pr::before,.jpc::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--acento),#e0634d,var(--acento));transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1) .1s;z-index:2}
+.pr.on::before,.jpc.on::before{transform:none}
+.pr{padding-right:74px}
+.pr .kj2{position:absolute;right:8px;top:50%;translate:0 -50%;font:700 60px/1 var(--jp);color:var(--acento);opacity:.16;pointer-events:none;transition:transform .6s cubic-bezier(.2,.9,.3,1.3),opacity .4s}
+.pr:not(.on) .kj2{opacity:0;transform:rotate(-14deg) scale(.6)}
+.pr .hk{position:absolute;right:14px;bottom:10px;display:grid;place-items:center;width:30px;height:30px;border-radius:6px;background:var(--acento);color:#fff;font:700 17px/1 var(--jp);transform:rotate(7deg);box-shadow:0 2px 6px rgba(167,58,41,.35);pointer-events:none}
+.pr:not(.on) .hk{opacity:0;transform:rotate(7deg) scale(2.2)}
+.pr.on .hk{animation:hk-sello .55s cubic-bezier(.3,1.5,.5,1) .5s backwards}
+@keyframes hk-sello{from{opacity:0;transform:rotate(7deg) scale(2.2)}}
+.jpc .kj3{position:absolute;right:-6px;top:-10px;font:700 150px/1 var(--jp);color:var(--acento);opacity:.07;pointer-events:none;transition:transform 1.2s cubic-bezier(.2,.9,.3,1.1)}
+.jpc:not(.on) .kj3{transform:translateY(-30px) rotate(-14deg) scale(.7);opacity:0}
+.jpc>*{position:relative;z-index:1}
+.jpc>.pet{position:absolute;z-index:0}
+.jpc .gl{position:absolute;right:20px;top:62px;z-index:1;padding:7px 12px;border-radius:14px 14px 14px 3px;background:var(--acento);color:#fff;font:700 15px/1.2 var(--jp);box-shadow:0 4px 12px rgba(167,58,41,.3);animation:gl-bob 3.6s ease-in-out infinite;pointer-events:none}
+.jpc .gl+.gl{top:12px;right:30px;background:#fff;color:var(--acento);border:1.5px solid var(--acento);border-radius:14px 14px 3px 14px;animation-delay:-1.8s}
+@keyframes gl-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+@media(max-width:759px){.jpc .gl{display:none}}
+.jpc .ey{display:flex;align-items:center;gap:10px}
+.jpc .ey .hk{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:6px;background:var(--acento);color:#fff;font:700 16px/1 var(--jp);letter-spacing:0;transform:rotate(-7deg);box-shadow:0 2px 5px rgba(167,58,41,.3);flex:none}
+#jp-abrir{position:relative}
+#jp-abrir::after{content:"";position:absolute;inset:-3px;border-radius:inherit;border:2px solid var(--acento);opacity:0;animation:jp-onda 2.6s ease-out infinite;pointer-events:none}
+@keyframes jp-onda{0%{opacity:.55;transform:scale(1)}100%{opacity:0;transform:scale(1.12,1.5)}}
+#jp-abrir[aria-expanded="true"]::after{animation:none}
+.kana span{display:inline-block}
+@media(prefers-reduced-motion:reduce){.pr::before,.jpc::before{transform:none;transition:none}.pr .kj2,.jpc .kj3{transition:none}.pr:not(.on) .kj2,.pr:not(.on) .hk,.jpc:not(.on) .kj3{opacity:inherit;transform:none}.pr.on .hk,.jpc .gl,#jp-abrir::after{animation:none}}
 </style>
 </head>
 <body>
@@ -912,6 +940,31 @@ const R=(a,b)=>a+Math.random()*(b-a);
 ['.hero .cu','#incluye','#preferencias','.cierre'].forEach(sel=>{const h=document.querySelector(sel);if(!h)return;const d=document.createElement('div');d.className='pet';d.setAttribute('aria-hidden','true');
  for(let i=0;i<7;i++){const p=document.createElement('i');p.className='pt';p.style.cssText=`--x:${R(4,94).toFixed(0)}%;--d:${R(0,9).toFixed(1)}s;--t:${R(9,13).toFixed(1)}s;--s:${R(8,13).toFixed(0)}px`;d.appendChild(p)}
  h.insertBefore(d,h.firstChild)});
+})();
+</script>
+<script>
+(()=>{'use strict';
+const q=(s,r=document)=>[...r.querySelectorAll(s)];
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mk=(t,c,x)=>{const e=document.createElement(t);e.className=c;e.lang='ja';e.setAttribute('aria-hidden','true');e.textContent=x;return e};
+const pr=document.querySelector('.pr'),jc=document.querySelector('.jpc');
+if(pr){pr.appendChild(mk('span','kj2','円'));pr.appendChild(mk('span','hk','旅'));
+ const b=pr.querySelector('b');if(b&&!quieto){b.innerHTML=b.innerHTML.replace('3.200','<span class="cnt">3.200</span>')}}
+if(jc){jc.insertBefore(mk('span','kj3','話'),jc.firstChild);
+ const ey=jc.querySelector('.ey');if(ey)ey.insertBefore(mk('span','hk','話'),ey.firstChild);
+ jc.appendChild(mk('span','gl','おはよう'));jc.appendChild(mk('span','gl','ありがとう'));
+ const d=document.createElement('div');d.className='pet';d.setAttribute('aria-hidden','true');
+ for(let i=0;i<6;i++){const p=document.createElement('i');p.className='pt';p.style.cssText='--x:'+(6+i*16)+'%;--d:'+(i*1.3).toFixed(1)+'s;--t:'+(9+i%3)+'s;--s:'+(9+i%4*2)+'px';d.appendChild(p)}
+ jc.insertBefore(d,jc.firstChild)}
+const cuenta=(el)=>{const fin=3200,t0=performance.now(),D=1300;const f=(t)=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=String(Math.round(fin*e)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');const c=x.target.querySelector('.cnt');if(c&&!quieto)cuenta(c);io.unobserve(x.target)}}),{threshold:.35});
+[pr,jc].forEach(e=>e&&(quieto?e.classList.add('on'):io.observe(e)));
+/* sello 話 en el botón del regalo */
+const ab=document.getElementById('jp-abrir');if(ab&&!ab.querySelector('.sk')){const s=mk('span','sk','話');ab.insertBefore(s,ab.firstChild)}
+/* letras del kana que entran una a una al abrir la lección */
+const kana=document.getElementById('jp-kana');
+if(kana&&!quieto){const mo=new MutationObserver(()=>{if(kana.dataset.sp===kana.textContent)return;const t=kana.textContent;kana.dataset.sp=t;if(!t)return;kana.setAttribute('aria-label',t);kana.innerHTML=[...t].map((c,i)=>'<span aria-hidden="true" style="animation:kn-in .5s cubic-bezier(.2,.9,.3,1.4) '+(i*.06)+'s backwards">'+c+'</span>').join('');kana.dataset.sp=kana.textContent});mo.observe(kana,{childList:true,characterData:true,subtree:true})}
+const st=document.createElement('style');st.textContent='@keyframes kn-in{from{opacity:0;transform:translateY(-14px) rotate(-8deg) scale(.7)}}';document.head.appendChild(st);
 })();
 </script>
 </body>
