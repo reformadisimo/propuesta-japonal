@@ -14,7 +14,7 @@ import { vistaJaponesCostumbres } from './japones.js';
 import { vistaDescubre } from './descubre.js';
 import { vistaExperiencias } from './experiencias.js';
 import { vistaGuiaL } from './guias-l.js';
-import { graciaBlog, bloqueFuentes } from './blog-gracia.js';
+import { graciaBlog, bloqueFuentes, KANJI } from './blog-gracia.js';
 
 const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const demoUrl = (a) => href(a.slug + '/');
@@ -45,7 +45,7 @@ function buscar(q, f, c) {
 const FOTOS_CIUDAD = { Tokio: ['shinjuku', 'asakusa', 'tokio', 'sensoji', 'torre'], Kioto: ['kiyomizu', 'fushimi', 'kioto-yasaka', 'kioto-noche', 'bambu'], Osaka: ['dotonbori', 'osaka'], Nara: ['jizo', 'koto'], Hiroshima: ['tortuga', 'koto'], Hakone: ['onsen', 'fuji-chureito'], Fuji: ['fuji-lago', 'fuji-chureito'], Takayama: ['koto', 'kiyomizu-bosque'], Kanazawa: ['koto', 'kimono'] };
 const FOTOS_FAM = { plan: ['tokio', 'torre', 'shinjuku'], ciudades: ['asakusa', 'kioto-yasaka', 'dotonbori'], rutas: ['bambu', 'fuji-lago', 'fushimi'], comer: ['izakaya', 'dotonbori', 'kioto-noche'], exp: ['kimono', 'onsen', 'tortuga'], cuando: ['kioto-noche', 'fuji-chureito', 'kiyomizu-bosque'] };
 const fotoDe = (a) => { const n = parseInt(String(a.e).replace(/\D/g, ''), 10) || 0; const L = (a.fam === 'comer' && FOTOS_FAM.comer) || FOTOS_CIUDAD[a.ciudad] || FOTOS_FAM[a.fam] || FOTOS_FAM.plan; return L[n % L.length]; };
-const tarjeta = (a, extra = '') => `<li class="gt"><a class="gt-a" href="${demoUrl(a)}"><span class="gt-foto"><img src="${new URL('../img/f/' + fotoDe(a) + '-640.webp', import.meta.url).href}" alt="" loading="lazy" decoding="async" width="640" height="400"></span><span class="gt-cu"><span class="gt-meta">${esc(fam(a.fam).t)} · ${esc(a.ciudad)}</span><span class="gt-t">${esc(a.t)}</span><span class="gt-r">${esc(a.r)}</span><span class="gt-tags" aria-hidden="true"><i>#${esc(fam(a.fam).t.toLowerCase().replace(/\s+/g, ''))}</i><i>#${esc(norm(a.ciudad).replace(/\s+/g, ''))}</i></span></span></a>${extra}</li>`;
+const tarjeta = (a, extra = '') => `<li class="gt"><a class="gt-a" href="${demoUrl(a)}"><span class="gt-foto"><b class="gt-kj" aria-hidden="true">${KANJI[a.fam] || '旅'}</b><img src="${new URL('../img/f/' + fotoDe(a) + '-640.webp', import.meta.url).href}" alt="" loading="lazy" decoding="async" width="640" height="400"></span><span class="gt-cu"><span class="gt-meta">${esc(fam(a.fam).t)} · ${esc(a.ciudad)}</span><span class="gt-t">${esc(a.t)}</span><span class="gt-r">${esc(a.r)}</span><span class="gt-tags" aria-hidden="true"><i>#${esc(fam(a.fam).t.toLowerCase().replace(/\s+/g, ''))}</i><i>#${esc(norm(a.ciudad).replace(/\s+/g, ''))}</i></span></span></a>${extra}</li>`;
 
 const FOTO_FAM = { plan: 'tokio', ciudades: 'asakusa', rutas: 'bambu', comer: 'izakaya', exp: 'kimono', cuando: 'kioto-noche' }; /* fotos de archivo orientativas */
 /* ---------- Hub /viajar-a-japon/ ---------- */
@@ -72,7 +72,7 @@ function hub() {
   <h2 style="margin-top:44px">Elige por tema</h2><p class="peq suave">Fotos de archivo orientativas. Cada tema reúne todas sus guías.</p>
   <ul class="gfam">${FAMILIAS.map((x) => { const f = FOTO_FAM[x.id]; return `<li><a class="gfam-a gfam-f" href="#fam-${x.id}"><img src="${new URL('../img/f/' + f + '-640.webp', import.meta.url).href}" alt="" loading="lazy" width="640" height="400"><span class="gfam-c"><b>${x.t}</b><small>${x.d}</small></span></a></li>`; }).join('')}</ul>
   ${FAMILIAS.map((x) => { const L = ARTICULOS.filter((a) => a.fam === x.id); return `<section class="gsec" id="fam-${x.id}" aria-labelledby="h-${x.id}"><h2 id="h-${x.id}">${x.t}</h2><p class="suave">${x.d}</p><ul class="gl">${L.slice(0, 6).map((a) => tarjeta(a)).join('')}</ul>${L.length > 6 ? `<details class="gmas"><summary>Ver las ${L.length - 6} guías restantes de ${x.t.toLowerCase()}</summary><ul class="gl">${L.slice(6).map((a) => tarjeta(a)).join('')}</ul></details>` : ''}</section>`; }).join('')}
-  <div class="gfin"><h2>¿Prefieres que te ayudemos a elegir?</h2><p>Cuéntanos tu idea y te proponemos dos caminos posibles. No hay compromiso ni reserva.</p><div class="acciones"><a class="btn" href="${href('encuentra-tu-ruta/')}">Encuentra tu ruta</a><a class="btn sec2" href="${href('blog-viajes-japon/')}">Todos los artículos</a></div></div>
+  <div class="gfin"><h2>¿Prefieres que te ayudemos a elegir?</h2><p>Cuéntanos tu idea y te proponemos dos caminos posibles. No hay compromiso ni reserva.</p><div class="acciones"><a class="btn" href="${href('encuentra-tu-ruta/')}">Encuentra tu ruta</a><a class="btn sec2" href="${href('blog-viajes-japon/')}">Abrir el cuaderno de viaje</a></div></div>
   </div></div></section>`;
   const post = () => { setTimeout(() => graciaBlog(document.getElementById('main')), 0);
     const form = $('#gform'), cuenta = $('#gcuenta'), res = $('#gres'), base = $('#gbase'), pan = $('#gfiltros'), bf = $('#gfiltrar');
@@ -125,13 +125,13 @@ function archivo(n) {
   const L = ARTICULOS.slice((n - 1) * POR_PAGINA, n * POR_PAGINA);
   const u = (k) => href(k === 1 ? 'blog-viajes-japon/' : `blog-viajes-japon/pagina/${k}/`);
   const pagin = `<nav class="gpag" aria-label="Paginación del archivo">${n > 1 ? `<a class="btn sec2" rel="prev" href="${u(n - 1)}">Anterior</a>` : ''}<ul>${Array.from({ length: total }, (_, i) => `<li><a href="${u(i + 1)}" ${i + 1 === n ? 'aria-current="page"' : ''} aria-label="Página ${i + 1}">${i + 1}</a></li>`).join('')}</ul>${n < total ? `<a class="btn sec2" rel="next" href="${u(n + 1)}">Siguiente</a>` : ''}</nav>`;
-  const html = `<section class="sec"><div class="w"><nav class="migas" aria-label="Migas de pan"><a href="${href()}">Inicio</a> › <a href="${href('viajar-a-japon/')}">Guías de Japón</a> › <span aria-current="page">Todos los artículos</span></nav>
-  <p class="ante">Archivo</p><h1>Todos los artículos${n > 1 ? `, página ${n}` : ''}</h1><p class="lead">Página ${n} de ${total}: artículos ${(n - 1) * POR_PAGINA + 1} a ${(n - 1) * POR_PAGINA + L.length} de ${ARTICULOS.length}.</p>
+  const html = `<section class="sec"><div class="w"><nav class="migas" aria-label="Migas de pan"><a href="${href()}">Inicio</a> › <a href="${href('viajar-a-japon/')}">Guías de Japón</a> › <span aria-current="page">Cuaderno de viaje</span></nav>
+  <div class="cv-cab"><span class="cv-sello" aria-hidden="true">記</span><div><p class="ante">旅日記 · tabi nikki</p><h1>Cuaderno de viaje${n > 1 ? `, página ${n}` : ''}</h1></div><span class="cv-pet" aria-hidden="true">桜</span></div><p class="lead">Página ${n} de ${total}: artículos ${(n - 1) * POR_PAGINA + 1} a ${(n - 1) * POR_PAGINA + L.length} de ${ARTICULOS.length}.</p>
   <div class="gidx" role="navigation" aria-label="Índice por temas"><p class="gidx-t">Elige un tema</p><ul class="gidx-l">${FAMILIAS.map((x) => `<li><a class="gidx-c" href="${href('viajar-a-japon/')}?f=${x.id}">#${esc(x.t)} <small>${ARTICULOS.filter((a) => a.fam === x.id).length}</small></a></li>`).join('')}</ul><p class="gidx-t">O una ciudad o zona</p><ul class="gidx-l">${CIUDADES.map((x) => `<li><a class="gidx-c gidx-c2" href="${href('viajar-a-japon/')}?c=${encodeURIComponent(x)}">#${esc(x)} <small>${ARTICULOS.filter((a) => a.ciudad === x).length}</small></a></li>`).join('')}</ul></div>
   ${aviso('El archivo real se ordena por fecha de publicación. Aquí no hay fechas porque no se inventan: se ordena por la secuencia del programa editorial. Cada página tiene su propia dirección y su propio contenido.')}
   <ul class="gl" style="margin-top:20px">${L.map((a) => tarjeta(a)).join('')}</ul>${pagin}
   <p style="margin-top:28px"><a class="enlace" href="${href('viajar-a-japon/')}">Volver a las guías por tema</a></p></div></section>`;
-  return { titulo: `Todos los artículos${n > 1 ? `, página ${n}` : ''} | Japonal`, html, post: () => graciaBlog(document.getElementById('main')) };
+  return { titulo: `Cuaderno de viaje${n > 1 ? `, página ${n}` : ''} | Japonal`, html, post: () => graciaBlog(document.getElementById('main')) };
 }
 
 /* ---------- Plantilla de artículo ---------- */
@@ -252,7 +252,7 @@ export function blogHome() {
     <ul class="gfam" style="margin-top:20px">${FAMILIAS.map((x) => `<li><a class="gfam-a" href="${href('viajar-a-japon/')}#fam-${x.id}"><b>${x.t}</b><small>${x.sub}</small></a></li>`).join('')}</ul>
     ${tarjetaJR()}
     <ul class="gl gl3">${dest.map((a) => tarjeta(a)).join('')}</ul>
-    <p class="acciones"><a class="btn" href="${href('viajar-a-japon/')}">Ver todas las guías</a><a class="btn sec2" href="${href('blog-viajes-japon/')}">Todos los artículos</a></p>
+    <p class="acciones"><a class="btn" href="${href('viajar-a-japon/')}">Ver todas las guías</a><a class="btn sec2" href="${href('blog-viajes-japon/')}">Abrir el cuaderno de viaje</a></p>
   </div></section>`;
 }
 

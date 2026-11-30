@@ -1687,3 +1687,14 @@ dialog.gpanel{overflow-x:clip}
 /* karaoke (frases del dispositivo) */
 .kc{white-space:pre-wrap;transition:color .14s,opacity .14s,text-shadow .2s}.karing .kc:not(.on){opacity:.4}.karing .kc.on{color:#c4001d}.fr-jp.karing .kc.on{text-shadow:0 0 14px rgba(210,16,42,.35)}.kc.ahora{text-decoration:underline;text-decoration-color:#c4001d}
 @media(prefers-reduced-motion:reduce){.kc{transition:none}}
+
+/* Cuaderno de viaje: cabecera y sellos */
+.cv-cab{display:flex;align-items:center;gap:18px;margin:6px 0 4px;position:relative}
+.cv-cab h1{margin:0}
+.cv-cab .ante{margin:0 0 4px}
+.cv-sello{flex:none;display:grid;place-items:center;width:72px;height:72px;border-radius:14px;background:#b3262a;color:#fff;font:700 44px/1 "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;transform:rotate(-4deg);box-shadow:0 6px 16px rgba(179,38,42,.28)}
+.cv-pet{margin-left:auto;font:400 64px/1 "Noto Serif JP","Hiragino Mincho ProN",serif;color:#e9b8bf;opacity:.8;user-select:none}
+.gt-foto{position:relative}
+.gt-kj{position:absolute;z-index:1;top:10px;left:10px;display:grid;place-items:center;min-width:36px;height:36px;padding:0 6px;border-radius:8px;background:rgba(179,38,42,.92);color:#fff;font:700 20px/1 "Noto Serif JP","Hiragino Mincho ProN",serif;transform:rotate(-3deg)}
+@media(max-width:640px){.cv-sello{width:54px;height:54px;font-size:32px}.cv-pet{font-size:44px}}
+@media(prefers-reduced-motion:no-preference){.cv-sello{animation:cvsello .7s cubic-bezier(.2,1.4,.4,1) both}@keyframes cvsello{from{transform:rotate(-14deg) scale(1.6);opacity:0}to{transform:rotate(-4deg) scale(1);opacity:1}}}

@@ -3,7 +3,7 @@ const quieto = () => !document.documentElement.classList.contains('mov') && wind
 const sin = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const KANJI = [
   [/ceremonia del te|ceremonia/, '茶'], [/ikigai/, '生'], [/omotenashi|hospitalidad/, '心'], [/kaizen|mejora continua/, '改'], [/luna de miel/, '愛'], [/familia/, '家'], [/encuentra tu ruta/, '道'], [/preparamos|preparacion/, '備'], [/disena tu viaje|disena/, '描'],
-  [/esencias/, '和'], [/imprescindible/, '要'], [/completo/, '全'], [/alpes/, '山'], [/buceo|okinawa|playa/, '海'], [/esquiar|nieve/, '雪'], [/kyudo|tiro con arco/, '弓'], [/parques/, '遊'], [/todas las guias|guias|blog/, '本'],
+  [/esencias/, '和'], [/imprescindible/, '要'], [/completo/, '全'], [/alpes/, '山'], [/buceo|okinawa|playa/, '海'], [/esquiar|nieve/, '雪'], [/kyudo|tiro con arco/, '弓'], [/parques/, '遊'], [/cuaderno|diario/, '記'], [/todas las guias|guias|blog/, '本'],
   [/samurai/, '侍'], [/onsen|ryokan/, '湯'], [/anime|manga/, '漫'], [/kimono|yukata/, '着'], [/fuji|monte|volcan/, '山'], [/templo|santuario|budis/, '寺'], [/un dia en|dia corriente/, '日'], [/objetos|museo/, '物'],
   [/casa japonesa|genkan|casa/, '家'], [/supermercado|tienda|compras/, '店'], [/maquinas/, '機'], [/doce meses|meses/, '月'], [/universo|estrellas/, '星'], [/reaccionar|etiqueta|modales/, '礼'], [/celebra|festival|fiesta/, '祭'],
   [/comer|comida|restaur|mercado|ramen|sushi/, '食'], [/epoca|estacion|cuando|flor|otono|primavera/, '季'], [/excursion|ruta|recorrido/, '道'], [/zona|dormir|alojamiento|hotel/, '宿'], [/bolsillo|problemas|herramienta/, '袋'],
