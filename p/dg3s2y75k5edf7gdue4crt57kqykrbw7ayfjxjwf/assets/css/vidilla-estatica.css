@@ -1,0 +1,32 @@
+/* Vidilla para las páginas estáticas (propuesta y enlaces): kanji gigante, trazo de pincel, sellos, líneas que se dibujan, pétalos y signos que flotan. Todo decorativo y aria-hidden. */
+.ve-h{position:relative;isolation:isolate;overflow:clip}
+.ve-gk{position:absolute;right:-1%;top:50%;translate:0 -50%;z-index:-1;font:700 min(46vw,430px)/1 "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color:#A83A2A;opacity:.055;pointer-events:none;user-select:none;transition:opacity 1.2s ease,transform 1.4s cubic-bezier(.2,.9,.3,1.1)}
+.ve-gk.ve-izq{right:auto;left:-1%}
+.ve-pre .ve-gk{opacity:0;transform:translateY(-40px) rotate(-12deg) scale(.8)}
+@media(max-width:700px){.ve-gk{font-size:min(70vw,300px);right:-10%}.ve-gk.ve-izq{left:-10%}}
+.ve-tr{display:block;width:min(100%,230px);height:12px;margin:.15rem 0 .9rem;overflow:visible;pointer-events:none}
+.ve-tr path{fill:none;stroke:#A83A2A;stroke-width:3;stroke-linecap:round;stroke-dasharray:260;stroke-dashoffset:0;transition:stroke-dashoffset 1.1s cubic-bezier(.4,.1,.2,1) .35s}
+.ve-pre .ve-tr path{stroke-dashoffset:260}
+.ve-sl{display:inline-grid;place-items:center;width:1.7em;height:1.7em;margin-right:.55rem;vertical-align:middle;border-radius:.3em;background:#A83A2A;color:#fff;font:700 1em/1 "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:0;text-transform:none;transform:rotate(-6deg);box-shadow:0 2px 5px rgba(167,58,41,.35)}
+.ve-pre .ve-sl{opacity:0;transform:rotate(-6deg) scale(2.2)}
+.ve-on .ve-sl{transition:opacity .25s,transform .5s cubic-bezier(.3,1.6,.5,1) .3s}
+.ve-c{position:relative}
+.ve-c>.ve-ln{position:absolute;inset:0;border-radius:inherit;background:var(--vc,#A83A2A);clip-path:inset(0 0 calc(100% - 4px) 0);pointer-events:none;transform-origin:left;transition:transform .9s cubic-bezier(.2,.8,.2,1) var(--vd,0s);z-index:2}
+.ve-c>.ve-k{position:absolute;right:.7rem;top:.6rem;font:700 var(--ks,54px)/1 "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color:var(--vc,#A83A2A);opacity:.16;pointer-events:none;user-select:none;transition:opacity .9s ease calc(var(--vd,0s) + .2s),transform .9s cubic-bezier(.2,.9,.3,1.3) calc(var(--vd,0s) + .2s);z-index:0}
+.ve-c.ve-pre>.ve-ln{transform:scaleX(0)}
+.ve-c.ve-pre>.ve-k{opacity:0;transform:translateY(-14px) rotate(-12deg) scale(.7)}
+.ve-c.ve-pre{opacity:0;transform:translateY(16px)}
+.ve-c.ve-on{opacity:1;transform:none;transition:opacity .7s ease var(--vd,0s),transform .8s cubic-bezier(.2,.9,.3,1.1) var(--vd,0s)}
+.ve-c.ve-pre.ve-on{opacity:1;transform:none}
+@media(hover:hover){.ve-c:hover>.ve-k{opacity:.3;transform:rotate(-6deg) scale(1.1)}}
+.ve-pet{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.ve-p{position:absolute;top:-18px;left:var(--x);width:var(--s);height:calc(var(--s)*1.25);background:#f7b9c8;border-radius:80% 0 80% 0;opacity:.85;animation:ve-cae var(--t) linear var(--d) infinite}
+@keyframes ve-cae{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(28px,180px) rotate(200deg)}100%{transform:translate(-14px,380px) rotate(380deg);opacity:0}}
+.ve-sg{position:absolute;z-index:1;font:700 var(--sz,50px)/1 "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color:#ffb199;opacity:.34;pointer-events:none;user-select:none;animation:ve-flota var(--t,7s) ease-in-out infinite}
+@keyframes ve-flota{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+.ve-sg.s1{right:5%;top:8%;--sz:60px}.ve-sg.s2{right:30%;bottom:10%;--sz:38px;--t:8.5s;animation-delay:-2s;color:#ffc2cf}.ve-sg.s3{right:12%;bottom:22%;--sz:46px;--t:9s;animation-delay:-4s}
+@media(max-width:900px){.ve-sg{display:none}}
+.ve-b{position:fixed;width:12px;height:15px;background:#f7b9c8;border-radius:80% 0 80% 0;pointer-events:none;z-index:9999;animation:ve-b .9s ease-out forwards}
+@keyframes ve-b{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.ve-quieto .ve-p,.ve-quieto .ve-sg{animation:none}.ve-quieto .ve-p{display:none}
+.ve-quieto .ve-gk,.ve-quieto .ve-tr path,.ve-quieto .ve-c,.ve-quieto .ve-c>*{transition:none!important}

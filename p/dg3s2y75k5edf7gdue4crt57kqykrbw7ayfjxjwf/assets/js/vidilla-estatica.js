@@ -1,0 +1,81 @@
+/* Vidilla para páginas estáticas. Se carga con <script defer src=".../vidilla-estatica.js">. No toca el contenido: solo añade capas decorativas aria-hidden. ?mov=1 fuerza el movimiento. */
+(function () {
+  'use strict';
+  var d = document, de = d.documentElement;
+  var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]mov=1/.test(location.search);
+  if (quieto) de.classList.add('ve-quieto');
+  var COL = ['#A83A2A', '#2F4A6B', '#5F7F4F', '#B8892D'];
+  var MAP = {
+    resumen: '旅', vision: '目', entendido: '解', recorrido: '道', preparado: '備', 'muestras-detalle': '見', universo: '宙', 'a-la-carta': '選', contenido: '文', ayudas: '助', movil: '携', evidencias: '証', recuperar: '戻', competencia: '競', 'evidencias-detalle': '証', mercado: '市', cuota: '円', marca: '印', coherencia: '和', plan: '計', 'plan-detalle': '計', captacion: '客', quienes: '人', 'quienes-detalle': '人', alternativa: '別', hablemos: '話', preguntas: '問'
+  };
+  var TXT = [[/comer|comida|restaur|gastro|ramen|sushi/, '食'], [/tren|jr|transporte|traslado/, '電'], [/tokio|kioto|osaka|ciudad|barrio|zona/, '街'], [/ruta|excursion|recorrido|viaje/, '道'], [/precio|cuota|coste|pago/, '円'], [/opini|resena|valoracion|reputacion/, '評'], [/pregunta|dudas|faq/, '問'], [/equipo|personas|quienes/, '人'], [/correo|mensaje|crm/, '文'], [/estacion|cuando|otono|primavera|flor/, '季'], [/porque|por que|razon/, '因'], [/propuesta|plan/, '案'], [/hablemos|contacto|chat/, '話']];
+  var RES = ['旅', '和', '桜', '福', '縁', '波', '月', '花'], rot = 0;
+  var sin = function (s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
+  var kan = function (id, t) {
+    if (id && MAP[id]) return MAP[id];
+    var s = sin(t || ''); for (var i = 0; i < TXT.length; i++) if (TXT[i][0].test(s)) return TXT[i][1];
+    return RES[rot++ % RES.length];
+  };
+  var mk = function (tag, cls, txt) { var e = d.createElement(tag); e.className = cls; e.setAttribute('aria-hidden', 'true'); if (txt) { e.textContent = txt; e.lang = 'ja'; } return e; };
+  var io = !quieto && 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('ve-on'); x.target.classList.remove('ve-pre'); io.unobserve(x.target); } });
+  }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' }) : null;
+  var armar = function (e) { if (io) { e.classList.add('ve-pre'); io.observe(e); } else e.classList.add('ve-on'); };
+  var R = function (a, b) { return a + Math.random() * (b - a); };
+  var petalos = function (host, n) {
+    if (quieto || host.querySelector(':scope > .ve-pet')) return;
+    var l = mk('div', 've-pet');
+    for (var i = 0; i < n; i++) { var p = d.createElement('i'); p.className = 've-p'; p.style.cssText = '--x:' + R(4, 94).toFixed(0) + '%;--d:' + R(0, 9).toFixed(1) + 's;--t:' + R(9, 14).toFixed(1) + 's;--s:' + R(8, 14).toFixed(0) + 'px'; l.appendChild(p); }
+    host.insertBefore(l, host.firstChild);
+  };
+  var TR = '<svg class="ve-tr" viewBox="0 0 230 12" aria-hidden="true"><path d="M3 7C38 1 76 11 116 5S190 3 227 7"/></svg>';
+  var cs = function (e) { return getComputedStyle(e); };
+
+  function secciones() {
+    var main = d.querySelector('main') || d.body;
+    var ss = [].slice.call(main.querySelectorAll('section')).filter(function (s) { return !s.closest('dialog,details,[hidden]'); });
+    var hosts = ss.length ? ss : [main];
+    hosts.forEach(function (s, i) {
+      if (s.dataset.ve) return; s.dataset.ve = '1';
+      var h = s.querySelector('h2,h1'); var k = kan(s.id, h && h.textContent);
+      s.classList.add('ve-h');
+      var g = mk('span', 've-gk' + (i % 2 ? ' ve-izq' : ''), k); s.insertBefore(g, s.firstChild); armarGk(s, g);
+      var eb = s.querySelector('.eyebrow');
+      if (eb && !eb.querySelector('.ve-sl')) { var sl = mk('span', 've-sl', k); eb.insertBefore(sl, eb.firstChild); armar(eb); }
+      if (h && h.tagName === 'H2' && !h.nextElementSibling?.classList?.contains('ve-tr') && !h.closest('.hero-in,.hero')) {
+        var w = d.createElement('div'); w.innerHTML = TR; var svg = w.firstChild; h.insertAdjacentElement('afterend', svg); armar(svg);
+      }
+      if (/\bch\b/.test(s.className) || s.id === 'resumen') petalos(s.classList.contains('hero') ? s.querySelector('.hero-in') || s : s, 7);
+    });
+    var hero = d.querySelector('.hero-in');
+    if (hero && !hero.querySelector('.ve-sg')) { hero.classList.add('ve-h'); [['s1', '旅'], ['s2', '桜'], ['s3', '福']].forEach(function (a) { var e = mk('span', 've-sg ' + a[0], a[1]); hero.appendChild(e); }); }
+  }
+  function armarGk(s, g) { if (io) { s.classList.add('ve-pre'); io.observe(s); } else s.classList.add('ve-on'); }
+
+  var CAJAS = '.card, .panel, .tw, .cifra, .hip, .plat, .caja, .tarj';
+  function cajas() {
+    var cand = [].slice.call(d.querySelectorAll(CAJAS)).filter(function (e) { return !e.dataset.vec && !e.closest('dialog,[hidden],.hero-in,header,nav') && e.getBoundingClientRect().width > 150 && e.getBoundingClientRect().height > 90 && e.textContent.trim().length > 0; });
+    var set = new Set(cand);
+    cand.filter(function (e) { return !(e.parentElement && e.parentElement.closest(CAJAS) && set.has(e.parentElement.closest(CAJAS))); }).forEach(function (e, i) {
+      e.dataset.vec = '1';
+      var st = cs(e); if (st.position === 'static') e.classList.add('ve-c'); else e.classList.add('ve-c');
+      var idx = [].indexOf.call(e.parentElement ? e.parentElement.children : [], e);
+      e.style.setProperty('--vc', COL[Math.max(0, idx) % COL.length]); e.style.setProperty('--vd', Math.min(Math.max(0, idx), 6) * 0.1 + 's');
+      var h = e.querySelector('h2,h3,h4,b,strong'); var r = e.getBoundingClientRect();
+      e.style.setProperty('--ks', Math.round(Math.max(36, Math.min(58, r.width * 0.16))) + 'px');
+      e.appendChild(mk('span', 've-ln')); e.appendChild(mk('span', 've-k', kan(null, h ? h.textContent : e.textContent.slice(0, 40))));
+      armar(e);
+    });
+  }
+
+  function clic() {
+    if (quieto) return;
+    d.addEventListener('click', function (ev) {
+      var t = ev.target.closest && ev.target.closest('a.go, .btn, button.btn, a.btn'); if (!t) return;
+      for (var i = 0; i < 7; i++) { var p = d.createElement('i'); p.className = 've-b'; p.style.left = ev.clientX + 'px'; p.style.top = ev.clientY + 'px'; p.style.setProperty('--dx', R(-70, 70).toFixed(0) + 'px'); p.style.setProperty('--dy', R(-80, 50).toFixed(0) + 'px'); p.style.setProperty('--r', R(-300, 300).toFixed(0) + 'deg'); d.body.appendChild(p); setTimeout(function (x) { return function () { x.remove(); }; }(p), 950); }
+    }, true);
+  }
+
+  function ir() { secciones(); cajas(); clic(); setTimeout(cajas, 1200); }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', ir); else ir();
+})();
