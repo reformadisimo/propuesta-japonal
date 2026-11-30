@@ -42,3 +42,16 @@
 @keyframes ve-ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.45);opacity:0}}
 .ve-quieto .ve-hub .ve-l,.ve-quieto .ve-hub .ve-nd,.ve-quieto .ve-hub .ve-hubg{transition:none}
 .ve-quieto .ve-hub .ve-ring{display:none}
+/* titulos con sello, listas con petalo, preguntas con sello, desplegables con sello */
+.ve-hs{display:inline-grid;place-items:center;width:1.55em;height:1.55em;margin-right:.5rem;vertical-align:.1em;border-radius:.3em;background:var(--vc,#A83A2A);color:#fff;font:700 .8em/1 "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;transform:rotate(-6deg);box-shadow:0 2px 4px rgba(0,0,0,.18);flex:none}
+.ve-pre .ve-hs,.ve-hs.ve-pre{opacity:0;transform:rotate(-6deg) scale(2)}
+.ve-hs.ve-on{transition:opacity .25s,transform .55s cubic-bezier(.3,1.6,.5,1) var(--vd,0s)}
+.ve-ul{list-style:none!important;padding-left:0!important}
+.ve-li{position:relative;padding-left:1.45em;margin:.35em 0}
+.ve-li::before{content:"";position:absolute;left:.1em;top:.5em;width:.62em;height:.78em;background:#f29bb0;border-radius:80% 0 80% 0;transform:rotate(-12deg)}
+.ve-li.ve-pre{opacity:0;transform:translateX(-12px)}
+.ve-li.ve-on{transition:opacity .5s ease var(--vd,0s),transform .6s cubic-bezier(.2,.9,.3,1.1) var(--vd,0s)}
+.ve-li.ve-pre.ve-on{opacity:1;transform:none}
+summary .ve-hs{margin-right:.7rem}
+.ve-sum{display:flex;align-items:center}
+.ve-quieto .ve-hs,.ve-quieto .ve-li{transition:none!important}

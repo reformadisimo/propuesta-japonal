@@ -76,6 +76,59 @@
     }, true);
   }
 
-  function ir() { secciones(); cajas(); d.querySelectorAll('svg.ve-hub').forEach(armar); clic(); setTimeout(cajas, 1200); }
+
+  var SK = ['#A83A2A', '#2F4A6B', '#5F7F4F', '#B8892D'];
+  function sellos() {
+    var n = 0;
+    [].slice.call(d.querySelectorAll('.panel h3, .card h3, .disc h3, .dos h3, .tres h3, .fase3 h3, .grid2 h3, .plats h3, .demos h3')).forEach(function (h) {
+      if (h.dataset.vhs || h.closest('dialog,[hidden],header,nav,.hero-in,.sueno')) return; h.dataset.vhs = '1';
+      var sp = mk('span', 've-hs', kan(null, h.textContent)); sp.style.setProperty('--vc', SK[n % 4]); sp.style.setProperty('--vd', '.15s'); n++;
+      h.insertBefore(sp, h.firstChild); armar(sp);
+    });
+    [].slice.call(d.querySelectorAll('details:not(.cap):not(.capa) > summary')).forEach(function (sm) {
+      if (sm.dataset.vhs) return; sm.dataset.vhs = '1';
+      var sp = mk('span', 've-hs', '問'); sm.insertBefore(sp, sm.firstChild);
+      var w = sm.firstChild; sm.classList.add('ve-sum');
+    });
+    [].slice.call(d.querySelectorAll('details.cap > summary')).forEach(function (sm) {
+      if (sm.dataset.vhs) return; sm.dataset.vhs = '1';
+      var sp = mk('span', 've-hs', '見'); sm.insertBefore(sp, sm.firstChild); sm.classList.add('ve-sum');
+    });
+  }
+  function listas() {
+    [].slice.call(d.querySelectorAll('.panel ul, .card ul, .dos ul, .cap-in ul')).forEach(function (ul) {
+      if (ul.dataset.vul || ul.closest('nav,header,dialog,.hero-in,table,#idx') || ul.classList.contains('refs')) return; ul.dataset.vul = '1';
+      ul.classList.add('ve-ul');
+      [].slice.call(ul.children).forEach(function (li, i) { if (li.tagName !== 'LI') return; li.classList.add('ve-li'); li.style.setProperty('--vd', Math.min(i, 8) * 0.09 + 's'); armar(li); });
+    });
+  }
+  // el diagrama Casiopea 360: tras desplegarse, los frentes dan una vuelta alrededor del 360 y se paran
+  function orbita() {
+    if (quieto || !('IntersectionObserver' in window)) return;
+    d.querySelectorAll('svg.ve-hub').forEach(function (svg) {
+      var nodos = [].slice.call(svg.querySelectorAll('.ve-nd')).slice(0, 7), lineas = [].slice.call(svg.querySelectorAll('.ve-l')).slice(0, 7);
+      var HX = 260, HY = 168, hecho = false;
+      var o = new IntersectionObserver(function (es) {
+        if (hecho || !es[0].isIntersecting) return; hecho = true; o.disconnect();
+        setTimeout(function () {
+          var info = nodos.map(function (g, i) { var b = g.getBBox(); var cx = b.x + b.width / 2, cy = b.y + b.height / 2; return { g: g, cx: cx, cy: cy, l: lineas[i], d0: lineas[i].getAttribute('d') }; });
+          var t0 = null, DUR = 4200, emp = [svg.querySelectorAll('.ve-nd')[7], svg.querySelectorAll('.ve-l')[7]];
+          function paso(t) {
+            if (t0 === null) t0 = t; var x = Math.min(1, (t - t0) / DUR), e = x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2, a = e * Math.PI * 2, c = Math.cos(a), s = Math.sin(a); emp.forEach(function (q) { if (q) { q.style.transition = 'none'; q.style.opacity = (1 - .75 * Math.sin(Math.PI * x)).toFixed(2); } });
+            info.forEach(function (n) {
+              var k = 1 - .3 * Math.sin(Math.PI * x), rx = (n.cx - HX) * k, ry = (n.cy - HY) * k, nx = HX + rx * c - ry * s, ny = HY + rx * s + ry * c;
+              n.g.style.transition = 'none'; n.g.style.translate = (nx - n.cx).toFixed(1) + 'px ' + (ny - n.cy).toFixed(1) + 'px';
+              n.l.style.transition = 'none'; n.l.setAttribute('d', 'M' + HX + ' ' + HY + 'L' + nx.toFixed(1) + ' ' + ny.toFixed(1));
+            });
+            if (x < 1) requestAnimationFrame(paso); else { info.forEach(function (n) { n.g.style.translate = ''; n.l.setAttribute('d', n.d0); }); emp.forEach(function (q) { if (q) q.style.opacity = ''; }); }
+          }
+          requestAnimationFrame(paso);
+        }, 4300);
+      }, { threshold: .5 });
+      o.observe(svg);
+    });
+  }
+
+  function ir() { secciones(); cajas(); d.querySelectorAll('svg.ve-hub').forEach(armar); sellos(); listas(); orbita(); clic(); setTimeout(cajas, 1200); }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', ir); else ir();
 })();
