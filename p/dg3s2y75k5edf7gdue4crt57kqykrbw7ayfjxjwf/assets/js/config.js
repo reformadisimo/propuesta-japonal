@@ -1,6 +1,6 @@
 import { OPCIONES_CONFIGURADOR as O } from './data.js';
 import { art, icono } from './art.js';
-import { esc, href, $, $$ } from './util.js';
+import { esc, href, $, $$, kjCiudad, numJp } from './util.js';
 import { ctx, instantanea, consumirRetorno } from './ctx.js';
 
 const DUR = [['', 'Todavía no lo sé'], ['10', '10 días'], ['12', '12 días'], ['15', '15 días']];
@@ -24,10 +24,10 @@ const expB = (c) => c.ritmo === 'tranquilo' ? 'Una base menos y una noche más e
 
 function tarjeta(k, c) {
   const o = O[k]; const sel = c.op === k; const noches = o.estancias.reduce((s, e) => s + e[1], 0);
-  return `<article class="opcion" aria-labelledby="op-${k}"><div class="img">${art(o.arte, 'Ilustración de ejemplo de la opción ' + k)}</div><div class="cuerpo">
-    <span class="etq">Opción ${k}</span><h2 id="op-${k}" style="font-size:26px;margin:0">${o.titulo}</h2><p class="suave" style="margin:0">${o.texto}</p>
+  return `<article class="opcion" aria-labelledby="op-${k}"><div class="img"><b class="op-kj" lang="ja" aria-hidden="true">${k === 'A' ? '道' : '縁'}</b>${art(o.arte, 'Ilustración de ejemplo de la opción ' + k)}</div><div class="cuerpo">
+    <span class="etq"><b class="op-n" lang="ja" aria-hidden="true">${k === 'A' ? '甲' : '乙'}</b>Opción ${k}</span><h2 id="op-${k}" style="font-size:26px;margin:0">${o.titulo}</h2><p class="suave" style="margin:0">${o.texto}</p>
     <p style="margin:4px 0"><b>${k === 'A' ? expA(c) : expB(c)}</b></p>
-    <ul class="estancias" aria-label="Estancias de la opción ${k}">${o.estancias.map(([n, d]) => `<li><span>${n}</span><span>${d} ${d === 1 ? 'noche' : 'noches'}</span></li>`).join('')}</ul>
+    <ul class="estancias" aria-label="Estancias de la opción ${k}">${o.estancias.map(([n, d]) => `<li class="es-f" style="--d:${d}"><span class="es-kj" lang="ja" aria-hidden="true">${kjCiudad(n)}</span><span class="es-n">${n}</span><span class="es-b" aria-hidden="true">${Array.from({ length: d }, () => '<i></i>').join('')}</span><span class="es-t">${d} ${d === 1 ? 'noche' : 'noches'}</span></li>`).join('')}</ul>
     <p class="peq suave" style="margin:0">${o.estancias.length} bases · ${noches} noches · 15 días con vuelos</p>
     ${k === 'B' ? `<p class="concepto" role="note">${o.estado}</p>` : `<p class="peq suave">${o.estado} <a href="${href('japon-viajes/japon-al-completo/')}">Ver la ficha pública</a></p>`}
     <button type="button" class="btn ${k === 'A' ? 'sec2' : ''}" data-op="${k}" aria-pressed="${sel}">${sel ? 'Elegida: ' : ''}${k === 'A' ? 'Ver esta propuesta' : 'Me interesa esta opción'}</button></div></article>`;

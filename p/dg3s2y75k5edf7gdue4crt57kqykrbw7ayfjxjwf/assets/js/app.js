@@ -14,7 +14,7 @@ import './efectos-jp.js';
 import './vidilla-jp.js';
 import './vidilla-paneles.js';
 import { homeJapones, homeJaponesPost, signoHero } from './home-japones.js';
-import { BASE, esc, href, $, $$, REGISTRO, log } from './util.js';
+import { BASE, esc, href, $, $$, REGISTRO, log , numJp, kjCiudad, kjExp } from './util.js';
 export { BASE, esc, href, $, $$, REGISTRO, log };
 
 /* ---------- Cabecera, menús y pie ---------- */
@@ -63,8 +63,8 @@ function pintarShell() {
   <footer class="pie-sitio" id="pie"><div class="w"><div class="cols">
     <div>${LOGO()}<p class="peq" style="margin-top:12px">Viajes a Japón a medida, siempre acompañados.</p><p class="peq pie-contacto"><button type="button" class="link-btn" data-g="canal" data-canal="telefono">${CANALES.telefono}</button><br><button type="button" class="link-btn" data-g="canal" data-canal="correo">${CANALES.correo}</button><br>L-J 09-14 y 17-20 · V 09-14 (hora de Madrid)</p><p class="peq">Demo de rediseño de Casiopea 360. Precios y condiciones: referencias públicas de Japonal verificadas el ${VERIFICADO}; se revalidan antes de publicar.</p></div>
     <div><h2>Viajes</h2><ul><li><a href="${href('japon-viajes/')}">Explora las rutas</a></li><li><a href="${href('luna-de-miel-en-japon/')}">Luna de miel</a></li><li><a href="${href('japon-viajes/familia/')}">En familia</a></li><li><a href="${href('encuentra-tu-ruta/')}">Encuentra tu ruta</a></li></ul></div>
-    <div><h2>Japonal</h2><ul><li><a href="${href('sobre-nosotros/')}">Sobre nosotros</a></li><li><a href="${href('sobre-nosotros/#como-trabajamos')}">Cómo trabajamos</a></li><li><a href="${href('opiniones/')}">Opiniones</a></li><li><a href="${href('viajar-a-japon/')}">Blog y guías: guías de Japón</a></li><li><a href="${href('blog-viajes-japon/')}">Cuaderno de viaje</a></li><li><a href="${href('guia-de-japon/')}">Tu Kit Japonal (guía y app)</a></li><li><a href="${href('sobre-nosotros/')}">Conócenos</a></li><li><a href="${href('contacto/')}">Contacto</a></li></ul></div>
-    <div><h2>Legal y demo</h2><ul><li><a href="${href('privacidad/')}">Política de privacidad</a></li><li><a href="${href('aviso-legal/')}">Aviso legal</a></li><li><a href="${href('cookies/')}">Cookies</a></li><li><a href="${href('redes/')}">Redes sociales (propuesta)</a></li><li><a data-puente="1" href="${href(CANALES.propuestaUrl)}">Ver propuesta de Casiopea</a></li><li><button type="button" class="link-btn" data-g="indice">Índice de la demo</button></li><li><a href="${href('demo/')}">Acerca de esta demo</a></li><li><button type="button" class="link-btn" id="ver-registro" style="color:#F5EEE4">Registro local de la demo</button></li></ul></div>
+    <div><h2>Japonal</h2><ul><li><a href="${href('sobre-nosotros/')}">Sobre nosotros</a></li><li><a href="${href('sobre-nosotros/#como-trabajamos')}">Cómo trabajamos</a></li><li><a href="${href('opiniones/')}">Opiniones</a></li><li><a href="${href('viajar-a-japon/')}">Blog y guías: guías de Japón</a></li><li><a href="${href('blog-viajes-japon/')}">Cuaderno de viaje</a></li><li><a href="${href('guia-de-japon/')}">Tu Kit Japonal (guía y app)</a></li><li><a href="${href('viajar-a-japon/preguntas-frecuentes/')}">Preguntas frecuentes</a></li><li><a href="${href('financiacion-viajes-japonal/')}">Financia tu viaje</a></li><li><a href="${href('viajes-a-japon-desde-mexico/')}">Viajes a Japón desde México</a></li><li><a href="${href('trabaja-con-japonal/')}">Trabaja con nosotros</a></li><li><a href="${href('contacto/')}">Contacto</a></li></ul></div>
+    <div><h2>Legal y demo</h2><ul><li><a href="${href('privacidad/')}">Política de privacidad</a></li><li><a href="${href('aviso-legal/')}">Aviso legal</a></li><li><a href="${href('condiciones/')}">Condiciones generales</a></li><li><a href="${href('cookies/')}">Cookies</a></li><li><a href="${href('redes/')}">Redes sociales (propuesta)</a></li><li><a data-puente="1" href="${href(CANALES.propuestaUrl)}">Ver propuesta de Casiopea</a></li><li><button type="button" class="link-btn" data-g="indice">Índice de la demo</button></li><li><a href="${href('demo/')}">Acerca de esta demo</a></li><li><button type="button" class="link-btn" id="ver-registro" style="color:#F5EEE4">Registro local de la demo</button></li></ul></div>
   </div><div class="pie-hermanas"><h2>También viajamos a</h2><div class="pie-hermanas-l"><a href="https://www.acorea.com/" target="_blank" rel="noopener" aria-label="A Corea (se abre en una pestaña nueva)"><img src="${new URL('../img/acorea.svg', import.meta.url).href}" alt="A Corea" width="244" height="38"></a><a href="https://www.chinalia.com/" target="_blank" rel="noopener" aria-label="Chinalia (se abre en una pestaña nueva)"><img src="${new URL('../img/chinalia.svg', import.meta.url).href}" alt="Chinalia" width="304" height="38"></a></div></div></div></footer>
   <dialog class="reg" id="dlg-reg" aria-labelledby="dlg-reg-t"><h2 id="dlg-reg-t" style="font-size:22px">Registro local de la demo</h2><p class="peq suave">Solo identificadores y valores enumerados, en memoria. Nada se envía a ningún sitio y se borra al recargar.</p><pre id="reg-pre"></pre><button type="button" class="btn sec2" id="dlg-reg-c">Cerrar</button></dialog>`;
 }
@@ -172,7 +172,7 @@ function vistaHome() {
     <div class="hero-vel"></div>
     <div class="w hero-txt">
       <p class="ante">Viajes a Japón a medida</p>
-      <h1>Tu Japón, a tu manera. <svg class="hanko" viewBox="0 0 54 54" aria-hidden="true" focusable="false"><defs><filter id="hk-t" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter></defs><g filter="url(#hk-t)"><rect x="3" y="3" width="48" height="48" rx="4" fill="#b8392b"/><rect x="7" y="7" width="40" height="40" rx="2" fill="none" stroke="#f6e3dd" stroke-width="1.5" opacity=".75"/><text x="27" y="38" text-anchor="middle" font-size="30" fill="#fbeee9" lang="ja" font-family="'Hiragino Mincho ProN','Noto Serif JP','Yu Mincho',serif">旅</text></g></svg></h1>
+      <h1>Tu Japón, a tu manera.</h1>
       <p class="lead">Diseñamos tu ruta contigo. Viajas a tu ritmo, con un equipo en español a tu lado, antes y durante el viaje.</p>
       <p class="precio-hero"><strong>Desde 3.000 € por persona</strong><span>Con vuelos · precio orientativo</span></p>
       <div class="acciones"><a class="btn" href="${href('disenad-vuestro-viaje/')}">Diseña tu viaje</a><a class="btn ghost" href="${href('asi-preparamos-tu-viaje/')}">Así preparamos tu viaje</a></div>
@@ -249,9 +249,10 @@ function vistaHomeResto(tk) {
   <section class="sec alt"><div class="w">
     <h2>Libertad para explorar. Apoyo cuando lo necesitas.</h2>
     <div class="rejilla" style="margin-top:20px">
-      <div class="panel"><h3>Antes de salir</h3><p class="suave">Tu especialista ayuda a elegir la ruta y organiza los servicios de tu propuesta.</p></div>
-      <div class="panel"><h3>Todo a mano</h3><p class="suave">Itinerario, documentación y recomendaciones en la guía y en la app.</p></div>
-      <div class="panel"><h3>Ya en Japón</h3><p class="suave">Hay un equipo de apoyo durante el viaje.</p><p class="peq suave" style="margin:6px 0 0">Canal, idioma y horario: pendientes de confirmar con Japonal.</p></div>
+      <div class="panel pn-paso pn-1"><span class="ps-n">1</span><h3>Antes de salir</h3><p class="suave">Tu especialista ayuda a elegir la ruta y organiza los servicios de tu propuesta.</p></div>
+      <div class="panel pn-paso pn-2"><span class="ps-n">2</span><h3>Todo a mano</h3><p class="suave">Itinerario, documentación y recomendaciones en la guía y en la app.</p></div>
+      <div class="panel pn-paso pn-3"><span class="ps-n">3</span><h3>Ya en Japón</h3><p class="suave">Hay un equipo de apoyo durante el viaje.</p><p class="peq suave" style="margin:6px 0 0">Canal, idioma y horario: pendientes de confirmar con Japonal.</p></div>
+    </div>
     </div>
     <p style="margin-top:20px"><a class="btn sec2" href="${href('como-trabajamos/')}">Así trabajamos contigo</a></p>
   </div></section>
@@ -360,12 +361,12 @@ function bloqueRuta(etapas, h2, lead, pie, diario) {
   return `<section class="sec alt ancla" id="ruta"><div class="w"><h2>${h2}</h2>
     <p class="lead">${lead}</p>
     <div class="dos" style="margin-top:20px"><div><h3>Tu ruta, ciudad a ciudad</h3>
-      <div class="tabs" role="tablist" aria-label="Ciudades de la ruta">${etapas.map((e, i) => `<button role="tab" type="button" id="tab-${i}" aria-selected="${i === 0}" aria-controls="pan-${i}" tabindex="${i === 0 ? 0 : -1}">${e.ciudad}</button>`).join('')}</div>
+      <div class="tabs" role="tablist" aria-label="Ciudades de la ruta">${etapas.map((e, i) => `<button role="tab" type="button" id="tab-${i}" aria-selected="${i === 0}" aria-controls="pan-${i}" tabindex="${i === 0 ? 0 : -1}">${kjCiudad(e.ciudad) ? `<span class="tb-kj" lang="ja" aria-hidden="true">${kjCiudad(e.ciudad)}</span>` : ''}${e.ciudad}</button>`).join('')}</div>
       ${etapas.map((e, i) => `<div class="etapa-panel" role="tabpanel" id="pan-${i}" aria-labelledby="tab-${i}" ${i ? 'hidden' : ''}><h4 style="margin-bottom:4px">${e.ciudad} · ${n(e)}</h4><p class="suave" style="margin:0">${esc(e.texto)}</p></div>`).join('')}
-      <h3 style="margin-top:22px">Todas las etapas</h3><ol class="listado" style="padding-left:0">${etapas.map((e) => `<li><span><b>${e.ciudad}</b> · ${n(e).toLowerCase()}. ${esc(e.texto)}</span></li>`).join('')}</ol>
+      <h3 style="margin-top:22px">Todas las etapas</h3><ol class="listado et-lista" style="padding-left:0">${etapas.map((e, i) => `<li style="--i:${i}"><em class="et-n" lang="ja" aria-hidden="true">${kjCiudad(e.ciudad) || numJp(i + 1)}</em><span><b>${e.ciudad}</b> · ${n(e).toLowerCase()}. ${esc(e.texto)}</span></li>`).join('')}</ol>
       <p class="peq suave">${pie}</p></div>
       <div>${mapaRuta(etapas)}</div></div>
-    ${diario ? `<h3 style="margin-top:30px">Itinerario día a día</h3><ol class="dia-a-dia">${diario.dias.map(([d, t, x]) => `<li><span class="dd-dia">${esc(d)}</span><div><b>${esc(t)}</b>${x ? `<p>${esc(x)}</p>` : ''}</div></li>`).join('')}</ol><p class="peq suave">${esc(diario.nota)}</p>` : ''}</div></section>
+    ${diario ? `<h3 style="margin-top:30px">Itinerario día a día</h3><ol class="dia-a-dia">${diario.dias.map(([d, t, x]) => `<li><span class="dd-dia">${(/^D[ií]a (\d+)$/.exec(d) && numJp(RegExp.$1)) ? `<b class="dd-jp" lang="ja" aria-hidden="true">${numJp(RegExp.$1)}日目</b>` : ''}<small>${esc(d)}</small></span><div><b>${esc(t)}</b>${x ? `<p>${esc(x)}</p>` : ''}</div></li>`).join('')}</ol><p class="peq suave">${esc(diario.nota)}</p>` : ''}</div></section>
 `;
 }
 
@@ -411,7 +412,7 @@ function vistaFicha(ruta) {
   <section class="sec ancla" id="incluye"><div class="w dos"><div><h2>Qué contempla esta ruta</h2><h3 style="margin-top:12px">Incluido en la referencia publicada</h3><ul class="listado">${(r.full ? r.full.incluye : INCLUIDO).map(ITEM).join('')}</ul></div>
     <div><h3 style="margin-top:44px">No incluido salvo indicación</h3><ul class="listado no">${(r.full ? r.full.noIncluye : NO_INCLUIDO).map((t) => `<li>${icono('menos')}<span>${t}</span></li>`).join('')}</ul><p class="suave">Tu presupuesto identifica exactamente lo incluido y las condiciones de cada servicio.</p><p class="peq suave">Datos de la ficha pública verificados el ${VERIFICADO}; se revalidan servicios, póliza y condiciones antes de publicar.</p></div></div></section>
   <section class="sec alt ancla" id="experiencias"><div class="w dos"><div><h2>Haz espacio para lo que te ilusiona.</h2><p class="lead">Estas experiencias son opcionales. Se valoran y se añaden a tu propuesta según tu elección.</p>
-      <ul class="listado">${(r.full ? r.full.exp : EXPERIENCIAS).map(([t, d]) => `<li>${icono('check')}<span><b>${t}</b>: ${d}</span></li>`).join('')}</ul><p><a class="btn sec2" href="${linkRuta}">Cuéntanos tus ideas</a></p></div>
+      <ul class="listado">${(r.full ? r.full.exp : EXPERIENCIAS).map(([t, d]) => `<li class="ex-v"><b class="ex-kj" lang="ja" aria-hidden="true">${kjExp(t)}</b><span><b>${t}</b>: ${d}</span></li>`).join('')}</ul><p><a class="btn sec2" href="${linkRuta}">Cuéntanos tus ideas</a></p></div>
     ${F.completa ? `<div><h3>¿Te llama el Japón de montaña?</h3><p class="suave">La variante por los Alpes incorpora Kanazawa, Shirakawa-go y Takayama. Puedes explorar esa opción con tu especialista.</p><p><a class="btn sec2" href="${href('japon-viajes/japon-al-completo/?variante=alpes')}">Quiero explorar los Alpes</a></p>
       <h3 style="margin-top:22px">El viaje es tuyo. La preparación, compartida.</h3><p class="suave">Tu especialista prepara la ruta contigo. La guía y la app reúnen el itinerario, y el equipo de Tokio te acompaña durante el viaje.</p><p><a class="enlace" href="${href('como-trabajamos/')}">Así trabajamos</a></p></div>` : ''}</div></section>
   <section class="sec ancla" id="preguntas"><div class="w" style="max-width:860px"><h2>Preguntas sobre esta ruta</h2>${acordeon(r.full ? r.full.faq : FAQ_FICHA, 'ff')}

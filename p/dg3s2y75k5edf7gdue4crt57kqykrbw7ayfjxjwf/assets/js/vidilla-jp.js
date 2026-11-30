@@ -27,7 +27,7 @@ const ponerGigante = (host, k, hero, q) => {
   const g = document.createElement('span'); g.className = `gk${hero ? ' gk-hero' : ''}`; g.setAttribute('aria-hidden', 'true'); g.setAttribute('lang', 'ja'); g.textContent = k; host.prepend(g);
   if (!q) gigantes.push([host, g]);
 };
-const FIJOS = [['.hero-foto .hero-txt', '旅', true], ['#experiencias-home', '験'], ['#descubre-home', '発'], ['#lugares', '街'], ['#cuando', '季'], ['#cambio', '縁']];
+const FIJOS = [['#experiencias-home', '験'], ['#descubre-home', '発'], ['#lugares', '街'], ['#cuando', '季'], ['#cambio', '縁']];
 
 /* Números que cuentan: solo las cifras de opiniones (nunca el precio). */
 const cuenta = (b) => {

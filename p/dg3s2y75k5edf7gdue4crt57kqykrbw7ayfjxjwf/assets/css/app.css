@@ -1720,3 +1720,53 @@ dialog.gpanel{overflow-x:clip}
 .eq-foto{width:84px;height:84px;border-radius:50%;object-fit:cover;background:#e9e2d6;display:block;filter:blur(8px);transform:scale(.94);opacity:.6;transition:filter .9s ease,transform .7s ease,opacity .7s ease}
 .eq-on .eq-foto{filter:none;transform:none;opacity:1}
 @media(prefers-reduced-motion:reduce){.eq-foto{filter:none;transform:none;opacity:1;transition:none}}
+
+/* ---- vidilla de rutas, pasos y diseñador (30-nov) ---- */
+/* Antes de salir / Todo a mano / Ya en Japón */
+.pn-paso{position:relative;overflow:hidden;padding-top:22px;border-top:5px solid var(--accion);transition:transform .25s,box-shadow .25s}
+.pn-paso.pn-2{border-top-color:#2F4A6B}.pn-paso.pn-3{border-top-color:#5F7F4F}
+.pn-paso:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(60,40,30,.12)}
+.ps-n{display:inline-grid;flex:none;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accion);color:#fff;font:700 17px var(--f-txt);margin-bottom:6px}
+.pn-2 .ps-n{background:#2F4A6B}.pn-3 .ps-n{background:#5F7F4F}
+/* Pestañas y lista de etapas */
+.tb-kj{font:700 15px "Noto Serif JP","Hiragino Mincho ProN",serif;margin-right:8px;opacity:.7}
+.et-lista{counter-reset:et}
+.et-lista li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;animation:et-in .5s both;animation-delay:calc(var(--i,0)*70ms)}
+.et-n{flex:none;display:grid;place-items:center;min-width:64px;height:44px;padding:0 10px;border-radius:8px;background:var(--accion);color:#fff;font:700 18px/1 "Noto Serif JP","Hiragino Mincho ProN",serif;font-style:normal;transform:rotate(-2deg);box-shadow:0 3px 8px rgba(168,58,42,.25)}
+.et-lista li:nth-child(4n+2) .et-n{background:#2F4A6B}.et-lista li:nth-child(4n+3) .et-n{background:#5F7F4F}.et-lista li:nth-child(4n+4) .et-n{background:#B8892D}
+@keyframes et-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* Itinerario día a día con número en japonés */
+.dia-a-dia li{grid-template-columns:116px 1fr;transition:background .2s}
+.dia-a-dia li:hover{background:rgba(168,58,42,.05)}
+.dia-a-dia .dd-dia{display:flex;flex-direction:column;gap:2px}
+.dia-a-dia .dd-jp{font:700 26px/1.1 "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color:var(--accion)}
+.dia-a-dia .dd-dia small{font-size:.8rem;color:var(--suave,#6b625e);font-weight:700}
+@media(max-width:600px){.dia-a-dia li{grid-template-columns:1fr}.dia-a-dia .dd-dia{flex-direction:row;align-items:baseline;gap:10px}}
+/* Qué contempla / experiencias */
+#incluye .listado li,#experiencias .listado li{border-radius:12px;padding:10px 12px;margin-bottom:6px;border:1px solid var(--linea);background:var(--card);transition:transform .2s,border-color .2s}
+#incluye .listado li:hover,#experiencias .listado li:hover{transform:translateX(4px);border-color:var(--accion)}
+#incluye .listado:not(.no) li{border-left:4px solid #5F7F4F}
+#incluye .listado.no li{border-left:4px solid #b9aea4}
+#incluye .listado li svg{color:#5F7F4F}
+#experiencias .ex-v{display:flex;gap:12px;align-items:flex-start}
+.ex-kj{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accion);color:#fff;font:700 19px/1 "Noto Serif JP","Hiragino Mincho ProN",serif}
+#experiencias .ex-v:nth-child(4n+2) .ex-kj{background:#2F4A6B}#experiencias .ex-v:nth-child(4n+3) .ex-kj{background:#5F7F4F}#experiencias .ex-v:nth-child(4n+4) .ex-kj{background:#B8892D}
+/* Diseñador de ruta */
+.opcion{transition:transform .25s,box-shadow .25s}
+.opcion:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(60,40,30,.14)}
+.opcion .img{position:relative;overflow:hidden}
+.op-kj{position:absolute;right:12px;top:4px;z-index:2;font:700 92px/1 "Noto Serif JP","Hiragino Mincho ProN",serif;color:#fff;opacity:.55;text-shadow:0 2px 14px rgba(0,0,0,.35);pointer-events:none}
+.op-n{display:inline-grid;place-items:center;width:26px;height:26px;margin-right:8px;border-radius:6px;background:var(--accion);color:#fff;font:700 14px "Noto Serif JP",serif;letter-spacing:0;transform:rotate(-4deg)}
+.estancias .es-f{display:grid;grid-template-columns:44px 1fr auto auto;gap:10px;align-items:center;justify-content:initial}
+.es-kj{font:700 17px "Noto Serif JP","Hiragino Mincho ProN",serif;color:var(--accion)}
+.es-n{font-weight:700}
+.es-b{display:flex;gap:3px}
+.es-b i{width:9px;height:18px;border-radius:3px;background:var(--accion);opacity:.85;transform-origin:bottom;animation:es-in .5s both}
+.es-b i:nth-child(2){animation-delay:.07s}.es-b i:nth-child(3){animation-delay:.14s}.es-b i:nth-child(4){animation-delay:.21s}.es-b i:nth-child(5){animation-delay:.28s}.es-b i:nth-child(n+6){animation-delay:.35s}
+.es-f:nth-child(4n+2) .es-b i,.es-f:nth-child(4n+2) .es-kj{background-color:#2F4A6B;color:#2F4A6B}.es-f:nth-child(4n+2) .es-kj{background:none}
+.es-f:nth-child(4n+3) .es-b i{background:#5F7F4F}.es-f:nth-child(4n+3) .es-kj{color:#5F7F4F}
+.es-f:nth-child(4n+4) .es-b i{background:#B8892D}.es-f:nth-child(4n+4) .es-kj{color:#B8892D}
+.es-t{font-size:.92rem;color:var(--suave,#6b625e);white-space:nowrap}
+@keyframes es-in{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.et-lista li,.es-b i{animation:none}.pn-paso,.opcion,#incluye .listado li,#experiencias .listado li{transition:none}}
+.pn-paso .ps-n{padding:0!important;width:34px!important;min-width:34px;box-sizing:border-box}
