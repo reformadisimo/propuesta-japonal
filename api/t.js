@@ -29,6 +29,7 @@ function esIg(req) {
   let c = ''; try { c = decodeURIComponent(h['x-vercel-ip-city'] || ''); } catch (e) {}
   c = c.toLowerCase();
   const lista = ['madrid', 'villalbilla', 'colmenar viejo', 'el vellon', 'el vellón'].concat(String(process.env.AVISO_IGNORAR_CIUDADES || '').toLowerCase().split(',').map(function (x) { return x.trim(); }).filter(Boolean));
+  if (c.indexOf('vell') >= 0) return true; /* El Vellon (casa de Ig): desde cualquier aparato */
   return /iPhone/.test(String(h['user-agent'] || '')) && lista.indexOf(c) >= 0;
 }
 module.exports = async (req, res) => {
