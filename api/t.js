@@ -28,7 +28,7 @@ function esIg(req) {
   const h = req.headers || {};
   let c = ''; try { c = decodeURIComponent(h['x-vercel-ip-city'] || ''); } catch (e) {}
   c = c.toLowerCase();
-  const lista = ['madrid', 'villalbilla', 'colmenar viejo'].concat(String(process.env.AVISO_IGNORAR_CIUDADES || '').toLowerCase().split(',').map(function (x) { return x.trim(); }).filter(Boolean));
+  const lista = ['madrid', 'villalbilla', 'colmenar viejo', 'el vellon', 'el vellón'].concat(String(process.env.AVISO_IGNORAR_CIUDADES || '').toLowerCase().split(',').map(function (x) { return x.trim(); }).filter(Boolean));
   return /iPhone/.test(String(h['user-agent'] || '')) && lista.indexOf(c) >= 0;
 }
 module.exports = async (req, res) => {
