@@ -12,13 +12,13 @@
 .ve-on .ve-sl{transition:opacity .25s,transform .5s cubic-bezier(.3,1.6,.5,1) .3s}
 .ve-c{position:relative}
 .ve-c>.ve-ln{position:absolute;inset:0;border-radius:inherit;background:var(--vc,#A83A2A);clip-path:inset(0 0 calc(100% - 4px) 0);pointer-events:none;transform-origin:left;transition:transform .9s cubic-bezier(.2,.8,.2,1) var(--vd,0s);z-index:2}
-.ve-c>.ve-k{position:absolute;right:.7rem;top:.6rem;font:700 var(--ks,54px)/1 "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color:var(--vc,#A83A2A);opacity:.16;pointer-events:none;user-select:none;transition:opacity .9s ease calc(var(--vd,0s) + .2s),transform .9s cubic-bezier(.2,.9,.3,1.3) calc(var(--vd,0s) + .2s);z-index:0}
+.ve-c>.ve-k{position:absolute;right:.7rem;top:.6rem;font:700 var(--ks,54px)/1 "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color:var(--vc,#A83A2A);opacity:.09;pointer-events:none;user-select:none;transition:opacity .9s ease calc(var(--vd,0s) + .2s),transform .9s cubic-bezier(.2,.9,.3,1.3) calc(var(--vd,0s) + .2s);z-index:0}
 .ve-c.ve-pre>.ve-ln{transform:scaleX(0)}
 .ve-c.ve-pre>.ve-k{opacity:0;transform:translateY(-14px) rotate(-12deg) scale(.7)}
 .ve-c.ve-pre{opacity:0;transform:translateY(16px)}
 .ve-c.ve-on{opacity:1;transform:none;transition:opacity .7s ease var(--vd,0s),transform .8s cubic-bezier(.2,.9,.3,1.1) var(--vd,0s)}
 .ve-c.ve-pre.ve-on{opacity:1;transform:none}
-@media(hover:hover){.ve-c:hover>.ve-k{opacity:.3;transform:rotate(-6deg) scale(1.1)}}
+@media(hover:hover){.ve-c:hover>.ve-k{opacity:.2;transform:rotate(-6deg) scale(1.1)}}
 .ve-pet{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .ve-p{position:absolute;top:-18px;left:var(--x);width:var(--s);height:calc(var(--s)*1.25);background:#f7b9c8;border-radius:80% 0 80% 0;opacity:.85;animation:ve-cae var(--t) linear var(--d) infinite}
 @keyframes ve-cae{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(28px,180px) rotate(200deg)}100%{transform:translate(-14px,380px) rotate(380deg);opacity:0}}
@@ -30,3 +30,15 @@
 @keyframes ve-b{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
 .ve-quieto .ve-p,.ve-quieto .ve-sg{animation:none}.ve-quieto .ve-p{display:none}
 .ve-quieto .ve-gk,.ve-quieto .ve-tr path,.ve-quieto .ve-c,.ve-quieto .ve-c>*{transition:none!important}
+/* diagrama Casiopea 360: el logo aparece y los frentes se despliegan uno a uno */
+.ve-hub .ve-l{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset .5s ease calc(var(--i)*.28s + .7s)}
+.ve-hub .ve-nd{transform-box:fill-box;transform-origin:center;transition:opacity .35s ease calc(var(--i)*.28s + 1s),transform .55s cubic-bezier(.3,1.6,.5,1) calc(var(--i)*.28s + 1s)}
+.ve-hub .ve-hubg{transform-box:fill-box;transform-origin:center;transition:opacity .4s ease,transform .8s cubic-bezier(.3,1.5,.5,1)}
+.ve-hub.ve-pre .ve-l{stroke-dashoffset:1}
+.ve-hub.ve-pre .ve-nd{opacity:0;transform:scale(.3)}
+.ve-hub.ve-pre .ve-hubg{opacity:0;transform:scale(.4) rotate(-20deg)}
+.ve-hub .ve-ring{transform-box:fill-box;transform-origin:center;opacity:0}
+.ve-hub.ve-on .ve-ring{animation:ve-ring 2.6s ease-out 2.8s infinite}
+@keyframes ve-ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.45);opacity:0}}
+.ve-quieto .ve-hub .ve-l,.ve-quieto .ve-hub .ve-nd,.ve-quieto .ve-hub .ve-hubg{transition:none}
+.ve-quieto .ve-hub .ve-ring{display:none}
