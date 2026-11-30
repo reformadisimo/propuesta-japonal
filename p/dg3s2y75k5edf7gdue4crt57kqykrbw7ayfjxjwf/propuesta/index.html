@@ -433,6 +433,56 @@ html[data-rs="175"],html[data-rs="200"]{scroll-padding-top:1rem}
 .exq-x{border-left:.25rem solid #D9A441;padding:.2rem 0 .2rem 1rem}
 .exq-x b{display:block;font:700 1.0625rem/1.25 var(--f-tit);margin-bottom:.3rem}
 .exq-x p{margin:0;color:#E8EDF4;font-size:.9375rem;line-height:1.5}
+
+/* propuesta: vidilla en bloques planos (30-nov) */
+.ez{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(21rem,100%),1fr));gap:1.1rem;margin-top:1.1rem}
+.ez-c{background:#fff;border:1px solid var(--linea);border-top:.3rem solid var(--nav);border-radius:1rem;padding:1.1rem 1.2rem 1.2rem;min-width:0}
+.ez-c.fu{border-top-color:var(--naranja)}
+.ez-h{display:flex;align-items:center;gap:.8rem;margin-bottom:.5rem}
+.ez-k{flex:none;display:inline-flex;width:2.75rem;height:2.75rem;border-radius:.75rem;background:var(--nav);color:#fff;font:700 1.5rem/1 'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;align-items:center;justify-content:center}
+.ez-c.fu .ez-k{background:var(--naranja)}
+.ez-h h4{margin:0;font-size:1.2rem}
+.ez-h small{color:var(--suave);font-size:.875rem}
+.ez-c ol{list-style:none;margin:0;padding:0;counter-reset:ez}
+.ez-c li{counter-increment:ez;display:grid;grid-template-columns:1.9rem 1fr;gap:.75rem;padding:.75rem 0;border-top:1px dashed var(--linea);margin:0}
+.ez-c li:first-child{border-top:0}
+.ez-c li::before{content:counter(ez);width:1.9rem;height:1.9rem;border-radius:50%;background:var(--beige);color:var(--nav);font:800 .875rem/1.9rem var(--f-tit);text-align:center}
+.ez-c.fu li::before{background:#FCE3D3;color:var(--naranja-t)}
+.ez-c li b{display:block;color:var(--nav);margin-bottom:.15rem}
+.ez-c li span{color:var(--suave);font-size:.95rem;line-height:1.5}
+.ez-c .vd-k,.po-m .vd-k,.tr .vd-k{display:none}
+.po{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(19rem,100%),1fr));gap:1.4rem;align-items:start}
+.po-r{list-style:none;margin:.2rem 0 1rem;padding:0;display:grid;gap:.5rem}
+.po-r li{display:flex;flex-wrap:wrap;gap:.2rem .5rem;align-items:baseline;background:var(--beige);border-left:.25rem solid var(--naranja);border-radius:.6rem;padding:.55rem .8rem;margin:0}
+.po-r b{color:var(--nav)}.po-r span{color:var(--suave);font-size:.95rem}
+.po-t{background:var(--aviso);color:var(--aviso-ink);border-radius:.75rem;padding:.75rem 1rem;font-size:.95rem}
+.po-m{position:relative;background:#FAF6F2;border:1px solid var(--linea);border-radius:1.1rem;padding:1.5rem 1.25rem 1.1rem;box-shadow:0 .6rem 1.6rem rgba(31,47,68,.18);display:flex;flex-direction:column;gap:.5rem;max-width:23rem;width:100%;margin:0 auto}
+.po-x{position:absolute;top:.5rem;right:.8rem;font-size:1.4rem;color:var(--suave);line-height:1}
+.po-q{font:700 1.35rem/1.2 var(--f-tit);color:var(--nav)}
+.po-s{color:var(--suave);font-size:.9rem;margin-bottom:.3rem}
+.po-b{display:block;border:1.5px solid var(--nav);border-radius:62.4375rem;padding:.55rem 1rem;font-weight:700;color:var(--nav);background:#fff;text-align:center}
+.po-b:first-of-type{background:var(--nav);color:#fff}
+.po-e{text-align:center;color:var(--suave);font-size:.8rem;margin-top:.3rem}
+table.cmp{border-collapse:separate;border-spacing:0 .5rem}
+table.cmp thead th{background:transparent;border-bottom:0;font-size:.8125rem;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
+table.cmp thead th:nth-child(2){color:var(--rojo)}table.cmp thead th:nth-child(3){color:#1F6B3F}
+table.cmp td{border-bottom:0;vertical-align:top;padding:.8rem .9rem;line-height:1.5}
+table.cmp td.cmp-q{background:var(--beige);font-weight:700;color:var(--nav);border-radius:.7rem 0 0 .7rem;width:20%}
+table.cmp td.cmp-h{background:#FDEEEA;border-left:.3rem solid var(--rojo)}
+table.cmp td.cmp-d{background:#EAF5EC;border-left:.3rem solid #2E7D4F;border-radius:0 .7rem .7rem 0}
+@media(max-width:700px){table.cmp,table.cmp tbody,table.cmp tr,table.cmp td{display:block;width:100%}table.cmp thead{position:absolute;left:-624.9375rem}table.cmp tr{margin-bottom:.9rem}table.cmp td.cmp-q{border-radius:.7rem .7rem 0 0;width:100%}table.cmp td.cmp-h,table.cmp td.cmp-d{border-radius:0}table.cmp td.cmp-d{border-radius:0 0 .7rem .7rem}table.cmp td[data-l]::before{content:attr(data-l);display:block;font:800 .75rem/1 var(--f-txt);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.3rem;color:var(--suave)}}
+.tr{background:linear-gradient(135deg,#1F2F44,#2d4766);color:#fff;border-radius:1.25rem;padding:1.4rem 1.5rem 1.2rem;border-top:.375rem solid #D9A441;margin:1.4rem 0 1.6rem}
+.tr-t{margin:0 0 .9rem}.tr-t span{display:inline-block;background:#D9A441;color:#1F2F44;font:800 .8rem/1 var(--f-txt);letter-spacing:.08em;text-transform:uppercase;border-radius:62.4375rem;padding:.4rem .8rem}
+.tr-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:1rem}
+.tr-g>div{border-left:.25rem solid #D9A441;padding:.1rem 0 .1rem .9rem}
+.tr-g b{display:block;font:800 clamp(1.6rem,4vw,2.2rem)/1.1 var(--f-tit);color:#F2D9A6;margin-bottom:.25rem}
+.tr-g span{color:#E8EDF4;font-size:.95rem;line-height:1.45}
+.tr-f{margin:.9rem 0 0;color:#C9D3DE;font-size:.9rem}
+.tl{list-style:none;margin:.4rem 0 1rem;padding:0;border-left:.2rem solid var(--linea);margin-left:.5rem}
+.tl li{position:relative;padding:0 0 1rem 1.2rem;margin:0}
+.tl li::before{content:"";position:absolute;left:-.58rem;top:.3rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--naranja);border:.2rem solid var(--paper)}
+.tl b{display:block;color:var(--nav);font:700 1.1rem/1.2 var(--f-tit);margin-bottom:.15rem}
+.tl span{color:var(--ink);line-height:1.55}
 </style>
 <script>try{var r=JSON.parse(localStorage.getItem("japonal.propuesta.reading.v1")||"{}");if([100,125,150,175,200].indexOf(+r.s)>-1)document.documentElement.dataset.rs=r.s;if(r.c)document.documentElement.dataset.cm="1"}catch(e){}</script>
 <link rel="stylesheet" href="../assets/css/vidilla-estatica.css">
@@ -470,7 +520,7 @@ html[data-rs="175"],html[data-rs="200"]{scroll-padding-top:1rem}
 <div class="hb" role="img" aria-label="Visitas orgánicas mensuales estimadas por Semrush: 25.254 en octubre de 2025 y 1.988 en octubre de 2026."><div class="hr"><span>Oct. 2025</span><div class="bar"><i style="width:100%"></i></div><b data-k="v1">25.254</b></div><div class="hr r"><span>Oct. 2026</span><div class="bar"><i id="hb2"></i></div><b data-k="v2">1.988</b></div></div>
 <p class="mini">Fuente: Semrush, octubre de 2025 frente a octubre de 2026. No son viajeros ni ventas.</p>
 <p class="hb-t" style="margin-top:.75rem">Recuperar visibilidad. <em>Un equipo externo para hacer crecer lo que ya habéis construido.</em></p>
-<p class="mini">Propuesta privada · Sin compromiso · No garantizamos resultados.</p> <p class="mini"><a href="#exclusividad">Exclusividad para Japonal si trabajamos juntos</a></p>
+<p class="mini">Propuesta privada · Sin compromiso · No garantizamos resultados.</p> <p class="mini"><a href="#exclusividad">Nuestro compromiso con Japonal</a></p>
 </div>
 <div class="hero-i" role="img" aria-label="Pasillo de torii naranjas en Fushimi Inari, Kioto. Foto de archivo, no de Japonal."></div>
 </div>
@@ -478,17 +528,17 @@ html[data-rs="175"],html[data-rs="200"]{scroll-padding-top:1rem}
 </div></section>
 <section id="privado" aria-labelledby="privado-t" style="padding:1.25rem 0 0"><div class="w"><div class="card" style="border-left:4px solid #b23a2a"><h3 id="privado-t" style="margin-top:0">Esto es privado, solo para vosotros</h3><ul style="margin:.5rem 0 0;padding-left:1.2rem"><li>Esta web de muestra no está publicada ni indexada: Google no la ve y nadie la encuentra buscándola.</li><li>No compite con vosotros ni con japonal.com. Es una propuesta de trabajo, no una web para el público.</li><li>Se accede solo con este enlace, que enviamos únicamente a la dirección de Japonal.</li><li>Si lo preferís, le ponemos contraseña. En el primer acceso no hemos querido ponerla para que entrarais sin trabas.</li></ul></div></div></section>
 <section id="exclusividad" aria-labelledby="excl-t" style="padding:1.25rem 0 0"><div class="w"><div class="exq">
-<span class="exq-e">Exclusividad</span>
+<span class="exq-e">Nuestro compromiso</span>
 <h2 id="excl-t">Os hemos elegido a vosotros.</h2>
-<p class="exq-l">Hemos pensado esta propuesta para Japonal, y solo para Japonal, entre las agencias de España especializadas en viajes a Japón.</p>
+<p class="exq-l">Hemos pensado esta propuesta para Japonal, y solo para Japonal, entre las agencias de España especializadas en viajes a Japón. Y antes de que decidáis nada, queremos que sepáis cómo cuidaríamos vuestro negocio.</p>
 <div class="exq-g">
-<div class="exq-c"><i>1</i><b>Si trabajamos juntos, en exclusiva</b><p>Nos comprometeríamos por escrito a no trabajar con ninguna otra agencia de viajes de toda España, ni de Japón ni de ningún otro destino.</p></div>
-<div class="exq-c"><i>2</i><b>Mientras decidís, a nadie más</b><p>Hasta que nos respondáis, no proponemos este trabajo a ninguna otra empresa de viajes a Japón.</p></div>
+<div class="exq-c"><i>1</i><b>Esto es vuestro, decidáis lo que decidáis</b><p>La demo, esta propuesta y lo que hemos averiguado sobre Japonal son confidenciales: no los usaremos con ninguna otra empresa, trabajéis o no con nosotros.</p></div>
+<div class="exq-c"><i>2</i><b>Si trabajamos juntos, os cuidamos</b><p>Nos comprometeríamos por escrito a no trabajar con ninguna otra agencia de viajes de toda España, ni de Japón ni de ningún otro destino.</p></div>
 <div class="exq-c"><i>3</i><b>Nunca seremos vuestra competencia</b><p>Ni directa ni indirectamente: no montaremos ni impulsaremos ningún negocio de viajes que compita con Japonal.</p></div>
 <div class="exq-c"><i>4</i><b>Por escrito y revisado</b><p>Alcance y duración se fijarían en el contrato, con revisión de los abogados de las dos partes.</p></div>
 </div>
-<div class="exq-w"><div class="exq-x"><b>Con vosotros, toda España</b><p>Vuestro negocio no es local, es global: vendéis a viajeros de cualquier lugar. Por eso la exclusividad cubre todo el país y cualquier agencia de viajes.</p></div><div class="exq-x"><b>Con negocios locales, no</b><p>Con Reformadísimo o AMS Cerramientos, cuyas webs podéis ver, no hay exclusividad: trabajamos en una ciudad y podemos ir a otra, porque no les perjudica.</p></div></div>
-<p class="exq-f">Nuestra regla de oro: no perjudicar nunca a un cliente. Vosotros decidís cuándo y cómo.</p>
+<div class="exq-w"><div class="exq-x"><b>Con vosotros, toda España</b><p>Vuestro negocio no es local, es global: vendéis a viajeros de cualquier lugar. Por eso el compromiso cubriría todo el país y cualquier agencia de viajes.</p></div><div class="exq-x"><b>Con negocios locales, es distinto</b><p>Con Reformadísimo o AMS Cerramientos, cuyas webs podéis ver, no hace falta: trabajamos en una ciudad y podemos ir a otra, porque no les perjudica.</p></div></div>
+<p class="exq-f">Nuestra regla de oro: no perjudicar nunca a un cliente. Sin prisas: vosotros decidís cuándo y cómo.</p>
 </div></div></section>
 
 <section id="vision" class="ch alt"><div class="w">
@@ -600,11 +650,20 @@ html[data-rs="175"],html[data-rs="200"]{scroll-padding-top:1rem}
 </div></section></div></details><span class="eyebrow" style="margin-top:1.5rem;display:inline-block">Blog y enlazado</span><div class="panel" id="enlazado" style="margin:1.5rem 0">
 <h3>Por qué el enlazado es imprescindible para recuperar el posicionamiento</h3>
 <p>Hoy el blog y la web de Japonal casi no se hablan: solo 1 de los 159 artículos se enlaza desde la portada. Para Google, un artículo sin enlaces internos desde las páginas que venden es un texto aislado, y una web sin enlaces desde otras webs de calidad es una isla. Recuperar visitas necesita las dos cosas, y las dos se pueden trabajar.</p>
-<div class="grid2" style="margin-top:1rem">
-<div><h4>Dentro de la web (on-page)</h4>
-<ul><li>Redirecciones bien hechas, para que ninguna dirección con historial se pierda.</li><li>Datos estructurados (schema) y llms.txt, para que buscadores y asistentes de inteligencia artificial entiendan qué es cada página.</li><li>Enlazado interno: cada guía enlaza a las guías hermanas, al configurador y a la propuesta, y la web enlaza de vuelta a las guías que responden a cada duda. Es lo que se ve ya en esta demo.</li><li>Enlaces a fuentes oficiales (Embajada de España en Tokio, Exteriores, la oficina de turismo de Japón) en lo que cambia o afecta a la seguridad.</li></ul></div>
-<div><h4>Fuera de la web (off-page)</h4>
-<ul><li>Enlaces de calidad desde medios, blogs y directorios del sector. Es lo que da autoridad, y es el trabajo que más pesa cuando una web ha perdido posiciones.</li><li>Que os recomiende la inteligencia artificial con el tiempo es una consecuencia de este trabajo, no un sustituto.</li><li>Seguimiento con todas las herramientas para analizar qué ha pasado y qué se recupera, mes a mes.</li></ul></div></div>
+<div class="ez">
+<div class="ez-c"><div class="ez-h"><span class="ez-k" lang="ja" aria-hidden="true">内</span><div><h4>Dentro de la web</h4><small>On-page: lo que tocamos en japonal.com</small></div></div>
+<ol>
+<li><div><b>Redirecciones bien hechas</b><span>Para que ninguna dirección con historial se pierda.</span></div></li>
+<li><div><b>Datos estructurados y llms.txt</b><span>El schema y el llms.txt hacen que buscadores y asistentes de inteligencia artificial entiendan qué es cada página.</span></div></li>
+<li><div><b>Enlazado interno</b><span>Cada guía enlaza a las guías hermanas, al configurador y a la propuesta, y la web enlaza de vuelta a las guías que responden a cada duda. Es lo que se ve ya en esta demo.</span></div></li>
+<li><div><b>Fuentes oficiales</b><span>Enlaces a la Embajada de España en Tokio, Exteriores y la oficina de turismo de Japón en lo que cambia o afecta a la seguridad.</span></div></li>
+</ol></div>
+<div class="ez-c fu"><div class="ez-h"><span class="ez-k" lang="ja" aria-hidden="true">外</span><div><h4>Fuera de la web</h4><small>Off-page: lo que se construye alrededor</small></div></div>
+<ol>
+<li><div><b>Enlaces de calidad</b><span>Desde medios, blogs y directorios del sector. Es lo que da autoridad, y es el trabajo que más pesa cuando una web ha perdido posiciones.</span></div></li>
+<li><div><b>La inteligencia artificial, después</b><span>Que os recomiende con el tiempo es una consecuencia de este trabajo, no un sustituto.</span></div></li>
+<li><div><b>Seguimiento mes a mes</b><span>Con todas las herramientas, para analizar qué ha pasado y qué se recupera.</span></div></li>
+</ol></div></div>
 <div class="hip" role="note"><strong>Hay que decirlo claro: Google tarda.</strong> Por muy bien que se haga, recuperar el posicionamiento perdido lleva meses, y los primeros resultados se miran a unos pocos meses, no a unas semanas. No prometemos posiciones ni una fecha. Sí decimos que cuanto antes se empiece, antes empieza a contar: es una oportunidad única, porque cada mes sin tocarlo es un mes más de histórico perdido.</div>
 <h4 style="margin-top:1.25rem">Fagocitación y canibalización: lo que vemos y lo que falta para decidir</h4>
 <p>Con 159 artículos sobre temas muy cercanos, vemos riesgo de canibalización: varios artículos compitiendo por la misma búsqueda y quitándose visibilidad entre sí. A veces es mejor tener 10 artículos buenos en la primera página de Google que 160 flojos en la segunda, donde casi nadie llega. Para decidir qué se mantiene, qué se fusiona y qué se redirige necesitamos Analytics y Search Console de Japonal: sin esos datos no vamos a tocar ningún artículo, y esta demo no lo hace.</p>
@@ -614,8 +673,16 @@ html[data-rs="175"],html[data-rs="200"]{scroll-padding-top:1rem}
 </div>
 <div class="panel" id="salida" style="margin:1.5rem 0">
 <h4>Pop-up de salida para no perder a quien compara</h4>
-<p>Quien busca un especialista en Japón suele abrir varias agencias a la vez y se va de la que no le queda clara. En las tres landings hemos puesto un pop-up de salida pensado para retener a esa persona sin molestarla: sale una sola vez por visita, solo si ya ha leído un rato y no ha empezado el formulario, y se cierra con un toque o con Escape. En lugar de insistir con un descuento, pregunta qué le frena (precio, confianza, falta de fechas, ganas de hablar con alguien) y responde con claridad a esa duda.</p>
-<p>Todavía vamos a ver cuál ponemos: esta primera versión usa una pregunta con respuestas cortas, y las alternativas son pedir solo las fechas, guardar la ruta por correo o ofrecer una lista para comparar agencias. Se prueba una variante cada vez y se mide cuántas personas la usan y cuántas acaban pidiendo propuesta, antes de dejarla fija. <a href="../landing/japon-15-dias-movil/?salida=ver">Ver el pop-up</a>.</p>
+<div class="po">
+<div>
+<p>Quien busca un especialista en Japón suele abrir varias agencias a la vez y se va de la que no le queda clara. En las tres landings hemos puesto un pop-up de salida pensado para retener a esa persona sin molestarla.</p>
+<ul class="po-r"><li><b>Una sola vez</b><span>por visita</span></li><li><b>Solo si ya ha leído un rato</b><span>y no ha empezado el formulario</span></li><li><b>Se cierra fácil</b><span>con un toque o con Escape</span></li></ul>
+<p>En lugar de insistir con un descuento, pregunta qué le frena y responde con claridad a esa duda.</p>
+<div class="po-t"><b>Todavía vamos a ver cuál ponemos.</b> Esta primera versión usa una pregunta con respuestas cortas. Las alternativas: pedir solo las fechas, guardar la ruta por correo u ofrecer una lista para comparar agencias. Se prueba una variante cada vez y se mide cuántas personas la usan y cuántas acaban pidiendo propuesta, antes de dejarla fija.</div>
+<p style="margin:.9rem 0 0"><a class="go" href="../landing/japon-15-dias-movil/?salida=ver">Ver el pop-up en la landing</a></p>
+</div>
+<div class="po-m" role="img" aria-label="Esquema del pop-up: una pregunta sobre qué frena a la persona, con cinco respuestas cortas: precio, confianza, fechas, hablar con alguien o solo estoy mirando."><span class="po-x" aria-hidden="true">&times;</span><b class="po-q">¿Qué te frena?</b><span class="po-s">Elige y te respondemos a eso</span><span class="po-b">Precio</span><span class="po-b">Confianza</span><span class="po-b">Fechas</span><span class="po-b">Hablar con alguien</span><span class="po-b">Solo estoy mirando</span><small class="po-e">Esquema del pop-up</small></div>
+</div>
 </div>
 <details class="cap" id="det-contenido"><summary>Ver contenido, ayudas contextuales y comparación móvil</summary><div class="cap-in"><section id="contenido"><div class="w">
 <span class="eyebrow">Contenido y enlaces</span>
@@ -759,14 +826,14 @@ html[data-rs="175"],html[data-rs="200"]{scroll-padding-top:1rem}
 <h2>En el móvil, el menú y las barras fijas estorban justo cuando el viajero quiere decidir.</h2>
 <p class="lead">Hemos abierto japonal.com con tamaño y comportamiento de móvil (375 × 812) y con un iPhone real, y hemos pasado las mismas mediciones a nuestra demo. Mostramos lo medido y lo que no hemos podido medir.</p>
 <div class="mqf2" style="display:flex;flex-wrap:wrap;gap:1.25rem;align-items:flex-start"><figure class="bloque-img" style="max-width:300px;margin:1.125rem 0"><img src="../assets/propuesta/japonal-menu-iphone-29-nov.jpg" alt="Menú móvil de japonal.com en un iPhone: la barra de Black Friday tapa el final del menú desde la opción Opiniones" width="540" height="1170" loading="lazy" style="width:100%;height:auto;border:1px solid #ddd;border-radius:0.75rem"><figcaption class="peq">Menú de japonal.com en un iPhone con Safari, 29-11-2026, 19:27. La barra de Black Friday queda sobre el menú y tapa las opciones que siguen a «Opiniones».</figcaption></figure><figure class="bloque-img" style="max-width:300px;margin:1.125rem 0"><img src="../assets/propuesta/japonal-menu-iphone-30-nov.jpg" alt="Menú móvil de japonal.com en un iPhone el 30 de noviembre: la barra de Black Friday, con el texto Último día, queda sobre el final del menú, justo debajo del correo de contacto" width="540" height="1170" loading="lazy" style="width:100%;height:auto;border:1px solid #ddd;border-radius:0.75rem"><figcaption class="peq">El mismo menú el 30-11-2026, 9:09. La barra de Black Friday (ahora «Último día») sigue sobre el final del menú y corta lo que hay bajo el correo de contacto.</figcaption></figure></div>
-<div class="mqg"><div class="mqc"><b class="mqt">Contraste del texto del menú</b><div class="mqr"><span class="mql">japonal.com hoy</span><div class="mqb"><i class="mqf bad" style="width:39%"></i></div><strong class="mqn bad">2,7 a 1</strong></div><small class="mqk">La pauta AA pide 4,5 a 1</small><div class="mqr"><span class="mql">Demo de Casiopea</span><div class="mqb"><i class="mqf ok" style="width:100%"></i></div><strong class="mqn ok">7,0 a 1</strong></div><small class="mqk">Supera la pauta</small></div><div class="mqc"><b class="mqt">Zonas táctiles de los botones</b><div class="mqr"><span class="mql">japonal.com hoy</span><div class="mqb"><i class="mqf bad" style="width:95%"></i></div><strong class="mqn bad">42 px</strong></div><small class="mqk">La pauta de referencia pide 44</small><div class="mqr"><span class="mql">Demo de Casiopea</span><div class="mqb"><i class="mqf ok" style="width:100%"></i></div><strong class="mqn ok">44 px o más</strong></div><small class="mqk">Cumple la pauta</small></div><div class="mqc"><b class="mqt">Capas fijas abajo en un artículo</b><div class="mqr"><span class="mql">japonal.com hoy</span><div class="mqb"><i class="mqf bad" style="width:100%"></i></div><strong class="mqn bad">14 %</strong></div><small class="mqk">Del alto de pantalla (113 de 812 px)</small><div class="mqr"><span class="mql">Demo de Casiopea</span><div class="mqb"><i class="mqf ok" style="width:57%"></i></div><strong class="mqn ok">8 %</strong></div><small class="mqk">Una barra de 65 px</small></div><div class="mqc"><b class="mqt">Pantalla tapada con el aviso de cookies</b><div class="mqr"><span class="mql">japonal.com hoy</span><div class="mqb"><i class="mqf bad" style="width:44%"></i></div><strong class="mqn bad">44 %</strong></div><small class="mqk">Aviso de 307 px y barra de 54 px, antes del titular</small><div class="mqr"><span class="mql">Demo de Casiopea</span><div class="mqb"><i class="mqf ok" style="width:0%"></i></div><strong class="mqn ok">No aplica</strong></div><small class="mqk">La demo no usa cookies</small></div></div><p class="peq" style="margin:.5rem 0 1.25rem">Resumen visual de la tabla de abajo. Mediciones del 29-11-2026 en Chromium emulando móvil y con una captura real de iPhone; no se midieron tiempos de carga.</p><div class="tw"><table><thead><tr><th>Prueba en móvil</th><th>japonal.com hoy</th><th>Demo de Casiopea</th></tr></thead><tbody>
-<tr><td>Primera pantalla con el aviso de cookies</td><td>El aviso mide 307 de 812 px y la barra de Black Friday otros 54 px: unos 44 % de la pantalla antes de ver el titular. El panel de detalles ocupa 796 de 812 px y su botón «Solo las necesarias» queda cortado por abajo.</td><td>No aplicable en la demo, que no usa cookies. En la web real el aviso se medirá igual, con la herramienta de consentimiento que se elija.</td></tr>
-<tr><td>Menú abierto: enlaces tapados por otras capas</td><td>La barra de Black Friday y el botón flotante «Diseñad vuestro viaje» quedan por encima del menú. Con el menú desplazado al final, los enlaces a Facebook, Instagram, TikTok y YouTube no se pueden tocar y el teléfono queda medio tapado.</td><td>Ningún enlace tapado al final del desplazamiento (52 enlaces comprobados).</td></tr>
-<tr><td>Contraste del texto del menú</td><td>Gris sobre blanco, unos 2,7 a 1. La pauta de accesibilidad AA pide 4,5 a 1.</td><td>7,0 a 1 el texto secundario y 14,2 a 1 el principal.</td></tr>
-<tr><td>Zonas táctiles</td><td>Los botones de submenú miden 42 × 42 px; la pauta de referencia pide 44.</td><td>Todos de 44 px o más, tras corregir hoy dos enlaces del pie del menú que medían 18 px.</td></tr>
-<tr><td>Capas fijas en la parte baja de un artículo</td><td>Botón flotante y barra de Black Friday juntos: unos 113 px de 812 (14 %).</td><td>Una barra de 65 px (8 %).</td></tr>
-<tr><td>Buscador en móvil</td><td>No hay buscador visible.</td><td>Botón «Buscar» en la cabecera y en el menú; al escribir «ramen» da resultados.</td></tr>
-<tr><td>Desbordes laterales</td><td>Ninguno (375 de 375).</td><td>Ninguno (375 de 375).</td></tr>
+<div class="mqg"><div class="mqc"><b class="mqt">Contraste del texto del menú</b><div class="mqr"><span class="mql">japonal.com hoy</span><div class="mqb"><i class="mqf bad" style="width:39%"></i></div><strong class="mqn bad">2,7 a 1</strong></div><small class="mqk">La pauta AA pide 4,5 a 1</small><div class="mqr"><span class="mql">Demo de Casiopea</span><div class="mqb"><i class="mqf ok" style="width:100%"></i></div><strong class="mqn ok">7,0 a 1</strong></div><small class="mqk">Supera la pauta</small></div><div class="mqc"><b class="mqt">Zonas táctiles de los botones</b><div class="mqr"><span class="mql">japonal.com hoy</span><div class="mqb"><i class="mqf bad" style="width:95%"></i></div><strong class="mqn bad">42 px</strong></div><small class="mqk">La pauta de referencia pide 44</small><div class="mqr"><span class="mql">Demo de Casiopea</span><div class="mqb"><i class="mqf ok" style="width:100%"></i></div><strong class="mqn ok">44 px o más</strong></div><small class="mqk">Cumple la pauta</small></div><div class="mqc"><b class="mqt">Capas fijas abajo en un artículo</b><div class="mqr"><span class="mql">japonal.com hoy</span><div class="mqb"><i class="mqf bad" style="width:100%"></i></div><strong class="mqn bad">14 %</strong></div><small class="mqk">Del alto de pantalla (113 de 812 px)</small><div class="mqr"><span class="mql">Demo de Casiopea</span><div class="mqb"><i class="mqf ok" style="width:57%"></i></div><strong class="mqn ok">8 %</strong></div><small class="mqk">Una barra de 65 px</small></div><div class="mqc"><b class="mqt">Pantalla tapada con el aviso de cookies</b><div class="mqr"><span class="mql">japonal.com hoy</span><div class="mqb"><i class="mqf bad" style="width:44%"></i></div><strong class="mqn bad">44 %</strong></div><small class="mqk">Aviso de 307 px y barra de 54 px, antes del titular</small><div class="mqr"><span class="mql">Demo de Casiopea</span><div class="mqb"><i class="mqf ok" style="width:0%"></i></div><strong class="mqn ok">No aplica</strong></div><small class="mqk">La demo no usa cookies</small></div></div><p class="peq" style="margin:.5rem 0 1.25rem">Resumen visual de la tabla de abajo. Mediciones del 29-11-2026 en Chromium emulando móvil y con una captura real de iPhone; no se midieron tiempos de carga.</p><div class="tw"><table class="cmp"><thead><tr><th>Prueba en móvil</th><th>japonal.com hoy</th><th>Demo de Casiopea</th></tr></thead><tbody>
+<tr><td class="cmp-q">Primera pantalla con el aviso de cookies</td><td class="cmp-h" data-l="japonal.com hoy">El aviso mide 307 de 812 px y la barra de Black Friday otros 54 px: unos 44 % de la pantalla antes de ver el titular. El panel de detalles ocupa 796 de 812 px y su botón «Solo las necesarias» queda cortado por abajo.</td><td class="cmp-d" data-l="Demo de Casiopea">No aplicable en la demo, que no usa cookies. En la web real el aviso se medirá igual, con la herramienta de consentimiento que se elija.</td></tr>
+<tr><td class="cmp-q">Menú abierto: enlaces tapados por otras capas</td><td class="cmp-h" data-l="japonal.com hoy">La barra de Black Friday y el botón flotante «Diseñad vuestro viaje» quedan por encima del menú. Con el menú desplazado al final, los enlaces a Facebook, Instagram, TikTok y YouTube no se pueden tocar y el teléfono queda medio tapado.</td><td class="cmp-d" data-l="Demo de Casiopea">Ningún enlace tapado al final del desplazamiento (52 enlaces comprobados).</td></tr>
+<tr><td class="cmp-q">Contraste del texto del menú</td><td class="cmp-h" data-l="japonal.com hoy">Gris sobre blanco, unos 2,7 a 1. La pauta de accesibilidad AA pide 4,5 a 1.</td><td class="cmp-d" data-l="Demo de Casiopea">7,0 a 1 el texto secundario y 14,2 a 1 el principal.</td></tr>
+<tr><td class="cmp-q">Zonas táctiles</td><td class="cmp-h" data-l="japonal.com hoy">Los botones de submenú miden 42 × 42 px; la pauta de referencia pide 44.</td><td class="cmp-d" data-l="Demo de Casiopea">Todos de 44 px o más, tras corregir hoy dos enlaces del pie del menú que medían 18 px.</td></tr>
+<tr><td class="cmp-q">Capas fijas en la parte baja de un artículo</td><td class="cmp-h" data-l="japonal.com hoy">Botón flotante y barra de Black Friday juntos: unos 113 px de 812 (14 %).</td><td class="cmp-d" data-l="Demo de Casiopea">Una barra de 65 px (8 %).</td></tr>
+<tr><td class="cmp-q">Buscador en móvil</td><td class="cmp-h" data-l="japonal.com hoy">No hay buscador visible.</td><td class="cmp-d" data-l="Demo de Casiopea">Botón «Buscar» en la cabecera y en el menú; al escribir «ramen» da resultados.</td></tr>
+<tr><td class="cmp-q">Desbordes laterales</td><td class="cmp-h" data-l="japonal.com hoy">Ninguno (375 de 375).</td><td class="cmp-d" data-l="Demo de Casiopea">Ninguno (375 de 375).</td></tr>
 </tbody></table></div>
 <p class="peq suave">Puntos débiles de nuestra demo: el menú es largo (52 enlaces, casi dos pantallas más de desplazamiento) y lleva arriba un aviso de demo de 96 px que no iría en la web real. Del formulario solo hemos comprobado el primer paso, y sin enviar nada.</p>
 <div class="hip" role="note" style="margin-top:1.375rem"><strong>Qué no sabemos todavía.</strong> No sabemos cuánta gente se va por esto, y no afirmamos que explique la caída de posicionamiento. Con acceso de lectura a Analytics y a Search Console se podrían medir el rebote y el tiempo de permanencia por tipo de dispositivo y fijar la fecha exacta de la caída, para contrastarla con los cambios de algoritmo de Google y con los cambios hechos en la web. Hasta entonces es una hipótesis que se puede comprobar.</div>
@@ -1142,6 +1209,9 @@ html[data-rs="175"],html[data-rs="200"]{scroll-padding-top:1rem}
 <section id="quienes" class="ch alt"><div class="w">
 <div class="ch-h"><span class="eyebrow"><b>05</b>Casiopea 360</span>
 <h2>Un equipo pequeño. Un solo interlocutor.</h2></div>
+<div class="tr" aria-label="Experiencia en marketing digital"><p class="tr-t"><span>22 años en marketing digital</span></p>
+<div class="tr-g"><div><b>2004</b><span>Empezamos en marketing digital. Llevamos 22 años en ello.</span></div><div><b>De los primeros</b><span>En hacer campañas en AdWords, lo que hoy es Google Ads.</span></div><div><b>+60.000 &euro;/mes</b><span>De inversión en AdWords gestionada para una sola empresa.</span></div></div>
+<p class="tr-f">Os lo contamos con detalle en la primera conversación.</p></div>
 <div class="sueno"><span class="sk" lang="ja" aria-hidden="true">夢</span>
 <span class="eyebrow">Lo que de verdad nos mueve</span>
 <h3>En Casiopea <em>cumplimos los sueños</em> de nuestros clientes.</h3>
@@ -1163,9 +1233,14 @@ html[data-rs="175"],html[data-rs="200"]{scroll-padding-top:1rem}
 <span class="eyebrow">Quiénes somos</span>
 <h2>Quién está detrás.</h2>
 <div class="firma">
-<div><p><b>Ignacio de la Rubia.</b> Durante 20 años fui administrador único y socio mayoritario de Instituto Médico Español Estética Avanzada y Corporación Capilar Dermatológica. Llegamos a tener siete clínicas en Madrid, Barcelona y Sevilla. Me ocupaba de la gestión y, sobre todo, del marketing. Hoy dirijo el marketing de Reformadísimo, una empresa de reformas integrales que opera desde 2012. Esa trayectoria es de gestión y marketing, no de turismo.</p>
-<p>Casiopea 360 es una agencia de marketing digital con cinco personas: posicionamiento, anuncios, diseño, informática y yo. Casiopea 360 es el nombre comercial de AYR Galic Consultants, S.L., CIF B83340430, calle Santiago Cordero 1A, 28029 Madrid.</p></div>
-<div class="card"><h3>Con qué experiencia contáis</h3><p>Trabajos propios del equipo: Reformadísimo, Mi Estela y AMS Cerramientos. Os los enseñaremos en la primera conversación. Y una prueba de capacidad con datos de vuestro mercado: esta propuesta.</p></div>
+<div><p style="margin-top:0"><b>Ignacio de la Rubia.</b> Esta es mi trayectoria, y es de gestión y marketing, no de turismo.</p>
+<ol class="tl">
+<li><b>Desde 2004</b><span>Marketing digital. De los primeros en hacer campañas en AdWords, con más de 60.000 euros al mes gestionados para una sola empresa.</span></li>
+<li><b>Durante 20 años</b><span>Administrador único y socio mayoritario de Instituto Médico Español Estética Avanzada y Corporación Capilar Dermatológica. Llegamos a tener siete clínicas en Madrid, Barcelona y Sevilla. Me ocupaba de la gestión y, sobre todo, del marketing.</span></li>
+<li><b>Hoy</b><span>Dirijo el marketing de Reformadísimo, una empresa de reformas integrales que opera desde 2012, y Casiopea 360.</span></li>
+</ol>
+<p class="peq suave">Casiopea 360 es una agencia de marketing digital con cinco personas: posicionamiento, anuncios, diseño, informática y yo. Es el nombre comercial de AYR Galic Consultants, S.L., CIF B83340430, calle Santiago Cordero 1A, 28029 Madrid.</p></div>
+<div class="card"><h3>Con qué experiencia contáis</h3><p><b>22 años de marketing digital, desde 2004.</b> Trabajos propios del equipo: Reformadísimo, Mi Estela y AMS Cerramientos. Os los enseñaremos en la primera conversación. Y una prueba de capacidad con datos de vuestro mercado: esta propuesta.</p></div>
 </div></div></section></div></details><details class="cap" id="det-alternativa"><summary>Ver alcance y costes comparados</summary><div class="cap-in"><section id="alternativa"><div class="w">
 <span class="eyebrow">Una alternativa a contratar</span>
 <h2>Comparad dos maneras de ampliar vuestra capacidad de marketing.</h2>
