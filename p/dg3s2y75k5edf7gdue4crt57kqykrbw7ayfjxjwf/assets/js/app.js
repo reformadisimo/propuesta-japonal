@@ -5,6 +5,10 @@ import { ctx } from './ctx.js';
 import { iniciarGlobales, alPintarRuta, pintarDock, cerrarCapas, restaurarRetorno, abrirBusqueda, CANALES, ic } from './globales.js';
 
 import './dlg-x.js';
+import { aplicarSeo } from './seo.js';
+import { selloH1 } from './sello-h1.js';
+import { cierreContacto } from './cierre-contacto.js';
+const SELLOS = { 'descubre-tu-viaje': '夢', 'encuentra-tu-ruta': '道', 'experiencias-japon': '験', 'como-moverte-por-japon': '車', 'disenad-vuestro-viaje': '旅', 'opiniones': '声', 'como-trabajamos': '導', 'japon-viajes': '旅', 'seleccion/tokio-a-tu-gusto': '東' };
 import './aparece-jp.js';
 import './efectos-jp.js';
 import './vidilla-jp.js';
@@ -456,7 +460,7 @@ function ligarHome() {
 }
 
 function vistaNoEncontrada() {
-  return `<section class="sec"><div class="w" style="max-width:720px"><p class="ante">Error 404</p><h1>Esta página no existe en la demo.</h1><p class="lead">Es posible que el enlace sea antiguo. Vuelve a la portada o explora las rutas.</p><p><a class="btn" href="${href()}">Ir a la portada</a> <a class="enlace" style="margin-left:12px" href="${href('japon-viajes/')}">Explorar las rutas</a></p></div></section>`;
+  return `<section class="sec"><div class="w" style="max-width:720px"><p class="ante">Error 404</p><h1>Parece que te has desviado del camino.</h1><p class="lead">Esta página no existe en la demo, o el enlace es antiguo. Vuelve a la portada o mira las rutas: seguro que alguna te lleva a buen puerto.</p><p><a class="btn" href="${href()}">Ir a la portada</a> <a class="enlace" style="margin-left:12px" href="${href('japon-viajes/')}">Explorar las rutas</a></p></div></section>`;
 }
 
 const FICHAS = { 'japon-viajes/japon-al-completo': 'completo', 'japon-viajes/esencias-de-japon': 'esencias', 'viaje-a-japon-de-12-dias': 'imprescindible', 'luna-de-miel-en-japon': 'luna' };
@@ -533,7 +537,7 @@ export async function pintarRuta({ restaurar = false } = {}) {
   else html = vistaNoEncontrada(), titulo = 'Página no encontrada | Japonal';
   main.innerHTML = html; document.body.classList.remove('cargando'); ordenarTitulos(main); document.title = (titulo || 'Japonal') + (titulo && titulo.includes('Demo') ? '' : '');
   $$('.nav a.nl').forEach((a) => { const r = a.dataset.r.replace(/\/$/, ''); if (p === r || p.startsWith(r + '/') && r !== '') a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  if (post) post(); ordenarTitulos(main); migasGlobales(main, p); alPintarRuta();
+  if (post) post(); ordenarTitulos(main); migasGlobales(main, p); alPintarRuta(); aplicarSeo(main, document.title, p); if (SELLOS[p]) selloH1(main, SELLOS[p]); if (document.title.startsWith('Página no encontrada')) selloH1(main, '迷'); if (p === 'descubre-tu-viaje' || p === 'encuentra-tu-ruta') cierreContacto(main, BASE, '¿Prefieres que lo preparemos nosotros?', 'Cuéntanos tu idea y te proponemos una ruta. Sin compromiso y sin datos de contacto hasta el final.');
   const y = history.state && history.state.y;
   if (restaurar) window.scrollTo(0, y || 0);
   else if (location.hash && $(location.hash)) { const t = $(location.hash); t.scrollIntoView(); if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }
