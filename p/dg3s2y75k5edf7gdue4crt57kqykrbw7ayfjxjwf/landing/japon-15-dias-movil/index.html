@@ -1055,14 +1055,6 @@ const st=document.createElement('style');st.textContent='@keyframes kn-in{from{o
 (()=>{'use strict';
 const $=(x,r=document)=>r.querySelector(x);
 const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const dar=(ojo)=>'<svg viewBox="0 0 104 116" aria-hidden="true"><ellipse cx="52" cy="66" rx="44" ry="46" fill="#A83A2A"/><ellipse cx="52" cy="50" rx="30" ry="25" fill="#FBF6EE"/><path d="M26 34Q38 22 48 32M78 34Q66 22 56 32" stroke="#2a1f1a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="39" cy="46" r="9" fill="#fff" stroke="#2a1f1a" stroke-width="1.5"/><circle cx="65" cy="46" r="9" fill="#fff" stroke="#2a1f1a" stroke-width="1.5"/>'+(ojo?'<circle class="ojo" cx="65" cy="46" r="5.5" fill="#2a1f1a"/>':'')+'<path d="M36 62Q52 70 68 62" stroke="#2a1f1a" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M30 64Q40 76 52 68Q64 76 74 64" stroke="#2a1f1a" stroke-width="1.5" fill="none"/><rect x="34" y="82" width="36" height="30" rx="8" fill="#FBF6EE" opacity=".95"/><text class="fk" x="52" y="106" text-anchor="middle" fill="#A83A2A" lang="ja">福</text></svg>';
-const caja=(ojo,t,sub)=>{const d=document.createElement('div');d.className='dar'+(ojo?' pinta':'');d.innerHTML='<span class="bg" lang="ja" aria-hidden="true">願</span>'+dar(ojo)+'<div><b>'+t+'</b><small>'+sub+'</small></div>';return d};
-const st3=$('#st3'),h3=st3&&st3.querySelector('h3');
-if(h3)h3.after(caja(false,'Tu viaje espera su primer ojo','En Japón, el Daruma recibe un ojo al hacer un deseo. Al terminar, el viaje ya tiene el suyo.'));
-const res=$('#res');
-if(res){const ey=res.querySelector('.ey');let d=null;
- const poner=()=>{if(d)d.remove();d=caja(true,'Primer ojo pintado','El otro, cuando vuelvas de Japón.');(res.querySelector('#r-t')||ey).after(d)};
- new MutationObserver(()=>{if(!res.hidden)poner()}).observe(res,{attributes:true,attributeFilter:['hidden']})}
 /* omikuji */
 const jpc=$('.jpc');
 if(jpc){const FOR=[
@@ -1077,16 +1069,7 @@ if(jpc){const FOR=[
  '<div class="escena"><svg class="cil" id="om-cil" viewBox="0 0 70 130" aria-hidden="true"><rect x="14" y="30" width="42" height="92" rx="6" fill="#B8892D"/><rect x="14" y="30" width="42" height="10" rx="3" fill="#8f6a1f"/><path d="M14 62H56M14 92H56" stroke="#8f6a1f" stroke-width="2"/><rect x="22" y="6" width="4" height="40" fill="#e9d3a2"/><rect x="31" y="2" width="4" height="44" fill="#e9d3a2"/><rect x="40" y="9" width="4" height="37" fill="#e9d3a2"/><text x="35" y="108" text-anchor="middle" font-size="16" fill="#fff" font-weight="700" lang="ja">籤</text></svg>'+
  '<div class="pap" id="om-pap" role="status" aria-live="polite"><span class="sl" lang="ja" aria-hidden="true">吉</span><small>Tu omikuji</small><p id="om-t"></p></div></div>'+
  '<div class="acc"><button type="button" class="btn" id="om-b">Sacar mi omikuji</button><button type="button" class="btn sec" id="om-u" hidden>Diseñar mi viaje con esta idea</button></div>';
- const R=document.createElement('div');R.className='regs';
- const D=document.createElement('div');D.className='drc';
- D.innerHTML='<span class="bgk" lang="ja" aria-hidden="true">願</span><span class="ey">Un regalo para tu viaje</span><h3>Pinta el primer ojo de tu viaje</h3><p class="lead" id="dr-p" style="margin-bottom:0">En Japón, el Daruma recibe un ojo al hacer un deseo. Pinta el primero y pide el tuyo.</p>'+
-  '<div class="escena" id="dr-esc"><div class="dar2" id="dr-fig">'+dar(false)+'</div></div>'+
-  '<div class="acc"><button type="button" class="btn" id="dr-b">Pintar el primer ojo</button><button type="button" class="btn sec" id="dr-u" hidden>Diseñar mi viaje con este deseo</button></div>';
- const regs0=$('.regs');regs0.replaceWith(jpc);
- jpc.before(R);R.append(D,o);
- const fig=$('#dr-fig'),db=$('#dr-b'),du=$('#dr-u');
- db.onclick=()=>{fig.innerHTML=dar(true);fig.classList.remove('pinta');void fig.offsetWidth;fig.classList.add('pinta');$('#dr-p').textContent='Deseo hecho. El otro ojo, cuando vuelvas de Japón.';du.hidden=false;db.hidden=true};
- du.onclick=()=>{const f=document.getElementById('preferencias');if(f)f.scrollIntoView({behavior:quieto?'auto':'smooth',block:'start'})};
+ jpc.after(o);
  const cil=$('#om-cil'),pap=$('#om-pap'),b=$('#om-b'),u=$('#om-u');let n=-1,ab=false;
  const sacar=()=>{n=(n+1+Math.floor(Math.random()*(FOR.length-1)))%FOR.length;$('#om-t').textContent=FOR[n][1];cil.style.display='none';pap.classList.remove('on');void pap.offsetWidth;pap.classList.add('on');u.hidden=false;b.textContent='Sacar otro';ab=true};
  b.onclick=()=>{if(quieto){sacar();return}cil.style.display='';cil.classList.remove('sac');void cil.offsetWidth;cil.classList.add('sac');setTimeout(sacar,750)};

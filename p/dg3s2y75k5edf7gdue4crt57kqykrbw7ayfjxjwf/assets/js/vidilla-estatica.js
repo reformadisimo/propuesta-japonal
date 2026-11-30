@@ -52,7 +52,7 @@
   }
   function armarGk(s, g) { if (io) { s.classList.add('ve-pre'); io.observe(s); } else s.classList.add('ve-on'); }
 
-  var CAJAS = '.card, .panel, .tw, .cifra, .hip, .plat, .caja, .tarj, .disc>div, .stat3>*, .plats>*, .demos>*, .fase3>*, .tres>*';
+  var CAJAS = '.card, .panel, .tw, .cifra, .hip, .plat, .caja, .tarj, .sueno, .disc>div, .stat3>*, .plats>*, .demos>*, .fase3>*, .tres>*';
   function cajas() {
     var cand = [].slice.call(d.querySelectorAll(CAJAS)).filter(function (e) { return !e.dataset.vec && !e.closest('dialog,[hidden],.hero-in,header,nav') && e.getBoundingClientRect().width > 150 && e.getBoundingClientRect().height > 90 && e.textContent.trim().length > 0; });
     var set = new Set(cand);

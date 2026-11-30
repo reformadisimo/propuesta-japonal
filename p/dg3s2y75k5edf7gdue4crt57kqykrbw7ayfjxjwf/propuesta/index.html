@@ -384,6 +384,16 @@ html.w700[data-rs="150"] .nv nav,html.w700[data-rs="175"] .nv nav,html.w700[data
 main{overflow-wrap:anywhere}
 main .hb b,main .hr b,main .hero-dato b,main a.go,main .pend{overflow-wrap:anywhere;word-break:break-word}
 html[data-rs="175"],html[data-rs="200"]{scroll-padding-top:1rem}
+
+.sueno{position:relative;overflow:hidden;margin:1.5rem 0 1.25rem;border-radius:1.75rem;background:linear-gradient(135deg,#16212F,#2a3d57);color:#fff;padding:clamp(1.75rem,4vw,3rem);isolation:isolate}
+.sueno .sk{position:absolute;right:2%;top:50%;translate:0 -50%;z-index:-1;font:700 clamp(10rem,24vw,19rem)/1 "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color:#FFB48A;opacity:.12;pointer-events:none;user-select:none}
+.sueno .eyebrow{color:#FFB48A}
+.sueno h3{color:#fff;font-size:clamp(1.625rem,3.6vw,2.625rem);line-height:1.15;margin:0 0 1rem;max-width:20ch}
+.sueno h3 em{font-style:normal;color:#FFB48A}
+.sueno p{color:#E8EDF4;font-size:clamp(1.0625rem,1.6vw,1.25rem);line-height:1.55;max-width:46rem;margin:0 0 1rem}
+.sueno .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0}
+.sueno .chips span{padding:.45rem .9rem;border:1.5px solid rgba(255,180,138,.6);border-radius:999px;font-weight:700;font-size:.9375rem;color:#fff}
+@media(max-width:700px){.sueno .sk{right:-8%}}
 </style>
 <script>try{var r=JSON.parse(localStorage.getItem("japonal.propuesta.reading.v1")||"{}");if([100,125,150,175,200].indexOf(+r.s)>-1)document.documentElement.dataset.rs=r.s;if(r.c)document.documentElement.dataset.cm="1"}catch(e){}</script>
 <link rel="stylesheet" href="../assets/css/vidilla-estatica.css">
@@ -1054,6 +1064,12 @@ html[data-rs="175"],html[data-rs="200"]{scroll-padding-top:1rem}
 <section id="quienes" class="ch alt"><div class="w">
 <div class="ch-h"><span class="eyebrow"><b>05</b>Casiopea 360</span>
 <h2>Un equipo pequeño. Un solo interlocutor.</h2></div>
+<div class="sueno"><span class="sk" lang="ja" aria-hidden="true">夢</span>
+<span class="eyebrow">Lo que de verdad nos mueve</span>
+<h3>En Casiopea <em>cumplimos los sueños</em> de nuestros clientes.</h3>
+<p>¿Hay una landing, una app o una herramienta con la que habéis soñado y que nadie ha sabido llevar a la realidad? Nuestro equipo de diseño creativo y de programación la estudia con vosotros y la construye. Si algo no es viable, os lo decimos con franqueza antes de empezar.</p>
+<p class="chips" aria-label="Lo que construimos"><span>Landings a medida</span><span>Apps</span><span>Herramientas propias</span><span>Ideas que nadie hizo realidad</span></p>
+</div>
 <div class="dos">
 <div><h3>Quién os acompañaría</h3><p>Equipo de cinco personas: posicionamiento, anuncios, diseño, informática y dirección. Un interlocutor y ocho frentes coordinados.</p></div>
 <div><h3>Pruebas de experiencia</h3><p>Trabajos propios del equipo, de otros sectores, que os enseñaremos en la primera conversación. No son resultados de Japonal ni se pueden extrapolar sin más.</p><p class="refs"><a class="go" href="https://www.reformadisimo.es" rel="noopener">Reformadísimo</a><a class="go" href="https://miestela.app" rel="noopener">Mi Estela</a><a class="go" href="https://www.amscerramientos.es" rel="noopener">AMS Cerramientos</a></p></div>
