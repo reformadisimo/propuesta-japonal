@@ -1810,3 +1810,11 @@ dialog.gpanel{overflow-x:clip}
 .cx-vc h3{margin:12px 0 6px}.cx-vc p{margin:0}.cx-vk{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#a83a2a;color:#fff;font:700 30px var(--f-tit)}
 .cx-vc:nth-child(2) .cx-vk{background:#1f2a44}.cx-vc:nth-child(3) .cx-vk{background:#b4521f}
 .cx-vc .vd-k,.cx-s .vd-k{display:none}
+.contacto-g{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))!important;gap:14px!important;margin:20px 0!important}
+.contacto-g .gp-b{flex-direction:column;align-items:flex-start;gap:14px;min-height:150px;padding:20px;border:1.5px solid var(--linea);border-top:5px solid #a83a2a;border-radius:16px;background:var(--card);width:100%;text-align:left}
+.contacto-g li:nth-child(2) .gp-b{border-top-color:#1f2a44}.contacto-g li:nth-child(3) .gp-b{border-top-color:#2f7d4f}
+.contacto-g .gp-b svg{width:46px!important;height:46px!important;padding:11px;border-radius:14px;background:#a83a2a;color:#fff;stroke:#fff;box-sizing:border-box}
+.contacto-g li:nth-child(2) .gp-b svg{background:#1f2a44}.contacto-g li:nth-child(3) .gp-b svg{background:#2f7d4f}
+.contacto-g .gp-b b{font-size:19px;display:block}.contacto-g .gp-b small{font-size:15px;color:var(--suave)}
+.contacto-g .gp-b:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(31,42,68,.12)}
+.contacto-g~.horario{background:#1f2a44;color:#fff;border-radius:16px;padding:18px 22px}.contacto-g~.horario b{color:#ffb08a;letter-spacing:.06em;text-transform:uppercase;font-size:13px}.contacto-g~.horario li{margin:4px 0}
