@@ -23,12 +23,12 @@ function origen(req) {
   const robot = /bot|crawl|spider|preview|linkedin|facebookexternalhit|slack|whatsapp|headless/i.test(ua) ? '\nPosible robot o vista previa de enlace' : '';
   return 'Desde: ' + (clean(ciudad, 60) || 'ciudad desconocida') + (pais ? ' (' + clean(pais, 4) + ')' : '') + ' | Dispositivo: ' + disp + robot;
 }
-/* Exclusion de Ig: no avisar de visitas desde un iPhone en Madrid (o de las ciudades de AVISO_IGNORAR_CIUDADES, separadas por comas, con iPhone). */
+/* Exclusion de Ig: no avisar de visitas desde un iPhone en Madrid, Villalbilla o Colmenar Viejo (o de las ciudades de AVISO_IGNORAR_CIUDADES, separadas por comas, con iPhone). */
 function esIg(req) {
   const h = req.headers || {};
   let c = ''; try { c = decodeURIComponent(h['x-vercel-ip-city'] || ''); } catch (e) {}
   c = c.toLowerCase();
-  const lista = ['madrid'].concat(String(process.env.AVISO_IGNORAR_CIUDADES || '').toLowerCase().split(',').map(function (x) { return x.trim(); }).filter(Boolean));
+  const lista = ['madrid', 'villalbilla', 'colmenar viejo'].concat(String(process.env.AVISO_IGNORAR_CIUDADES || '').toLowerCase().split(',').map(function (x) { return x.trim(); }).filter(Boolean));
   return /iPhone/.test(String(h['user-agent'] || '')) && lista.indexOf(c) >= 0;
 }
 module.exports = async (req, res) => {
