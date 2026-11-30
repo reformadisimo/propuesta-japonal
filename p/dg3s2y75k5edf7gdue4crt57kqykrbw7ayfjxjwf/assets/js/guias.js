@@ -249,7 +249,7 @@ export function blogHome() {
   return `<section class="sec blog-home" id="blog" style="border-top:1px solid var(--linea)"><div class="w">
     <p class="ante">Blog y guías</p><h2>Guías para preparar tu viaje a Japón</h2>
     <p class="lead">${ARTICULOS.length} guías para decidir mejor: qué ver, cuándo ir, cómo comer y cómo moverte.</p>
-    <ul class="gfam" style="margin-top:20px">${FAMILIAS.map((x) => `<li><a class="gfam-a" href="${href('viajar-a-japon/')}#fam-${x.id}"><b>${x.t}</b><small>${x.sub}</small></a></li>`).join('')}</ul>
+    <ul class="gfam" style="margin-top:20px">${FAMILIAS.map((x) => `<li><a class="gfam-a gfam-f" href="${href('viajar-a-japon/')}#fam-${x.id}"><img src="${new URL('../img/f/' + FOTO_FAM[x.id] + '-640.webp', import.meta.url).href}" alt="" loading="lazy" width="640" height="400"><span class="gfam-c"><b>${x.t}</b><small>${x.sub}</small></span></a></li>`).join('')}</ul>
     ${tarjetaJR()}
     <ul class="gl gl3">${dest.map((a) => tarjeta(a)).join('')}</ul>
     <p class="acciones"><a class="btn" href="${href('viajar-a-japon/')}">Ver todas las guías</a><a class="btn sec2" href="${href('blog-viajes-japon/')}">Abrir el cuaderno de viaje</a></p>
