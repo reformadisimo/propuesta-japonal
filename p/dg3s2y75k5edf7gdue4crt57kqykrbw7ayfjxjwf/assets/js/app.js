@@ -180,7 +180,7 @@ function vistaHome() {
       <p class="peq hero-nota" style="margin:0;opacity:.85">El importe final depende de las fechas, los alojamientos y los servicios de tu propuesta.</p>
       <p class="credito">Imagen de archivo, no es de Japonal.</p>
     </div>
-    <div class="miy-hero"><p class="miy-bub">¿Hablamos de tu viaje?</p><img src="${BASE}assets/img/miyako/cuerpo.webp" width="395" height="433" alt="Miyako, la especialista de Japonal, saludando con un guiño" loading="eager"></div>
+    <div class="miy-hero"><img src="${BASE}assets/img/miyako/cuerpo.webp" width="395" height="433" alt="Miyako, la especialista de Japonal, saludando con un guiño" loading="eager"></div>
   </section>
   <section class="momento" aria-labelledby="mom-t"><div class="w"><h2 id="mom-t">¿En qué momento estás?</h2><div class="mom-g"><a class="mom" href="${href('descubre-tu-viaje/')}"><strong>Voy a viajar</strong><span>Test, rutas y guías.</span></a><a class="mom" href="${href('japon-en-el-bolsillo/')}"><strong>Ya estoy en Japón</strong><span>Comer, moverte y pedir ayuda.</span></a></div></div></section>
   <div class="franja"><div class="w"><ul><li>${icono('ruta')}Ruta a medida</li><li>${icono('kit')}Kit de viaje</li><li>${icono('tokio')}Equipo en Tokio</li></ul></div></div>
