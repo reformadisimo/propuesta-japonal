@@ -1410,20 +1410,37 @@ if(ys&&yp){function pon(i){$$('button',ys).forEach(function(b,k){b.setAttribute(
 .sx-bk{display:inline-block;margin:0 0 10px;background:none;border:0;color:var(--sec);font:.88rem var(--sans);text-decoration:underline;cursor:pointer;padding:0}
 @keyframes sxcae{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}8%{opacity:.9}100%{transform:translate3d(var(--dx),110vh,0) rotate(var(--rot));opacity:.7}}
 @media(prefers-reduced-motion:no-preference){.sx{animation:sxin .35s ease both}@keyframes sxin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
+
+.sx h2 em{font-style:normal;background:linear-gradient(transparent 62%,#f4c9c0 62%);padding:0 2px}
+.sx-ch{gap:10px}
+.sx-ch button{display:flex!important;align-items:center;gap:12px;padding:14px 14px!important;border:2px solid var(--borde)!important;border-radius:14px!important;box-shadow:0 2px 0 rgba(26,43,50,.06);font-size:1.02rem!important}
+.sx-ch button span{flex:1}
+.sx-k{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#f8e1da;color:var(--acento);font:700 22px/1 var(--jp);font-style:normal;transition:background .2s,color .2s,transform .2s}
+.sx-o{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #c9b8b2;transition:all .2s;position:relative}
+.sx-ch button:hover,.sx-ch button:focus-visible{border-color:var(--acento)!important;background:#fff6f3!important;transform:translateX(0) scale(1.015)!important;box-shadow:0 6px 16px rgba(167,58,41,.18)}
+.sx-ch button:hover .sx-k,.sx-ch button:focus-visible .sx-k{background:var(--acento);color:#fff;transform:rotate(-6deg)}
+.sx-ch button:hover .sx-o,.sx-ch button:focus-visible .sx-o{border-color:var(--acento);background:radial-gradient(circle,var(--acento) 0 5px,#fff 6px)}
+@media(prefers-reduced-motion:no-preference){
+.sx-ch button{opacity:0;animation:sxop .5s cubic-bezier(.2,1.2,.4,1) forwards}
+.sx-ch button:nth-child(1){animation-delay:.35s}.sx-ch button:nth-child(2){animation-delay:.7s}.sx-ch button:nth-child(3){animation-delay:1.05s}.sx-ch button:nth-child(4){animation-delay:1.4s}.sx-ch button:nth-child(5){animation-delay:1.75s}
+@keyframes sxop{0%{opacity:0;transform:translateX(-34px) scale(.96)}70%{opacity:1;transform:translateX(5px)}100%{opacity:1;transform:none}}
+.sx-ch button:nth-child(1) .sx-o{animation:sxlat 2s ease-in-out 2.3s 3}
+@keyframes sxlat{0%,100%{box-shadow:0 0 0 0 rgba(167,58,41,.45)}50%{box-shadow:0 0 0 8px rgba(167,58,41,0)}}}
+@media(prefers-reduced-motion:reduce){.sx-ch button{opacity:1}}
 </style>
 <div class="sx-ov" id="sx-ov" role="dialog" aria-modal="true" aria-labelledby="sx-t" hidden>
  <div class="sx">
   <span class="sx-kj" aria-hidden="true">迷</span>
   <button type="button" class="sx-x" id="sx-x" aria-label="Cerrar">&times;</button>
   <div id="sx-p1">
-   <h2 id="sx-t">Antes de irte: ¿qué te falta para decidirte?</h2>
+   <h2 id="sx-t">Antes de irte: ¿qué te falta para <em>decidirte</em>?</h2>
    <p>Estás comparando, y es lo sensato. Dinos qué te frena y te contestamos con claridad, sin compromiso.</p>
    <div class="sx-ch" id="sx-ch">
-    <button type="button" data-k="precio">Quiero comparar precios</button>
-    <button type="button" data-k="fiar">No sé si sois lo que busco</button>
-    <button type="button" data-k="fechas">Aún no tengo fechas ni ruta</button>
-    <button type="button" data-k="persona">Prefiero hablar con una persona</button>
-    <button type="button" data-k="mirar">Solo estoy mirando</button>
+    <button type="button" data-k="precio"><i class="sx-k" aria-hidden="true">円</i><span>Quiero comparar precios</span><i class="sx-o" aria-hidden="true"></i></button>
+    <button type="button" data-k="fiar"><i class="sx-k" aria-hidden="true">信</i><span>No sé si sois lo que busco</span><i class="sx-o" aria-hidden="true"></i></button>
+    <button type="button" data-k="fechas"><i class="sx-k" aria-hidden="true">暦</i><span>Aún no tengo fechas ni ruta</span><i class="sx-o" aria-hidden="true"></i></button>
+    <button type="button" data-k="persona"><i class="sx-k" aria-hidden="true">話</i><span>Prefiero hablar con una persona</span><i class="sx-o" aria-hidden="true"></i></button>
+    <button type="button" data-k="mirar"><i class="sx-k" aria-hidden="true">見</i><span>Solo estoy mirando</span><i class="sx-o" aria-hidden="true"></i></button>
    </div>
   </div>
   <div id="sx-p2" hidden>
@@ -1447,7 +1464,7 @@ fechas:['No hace falta tenerlo claro','Cuéntanos solo lo que sabes: unas fechas
 persona:['Habla con alguien, sin compromiso','Si lo prefieres, escríbenos o llámanos y te contesta una persona que conoce Japón.','Llamar a Japonal'],
 mirar:['Perfecto, sigue mirando','Cuando quieras, aquí seguimos. Si te sirve, empieza por tus preferencias: no pedimos contacto hasta el final.','Seguir con mi idea']};
 var D={precio:'#incluye',fiar:'#opiniones',fechas:'#preferencias',persona:'tel:+34604560992',mirar:'#preferencias'};
-function abrir(f){if(!f&&(visto||tocado))return;try{sessionStorage.setItem('jp-salida','1')}catch(e){}visto=true;prev=document.activeElement;ov.hidden=false;petalos();document.getElementById('sx-ch').querySelector('button').focus();ev('salida_popup_visto')}
+function abrir(f){if(!f&&(visto||tocado))return;try{sessionStorage.setItem('jp-salida','1')}catch(e){}visto=true;prev=document.activeElement;ov.hidden=false;petalos();var bx=ov.querySelector('.sx');bx.setAttribute('tabindex','-1');bx.style.outline='none';bx.focus();ev('salida_popup_visto')}
 function cerrar(c){ov.hidden=true;quitarP();ev('salida_popup_cierre',{como:c});try{prev&&prev.focus&&prev.focus()}catch(e){}}
 document.getElementById('sx-x').onclick=function(){cerrar('x')};
 document.getElementById('sx-no').onclick=function(){cerrar('no')};
