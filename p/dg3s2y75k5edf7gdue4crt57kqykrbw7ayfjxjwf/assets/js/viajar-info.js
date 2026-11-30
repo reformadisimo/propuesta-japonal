@@ -3,6 +3,8 @@
    cambian por entidad y fecha. Sin enlaces salientes (fuentes como texto). Textos pendientes de validar por el equipo de Japonal. */
 import { esc, href } from './util.js';
 
+const guFoto = (k, alt) => `<figure class="gu-foto"><img src="${new URL('../img/f/' + k + '-640.webp', import.meta.url).href}" srcset="${new URL('../img/f/' + k + '-640.webp', import.meta.url).href} 640w, ${new URL('../img/f/' + k + '.webp', import.meta.url).href} 1400w" sizes="(max-width:900px) 100vw, 900px" alt="${alt} (imagen de archivo)" width="900" height="300" loading="lazy"></figure><style>.gu-foto{margin:0 0 18px}.gu-foto img{display:block;width:100%;height:clamp(150px,26vw,300px);object-fit:cover;border-radius:16px}</style>`;
+
 const migas = (t) => `<nav class="migas" aria-label="Migas de pan"><a href="${href()}">Inicio</a> › <a href="${href('viajar-a-japon/')}">Blog y guías</a> › <span aria-current="page">${esc(t)}</span></nav>`;
 const aviso = '<p class="aviso-demo" role="note"><strong>Demo.</strong> Texto de muestra con datos consultados el 29 de noviembre de 2026 en las fuentes del final. Pendiente de validar con el equipo de Japonal antes de publicar. Confirma los datos antes de viajar.</p>';
 const fuentes = (l) => `<h2 id="fuentes" style="scroll-margin-top:90px">Fuentes</h2><ul class="peq suave">${l.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>`;
@@ -11,7 +13,7 @@ const tarj = (t, d) => `<div class="tl-c"><h3>${esc(t)}</h3><p class="suave">${d
 
 export function vistaIdioma() {
   const html = `<section class="sec"><div class="w" style="max-width:900px">${migas('¿Qué idioma se habla en Japón?')}
-    <p class="ante">Guía de ejemplo</p><h1>¿Qué idioma se habla en Japón y se puede viajar sin saber japonés?</h1>
+    ${guFoto('asakusa', 'Calle de Asakusa, en Tokio')}<p class="ante">Guía de ejemplo</p><h1>¿Qué idioma se habla en Japón y se puede viajar sin saber japonés?</h1>
     <p class="lead">Se habla japonés. Se puede viajar sin saberlo, sobre todo por las rutas más turísticas, si llevas algo de preparación y sabes cuándo pedir ayuda.</p>${aviso}
     <h2 id="que-esperar" style="scroll-margin-top:90px">Qué esperar</h2>
     <div class="tl-rejilla">
@@ -36,7 +38,7 @@ export function vistaIdioma() {
 
 export function vistaDinero() {
   const html = `<section class="sec"><div class="w" style="max-width:900px">${migas('Dinero en Japón')}
-    <p class="ante">Guía de ejemplo</p><h1>Dinero en Japón: efectivo, tarjeta y cajeros</h1>
+    ${guFoto('shinjuku', 'Shinjuku, en Tokio')}<p class="ante">Guía de ejemplo</p><h1>Dinero en Japón: efectivo, tarjeta y cajeros</h1>
     <p class="lead">Lo más práctico es combinar tarjeta y algo de efectivo. Aquí tienes cómo pensarlo antes de salir y qué hacer al llegar.</p>${aviso}
     <h2 id="que-llevar" style="scroll-margin-top:90px">Qué llevar</h2>
     <div class="tl-rejilla">
@@ -74,7 +76,7 @@ const PF = [
 
 export function vistaPreguntas() {
   const html = `<section class="sec"><div class="w" style="max-width:900px">${migas('Preguntas frecuentes')}
-    <p class="ante">Guía de ejemplo</p><h1>Preguntas frecuentes para viajar a Japón</h1>
+    ${guFoto('kioto-yasaka', 'Calle de Yasaka, en Kioto')}<p class="ante">Guía de ejemplo</p><h1>Preguntas frecuentes para viajar a Japón</h1>
     <p class="lead">Las dudas que suelen aparecer al empezar, con respuesta corta y la guía donde seguir.</p>${aviso}
     <div class="faq">${PF.map(([q, a, l], i) => `<details${i === 0 ? ' open' : ''}><summary><h2 style="display:inline;font-size:inherit">${esc(q)}</h2></summary><p>${esc(a)}</p><p class="peq">${l.map(([t, r]) => `<a href="${href(r)}">${esc(t)}</a>`).join(' · ')}</p></details>`).join('')}</div>
     <p>¿No encuentras la tuya? Escríbenos desde <a href="${href('contacto/')}">contacto</a> y la respondemos.</p>

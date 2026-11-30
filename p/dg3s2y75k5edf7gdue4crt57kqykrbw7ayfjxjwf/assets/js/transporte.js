@@ -2,6 +2,8 @@
    Datos de fuentes citadas al pie, consultadas el 29-11-2026. Sin enlaces salientes: fuentes como texto. */
 import { esc, href, $, $$ } from './util.js';
 
+const guFoto = (k, alt) => `<figure class="gu-foto"><img src="${new URL('../img/f/' + k + '-640.webp', import.meta.url).href}" srcset="${new URL('../img/f/' + k + '-640.webp', import.meta.url).href} 640w, ${new URL('../img/f/' + k + '.webp', import.meta.url).href} 1400w" sizes="(max-width:900px) 100vw, 900px" alt="${alt} (imagen de archivo)" width="900" height="300" loading="lazy"></figure><style>.gu-foto{margin:0 0 18px}.gu-foto img{display:block;width:100%;height:clamp(150px,26vw,300px);object-fit:cover;border-radius:16px}</style>`;
+
 const ACC = 'var(--accion,#c0392b)';
 const svg = (alt, cuerpo) => `<svg class="tp-svg" viewBox="0 0 320 170" role="img" aria-label="${esc(alt)}" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="170" rx="16" fill="#f4efe6"/>${cuerpo}</svg>`;
 const suelo = '<rect x="0" y="140" width="320" height="30" fill="#e3dccd"/>';
@@ -109,7 +111,7 @@ export function vistaTransporte() {
   const h = (location.hash || '').replace('#', ''); if (TABS.some((t) => t.id === h)) { E.tab = h; E.paso = 0; }
   const html = `<section class="sec tp"><div class="w" style="max-width:900px">
     <nav class="migas" aria-label="Migas de pan"><a href="${href()}">Inicio</a> › <a href="${href('viajar-a-japon/')}">Blog y guías</a> › <span aria-current="page">Cómo moverte por Japón</span></nav>
-    <p class="ante">Guía de ejemplo</p><h1>Cómo moverte por Japón, paso a paso</h1>
+    ${guFoto('osaka', 'Osaka de noche')}<p class="ante">Guía de ejemplo</p><h1>Cómo moverte por Japón, paso a paso</h1>
     <p class="lead">Tarjeta IC, tren, metro, autobús, taxi y Shinkansen explicados sin tecnicismos y con dibujos.</p>
     <p class="aviso-demo" role="note"><strong>Demo.</strong> Información consultada el 29 de noviembre de 2026 en las fuentes del final. Precios y condiciones cambian: confírmalos antes de viajar. Los dibujos son ilustraciones propias; no son planos ni fotografías.</p>
     <div class="jc-tabs tp-tabs" role="tablist" aria-label="Medio de transporte">${TABS.map((t) => `<button type="button" role="tab" class="jc-tab" id="tp-t-${t.id}" data-tab="${t.id}" aria-selected="${t.id === E.tab}"><span>${esc(t.n)}</span><small>${esc(t.s)}</small></button>`).join('')}</div>

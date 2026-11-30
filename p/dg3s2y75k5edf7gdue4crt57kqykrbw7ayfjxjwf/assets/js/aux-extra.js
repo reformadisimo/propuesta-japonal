@@ -6,6 +6,8 @@ import { CANALES } from './globales.js';
 const CONSULTA = '29-11-2026';
 const ORIG = 'https://www.japonal.com/';
 const lista = (a) => `<ul class="listado">${a.map((t) => `<li><span>${t}</span></li>`).join('')}</ul>`;
+const chips = (a) => `<ul class="fx-chips">${a.map((t) => `<li><i aria-hidden="true">✦</i>${t}</li>`).join('')}</ul>`;
+const fichas = (a) => `<div class="fx-cards">${a.map((t) => { const i = t.indexOf(': '); return i > 0 && i < 24 ? `<div><b>${t.slice(0, i)}</b><span>${t.slice(i + 2)}</span></div>` : `<div><span>${t}</span></div>`; }).join('')}</div>`;
 const faq = (a) => a.map(([q, r]) => `<details class="faq-nat"><summary>${q}</summary><p>${r}</p></details>`).join('');
 const enlaceOrig = (ruta) => `<a href="${ORIG}${ruta}" target="_blank" rel="noopener">japonal.com/${ruta}<span class="sr"> (se abre en otra pestaña)</span></a>`;
 const pend = (items, ruta) => `<div class="pendiente" role="note"><strong>Pendiente de validar con Japonal.</strong><ul>${items.map((t) => `<li>${t}</li>`).join('')}</ul><p class="peq suave" style="margin:8px 0 0">Contenido de ${enlaceOrig(ruta)}, resumido con palabras propias y consultado el ${CONSULTA}. Las fotografías de esta ficha están pendientes de autorización.</p></div>`;
@@ -21,6 +23,23 @@ export const CSS = `<style>
 details.faq-nat{border-top:1px solid var(--linea);padding:12px 0}details.faq-nat:last-of-type{border-bottom:1px solid var(--linea)}
 details.faq-nat summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 details.faq-nat summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.fx-dias li{background:#fff;border:1px solid var(--linea);border-left:4px solid var(--accion,#A83A2A);border-radius:12px;padding:12px 14px}
+.fx-dias li b{color:var(--accion,#A83A2A)}
+.fx-chips{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.fx-chips li{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--linea);border-radius:999px;padding:8px 14px;font-weight:600}
+.fx-chips i{font-style:normal;color:var(--accion,#A83A2A)}
+.fx-dos .panel:first-child .listado li{position:relative;padding-left:30px}
+.fx-dos .panel:first-child .listado li::before{content:"\\2713";position:absolute;left:0;top:8px;width:20px;height:20px;border-radius:50%;background:#e4f1e8;color:#1b6b3a;font-weight:700;font-size:13px;display:grid;place-items:center}
+.fx-dos .panel:nth-child(2) .listado li{position:relative;padding-left:30px}
+.fx-dos .panel:nth-child(2) .listado li::before{content:"\\2013";position:absolute;left:0;top:8px;width:20px;height:20px;border-radius:50%;background:#efe9e2;color:#6b625a;font-weight:700;display:grid;place-items:center}
+.fx-cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:10px}
+.fx-cards>div{background:#fff;border:1px solid var(--linea);border-top:3px solid var(--accion,#A83A2A);border-radius:12px;padding:12px 14px}
+.fx-cards .vd-k,.fx-dias .vd-k,.fx-pasos .vd-k{display:none}.fr-h .fr-a{color:#F2D9A6!important}
+.fx-cards b{display:block;margin-bottom:2px;color:var(--accion,#A83A2A)}
+.fx-pasos{list-style:none;counter-reset:p;padding:0;margin:10px 0 0;display:grid;gap:10px}
+.fx-pasos li{counter-increment:p;display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--linea);border-radius:12px;padding:12px 14px}
+.fx-pasos li::before{content:counter(p);position:static!important;transform:none!important;flex:none;width:30px;height:30px;border-radius:50%;background:var(--accion,#A83A2A);color:#fff;font-weight:700;display:grid;place-items:center}
+details.faq-nat summary{justify-content:space-between;gap:12px}details.faq-nat summary::after{content:"+";font-size:22px;color:var(--accion,#A83A2A);flex:none}details.faq-nat[open] summary::after{content:"\\2212"}
 .fx-rel{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .fx-tabla{width:100%;border-collapse:collapse;margin:10px 0}.fx-tabla th,.fx-tabla td{text-align:left;padding:10px 8px;border-top:1px solid var(--linea);vertical-align:top}
 .fx-tabla caption{text-align:left;font-weight:700;padding-bottom:6px}
@@ -38,6 +57,7 @@ const relacionados = (href, actual) => {
 
 const resumen = (dur, precio, nota) => `<div class="fx-res"><div class="panel"><span>Duración</span><b>${dur}</b></div><div class="panel"><span>Precio publicado por Japonal</span><b>${precio}</b><span>${nota}</span></div></div>`;
 
+const pasos = (a) => `<ol class="fx-pasos">${a.map((t) => `<li><span>${t}</span></li>`).join('')}</ol>`;
 const dias = (a) => `<ol class="fx-dias">${a.map(([d, t]) => `<li><b>${d}</b><span>${t}</span></li>`).join('')}</ol>`;
 
 const heroFoto = (k, alt, ante, h1, lead) => `<header class="fr-h"><img src="${new URL('../img/f/' + k + '.webp', import.meta.url).href}" alt="${alt} (imagen de archivo)" width="1400" height="788"><div class="fr-t w"><p class="fr-a">${ante}</p><h1>${h1}</h1><p>${lead}</p></div></header>`;
@@ -51,11 +71,11 @@ const fichaViaje0 = (href, d, actual) => {
   return pagina(d.ante, d.h1, d.lead,
     `${resumen(d.dur, d.precio, d.notaPrecio || 'Orientativo: depende de fechas, hoteles y extras.')}
     <h2>Recorrido</h2>${d.recorrido}
-    ${d.exp ? `<h2 style="margin-top:28px">Experiencias</h2>${lista(d.exp)}` : ''}
+    ${d.exp ? `<h2 style="margin-top:28px">Experiencias</h2>${chips(d.exp)}` : ''}
     <div class="fx-dos" style="margin-top:26px">${inc}${noinc}</div>
-    ${d.aloj ? `<h2 style="margin-top:28px">Dónde dormirás</h2>${lista(d.aloj)}` : ''}
-    ${d.datos ? `<h2 style="margin-top:28px">Datos del viaje</h2>${lista(d.datos)}` : ''}
-    ${d.proceso ? `<h2 style="margin-top:28px">Cómo se organiza</h2>${lista(d.proceso)}` : ''}
+    ${d.aloj ? `<h2 style="margin-top:28px">Dónde dormirás</h2>${fichas(d.aloj)}` : ''}
+    ${d.datos ? `<h2 style="margin-top:28px">Datos del viaje</h2>${fichas(d.datos)}` : ''}
+    ${d.proceso ? `<h2 style="margin-top:28px">Cómo se organiza</h2>${pasos(d.proceso)}` : ''}
     <h2 style="margin-top:28px">Preguntas frecuentes</h2>${faq(d.faq)}
     ${pend(d.pendiente, d.ruta)}
     ${acciones(href, d.extraBtn || '')}${d.relacionados === false ? '' : relacionados(href, actual)}`);
@@ -64,7 +84,7 @@ const fichaViaje0 = (href, d, actual) => {
 const EXP_BASE = ['Kimono en Kioto', 'Ceremonia del té', 'Excursión al monte Fuji', 'teamLab en Tokio', 'Experiencia samurái', 'Entrenamiento de sumo', 'Parque de atracciones', 'Noche en un templo budista'];
 
 const MALDIVAS = {
-  ante: 'Combinados', h1: 'Viaje a Japón y Maldivas', lead: 'Japón recorrido a tu ritmo y unos días de descanso en una villa sobre el agua al final.',
+  foto: ['kioto-yasaka', 'Calle de Yasaka, en Kioto'], ante: 'Combinados', h1: 'Viaje a Japón y Maldivas', lead: 'Japón recorrido a tu ritmo y unos días de descanso en una villa sobre el agua al final.',
   dur: '20 días', precio: 'desde 5.900 € por persona', notaPrecio: 'Con vuelos. Se puede pagar a plazos.', ruta: 'japon-viajes/combinados/maldivas/',
   recorrido: dias([['Osaka', '2 noches. Dotonbori, castillo de Himeji, Namba y Shinsaibashi. Opcional: Universal Studios Japan.'], ['Kioto', '4 noches. Nishiki, Nijo, Pontocho, Fushimi Inari al amanecer y Nara. Higashiyama y Gion. Kinkaku-ji y Arashiyama. Tren bala y tren de montaña hacia Hakone; las maletas viajan solas a Tokio.'], ['Hakone', '1 noche en ryokan con cena y desayuno. Owakudani y barco por el lago Ashi.'], ['Tokio', '5 noches. Torre de Tokio, Shibuya, Meiji, Harajuku, Shinjuku y Odaiba. Excursión a Nikko por libre. Senso-ji, Skytree y Akihabara. Vuelo nocturno a Maldivas.'], ['Maldivas', '4 noches. Lancha rápida desde Malé, villa sobre el agua con todo incluido y vuelo de regreso desde Malé.']]),
   exp: EXP_BASE.slice(0, 6).concat(['Dormir en un templo budista']).filter((x, i, a) => a.indexOf(x) === i).slice(0, 7),
@@ -83,7 +103,7 @@ MALDIVAS.proceso = PROCESO;
 
 
 const OKINAWA = {
-  ante: 'Combinados', h1: 'Viaje a Japón y Okinawa', lead: 'Un recorrido clásico por el interior de Japón y cinco días en las islas del sur, entre playas y cultura de Ryukyu.',
+  foto: ['fuji-lago', 'El monte Fuji junto a un lago'], ante: 'Combinados', h1: 'Viaje a Japón y Okinawa', lead: 'Un recorrido clásico por el interior de Japón y cinco días en las islas del sur, entre playas y cultura de Ryukyu.',
   dur: '20 días en la ficha (21 en el listado)', precio: 'desde 3.500 € por persona (4.300 € en el listado)', notaPrecio: 'La ficha y el listado de combinados publican cifras distintas.', ruta: 'japon-viajes/combinados/okinawa/',
   recorrido: dias([['Días 1-2', 'Vuelo y llegada a Tokio, con tiempo para adaptarse.'], ['Días 3-4', 'Asakusa, Ueno y Akihabara. Harajuku, Shibuya y Shinjuku.'], ['Día 5', 'Hakone: huevos negros, barco hasta el torii flotante y noche en ryokan con onsen.'], ['Días 6-10', 'Kioto (Nijo, Nishiki, Pontocho, Higashiyama con kimono, Kinkaku-ji, Arashiyama, Fushimi Inari y Nara) y Osaka (takoyaki, castillo y Dotonbori).'], ['Días 11-14', 'Takayama, Shirakawa-go y Kanazawa (Kenrokuen, barrio samurái, mercado Omicho y matcha). Tren de vuelta a Tokio.'], ['Días 15-20', 'Vuelo a Okinawa. Playas, traslado desde el aeropuerto de Naha y tiempo libre.']]),
   exp: ['Ceremonia del té y entrenamiento de sumo', 'Experiencia samurái y clase de kintsugi', 'Kimono en Kioto', 'Acuario Churaumi, en Okinawa', 'Snorkel con tortugas', 'Cocina japonesa y de Okinawa: ramen, tempura, sashimi'],
@@ -94,7 +114,7 @@ const OKINAWA = {
 };
 
 const TAILANDIA = {
-  ante: 'Combinados', h1: 'Viaje a Japón y Tailandia', lead: 'Japón clásico y cinco días de playa, selva y templos en Phuket para terminar.',
+  foto: ['sensoji', 'Templo Senso-ji, en Tokio'], ante: 'Combinados', h1: 'Viaje a Japón y Tailandia', lead: 'Japón clásico y cinco días de playa, selva y templos en Phuket para terminar.',
   dur: '20 días', precio: 'desde 3.500 € por persona (4.200 € en el listado)', notaPrecio: 'La ficha y el listado de combinados publican cifras distintas.', ruta: 'japon-viajes/combinados/tailandia/',
   recorrido: dias([['Días 1-2', 'Vuelo y llegada a Tokio, con tiempo para descansar.'], ['Días 3-4', 'Asakusa, Ueno y Akihabara. Harajuku, Shibuya y Shinjuku.'], ['Día 5', 'Hakone: huevos negros, barco hasta el torii flotante y ryokan con onsen.'], ['Días 6-10', 'Kioto (Nijo, Nishiki, Pontocho, kimono en Higashiyama, Kinkaku-ji, Arashiyama, Fushimi Inari y Nara) y Osaka.'], ['Días 11-14', 'Takayama, Shirakawa-go y Kanazawa (castillo, Kenrokuen, mercado Omicho y matcha). Vuelta a Tokio.'], ['Días 15-20', 'Vuelo a Phuket y estancia libre en la isla.']]),
   exp: ['Noche en ryokan con onsen', 'Huevos negros de Hakone y barco hasta el torii flotante', 'Kimono en Kioto', 'Ceremonia del té matcha en Kanazawa', 'Bosque de bambú de Arashiyama y torii de Fushimi Inari', 'Degustación de mariscos, takoyaki, sake y carne de Hida', 'Buceo y masaje tradicional tailandés en Phuket'],
@@ -105,7 +125,7 @@ const TAILANDIA = {
 };
 
 const BALI = {
-  ante: 'Combinados', h1: 'Viaje a Japón y Bali', lead: 'Dieciocho días con ritmo cómodo: Japón clásico y cuatro noches de playa en Nusa Dua.',
+  foto: ['osaka', 'Osaka de noche'], ante: 'Combinados', h1: 'Viaje a Japón y Bali', lead: 'Dieciocho días con ritmo cómodo: Japón clásico y cuatro noches de playa en Nusa Dua.',
   dur: '18 días', precio: 'desde 3.600 € por persona', notaPrecio: 'Con vuelos. Se puede pagar en cuotas.', ruta: 'japon-viajes/combinados/bali/',
   recorrido: dias([['Osaka', '2 noches. Castillo, Shinsekai y cena en Dotonbori. Opción de sumar una noche para Universal Studios.'], ['Kioto', '3 noches. Fushimi Inari, Pabellón Dorado, bosque de bambú de Arashiyama y Gion. Excursión a Nara.'], ['Hakone', '1 noche en ryokan con onsen y parada en el valle de Owakudani.'], ['Tokio', '4 noches. Asakusa, Ueno, Harajuku, Shibuya, Shinjuku, Akihabara y Ginza. Opción de cambiar un día por teamLab o el monte Fuji. Traslado privado al aeropuerto.'], ['Bali', '4 noches en Nusa Dua. Vuelo nocturno desde Tokio, playa en resort todo incluido y opciones como los arrozales de Tegallalang o el templo del lago Bratan.']]),
   exp: EXP_BASE,
@@ -116,7 +136,7 @@ const BALI = {
 };
 
 const LUNA_MALDIVAS = {
-  ante: 'Luna de miel', h1: 'Luna de miel en Japón y Maldivas', lead: 'Quince días para compartir Japón y terminar en una villa sobre el agua, con una variante más larga hacia los Alpes japoneses.',
+  foto: ['koto', 'Un templo de Kioto'], ante: 'Luna de miel', h1: 'Luna de miel en Japón y Maldivas', lead: 'Quince días para compartir Japón y terminar en una villa sobre el agua, con una variante más larga hacia los Alpes japoneses.',
   dur: '15 días (variante de 20)', precio: 'desde 5.500 € por persona', notaPrecio: 'La variante de 20 días parte de 6.000 €. Depende de fechas, resort y villa.', ruta: 'luna-de-miel-en-japon/maldivas/',
   recorrido: dias([['Tokio', '4 noches. Templos, barrios y vida nocturna.'], ['Hakone', '1 noche en ryokan con onsen y cena kaiseki. Lago Ashi y Owakudani.'], ['Kioto', '4 noches. Higashiyama, Arashiyama, Fushimi Inari y una mañana en Nara.'], ['Osaka', '1 noche. Comida callejera, castillo y mirador Umeda Sky. Vuelo a Maldivas desde Kansai.'], ['Maldivas', '3 noches en villa sobre el agua o en la playa, todo incluido.'], ['Variante de 20 días', 'Suma Takayama, Shirakawa-go y Kanazawa antes de volver a Tokio y volar a Maldivas.']]),
   exp: ['Día con kimono en Kioto', 'Ceremonia del té', 'Excursión al monte Fuji', 'teamLab', 'Clase de samurái', 'Entrenamiento de sumo', 'Parque temático', 'Noche en un templo budista'],
@@ -128,7 +148,7 @@ const LUNA_MALDIVAS = {
 };
 
 const MANGA = {
-  ante: 'Viajes temáticos', h1: 'Tour manga y anime', lead: 'Tokio, Kioto y Osaka para quien quiere vivir Japón a través del manga, el anime y la cultura pop.',
+  foto: ['shinjuku', 'Shinjuku, en Tokio'], ante: 'Viajes temáticos', h1: 'Tour manga y anime', lead: 'Tokio, Kioto y Osaka para quien quiere vivir Japón a través del manga, el anime y la cultura pop.',
   dur: '10 días', precio: 'desde 2.950 € por persona', notaPrecio: 'Orientativo: depende de fechas y personalización.', ruta: 'japon-viajes/manga-y-anime/',
   recorrido: dias([['Días 1-2', 'Vuelo a Tokio y primer día de adaptación.'], ['Día 3', 'Akihabara: tiendas, consolas retro, recreativas y gashapon.'], ['Día 4', 'Harajuku, Shibuya y Shinjuku.'], ['Día 5', 'Hakone, con noche en ryokan.'], ['Día 6', 'Vistas del monte Fuji y tren bala a Kioto.'], ['Día 7', 'Kioto: Fushimi Inari, Kinkaku-ji, Ryoan-ji y Gion.'], ['Día 8', 'Traslado a Osaka y paseo por Dotonbori.'], ['Día 9', 'Universal Studios Japan, con Super Nintendo World.'], ['Día 10', 'Regreso a casa.']]),
   exp: ['Museo samurái y clase de lanzamiento de shuriken', 'Merienda temática en el Pokémon Café', 'Disfraz de samurái, geisha o ninja en Kioto', 'Noche en ryokan con cena kaiseki y onsen', 'Compras de cultura pop y cosplay en Akihabara', 'Opciones de parques temáticos como alternativa'],
@@ -140,7 +160,7 @@ const MANGA = {
 };
 
 const KUMANO = {
-  ante: 'Viajes temáticos', h1: 'Kumano Kodo, el camino de peregrinación', lead: 'Una ruta que une las ciudades clásicas con la península de Kii y los senderos Patrimonio de la Humanidad.',
+  foto: ['kiyomizu-bosque', 'Bosque junto al templo Kiyomizu-dera'], ante: 'Viajes temáticos', h1: 'Kumano Kodo, el camino de peregrinación', lead: 'Una ruta que une las ciudades clásicas con la península de Kii y los senderos Patrimonio de la Humanidad.',
   dur: '15 días (itinerario de referencia)', precio: 'presupuesto a medida', notaPrecio: 'Japonal no publica precio para esta ruta.', ruta: 'japon-viajes/kumano-kodo/',
   recorrido: dias([['Días 1-2', 'Vuelo y llegada a Tokio, con tiempo libre.'], ['Días 3-4', 'Asakusa, Ueno y Akihabara. Harajuku, Shibuya y Shinjuku.'], ['Día 5', 'Hakone: huevos negros, crucero por el lago Ashi y ryokan con onsen.'], ['Días 6-10', 'Kioto (Nijo, Nishiki, Pontocho, Higashiyama, Kinkaku-ji, Arashiyama, santuario Kifune y monte Kurama), Fushimi Inari y Nara.'], ['Días 11-13', 'Península de Kii: onsen locales, santuarios de Nachi y Hayatama, santuario Hongu y su torii Oyunohara. Traslado a Osaka.'], ['Días 14-15', 'Castillo de Osaka, Umeda Sky Building y Shinsekai. Regreso.']]),
   exp: ['Senderismo por el Kumano Kodo', 'Noche en ryokan con cena kaiseki y onsen', 'Aldeas samuráis y pueblos tradicionales', 'Kimono, opcional', 'Nagashi somen en Kifune'],
@@ -226,7 +246,7 @@ const MEXICO = {
 const TEMPORADAS = [['Japón al completo', '15 días: de Tokio a los templos de Kioto.', 'japon-viajes/japon-al-completo/'], ['Tour manga y anime', 'Akihabara y actividades de cultura pop.', 'japon-viajes/manga-y-anime/'], ['Luna de miel', 'Tradición y romanticismo, con playas de Okinawa.', 'luna-de-miel-en-japon/'], ['Kumano Kodo', 'Peregrinación por bosques y santuarios.', 'japon-viajes/kumano-kodo/'], ['Japón imprescindible', '12 días por Tokio, Kioto y Nara.', 'viaje-a-japon-de-12-dias/'], ['Japón en familia', 'Castillos, templos y parques temáticos.', 'japon-viajes/familia/']];
 
 const FAMILIA = {
-  ante: 'Según quién viaja', h1: 'Viaje a Japón con niños y en familia', lead: 'Una ruta base de 14 días que se ajusta a las edades y a lo que le gusta a cada uno: ciudades, parques temáticos, naturaleza y una noche en ryokan. Por libre, sin grupo, con el equipo de Tokio por WhatsApp.',
+  foto: ['dotonbori', 'Dotonbori, en Osaka'], ante: 'Según quién viaja', h1: 'Viaje a Japón con niños y en familia', lead: 'Una ruta base de 14 días que se ajusta a las edades y a lo que le gusta a cada uno: ciudades, parques temáticos, naturaleza y una noche en ryokan. Por libre, sin grupo, con el equipo de Tokio por WhatsApp.',
   dur: '14 días (ruta base)', precio: 'presupuesto a medida', notaPrecio: 'En esta demo no se publica ningún importe.', ruta: 'disenad-vuestro-viaje/',
   recorrido: dias([['Días 1-4 · Osaka (3 noches)', 'Llegada con traslado privado, paseo y cena en Dotonbori, castillo de Osaka con su museo y acuario Kaiyukan. El día 4, Universal Studios Japan con Super Nintendo World.'], ['Día 5 · Nara, de paso', 'Parada sin cambiar de hotel: ciervos que dan de comer a los niños, Todai-ji y su Gran Buda.'], ['Días 5-8 · Kioto (3 noches, mismo hotel)', 'Arashiyama con bosque de bambú y parque de los monos, castillo de Nijo y Pabellón Dorado, Fushimi Inari y sus torii rojos.'], ['Día 9 · Hakone (1 noche)', 'Teleférico a Owakudani, huevos negros, vistas posibles del Fuji y noche en ryokan.'], ['Días 10-14 · Tokio (4 noches)', 'Akihabara con anime, manga, videojuegos y Pokémon Center; teamLab; Asakusa y barco a Odaiba. Día opcional en Tokyo Disneyland, DisneySea o el museo Ghibli. El día 14, traslado al aeropuerto.']]) + '<p class="peq suave">La ficha pública agrupa los días por tramos y no los numera uno a uno; las noches indicadas suman 11 para 14 días con vuelos, así que Japonal debe confirmar el reparto exacto antes de publicar el día a día.</p>',
   exp: ['Ceremonia del té en Kioto', 'teamLab en Tokio', 'Clase de samurái y entrenamiento de sumo', 'Kimono en familia', 'Excursión a los lagos del Fuji', 'Parques de atracciones', 'Noche en un templo budista'],

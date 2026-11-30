@@ -2,6 +2,8 @@
    Sin precios ni cifras de cobertura: varían por operador y fecha. Sin enlaces salientes en la demo (fuentes como texto). */
 import { esc, href } from './util.js';
 
+const guFoto = (k, alt) => `<figure class="gu-foto"><img src="${new URL('../img/f/' + k + '-640.webp', import.meta.url).href}" srcset="${new URL('../img/f/' + k + '-640.webp', import.meta.url).href} 640w, ${new URL('../img/f/' + k + '.webp', import.meta.url).href} 1400w" sizes="(max-width:900px) 100vw, 900px" alt="${alt} (imagen de archivo)" width="900" height="300" loading="lazy"></figure><style>.gu-foto{margin:0 0 18px}.gu-foto img{display:block;width:100%;height:clamp(150px,26vw,300px);object-fit:cover;border-radius:16px}</style>`;
+
 const URGENTES = [
   { n: '110', t: 'Policía', d: 'Delitos, accidentes de tráfico, robos. Gratis y las 24 horas.', f: 'JNTO' },
   { n: '119', t: 'Ambulancia y bomberos', d: 'Urgencia médica o incendio. Gratis y las 24 horas. Suele atenderse solo en japonés: di la palabra «kyūkyū» (ambulancia) o «kaji» (incendio) y tu ubicación.', f: 'JNTO' },
@@ -31,7 +33,7 @@ const filaN = ([n, t, d]) => `<li class="tl-f"><span class="tl-fn">${esc(n)}</sp
 export function vistaTelefonos() {
   const html = `<section class="sec"><div class="w" style="max-width:900px">
     <nav class="migas" aria-label="Migas de pan"><a href="${href()}">Inicio</a> › <a href="${href('viajar-a-japon/')}">Blog y guías</a> › <span aria-current="page">Teléfonos útiles en Japón</span></nav>
-    <p class="ante">Guía de ejemplo</p><h1>Teléfonos útiles en Japón y cómo comunicarte</h1>
+    ${guFoto('torre', 'Torre de Tokio')}<p class="ante">Guía de ejemplo</p><h1>Teléfonos útiles en Japón y cómo comunicarte</h1>
     <p class="lead">Qué marcar en una urgencia, cómo llamar a España desde Japón, cómo te llaman a ti desde España y qué pasa con WhatsApp y el internet del móvil.</p>
     <p class="aviso-demo" role="note"><strong>Demo.</strong> Datos consultados el 29 de noviembre de 2026 en las fuentes del final. Confirma los teléfonos antes de viajar: pueden cambiar. No sustituye a un seguro de viaje ni a las indicaciones de las autoridades.</p>
     <nav class="gindice" aria-label="Apartados"><ol><li><a href="#urgencias">Urgencias</a></li><li><a href="#otros">Otros teléfonos</a></li><li><a href="#embajada">Embajada de España</a></li><li><a href="#llamar">Cómo llamar a España y que te llamen</a></li><li><a href="#movil">WhatsApp, datos y cobertura</a></li><li><a href="#fuentes">Fuentes</a></li></ol></nav>
