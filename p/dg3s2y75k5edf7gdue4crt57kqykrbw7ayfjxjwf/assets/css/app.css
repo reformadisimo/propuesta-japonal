@@ -1708,14 +1708,15 @@ dialog.gpanel{overflow-x:clip}
 
 /* Sobre nosotros: equipo */
 .eq-rejilla{display:grid;gap:14px;margin:20px 0 12px}
-@media(min-width:760px){.eq-rejilla{grid-template-columns:1fr 1fr}.eq-grupo:first-child{grid-column:1/-1}}
 .eq-grupo{background:#fff;border:1px solid var(--linea,#e6e0d6);border-radius:16px;padding:16px}
-.eq-cab{display:flex;gap:12px;align-items:flex-start}
-.eq-cab h3{margin:0 0 2px;font-size:1.05rem}.eq-cab h3 small{font-weight:400;opacity:.6;margin-left:6px}.eq-cab p{margin:0;font-size:.92rem}
-.eq-kj{flex:none;width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;background:#b3262d;color:#fff;font:700 1.25rem/1 serif}
-.eq-fila{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.eq-foto{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#e9e2d6;display:block}
-.eq-hueco{background:radial-gradient(circle at 50% 38%,#d9cfbd 0 22%,transparent 23%),radial-gradient(ellipse at 50% 100%,#d9cfbd 0 42%,transparent 43%),#efe9de;filter:blur(2.5px);transition:filter .9s ease,transform .5s ease;opacity:.85}
-.eq-on .eq-hueco{filter:blur(1px)}
-.eq-fila .eq-foto{transition-delay:calc(var(--i,0)*20ms)}
-@media(prefers-reduced-motion:reduce){.eq-hueco{transition:none}}
+.eq-cab{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.eq-cab h3{margin:0;font-size:1.05rem}.eq-cab h3 small{font-weight:400;opacity:.6;margin-left:6px}
+.eq-kj{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;background:#b3262d;color:#fff;font:700 1.15rem/1 serif}
+.eq-fila{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px}
+@media(min-width:560px){.eq-fila{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:900px){.eq-fila{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}}
+.eq-p{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;margin:0;padding:0}
+.eq-p b{font-size:.84rem;line-height:1.2;margin-top:6px}.eq-p span{font-size:.74rem;line-height:1.25;opacity:.65}
+.eq-foto{width:84px;height:84px;border-radius:50%;object-fit:cover;background:#e9e2d6;display:block;filter:blur(8px);transform:scale(.94);opacity:.6;transition:filter .9s ease,transform .7s ease,opacity .7s ease}
+.eq-on .eq-foto{filter:none;transform:none;opacity:1}
+@media(prefers-reduced-motion:reduce){.eq-foto{filter:none;transform:none;opacity:1;transition:none}}

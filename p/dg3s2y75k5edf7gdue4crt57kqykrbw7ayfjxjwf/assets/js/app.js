@@ -442,30 +442,25 @@ function vistaProceso() {
     <div class="nota-fuerte"><strong>Empecemos por tu idea.</strong><span>No necesitas tener decidido cada detalle.</span><a class="btn" style="justify-self:start;margin-top:8px" href="${href('disenad-vuestro-viaje/')}">Cuéntanos tu viaje</a></div></div></section>`;
 }
 
-/* Equipo: Japonal publica 37 perfiles con foto. Hasta tener las fotos autorizadas, cada hueco muestra un sello difuminado; al poner un archivo en assets/img/equipo/<id>.webp y su id en FOTOS_EQUIPO, la foto sustituye al sello. */
-const FOTOS_EQUIPO = new Set([]);
+/* Equipo: nombres, cargos y fotos publicados por Japonal en japonal.com/sobre-nosotros (consultada el 30-11-2026; fotos usadas con su permiso). */
 const EQUIPO = [
-  ['direccion', 'Dirección y áreas corporativas', 7, '導', 'Armando Pacheco, fundador y CEO, y las áreas de operaciones, ventas, finanzas, personas y cultura, SEO y crecimiento, y contabilidad.'],
-  ['especialistas', 'Especialistas en viajes', 13, '旅', 'Diseñan la ruta contigo, con dos líderes de equipo.'],
-  ['reservas', 'Reservas, logística y diseño', 7, '宿', 'Reservas, logística, ilustración y contenidos.'],
-  ['atencion', 'Atención al viajero', 7, '話', 'Resuelven tus dudas antes y después de reservar.'],
-  ['japon', 'Asistencia en Japón', 3, '東', 'Te atienden por WhatsApp en español durante el viaje.'],
+  ['direccion', 'Dirección y áreas corporativas', '導', [['armando-pacheco', 'Armando Pacheco', 'Fundador y CEO'], ['daniel-rey', 'Daniel Rey', 'Operaciones'], ['alex-mazzola', 'Alex Mazzola', 'Ventas'], ['miguel-susa', 'Miguel Susa', 'Finanzas'], ['natalia-fernandez', 'Natalia Fernández', 'Personas y cultura'], ['larissa-dias', 'Larissa Dias', 'SEO y crecimiento'], ['manel-garcia', 'Manel García', 'Contabilidad']]],
+  ['especialistas', 'Especialistas en viajes', '旅', [['alba-puig', 'Alba Puig', 'Especialista y líder de equipo'], ['jaume-capilla', 'Jaume Capilla', 'Especialista y líder de equipo'], ['carla-diaz', 'Carla Díaz', 'Especialista en viajes'], ['roberto-landete', 'Roberto Landete', 'Especialista en viajes'], ['sandra-ramon', 'Sandra Ramón', 'Especialista en viajes'], ['pilar-rubio', 'Pilar Rubio', 'Especialista en viajes'], ['joel-almeyda', 'Joel Almeyda', 'Especialista en viajes'], ['isabel-juni', 'Isabel Juni', 'Especialista en viajes'], ['hector-murillo', 'Héctor Murillo', 'Especialista en viajes'], ['soraya-tejero', 'Soraya Tejero', 'Especialista en viajes'], ['kristina-kostyukova', 'Kristina Kostyukova', 'Especialista en viajes'], ['gabriela-montero', 'Gabriela Montero', 'Especialista en viajes'], ['julieta-mohr', 'Julieta Mohr', 'Especialista en viajes']]],
+  ['reservas', 'Reservas, logística y diseño', '宿', [['alicia-maria', 'Alicia María', 'Responsable de reservas'], ['beatriz-pacheco', 'Beatriz Pacheco', 'Responsable de logística'], ['cristian-de-sokolow', 'Cristian de Sokolow', 'Reservas'], ['albany-garcia', 'Albany García', 'Reservas'], ['paula-castiello', 'Paula Castiello', 'Logística'], ['iko-verges', 'Iko Verges', 'Diseño e ilustración'], ['marta-cardona', 'Marta Cardona', 'Contenidos']]],
+  ['atencion', 'Atención al viajero', '話', [['rebeca-casorran', 'Rebeca Casorrán', 'Líder de atención al viajero'], ['elena-de-andres', 'Elena De Andrés', 'Atención al viajero'], ['ivan-lopez', 'Iván López', 'Atención al viajero'], ['gemma-buigues', 'Gemma Buigues', 'Atención al viajero'], ['gemma-ariza', 'Gemma Ariza', 'Atención al viajero'], ['marta-blazquez', 'Marta Blázquez', 'Atención al viajero'], ['yuria-guerrero', 'Yuria Guerrero', 'Atención al viajero']]],
+  ['japon', 'Asistencia en Japón', '東', [['veronica-madrigal', 'Verónica Madrigal', 'Líder de asistencia en Japón'], ['ander-garcia', 'Ander García', 'Asistencia en Japón'], ['paloma-priego', 'Paloma Priego', 'Asistencia en Japón']]],
 ];
-function avatarEquipo(id, i) {
-  const k = id + '-' + (i + 1);
-  return FOTOS_EQUIPO.has(k) ? `<img class="eq-foto" src="${BASE}assets/img/equipo/${k}.webp" alt="" width="64" height="64" loading="lazy" decoding="async">` : `<span class="eq-foto eq-hueco" aria-hidden="true"></span>`;
-}
 function vistaNosotros() {
-  const grupos = EQUIPO.map(([id, t, n, kj, d]) => `<article class="eq-grupo" aria-labelledby="eq-${id}"><div class="eq-cab"><span class="eq-kj" aria-hidden="true">${kj}</span><div><h3 id="eq-${id}">${t} <small>${n}</small></h3><p class="suave">${d}</p></div></div><div class="eq-fila" role="img" aria-label="${n} personas del equipo">${Array.from({ length: n }, (_, i) => avatarEquipo(id, i)).join('')}</div></article>`).join('');
+  const grupos = EQUIPO.map(([id, t, kj, ps]) => `<article class="eq-grupo" aria-labelledby="eq-${id}"><div class="eq-cab"><span class="eq-kj" aria-hidden="true">${kj}</span><h3 id="eq-${id}">${t} <small>${ps.length}</small></h3></div><ul class="eq-fila">${ps.map(([f, n, r]) => `<li class="eq-p"><img class="eq-foto" src="${BASE}assets/img/equipo/${f}.webp" alt="${esc(n)}" width="96" height="96" loading="lazy" decoding="async"><b>${esc(n)}</b><span>${esc(r)}</span></li>`).join('')}</ul></article>`).join('');
   return `
   <section class="hero"><div class="w"><div><p class="ante">Sobre nosotros</p><h1>Personas que conocen Japón, a tu lado desde la primera idea.</h1><p class="lead">Un especialista diseña el viaje contigo, el equipo de atención lo prepara y, en Japón, te acompañan por WhatsApp en español.</p>
     <div class="acciones"><a class="btn" href="${href('disenad-vuestro-viaje/')}">Cuéntanos tu idea</a><a class="enlace" href="#equipo">Conoce al equipo</a></div></div>
     <div class="hero-img">${art('senso', 'Foto de archivo: templo Senso-ji, Asakusa')}</div></div></section>
   <section class="sec"><div class="w"><div class="fx-res"><div class="panel"><span>Equipo</span><b>40 personas</b><span>En 2024 eran 26</span></div><div class="panel"><span>Valoración en Google</span><b>4,8 sobre 5</b><span>Más de 500 opiniones</span></div><div class="panel"><span>Viajes a medida en 2025</span><b>Más de 700</b><span>Fundada en 2019</span></div></div>
     <p class="peq suave">Cifras que Japonal publica en japonal.com/sobre-nosotros (consultada el 29-11-2026). No las hemos verificado de forma independiente.</p></div></section>
-  <section class="sec alt ancla" id="equipo"><div class="w"><h2>El equipo detrás de tu viaje.</h2><p class="lead">Cada área tiene su gente. Cuando preguntas, te contesta una persona que sabe de lo que habla.</p>
+  <section class="sec alt ancla" id="equipo"><div class="w"><h2>El equipo detrás de tu viaje.</h2><p class="lead">Cuarenta personas, cada una con su parte en tu viaje. Cuando preguntas, te contesta alguien que sabe de lo que habla.</p>
     <div class="eq-rejilla">${grupos}</div>
-    <p class="peq suave">Japonal publica 37 perfiles con foto y biografía. Las fotos del equipo se incorporan con permiso de cada persona; hasta entonces se ven difuminadas.</p></div></section>
+    <p class="peq suave">Nombres, cargos y fotos, tal como Japonal los publica en su web (consultada el 30-11-2026).</p></div></section>
   <section class="sec"><div class="w"><h2>Cómo empezó.</h2>
     <ol class="fx-dias"><li><b>2019</b><span>Armando Pacheco funda Japonal tras un viaje a Japón que cambió su rumbo.</span></li><li><b>2022</b><span>Japón reabre tras la pandemia y la agencia retoma los viajes.</span></li><li><b>2024</b><span>El equipo llega a 26 personas y nace A Corea.</span></li><li><b>2025</b><span>Más de 700 viajes a medida, con la misma personalización.</span></li><li><b>2026</b><span>Empieza a diseñar viajes para viajeros de México, abre Chinalia y el equipo llega a 40 personas.</span></li></ol>
     <h2 style="margin-top:32px">Lo que guía al equipo.</h2>
