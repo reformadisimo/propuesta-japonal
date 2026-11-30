@@ -1698,3 +1698,10 @@ dialog.gpanel{overflow-x:clip}
 .gt-kj{position:absolute;z-index:1;top:10px;left:10px;display:grid;place-items:center;min-width:36px;height:36px;padding:0 6px;border-radius:8px;background:rgba(179,38,42,.92);color:#fff;font:700 20px/1 "Noto Serif JP","Hiragino Mincho ProN",serif;transform:rotate(-3deg)}
 @media(max-width:640px){.cv-sello{width:54px;height:54px;font-size:32px}.cv-pet{font-size:44px}}
 @media(prefers-reduced-motion:no-preference){.cv-sello{animation:cvsello .7s cubic-bezier(.2,1.4,.4,1) both}@keyframes cvsello{from{transform:rotate(-14deg) scale(1.6);opacity:0}to{transform:rotate(-4deg) scale(1);opacity:1}}}
+
+/* Buscador: signos japoneses en lugar de iconos genéricos */
+.sk-kj{font:700 24px/1 "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color:#b3262a;background:#f8e1da;transform:rotate(-3deg)}
+.sk-c:hover .sk-kj{background:#b3262a;color:#fff;transform:rotate(3deg) scale(1.06)}
+.sk-kj{transition:transform .25s ease,background .2s,color .2s}
+.sk-grande.sk-kj{width:64px;height:64px;font-size:38px;border-radius:16px}
+.sk-todo span{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:6px;border-radius:5px;background:#b3262a;color:#fff;font:700 14px/1 "Noto Serif JP",serif;text-decoration:none}

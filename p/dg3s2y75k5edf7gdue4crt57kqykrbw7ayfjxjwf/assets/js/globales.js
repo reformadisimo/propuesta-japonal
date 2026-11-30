@@ -363,7 +363,9 @@ function pintarResultados(q) {
 }
 const TEMAS = [['Tokio', 'tokio'], ['Kioto', 'kioto'], ['Comer', 'comer'], ['Onsen', 'onsen'], ['Cuándo ir', 'cuando'], ['Presupuesto', 'precio']];
 const ICB = { Viajes: 'ruta', Experiencias: 'ruta', Guías: 'pagina', Información: 'info' };
-const tarjetaBus = (g, t, d, h, i = 0) => `<li><a class="sk-c" href="${href(h)}" data-g="resultado" data-grupo="${g}" style="animation-delay:${i * 35}ms"><span class="sk-i">${ic(ICB[g] || 'pagina', 24)}</span><span><b>${esc(t)}</b>${d ? `<small>${esc(d)}</small>` : ''}</span></a></li>`;
+const KJB = [[/esencias/i,'精'],[/imprescindible/i,'都'],[/completo/i,'全'],[/alpes/i,'山'],[/luna de miel/i,'愛'],[/familia/i,'家'],[/tokio/i,'東'],[/kioto/i,'京'],[/osaka/i,'阪'],[/comer|comida|gastro/i,'食'],[/onsen/i,'湯'],[/cu[aá]ndo|[eé]poca|mes/i,'季'],[/presupuesto|cuesta|precio|coste/i,'円'],[/tren|mover|transporte|jr pass/i,'車'],[/visado|seguro|documento|entrada/i,'証'],[/ruta/i,'道']];
+const kjBus = (g, t) => { const f = KJB.find(([r]) => r.test(t)); return f ? f[1] : (g === 'Viajes' ? '旅' : g === 'Guías' ? '導' : '情'); };
+const tarjetaBus = (g, t, d, h, i = 0) => `<li><a class="sk-c" href="${href(h)}" data-g="resultado" data-grupo="${g}" style="animation-delay:${i * 35}ms"><span class="sk-i sk-kj" aria-hidden="true">${kjBus(g, t)}</span><span><b>${esc(t)}</b>${d ? `<small>${esc(d)}</small>` : ''}</span></a></li>`;
 let pestBus = 'Viajes';
 function pintarInicioBus() {
   const pop = {
@@ -373,9 +375,9 @@ function pintarInicioBus() {
   };
   const tabs = ['Viajes', 'Guías', 'Información'].map((t) => `<button type="button" data-tab="${t}" aria-pressed="${pestBus === t}">${t}</button>`).join('');
   return `<div class="sk-tabs" role="group" aria-label="Qué buscas">${tabs}</div>
-    <div class="sk-main"><aside class="sk-side"><span class="sk-i sk-grande">${ic('brujula', 30)}</span><div><h3>¿No sabes por dónde empezar?</h3><p>Te ayudamos a encontrar la ruta que encaja contigo.</p></div><a class="btn" href="${href('encuentra-tu-ruta/')}" data-g="resultado" data-grupo="Información">Encuentra tu ruta</a></aside>
+    <div class="sk-main"><aside class="sk-side"><span class="sk-i sk-grande sk-kj" aria-hidden="true">道</span><div><h3>¿No sabes por dónde empezar?</h3><p>Te ayudamos a encontrar la ruta que encaja contigo.</p></div><a class="btn" href="${href('encuentra-tu-ruta/')}" data-g="resultado" data-grupo="Información">Encuentra tu ruta</a></aside>
     <div><h3 class="sk-h">${pestBus === 'Viajes' ? 'Rutas de referencia' : pestBus === 'Guías' ? 'Guías más consultadas' : 'Lo esencial'}</h3><ul class="sk-g">${pop[pestBus].map(([t, d, h], i) => tarjetaBus(pestBus, t, d, h, i)).join('')}</ul></div></div>
-    <div class="sk-foot"><strong>Explora por temas</strong>${TEMAS.map(([t, q]) => `<button type="button" class="sk-t" data-q="${q}">${t}</button>`).join('')}<a class="sk-todo" href="${href('viajar-a-japon/')}" data-g="resultado" data-grupo="Guías">Ver todo el blog</a></div>`;
+    <div class="sk-foot"><strong>Explora por temas</strong>${TEMAS.map(([t, q]) => `<button type="button" class="sk-t" data-q="${q}">${t}</button>`).join('')}<a class="sk-todo" href="${href('viajar-a-japon/')}" data-g="resultado" data-grupo="Guías"><span aria-hidden="true">記</span> Abrir el cuaderno de viaje</a></div>`;
 }
 export async function abrirBusqueda() {
   try { await datosBusqueda(); } catch (e) { /* sin red: búsqueda parcial */ }
