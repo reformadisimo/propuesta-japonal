@@ -107,24 +107,28 @@
     if (quieto || !('IntersectionObserver' in window)) return;
     d.querySelectorAll('svg.ve-hub').forEach(function (svg) {
       var nodos = [].slice.call(svg.querySelectorAll('.ve-nd')).slice(0, 7), lineas = [].slice.call(svg.querySelectorAll('.ve-l')).slice(0, 7);
-      var HX = 260, HY = 168, hecho = false;
+      var HX = 260, HY = 185, RX = 185, RY = 135, vis = false, listo = false, info, t0 = null, prev = null, fase = 0;
+      function paso(t) {
+        if (!vis) { prev = null; return; }
+        if (prev === null) prev = t; var dt = Math.min(64, t - prev); prev = t;
+        if (t0 === null) t0 = t; var rampa = Math.min(1, (t - t0) / 2200); fase += dt * rampa * 2 * Math.PI / 30000;
+        info.forEach(function (n) {
+          var a = n.a0 + fase, nx = HX + RX * Math.cos(a), ny = HY + RY * Math.sin(a);
+          n.g.style.transition = 'none'; n.g.style.translate = (nx - n.cx).toFixed(1) + 'px ' + (ny - n.cy).toFixed(1) + 'px';
+          n.l.style.transition = 'none'; n.l.setAttribute('d', 'M' + HX + ' ' + HY + 'L' + nx.toFixed(1) + ' ' + ny.toFixed(1));
+        });
+        requestAnimationFrame(paso);
+      }
       var o = new IntersectionObserver(function (es) {
-        if (hecho || !es[0].isIntersecting) return; hecho = true; o.disconnect();
+        vis = es[0].isIntersecting;
+        if (!vis) return;
+        if (listo) { prev = null; requestAnimationFrame(paso); return; }
+        listo = true;
         setTimeout(function () {
-          var info = nodos.map(function (g, i) { var b = g.getBBox(); var cx = b.x + b.width / 2, cy = b.y + b.height / 2; return { g: g, cx: cx, cy: cy, l: lineas[i], d0: lineas[i].getAttribute('d') }; });
-          var t0 = null, DUR = 4200, emp = [svg.querySelectorAll('.ve-nd')[7], svg.querySelectorAll('.ve-l')[7]];
-          function paso(t) {
-            if (t0 === null) t0 = t; var x = Math.min(1, (t - t0) / DUR), e = x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2, a = e * Math.PI * 2, c = Math.cos(a), s = Math.sin(a); emp.forEach(function (q) { if (q) { q.style.transition = 'none'; q.style.opacity = (1 - .75 * Math.sin(Math.PI * x)).toFixed(2); } });
-            info.forEach(function (n) {
-              var k = 1 - .3 * Math.sin(Math.PI * x), rx = (n.cx - HX) * k, ry = (n.cy - HY) * k, nx = HX + rx * c - ry * s, ny = HY + rx * s + ry * c;
-              n.g.style.transition = 'none'; n.g.style.translate = (nx - n.cx).toFixed(1) + 'px ' + (ny - n.cy).toFixed(1) + 'px';
-              n.l.style.transition = 'none'; n.l.setAttribute('d', 'M' + HX + ' ' + HY + 'L' + nx.toFixed(1) + ' ' + ny.toFixed(1));
-            });
-            if (x < 1) requestAnimationFrame(paso); else { info.forEach(function (n) { n.g.style.translate = ''; n.l.setAttribute('d', n.d0); }); emp.forEach(function (q) { if (q) q.style.opacity = ''; }); }
-          }
+          info = nodos.map(function (g, i) { var b = g.getBBox(); var cx = b.x + b.width / 2, cy = b.y + b.height / 2; return { g: g, cx: cx, cy: cy, l: lineas[i], a0: Math.atan2((cy - HY) / RY, (cx - HX) / RX) }; });
           requestAnimationFrame(paso);
-        }, 4300);
-      }, { threshold: .5 });
+        }, 3600);
+      }, { threshold: .3 });
       o.observe(svg);
     });
   }
