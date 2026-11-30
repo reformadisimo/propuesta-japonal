@@ -8,6 +8,7 @@ import './dlg-x.js';
 import './aparece-jp.js';
 import './efectos-jp.js';
 import './vidilla-jp.js';
+import './vidilla-paneles.js';
 import { homeJapones, homeJaponesPost, signoHero } from './home-japones.js';
 import { BASE, esc, href, $, $$, REGISTRO, log } from './util.js';
 export { BASE, esc, href, $, $$, REGISTRO, log };
