@@ -1399,6 +1399,16 @@ if(ys&&yp){function pon(i){$$('button',ys).forEach(function(b,k){b.setAttribute(
 .sx-a{display:inline-block;margin-top:6px;padding:12px 18px;border-radius:12px;background:var(--acento);color:#fff;font:700 .98rem var(--sans);text-decoration:none;cursor:pointer;border:0}
 .sx-a:hover{background:var(--acento-h)}
 .sx-no{display:block;margin:12px auto 0;background:none;border:0;color:var(--sec);font:.88rem var(--sans);text-decoration:underline;cursor:pointer}
+.sx-pt{position:fixed;top:-40px;z-index:91;pointer-events:none;font-family:var(--jp);color:#f4a9bf;opacity:.0;will-change:transform}
+.sx-ov[hidden] .sx-pt{display:none}
+.sx-li{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.sx-li li{padding-left:24px;position:relative;color:var(--tinta);font-size:.95rem;line-height:1.35}
+.sx-li li::before{content:"\685c";position:absolute;left:0;top:0;color:var(--acento);font-family:var(--jp)}
+.sx-big{font-family:var(--serif);font-size:1.9rem;color:var(--acento);margin:2px 0 8px;line-height:1}
+.sx-big small{display:block;font:.82rem var(--sans);color:var(--sec);margin-top:4px}
+.sx-sel{width:100%;padding:12px;border:1.5px solid var(--borde);border-radius:12px;font:600 1rem var(--sans);background:#fff;color:var(--tinta);margin:0 0 8px}
+.sx-bk{display:inline-block;margin:0 0 10px;background:none;border:0;color:var(--sec);font:.88rem var(--sans);text-decoration:underline;cursor:pointer;padding:0}
+@keyframes sxcae{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}8%{opacity:.9}100%{transform:translate3d(var(--dx),110vh,0) rotate(var(--rot));opacity:.7}}
 @media(prefers-reduced-motion:no-preference){.sx{animation:sxin .35s ease both}@keyframes sxin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
 </style>
 <div class="sx-ov" id="sx-ov" role="dialog" aria-modal="true" aria-labelledby="sx-t" hidden>
@@ -1417,7 +1427,8 @@ if(ys&&yp){function pon(i){$$('button',ys).forEach(function(b,k){b.setAttribute(
    </div>
   </div>
   <div id="sx-p2" hidden>
-   <h2 id="sx-r"></h2><p id="sx-rt"></p>
+   <button type="button" class="sx-bk" id="sx-bk">&larr; Otra duda</button>
+   <h2 id="sx-r"></h2><div id="sx-ex"></div><p id="sx-rt" hidden></p>
    <a class="sx-a" id="sx-go" href="#preferencias"></a>
   </div>
   <button type="button" class="sx-no" id="sx-no">No, gracias</button>
@@ -1427,7 +1438,7 @@ if(ys&&yp){function pon(i){$$('button',ys).forEach(function(b,k){b.setAttribute(
 (function(){'use strict';
 var ov=document.getElementById('sx-ov');if(!ov)return;
 function ev(n,p){try{window.dataLayer&&window.dataLayer.push(Object.assign({event:n,landing_id:'japon-15-dias-movil',demo:true},p||{}))}catch(e){}}
-var T=Date.now(),tocado=false,visto=false,prev=null;
+var cur='',T=Date.now(),tocado=false,visto=false,prev=null;
 try{visto=!!sessionStorage.getItem('jp-salida')}catch(e){}
 var R={
 precio:['Precio claro desde el primer mensaje','Para 15 días la referencia de partida es desde 3.200 € por persona, con vuelos. Te decimos qué entra y qué no antes de que decidas nada.','Ver qué incluye'],
@@ -1436,17 +1447,29 @@ fechas:['No hace falta tenerlo claro','Cuéntanos solo lo que sabes: unas fechas
 persona:['Habla con alguien, sin compromiso','Si lo prefieres, escríbenos o llámanos y te contesta una persona que conoce Japón.','Llamar a Japonal'],
 mirar:['Perfecto, sigue mirando','Cuando quieras, aquí seguimos. Si te sirve, empieza por tus preferencias: no pedimos contacto hasta el final.','Seguir con mi idea']};
 var D={precio:'#incluye',fiar:'#opiniones',fechas:'#preferencias',persona:'tel:+34604560992',mirar:'#preferencias'};
-function abrir(f){if(!f&&(visto||tocado))return;try{sessionStorage.setItem('jp-salida','1')}catch(e){}visto=true;prev=document.activeElement;ov.hidden=false;document.getElementById('sx-ch').querySelector('button').focus();ev('salida_popup_visto')}
-function cerrar(c){ov.hidden=true;ev('salida_popup_cierre',{como:c});try{prev&&prev.focus&&prev.focus()}catch(e){}}
+function abrir(f){if(!f&&(visto||tocado))return;try{sessionStorage.setItem('jp-salida','1')}catch(e){}visto=true;prev=document.activeElement;ov.hidden=false;petalos();document.getElementById('sx-ch').querySelector('button').focus();ev('salida_popup_visto')}
+function cerrar(c){ov.hidden=true;quitarP();ev('salida_popup_cierre',{como:c});try{prev&&prev.focus&&prev.focus()}catch(e){}}
 document.getElementById('sx-x').onclick=function(){cerrar('x')};
 document.getElementById('sx-no').onclick=function(){cerrar('no')};
 ov.addEventListener('click',function(e){if(e.target===ov)cerrar('fuera')});
 document.addEventListener('keydown',function(e){if(!ov.hidden&&e.key==='Escape')cerrar('esc')});
-document.getElementById('sx-ch').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.getAttribute('data-k'),r=R[k];
- document.getElementById('sx-r').textContent=r[0];document.getElementById('sx-rt').textContent=r[1];
+var EX={
+precio:'<p class="sx-big">Desde 3.200 &euro;<small>por persona, 15 d&iacute;as, con vuelos. Es un precio de partida.</small></p><ul class="sx-li"><li>El precio final depende de fechas, disponibilidad y servicios que acord&eacute;is.</li><li>Antes de decidir nada te decimos qu&eacute; entra y qu&eacute; no.</li><li>Pedir la propuesta no te compromete a nada.</li></ul>',
+fiar:'<ul class="sx-li"><li>Lee lo que cuentan otros viajeros, justo en la secci&oacute;n de opiniones.</li><li>Mira c&oacute;mo preparamos un viaje y qu&eacute; entra en cada paso.</li><li>Si despu&eacute;s ves que no encajamos, te lo decimos nosotros.</li></ul>',
+fechas:'<p>Elige el mes que m&aacute;s te suene. Lo dejamos puesto en tu solicitud y la ruta la planteamos juntos.</p><select class="sx-sel" id="sx-mes" aria-label="Mes aproximado"></select>',
+persona:'<ul class="sx-li"><li>Te atiende una persona que conoce Japón, no un formulario.</li><li>Puedes llamar o, si prefieres, dejarnos tu idea y te respondemos por escrito.</li></ul>',
+mirar:'<ul class="sx-li"><li>No te pedimos ning&uacute;n dato de contacto hasta el final.</li><li>Puedes empezar solo con tus preferencias y volver atr&aacute;s sin perder lo elegido.</li></ul>'};
+function petalos(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;ov.querySelectorAll('.sx-pt').forEach(function(n){n.remove()});
+ var g=['\u6843','\u2740','\u2741','\u6843'];for(var i=0;i<16;i++){var p=document.createElement('span');p.className='sx-pt';p.setAttribute('aria-hidden','true');p.textContent=i%3?'\u2740':'\u685c';
+ var sz=14+Math.random()*16;p.style.cssText='left:'+(Math.random()*100)+'vw;font-size:'+sz+'px;--dx:'+((Math.random()*160)-80)+'px;--rot:'+((Math.random()*540)-270)+'deg;animation:sxcae '+(6+Math.random()*5)+'s linear '+(Math.random()*4)+'s infinite';ov.appendChild(p)}}
+function quitarP(){ov.querySelectorAll('.sx-pt').forEach(function(n){n.remove()})}
+document.getElementById('sx-ch').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.getAttribute('data-k'),r=R[k];cur=k;
+ document.getElementById('sx-r').textContent=r[0];document.getElementById('sx-rt').textContent=r[1];document.getElementById('sx-ex').innerHTML=EX[k];
+ if(k==='fechas'){var o=document.getElementById('f-mes'),m=document.getElementById('sx-mes');m.innerHTML=o?o.innerHTML:'';if(o)m.value=o.value}
  var a=document.getElementById('sx-go');a.textContent=r[2];a.setAttribute('href',D[k]);
  document.getElementById('sx-p1').hidden=true;document.getElementById('sx-p2').hidden=false;a.focus();ev('salida_popup_respuesta',{motivo:k})});
-document.getElementById('sx-go').addEventListener('click',function(){ev('salida_popup_accion');ov.hidden=true});
+document.getElementById('sx-bk').onclick=function(){document.getElementById('sx-p2').hidden=true;document.getElementById('sx-p1').hidden=false;document.getElementById('sx-ch').querySelector('button').focus()};
+document.getElementById('sx-go').addEventListener('click',function(){if(cur==='fechas'){var m=document.getElementById('sx-mes'),o=document.getElementById('f-mes');if(o&&m){o.value=m.value;o.dispatchEvent(new Event('change',{bubbles:true}))}}ev('salida_popup_accion',{motivo:cur});ov.hidden=true;quitarP()});
 var f=document.getElementById('frm');
 if(f){['input','change'].forEach(function(n){f.addEventListener(n,function(){tocado=true})})}
 document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<=0&&Date.now()-T>20000)abrir()});
