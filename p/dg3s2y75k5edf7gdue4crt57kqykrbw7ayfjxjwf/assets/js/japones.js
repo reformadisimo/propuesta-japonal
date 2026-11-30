@@ -143,9 +143,13 @@ function chips(opciones, actual, nombre) {
   return `<div class="jc-chips" role="group" aria-label="Filtrar">${opciones.map(([v, t]) => `<button type="button" class="jc-chip" data-${nombre}="${esc(v)}" aria-pressed="${actual === v ? 'true' : 'false'}">${esc(t)}</button>`).join('')}</div>`;
 }
 
+const KANJI = { saludos: '挨', restaurante: '食', transporte: '駅', hotel: '宿', compras: '買', comunicacion: '話', personal: '聞',
+  orientarse: '道', estacion: '電', aeropuerto: '空', servicios: '案', banos: '湯', comer_comprar: '店', avisos: '注',
+  'Presentaciones': '礼', 'Reservas': '予', 'Restaurantes': '食', 'Restaurantes y compras': '店', 'Transporte': '駅', 'En la calle': '道', 'Baños y alojamientos': '湯', 'Alojamientos y visitas': '宿', 'Visitas culturales': '寺', 'Visitas y fotografía': '写', 'Cuando tienes dudas': '問',
+  frase: '話', senal: '標', costumbre: '礼' };
 const acordeon = (clave, titulo, n, cuerpo, porDefecto) => {
   const ab = E.ab[clave] === undefined ? porDefecto : E.ab[clave];
-  return `<details class="jc-ac" data-ac="${esc(clave)}"${ab ? ' open' : ''}><summary><span class="jc-ac-t">${esc(titulo)}</span><span class="jc-ac-n">${n}</span></summary><div class="jc-ac-c">${cuerpo}</div></details>`;
+  return `<details class="jc-ac" data-ac="${esc(clave)}"${ab ? ' open' : ''}><summary><span class="jc-ac-k" aria-hidden="true">${KANJI[clave.split(':')[1]] || '日'}</span><span class="jc-ac-t">${esc(titulo)}</span><span class="jc-ac-n">${n}</span></summary><div class="jc-ac-c">${cuerpo}</div></details>`;
 };
 
 function listaTab() {
