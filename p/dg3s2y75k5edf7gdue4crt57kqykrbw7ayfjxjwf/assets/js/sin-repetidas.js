@@ -9,7 +9,7 @@ const repasar = () => {
   const usadas = new Set(); const rep = [];
   imgs.forEach((i) => { const k = clave(i); if (i.dataset.sr === 'vacia') return; if (usadas.has(k)) rep.push(i); else usadas.add(k); });
   rep.forEach((i) => {
-    const libre = POOL.find((p) => !usadas.has(p));
+    const h = [...location.pathname + location.hash].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % POOL.length; const libre = POOL.slice(h).concat(POOL.slice(0, h)).find((p) => !usadas.has(p));
     if (libre) { usadas.add(libre); i.src = BASE + libre; i.dataset.sr = 'cambiada'; }
     else { i.dataset.sr = 'vacia'; i.style.display = 'none'; const c = i.parentElement; if (c) c.classList.add('foto-vacia'); }
   });
