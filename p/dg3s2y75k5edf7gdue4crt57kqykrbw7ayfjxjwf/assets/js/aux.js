@@ -70,6 +70,13 @@ export const VISTAS_AUX = {
     </ul>
     <p class="canal-msg" role="status" aria-live="polite"></p>
     <div class="horario"><b>Horario de atención</b><ul>${CANALES.horario.map((h) => `<li>${h}</li>`).join('')}</ul></div>
+    <h2 style="margin-top:30px">Cómo seguimos</h2>
+    <ul class="listado"><li><span><b>1. Cuéntanos tu idea.</b> Nos escribes o llamas, aunque no lo tengas todo cerrado.</span></li><li><span><b>2. Te respondemos.</b> Una especialista te escribe en menos de 48 horas.</span></li><li><span><b>3. Propuesta a medida.</b> Recibes un itinerario ajustado a ti, sin compromiso.</span></li></ul>
+    <h2 style="margin-top:30px">Qué nos ayuda a saber</h2>
+    <ul class="listado"><li><span>Con quién viajas, cuándo (fechas aproximadas) y cuántos días.</span></li><li><span>Si ya tienes vuelos y si quieres combinar Japón con otro destino.</span></li><li><span>Un presupuesto orientativo.</span></li><li><span>Lugares o experiencias que te gustaría vivir.</span></li></ul>
+    <div style="margin-top:20px;padding:16px 18px;border:1px solid var(--linea);border-left:4px solid #A83A2A;border-radius:12px;background:#fff"><b>Pedir la propuesta no te obliga a nada.</b><p style="margin:6px 0 0">Solo se reserva cuando estás conforme, con un pago del 50 % o a plazos; hasta entonces no se paga nada. La llamada o videollamada es lo más recomendable y se programa en el horario que te venga bien. Si vives fuera de España, indica tu zona horaria al escribir.</p></div>
+    <h2 style="margin-top:30px">La empresa</h2>
+    <p>Japonal Viajes, S.L.U., agencia de viajes con licencia CALR101TL. También organiza viajes a Corea (acorea.com) y a China (chinalia.com). Redes: Facebook, Instagram, TikTok y YouTube.</p>
     <p class="peq suave">Teléfono y correo son los datos publicados por Japonal, comprobados el 29-11-2026. El canal de WhatsApp y la asistencia durante el viaje están pendientes de confirmar con Japonal: no se muestran como disponibles.</p>
     <p>Si tu itinerario requiere un diseño especial, te explicaremos las condiciones antes de empezar.</p><p><a class="btn" href="${href('disenad-vuestro-viaje/')}">Cuéntanos tu viaje</a></p>`) }),
   'privacidad': ({ href }) => ({ titulo: 'Política de privacidad', html: pag('Legal', 'Política de privacidad', 'Texto vigente publicado por Japonal.',
