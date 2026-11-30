@@ -307,3 +307,37 @@ Ver docs/movil/INFORME.md. Pendiente: LCP 8-9 s en portada/ficha/test (CSS bloqu
 - [ ] Seguir comparando las 186 páginas existentes con el original, por familias (viajes restantes, guías J194-J200, otros y los artículos /l/).
 - [ ] Validar con Japonal los textos marcados «pendiente de validar».
 - [ ] Último barrido de elementos sosos; fotos repetidas.
+
+
+## Artículos /l/ que siguen en esqueleto (detectado el 30-nov)
+
+Salen con el texto de marcador «Sección de la estructura propuesta» en lugar de contenido. Hay que escribirlos con la guía original delante, igual que las guías principales (ver `assets/js/gl/11.js` y `gl/*.js`):
+
+- J008: l/cuantos-dias-ir-a-japon/
+- J016: l/onsen-aguas-termales-japon/
+- J017: l/mercado-nishiki/
+- J018: l/ryokan-alojamiento-tradicional-japones/
+- J019: l/barrios-tokio/
+- J034: l/que-ver-en-tokio/
+- J049: l/que-ver-en-kioto/
+- J053: l/kinkakuji/
+- J055: l/shinjuku/
+- J062: l/el-mejor-ramen-de-japon/
+- J069: l/que-comer-en-osaka/
+- J072: l/excursiones-desde-tokio/
+- J075: l/hakone/
+- J077: l/excursiones-desde-osaka/
+- J083: l/hiroshima-y-miyajima/
+- J087: l/viajar-en-tren-por-japon/
+- J094: l/japon-en-otono/
+- J098: l/primavera-en-japon/
+- J115: l/kanazawa/
+- J131: l/takkyubin/
+- J139: l/mejores-cafeterias-en-tokio/
+- J141: l/hoteles-en-japon/
+- J144: l/pagar-en-japon/
+- J149: l/internet-en-japon/
+- J150: l/que-ver-en-osaka/
+- J152: l/excursiones-desde-kioto/
+- J154: l/takayama/
+- J155: l/que-ver-en-nara/
