@@ -100,13 +100,13 @@ export const RUTAS = [
 export const OPCIONES_CONFIGURADOR = {
   A: {
     id: 'completo', letra: 'A', titulo: 'Clásico con ryokan', arte: 'onsen',
-    texto: 'Más variedad de paisajes y una noche tradicional.',
+    texto: 'Un recorrido más variado, con Hakone y ryokan.',
     estancias: [['Osaka', 2], ['Kioto', 4], ['Hakone', 1], ['Tokio', 5]],
     estado: 'Basado en la estructura pública de Japón al completo.',
   },
   B: {
     id: 'conf-b', letra: 'B', titulo: 'Más tiempo en cada ciudad', arte: 'kiyomizubosque',
-    texto: 'Una base menos y más tiempo para explorar Kioto.',
+    texto: 'Un recorrido más pausado, con más Kioto.',
     estancias: [['Osaka', 2], ['Kioto', 5], ['Tokio', 5]],
     estado: 'Variante conceptual de Casiopea, pendiente de validar con operaciones. No es un producto actual.',
   },
