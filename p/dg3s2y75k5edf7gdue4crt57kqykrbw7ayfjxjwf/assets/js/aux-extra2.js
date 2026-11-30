@@ -49,13 +49,31 @@ export const VISTAS_EXTRA2 = {
 
   'recomienda-japonal': ({ href }) => {
     const msg = encodeURIComponent('Hola, me ha recomendado Japonal una persona que ya viajó con ellos. Mi amigo/a se llama: ');
-    return { titulo: 'Recomienda Japonal', html: pagina('Recomienda Japonal', 'Recomienda Japonal a quien sueña con ir a Japón', 'Si alguien que conoces reserva su viaje con nosotros, le invitamos a una experiencia en Japón. Y a ti te enviamos a casa una Mystery Box, para darte las gracias.',
-    `${fichas([['Mystery Box para ti', 'Un detalle de agradecimiento que te llega a casa.'], ['Una experiencia única en Japón', 'Para la persona que reserva por tu recomendación.'], ['Comparte tu pasión por Japón', 'Ayudas a otra persona a descubrirlo bien acompañada.']])}
-    <p class="btn-fila" style="margin-top:20px"><a class="btn" href="https://wa.me/?text=${msg}" target="_blank" rel="noopener">Compartir por WhatsApp<span class="sr"> (se abre en otra pestaña)</span></a> <a class="btn sec2" href="#regalos">Ver los regalos</a></p>
-    <p class="peq suave">Tu amigo solo tiene que decir tu nombre cuando nos escriba.</p>
-    <h2 id="regalos" style="margin-top:28px">Cómo funciona</h2>${fichas([['1. Recomiendas', 'Compartes Japonal con alguien con ganas de ir.'], ['2. Reserva', 'Esa persona contrata su viaje y dice quién la recomendó.'], ['3. Agradecimiento', 'Tú recibes la Mystery Box y ella, una experiencia en Japón.']])}
-    <h2 style="margin-top:28px">Condiciones</h2>${lista(['El programa se aplica cuando el viaje alcanza el importe mínimo por persona que Japonal publica: 3.000 €.', 'La persona recomendada debe nombrarte al reservar.', 'Las condiciones completas son las de la web oficial de Japonal.'])}
-    ${pend(['Importe mínimo, contenido de la Mystery Box y experiencia para el amigo: son los datos que publica Japonal; confirmar vigencia antes de publicar.', 'La web actual combina este programa con la promoción de Black Friday (hasta el 30 de noviembre): en la demo no se muestra ese banner, porque es temporal.', 'Aclarar plazos, límite de recomendaciones y tratamiento de los datos de la persona recomendada.', 'Las fotografías del hero de la web actual quedan pendientes de autorización.'], 'recomienda-japonal/')}
-    <p class="btn-fila"><a class="btn sec2" href="${href('opiniones/')}">Ver opiniones</a> <a class="btn sec2" href="${href('contacto/')}">Hablar con el equipo</a></p>`) };
+    const css = `<style>
+.rc-hero{position:relative;overflow:hidden;border-radius:22px;padding:34px 26px 30px;margin:6px 0 22px;background:radial-gradient(circle at 88% 12%,#fbd9d2 0,transparent 42%),linear-gradient(135deg,#fff6f2,#fde8e1);border:1px solid var(--linea)}
+.rc-hero::after{content:"";position:absolute;inset:auto -40px -60px -40px;height:150px;opacity:.5;background:radial-gradient(circle at 50% 100%,transparent 36%,#e9a79c 37%,#e9a79c 39%,transparent 40%) 0 0/54px 27px repeat-x,radial-gradient(circle at 50% 100%,transparent 36%,#e9a79c 37%,#e9a79c 39%,transparent 40%) 27px 13px/54px 27px repeat-x;pointer-events:none}
+.rc-sello{position:absolute;right:22px;top:20px;width:118px;height:118px;border-radius:50%;border:3px double #a83a2a;display:grid;place-items:center;text-align:center;color:#a83a2a;font:700 15px/1.15 var(--f-tit,serif);background:#fffaf8;transform:rotate(8deg);box-shadow:0 6px 18px rgba(168,58,42,.18)}
+.rc-sello b{display:block;font-size:30px;line-height:1}
+.rc-hero>*{position:relative;z-index:1}.rc-hero>.rc-sello{position:absolute}.rc-hero h1,.rc-hero .lead,.rc-hero .ante{padding-right:130px}.rc-pasos .vd-k,.rc-cond .vd-k{display:none}.rc-hero h1{max-width:none}.rc-pasos li{padding-right:14px}.rc-hero h1{max-width:12ch;margin:0 0 12px}.rc-hero .lead{max-width:34em}
+.rc-pasos{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin:0 0 8px;padding:0;list-style:none;counter-reset:rc}
+.rc-pasos li{counter-increment:rc;position:relative;background:#fff;border:1px solid var(--linea);border-radius:16px;padding:16px 16px 14px 62px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.rc-pasos li::before{content:counter(rc);position:absolute;left:14px;top:14px;width:34px;height:34px;border-radius:50%;background:#a83a2a;color:#fff;font:700 17px var(--f-tit,serif);display:grid;place-items:center}
+.rc-pasos b{display:block;margin-bottom:2px}.rc-pasos li:not(:last-child)::after{content:"\\2192";position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:#a83a2a;font-size:20px;z-index:2}
+@media(max-width:700px){.rc-hero h1,.rc-hero .lead,.rc-hero .ante{padding-right:0}.rc-pasos li::after{display:none}.rc-hero>.rc-sello{position:static;margin:0 0 14px;transform:rotate(-4deg)}.rc-hero{padding:22px 18px}}
+.rc-cond{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:10px}
+.rc-cond>div{background:#fff;border:1px solid var(--linea);border-left:4px solid #a83a2a;border-radius:12px;padding:12px 14px}
+.rc-hero .btn-fila a,.rc-hero .btn-fila button{min-height:48px}
+@media(prefers-reduced-motion:no-preference){.rc-sello{animation:rc-b 3.2s ease-in-out infinite}@keyframes rc-b{50%{transform:rotate(3deg) translateY(-4px)}}}
+</style>`;
+    return { titulo: 'Recomienda Japonal y gana', html: pagina('Programa de recomendación', 'Recomienda Japonal y gana', 'Si un viaje con nosotros te encantó, recomiéndanos a alguien y recibe una Mystery Box de agradecimiento con detalles de Japón.', '').replace(/<section class="sec">[\s\S]*$/, '') + css + `<section class="sec"><div class="w" style="max-width:920px">
+    <div class="rc-hero"><div class="rc-sello" aria-hidden="true"><span>Mystery Box<b>箱</b>de Japón</span></div><p class="ante">Programa de recomendación</p><h1>Recomienda Japonal y gana</h1><p class="lead">Si un viaje con nosotros te encantó, recomiéndanos a alguien y recibe una Mystery Box de agradecimiento con detalles de Japón.</p>
+    <p class="btn-fila" style="margin-top:18px"><a class="btn" href="https://wa.me/?text=${msg}" target="_blank" rel="noopener">Quiero recomendar<span class="sr"> por WhatsApp (se abre en otra pestaña)</span></a> <a class="btn sec2" href="${href('opiniones/')}">Ver opiniones</a></p>
+    <p class="peq suave" style="margin-top:10px">Tu amigo solo tiene que decir tu nombre cuando nos escriba.</p></div>
+    <ol class="rc-pasos"><li><b>Recomiendas</b>Nos presentas a alguien con ganas de ir a Japón.</li><li><b>Reserva</b>Esa persona contrata su viaje con Japonal y dice quién la recomendó.</li><li><b>Agradecimiento</b>Recibes una Mystery Box con detalles de Japón.</li></ol>
+    <h2 id="regalos" style="margin-top:30px">Condiciones</h2>
+    <div class="rc-cond"><div>Aplica cuando el viaje reservado alcanza el importe mínimo por persona del programa: 3.000 € según Japonal.</div><div>La persona recomendada debe indicar quién la recomendó al reservar.</div><div>Las condiciones completas son las de la web oficial de Japonal.</div></div>
+    <h2 style="margin-top:30px">¿Qué lleva la Mystery Box?</h2><p>Es una sorpresa: pequeños detalles de Japón, elegidos por el equipo. La web de Japonal no publica su contenido exacto y aquí no lo inventamos.</p>
+    ${pend(['Importe mínimo, contenido de la Mystery Box y experiencia para la persona recomendada: datos que publica Japonal; confirmar vigencia.', 'La web actual combina este programa con la promoción de Black Friday (hasta el 30 de noviembre); la demo no muestra ese banner porque es temporal.', 'Aclarar plazos, límite de recomendaciones y tratamiento de los datos de la persona recomendada.', 'Fotografías del hero de la web actual pendientes de autorización: aquí, solo formas y color.'], 'recomienda-japonal/')}
+    <p class="btn-fila"><a class="btn sec2" href="${href('contacto/')}">Hablar con el equipo</a></p></div></section>` };
   },
 };
