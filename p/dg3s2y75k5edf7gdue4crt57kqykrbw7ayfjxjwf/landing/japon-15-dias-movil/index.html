@@ -457,7 +457,33 @@ details.q[open] .qk{background:var(--vc);color:#fff}
 .conf .cf.cf-on .cf-st{animation:cf-s .6s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(var(--d,0s) + 1.1s)}
 @keyframes cf-s{to{transform:none}}
 @media(prefers-reduced-motion:reduce){.conf .cf.cf-pre{opacity:1;transform:none}.conf .cf.cf-pre::before{--ln:1}.conf .cf .cf-l,.conf .cf .cf-st{opacity:1;transform:none;animation:none!important}}
+
+/* karaoke */
+.kc{white-space:pre-wrap;transition:color .14s,opacity .14s,text-shadow .2s,transform .18s}
+.kana .kc{display:inline-block}
+.karing .kc:not(.on){opacity:.4}
+.kana .kc.on{color:#d2102a;text-shadow:0 0 14px rgba(210,16,42,.35)}
+.leer .kc.on,#sal-ro .kc.on{color:#c4001d}
+.kc.ahora,.sal-c.ahora{transform:translateY(-4px) scale(1.14)}
+#sal-jp .sal-c.on,#sal-ro .kc.on{color:#ff4b5c;text-shadow:0 0 18px rgba(255,50,70,.75)}
+#sal-ro.karing .kc:not(.on){opacity:.55}
+.dias-o{display:none;margin-top:8px}.dias-o.on{display:block}
 </style>
+<script>
+/* Karaoke: mientras suena el audio, las letras del japonés y de la lectura se encienden en rojo, una a una. */
+(function(){var st=null;
+function envolver(el){if(!el)return[];var ya=el.querySelectorAll('.sal-c');if(ya.length)return[].slice.call(ya);
+ var tx=el.textContent,cola='',i=tx.indexOf(' · ');if(i>0){cola=tx.slice(i);tx=tx.slice(0,i)}
+ el.dataset.kt=el.textContent;el.textContent='';var l=[];[].slice.call(tx).forEach(function(c){var s=document.createElement('span');s.className='kc';s.textContent=c;el.appendChild(s);l.push(s)});
+ if(cola)el.appendChild(document.createTextNode(cola));el.classList.add('karing');return l}
+function limpiar(){if(!st)return;cancelAnimationFrame(st.raf);clearTimeout(st.to);st.t.forEach(function(e){if(e.dataset.kt){e.textContent=e.dataset.kt;delete e.dataset.kt;e.classList.remove('karing')}else{[].slice.call(e.querySelectorAll('.sal-c')).forEach(function(c){c.classList.remove('on','ahora')})}});st=null}
+window.karaokeStop=limpiar;
+window.karaoke=function(a,els,estMs){limpiar();var listas=els.map(envolver),t0=null;st={t:els.filter(Boolean),raf:0,to:0};var s=st;
+ function f(now){if(st!==s)return;if(t0===null)t0=now;var d=a&&isFinite(a.duration)&&a.duration>0?a.duration*1000:(estMs||2000);var cur=a&&a.currentTime>0?a.currentTime*1000:(now-t0);var p=Math.min(1,cur/(d*.92));
+  listas.forEach(function(l){var k=Math.floor(p*l.length+.0001);l.forEach(function(c,i){c.classList.toggle('on',i<k);c.classList.toggle('ahora',i===k-1&&p<1)})});
+  if(p<1&&!(a&&a.ended))s.raf=requestAnimationFrame(f);else{listas.forEach(function(l){l.forEach(function(c){c.classList.add('on');c.classList.remove('ahora')})});s.to=setTimeout(function(){if(st===s)limpiar()},1600)}}
+ s.raf=requestAnimationFrame(f)}})();
+</script>
 </head>
 <body>
 <a class="vp" href="../../propuesta/#preparado">&larr; Volver a la propuesta</a>
@@ -686,6 +712,7 @@ details.q[open] .qk{background:var(--vc);color:#fff}
   <form id="frm" novalidate>
    <div id="st1" class="st">
     <h3 tabindex="-1">¿Cuándo y con quién?</h3>
+    <div class="g"><label for="f-dias">¿Cuántos días te gustaría viajar?</label><select id="f-dias"><option value="10">10 días</option><option value="12">12 días</option><option value="15" selected>15 días</option><option value="otra">Otra duración</option></select><div class="dias-o" id="dias-o"><label for="f-dias-n">¿Cuántos días en total? (de 5 a 60)</label><input type="number" id="f-dias-n" min="5" max="60" value="15" inputmode="numeric"></div><p class="ayuda">Rutas habituales de Japonal: 10, 12 y 15 días. Si buscas otra, la adaptamos.</p></div>
     <div class="g"><label for="f-mes">¿Cuándo te gustaría viajar?</label><select id="f-mes"></select></div>
     <div class="g"><label for="f-con">¿Con quién viajarías?</label><select id="f-con"><option value="pareja">En pareja</option><option value="familia">En familia</option><option value="amigos">Con amigos</option><option value="solo">Por mi cuenta</option></select></div>
     <div class="g"><span class="lb" id="lb-ad">Adultos</span><div class="cont" role="group" aria-labelledby="lb-ad"><button type="button" id="ad-m" aria-label="Un adulto menos">&minus;</button><output id="ad-v" aria-live="polite">2</output><button type="button" id="ad-p" aria-label="Un adulto más">+</button></div></div>
@@ -803,10 +830,13 @@ const setMn=v=>{mn=clamp(v,0,10);$('#mn-v').textContent=mn};
 $('#ad-m').onclick=()=>setAd(ad-1);$('#ad-p').onclick=()=>setAd(ad+1);
 $('#mn-m').onclick=()=>setMn(mn-1);$('#mn-p').onclick=()=>setMn(mn+1);
 $('#f-con').onchange=e=>{const v=e.target.value;if(v==='solo')setAd(1);else if(ad<2)setAd(2);guardar()};
-function ctx(){$('#ctxf').innerHTML='';const b=document.createElement('b');b.textContent='Japón en 15 días';$('#ctxf').append(b,document.createTextNode(ruta?' · ruta de partida: Osaka, Nara, Kioto, Hakone y Tokio · adaptable':' · sin ruta de partida'))}
+let dias=15;
+const setDias=()=>{const v=$('#f-dias').value;$('#dias-o').classList.toggle('on',v==='otra');dias=v==='otra'?clamp(parseInt($('#f-dias-n').value,10)||15,5,60):parseInt(v,10);ctx()};
+$('#f-dias').onchange=()=>{setDias();guardar()};$('#f-dias-n').oninput=()=>{setDias();guardar()};
+function ctx(){$('#ctxf').innerHTML='';const b=document.createElement('b');b.textContent='Japón en '+dias+' días';$('#ctxf').append(b,document.createTextNode(ruta?' · ruta de partida: Osaka, Nara, Kioto, Hakone y Tokio · adaptable':' · sin ruta de partida'))}
 function ints(){return $$('input[name=int]:checked').map(x=>x.value)}
-function guardar(){store.set({mes:$('#f-mes').value,con:$('#f-con').value,ad,mn,ints:ints(),ori:$('#f-ori').value,ruta,paso})}
-function restaurar(){const s=store.get();if(!s||!s.con)return;$('#f-mes').value=s.mes||'Por decidir';$('#f-con').value=s.con;if(s.ad)setAd(s.ad);setMn(s.mn||0);$$('input[name=int]').forEach(c=>c.checked=(s.ints||[]).includes(c.value));if(s.ori)$('#f-ori').value=s.ori;ruta=s.ruta===undefined?CFG.variant:s.ruta}
+function guardar(){store.set({dias:$('#f-dias').value,diasn:$('#f-dias-n').value,mes:$('#f-mes').value,con:$('#f-con').value,ad,mn,ints:ints(),ori:$('#f-ori').value,ruta,paso})}
+function restaurar(){const s=store.get();if(!s||!s.con)return;if(s.dias){$('#f-dias').value=s.dias;$('#f-dias-n').value=s.diasn||15;setDias()}$('#f-mes').value=s.mes||'Por decidir';$('#f-con').value=s.con;if(s.ad)setAd(s.ad);setMn(s.mn||0);$$('input[name=int]').forEach(c=>c.checked=(s.ints||[]).includes(c.value));if(s.ori)$('#f-ori').value=s.ori;ruta=s.ruta===undefined?CFG.variant:s.ruta}
 ['#f-mes','#f-ori'].forEach(s=>$(s).addEventListener('change',guardar));$$('input[name=int]').forEach(c=>c.addEventListener('change',guardar));
 $('#usar-ruta').onclick=()=>{ruta=CFG.variant;ctx();guardar();ev('route_as_start',{variant:ruta});irForm('ruta')};
 function ver(){for(let i=1;i<=3;i++)$('#st'+i).hidden=i!==paso;$$('.prog i').forEach((x,i)=>x.classList.toggle('on',i<paso));$$('.pasos li').forEach((x,i)=>{x.classList.toggle('on',i<paso);if(i===paso-1)x.setAttribute('aria-current','step');else x.removeAttribute('aria-current')});$('#c-paso').textContent='Paso '+paso+' de 3';$('#vol').hidden=paso===1;$('#sig').textContent=paso===3?'Ver mi resumen':'Continuar'}
@@ -837,8 +867,8 @@ function resumen(){
  const con={pareja:'en pareja',familia:'en familia',amigos:'con amigos',solo:'por mi cuenta'}[$('#f-con').value];
  const I=ints(),n=ad+mn;
  $('#r-tf').innerHTML='';
- [['t1','Lo que tienes','Una idea de viaje y tus preferencias.'],['t2','Lo que quieres','Japón en 15 días'+(ruta?', con la ruta Osaka, Nara, Kioto, Hakone y Tokio como punto de partida':'')+', '+con+'.'],['t3','Lo que falta','Que un especialista de Japonal confirme ruta, servicios y precio contigo.']].forEach(x=>{const d=document.createElement('div');d.className=x[0];const b=document.createElement('b');b.textContent=x[1];d.append(b,document.createTextNode(x[2]));$('#r-tf').append(d)});
- lineas=[['Producto','Japón en 15 días · desde 3.200 € por persona, con vuelos (precio de partida; demostración)'],['Ruta de partida',ruta?'Osaka (2 noches), Nara (visita), Kioto (4), Hakone (1, ryokan) y Tokio (5)':'Sin ruta de partida'],['Cuándo',$('#f-mes').value],['Viajeros',n+' ('+ad+' adulto'+(ad>1?'s':'')+(mn?' y '+mn+' menor'+(mn>1?'es':''):'')+') '+con],['Intereses',I.length?I.join(', '):'Sin elegir'],['Salida desde',$('#f-ori').value],['Nombre',$('#f-nom').value.trim()],['Contacto',[$('#f-mail').value.trim(),$('#f-tel').value.trim()].filter(Boolean).join(' · ')],['Novedades por correo',$('#f-com').checked?'Sí, aceptado aparte':'No']];
+ [['t1','Lo que tienes','Una idea de viaje y tus preferencias.'],['t2','Lo que quieres','Japón en '+dias+' días'+(ruta?', con la ruta Osaka, Nara, Kioto, Hakone y Tokio como punto de partida':'')+', '+con+'.'],['t3','Lo que falta','Que un especialista de Japonal confirme ruta, servicios y precio contigo.']].forEach(x=>{const d=document.createElement('div');d.className=x[0];const b=document.createElement('b');b.textContent=x[1];d.append(b,document.createTextNode(x[2]));$('#r-tf').append(d)});
+ lineas=[['Producto','Japón en '+dias+' días · '+(dias===15?'desde 3.200 € por persona, con vuelos (precio de partida; demostración)':'precio a confirmar por el especialista (demostración)')],['Ruta de partida',ruta?'Osaka (2 noches), Nara (visita), Kioto (4), Hakone (1, ryokan) y Tokio (5)'+(dias===15?'':' · ruta de 15 días, adaptada a '+dias):'Sin ruta de partida'],['Cuándo',$('#f-mes').value],['Viajeros',n+' ('+ad+' adulto'+(ad>1?'s':'')+(mn?' y '+mn+' menor'+(mn>1?'es':''):'')+') '+con],['Intereses',I.length?I.join(', '):'Sin elegir'],['Salida desde',$('#f-ori').value],['Nombre',$('#f-nom').value.trim()],['Contacto',[$('#f-mail').value.trim(),$('#f-tel').value.trim()].filter(Boolean).join(' · ')],['Novedades por correo',$('#f-com').checked?'Sí, aceptado aparte':'No']];
  if(UTM.utm_campaign||UTM.utm_source)lineas.push(['Llegaste desde',(UTM.utm_campaign||UTM.utm_source)]);
  if($('#f-nota').value.trim())lineas.push(['Notas',$('#f-nota').value.trim()]);
  $('#r-d').innerHTML='';lineas.forEach(l=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=l[0];dd.textContent=l[1];$('#r-d').append(dt,dd)});
@@ -865,15 +895,15 @@ function pintar(){const f=FR[fi];$('#jp-cont').textContent='Expresión '+(fi+1)+
  ['#jp-esc','#jp-len','#jp-rep'].forEach(s=>{const b=$(s),n={'#jp-esc':'Escuchar','#jp-len':'Escuchar más despacio','#jp-rep':'Repetir'}[s];b.setAttribute('aria-label',n+': '+f.t+', '+f.r)});
  $('#jp-pts').innerHTML=FR.map((_,i)=>'<i class="'+(i===fi?'on':'')+'"></i>').join('');$('#jp-ant').disabled=fi===0;$('#jp-sg').disabled=fi===FR.length-1;$('#jp-ant').style.opacity=fi===0?.4:1;$('#jp-sg').style.opacity=fi===FR.length-1?.4:1}
 let au=null,ultLento=false;
-function parar(){try{if(au){au.onended=au.onerror=au.onplaying=null;au.pause();au=null}}catch(_){}try{synth&&synth.cancel()}catch(_){}hablando=false}
+function parar(){try{window.karaokeStop&&window.karaokeStop()}catch(_){}try{if(au){au.onended=au.onerror=au.onplaying=null;au.pause();au=null}}catch(_){}try{synth&&synth.cancel()}catch(_){}hablando=false}
 const MSG_FALLO='No se ha podido reproducir el audio en este dispositivo. Tienes el texto y la lectura.';
 function conVoz(f,lento){/* respaldo: voz japonesa del dispositivo, si existe */
  const v=hay&&voz();if(!v){est(MSG_FALLO,true);ev('audio_error',{motivo:hay?'sin_voz_ja':'sin_api'});return}
- try{const u=new SpeechSynthesisUtterance(f.say);u.lang='ja-JP';u.voice=v;u.rate=lento?.75:.95;u.onstart=()=>{hablando=true;est('Reproduciendo con la voz del dispositivo…')};u.onend=()=>{hablando=false;estadoAudio()};u.onerror=e=>{hablando=false;if(e&&(e.error==='canceled'||e.error==='interrupted'))return;est(MSG_FALLO,true);ev('audio_error',{motivo:(e&&e.error)||'desconocido'})};synth.speak(u);ev('audio_play',{expresion:f.r,lento:!!lento,via:'voz_dispositivo'})}catch(_){est(MSG_FALLO,true)}}
+ try{const u=new SpeechSynthesisUtterance(f.say);u.lang='ja-JP';u.voice=v;u.rate=lento?.75:.95;u.onstart=()=>{hablando=true;est('Reproduciendo con la voz del dispositivo…');window.karaoke&&window.karaoke(null,[$('#jp-kana'),$('#jp-leer')],(lento?2600:1800)+f.say.length*(lento?260:150))};u.onend=()=>{hablando=false;estadoAudio()};u.onerror=e=>{hablando=false;if(e&&(e.error==='canceled'||e.error==='interrupted'))return;est(MSG_FALLO,true);ev('audio_error',{motivo:(e&&e.error)||'desconocido'})};synth.speak(u);ev('audio_play',{expresion:f.r,lento:!!lento,via:'voz_dispositivo'})}catch(_){est(MSG_FALLO,true)}}
 function hablar(lento){
  const f=FR[fi];ultLento=!!lento;parar();
  const a=new Audio('../../assets/audio/mp3/'+f.a+(lento?'-lento':'-normal')+'.mp3?v=3');au=a;a.preload='auto';
- a.onplaying=()=>{hablando=true;est('Reproduciendo… Voz sintética de demostración.')};
+ a.onplaying=()=>{hablando=true;est('Reproduciendo… Voz sintética de demostración.');window.karaoke&&window.karaoke(a,[$('#jp-kana'),$('#jp-leer')])};
  a.onended=()=>{hablando=false;estadoAudio()};
  a.onerror=()=>{if(au!==a)return;au=null;conVoz(f,lento)};
  const p=a.play();if(p&&p.catch)p.catch(e=>{if(au!==a)return;au=null;if(e&&e.name==='AbortError')return;conVoz(f,lento)});
@@ -910,9 +940,9 @@ const letras=t=>{const l=[...t],p=l.length<=4?.42:.2;return l.map((c,i)=>{const 
 const dur=t=>{const n=[...t].length,p=n<=4?.42:.2;return ((n-1)*p+2.4)*1000};
 let cur={id:'yokoso',jp:'ようこそ',es:'Bienvenido',ro:'Yōkoso'},au=null;
 const b=$('sal-b');
-b.addEventListener('click',()=>{try{if(au){au.pause();au=null}}catch(_){}
+b.addEventListener('click',()=>{try{window.karaokeStop&&window.karaokeStop()}catch(_){}try{if(au){au.pause();au=null}}catch(_){}
  const a=new Audio('../../assets/audio/mp3/'+cur.id+'-normal.mp3?v=3');au=a;
- a.onplaying=()=>{sal.classList.add('sonando');$('sal-st').textContent='Reproduciendo. Voz sintética de demostración.'};a.onended=a.onpause=()=>sal.classList.remove('sonando');
+ a.onplaying=()=>{window.karaoke&&window.karaoke(a,[$('sal-jp'),$('sal-ro')]);sal.classList.add('sonando');$('sal-st').textContent='Reproduciendo. Voz sintética de demostración.'};a.onended=a.onpause=()=>sal.classList.remove('sonando');
  a.onerror=()=>{sal.classList.remove('sonando');$('sal-st').textContent='No se ha podido reproducir el audio en este dispositivo.'};
  const p=a.play();if(p&&p.catch)p.catch(()=>{$('sal-st').textContent='No se ha podido reproducir el audio en este dispositivo.'});
  try{window.dataLayer&&window.dataLayer.push({event:'audio_play',landing_id:'japon-15-dias-movil',expresion:cur.ro,via:'saludo_portada'})}catch(_){}});

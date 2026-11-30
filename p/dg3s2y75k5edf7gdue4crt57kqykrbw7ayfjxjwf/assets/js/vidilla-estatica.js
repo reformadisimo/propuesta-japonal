@@ -133,6 +133,34 @@
     });
   }
 
-  function ir() { secciones(); cajas(); d.querySelectorAll('svg.ve-hub').forEach(armar); sellos(); listas(); orbita(); clic(); setTimeout(cajas, 1200); }
+  function losas() {
+    d.querySelectorAll('.vs .a svg').forEach(function (svg) {
+      if (svg.getAttribute('data-ls')) return; svg.setAttribute('data-ls', '1');
+      var rs = [].slice.call(svg.querySelectorAll('rect'));
+      if (!rs.length) return;
+      var NS = 'http://www.w3.org/2000/svg';
+      var br = svg.querySelector('path[d^="M266 28"]'); if (br) br.setAttribute('class', 've-br');
+      rs.forEach(function (r, i) {
+        var g = d.createElementNS(NS, 'g'); g.setAttribute('class', 've-ls'); g.style.setProperty('--i', i);
+        var sig = [], n = r.nextElementSibling;
+        while (n && n.tagName !== 'rect') { var nx = n.nextElementSibling; if (n !== br) sig.push(n); n = nx; }
+        r.parentNode.insertBefore(g, r); g.appendChild(r); sig.forEach(function (q) { g.appendChild(q); });
+      });
+      if (quieto || !('IntersectionObserver' in window)) return;
+      var caja = svg.closest('.a') || svg.parentNode, hecho = false;
+      svg.classList.add('ve-ls-pre');
+      var o = new IntersectionObserver(function (es) {
+        if (hecho || !es[0].isIntersecting) return; hecho = true; o.disconnect();
+        svg.classList.add('ve-ls-on');
+        rs.forEach(function (r, i) {
+          setTimeout(function () { caja.classList.remove('ve-tiembla'); void caja.offsetWidth; caja.classList.add('ve-tiembla'); }, 500 + i * 520 + 330);
+        });
+        setTimeout(function () { caja.classList.remove('ve-tiembla'); }, 500 + rs.length * 520 + 900);
+      }, { threshold: .35 });
+      o.observe(svg);
+    });
+  }
+
+  function ir() { secciones(); cajas(); d.querySelectorAll('svg.ve-hub').forEach(armar); sellos(); listas(); orbita(); losas(); clic(); setTimeout(cajas, 1200); }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', ir); else ir();
 })();

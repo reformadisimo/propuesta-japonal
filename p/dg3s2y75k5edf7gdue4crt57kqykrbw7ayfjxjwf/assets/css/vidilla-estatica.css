@@ -55,3 +55,16 @@
 summary .ve-hs{margin-right:.7rem}
 .ve-sum{display:flex;align-items:center}
 .ve-quieto .ve-hs,.ve-quieto .ve-li{transition:none!important}
+
+/* Losas: los siete proveedores caen de golpe, uno tras otro, con peso */
+.ve-ls{transform-box:fill-box;transform-origin:50% 100%}
+.ve-ls-pre .ve-ls{opacity:0;transform:translateY(-230px)}
+.ve-ls-on .ve-ls{animation:ve-losa .62s cubic-bezier(.55,0,.9,.45) both;animation-delay:calc(var(--i)*.52s + .5s)}
+@keyframes ve-losa{0%{opacity:0;transform:translateY(-230px)}12%{opacity:1}58%{opacity:1;transform:translateY(0) scale(1.06,.86)}72%{transform:translateY(-9px) scale(.99,1.02)}86%{transform:translateY(0) scale(1.015,.975)}100%{opacity:1;transform:none}}
+.ve-ls-on .ve-ls rect{animation:ve-losa-b .62s linear both;animation-delay:calc(var(--i)*.52s + .5s)}
+@keyframes ve-losa-b{0%,55%{stroke:#D5D9DD;fill:#fff}62%{stroke:#B33A2A;fill:#f6e3de}100%{stroke:#D5D9DD;fill:#fff}}
+.vs .a{position:relative}
+.ve-tiembla{animation:ve-tbl .3s linear}
+@keyframes ve-tbl{0%{transform:translate(0,0)}15%{transform:translate(-3px,4px)}35%{transform:translate(3px,-3px)}55%{transform:translate(-2px,2px)}80%{transform:translate(1px,-1px)}100%{transform:none}}
+.ve-ls-pre .ve-br{opacity:0}.ve-ls-on .ve-br{animation:ve-fadein .5s ease both;animation-delay:calc(7*.52s + .5s)}@keyframes ve-fadein{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ve-ls-pre .ve-br{opacity:1}.ve-ls-on .ve-br{animation:none}.ve-ls-pre .ve-ls{opacity:1;transform:none}.ve-ls-on .ve-ls,.ve-ls-on .ve-ls rect,.ve-tiembla{animation:none}}
