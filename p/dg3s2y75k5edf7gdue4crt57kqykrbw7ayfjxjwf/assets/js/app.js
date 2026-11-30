@@ -462,6 +462,13 @@ function vistaNosotros() {
   <section class="sec alt ancla" id="equipo"><div class="w"><h2>El equipo detrás de tu viaje.</h2><p class="lead">Cuarenta personas, cada una con su parte en tu viaje. Cuando preguntas, te contesta alguien que sabe de lo que habla.</p>
     <div class="eq-rejilla">${grupos}</div>
     <p class="peq suave">Nombres, cargos y fotos, tal como Japonal los publica en su web (consultada el 30-11-2026).</p></div></section>
+  <section class="sec alt" id="ferias"><div class="w">
+    <figure class="fr-enc"><img src="${BASE}assets/img/ferias/encuentro-anual-2026.webp" alt="El equipo de Japonal reunido en su encuentro anual de 2026" width="900" height="600" loading="lazy"><figcaption class="peq suave">Encuentro anual del equipo, 2026. Fotografía de Japonal.</figcaption></figure>
+    <h2>Ferias, eventos y colaboraciones.</h2>
+    <p class="lead">Nos gusta estar allí donde se habla de Japón. También colaboramos con IATI Seguros en campañas para viajeros a Japón.</p>
+    <ul class="fr-g">${[['fitur-2026', 'FITUR 2026, Madrid', 'Parte del equipo de Japonal con el happi de la marca en su stand de FITUR 2026, en Madrid'], ['japan-weekend-2024', 'Japan Weekend 2024, Madrid', 'Selfi del equipo de Japonal delante del photocall de toriis en Japan Weekend Madrid'], ['b-travel-2026', 'B-Travel 2026, Barcelona', 'Equipo de Japonal en su stand de B-Travel 2026, en Barcelona'], ['fitur-2024', 'FITUR 2024, Madrid', 'Seis personas del equipo de Japonal con el happi de la marca en FITUR 2024']].map(([f, t, alt]) => `<li class="fr-i"><img src="${BASE}assets/img/ferias/${f}.webp" alt="${alt}" width="640" height="${f === 'fitur-2024' || f === 'japan-weekend-2024' ? 480 : 853}" loading="lazy"><span><b>${t}</b></span></li>`).join('')}</ul>
+    <p class="peq suave">Fotografías de Japonal, con su permiso.</p>
+  </div></section>
   <section class="sec"><div class="w"><h2>Cómo empezó.</h2>
     <ol class="fx-dias"><li><b>2019</b><span>Armando Pacheco funda Japonal tras un viaje a Japón que cambió su rumbo.</span></li><li><b>2022</b><span>Japón reabre tras la pandemia y la agencia retoma los viajes.</span></li><li><b>2024</b><span>El equipo llega a 26 personas y nace A Corea.</span></li><li><b>2025</b><span>Más de 700 viajes a medida, con la misma personalización.</span></li><li><b>2026</b><span>Empieza a diseñar viajes para viajeros de México, abre Chinalia y el equipo llega a 40 personas.</span></li></ol>
     <h2 style="margin-top:32px">Lo que guía al equipo.</h2>

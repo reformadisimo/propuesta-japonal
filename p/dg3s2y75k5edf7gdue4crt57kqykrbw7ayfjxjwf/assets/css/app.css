@@ -1770,3 +1770,13 @@ dialog.gpanel{overflow-x:clip}
 @keyframes es-in{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @media(prefers-reduced-motion:reduce){.et-lista li,.es-b i{animation:none}.pn-paso,.opcion,#incluye .listado li,#experiencias .listado li{transition:none}}
 .pn-paso .ps-n{padding:0!important;width:34px!important;min-width:34px;box-sizing:border-box}
+/* Ferias y encuentro anual (Sobre nosotros) */
+.fr-enc{margin:0 0 28px}.fr-enc img{width:100%;height:auto;border-radius:18px;display:block;box-shadow:0 12px 30px rgba(60,40,30,.14)}
+.fr-enc figcaption{margin-top:8px}
+.fr-g{list-style:none;padding:0;margin:20px 0 10px;display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media(min-width:900px){.fr-g{grid-template-columns:repeat(4,1fr)}}
+.fr-i{border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--linea);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.fr-i:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 14px 28px rgba(60,40,30,.14)}
+.fr-i img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.fr-i span{padding:10px 12px;border-top:4px solid var(--accion)}
+.fr-i:nth-child(4n+2) span{border-color:#2F4A6B}.fr-i:nth-child(4n+3) span{border-color:#5F7F4F}.fr-i:nth-child(4n+4) span{border-color:#B8892D}
