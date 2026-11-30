@@ -1718,8 +1718,8 @@ dialog.gpanel{overflow-x:clip}
 .eq-p{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;margin:0;padding:0}
 .eq-p b{font-size:.84rem;line-height:1.2;margin-top:6px}.eq-p span{font-size:.74rem;line-height:1.25;opacity:.65}
 .eq-foto{width:84px;height:84px;border-radius:50%;object-fit:cover;background:#e9e2d6;display:block;filter:blur(8px);transform:scale(.94);opacity:.6;transition:filter .9s ease,transform .7s ease,opacity .7s ease}
-.eq-on .eq-foto{filter:none;transform:none;opacity:1}
-@media(prefers-reduced-motion:reduce){.eq-foto{filter:none;transform:none;opacity:1;transition:none}}
+.eq-on .eq-foto{filter:blur(7px);transform:scale(1.08);opacity:1}
+@media(prefers-reduced-motion:reduce){.eq-foto{filter:blur(7px);transform:scale(1.08);opacity:1;transition:none}}
 
 /* ---- vidilla de rutas, pasos y diseñador (30-nov) ---- */
 /* Antes de salir / Todo a mano / Ya en Japón */
@@ -1780,3 +1780,7 @@ dialog.gpanel{overflow-x:clip}
 .fr-i img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
 .fr-i span{padding:10px 12px;border-top:4px solid var(--accion)}
 .fr-i:nth-child(4n+2) span{border-color:#2F4A6B}.fr-i:nth-child(4n+3) span{border-color:#5F7F4F}.fr-i:nth-child(4n+4) span{border-color:#B8892D}
+
+/* Caras difuminadas en la demo (decisión de Ig, 30-nov): fotos del equipo y de ferias */
+.fr-enc img{filter:blur(9px);transform:scale(1.03)}.fr-enc{overflow:hidden;border-radius:18px}
+.fr-i{overflow:hidden}.fr-i img{filter:blur(9px);transform:scale(1.06)}
