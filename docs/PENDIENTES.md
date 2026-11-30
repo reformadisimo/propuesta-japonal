@@ -298,3 +298,12 @@ Ver docs/movil/INFORME.md. Pendiente: LCP 8-9 s en portada/ficha/test (CSS bloqu
 - HECHO en preview: módulo «Ahora en Tokio» (`assets/js/home-tokio.js`): hora real de Tokio con segundos, diferencia con España, cielo que cambia (noche, alba, día, ocaso) con luna en su fase real, amanecer y atardecer calculados, gráfica de 24 horas, qué ponerse y frase de la hora.
 - Decidido con Ig (29-nov): temperatura, lluvia, humedad y viento son valores de EJEMPLO (clima típico de Tokio por mes con variación estable). Lo dice la nota del propio módulo. En producción: conectar a un servicio meteorológico en vivo.
 - Sigue pendiente la página /tiempo-en-japon/ (ver arriba).
+
+## Estado 30-nov (mediodía): matriz de las 224 URL y Miyako
+- [x] Matriz regenerada (segunda pasada, 224 URL, sin desbordes, sin imágenes rotas, sin 404): 20 construidas a validar, 11 comparadas con el original, 4 legales copiadas tal cual (ejemplo), 1 completa (Japan Rail Pass, en marco), 2 que no se construyen (Black Friday y Black November, decisión de Ig) y 186 existentes sin comparar. `revision/matriz-224/` y `docs/INVENTARIO-224-AUDITADO-30NOV.csv`.
+- [x] Opiniones: la demo ya supera al original (que casi no trae contenido). Temporadas ampliada. Japan Rail Pass: ya es un artículo completo de unas 2.590 palabras.
+- [x] Miyako animada (tres GIF de Ig convertidos a webp en `assets/img/miyako/`): portada (escritorio), Recomienda, Gracias, artículo del Japan Rail Pass y bloque «Hemos dado vida a Miyako» en la propuesta. Ig decide si va en móvil y dónde más; la ilustración original de Iko sigue siendo de Japonal.
+- [ ] Miyako: decidir portada en móvil, más sitios (404, guías), pulir.
+- [ ] Seguir comparando las 186 páginas existentes con el original, por familias (viajes restantes, guías J194-J200, otros y los artículos /l/).
+- [ ] Validar con Japonal los textos marcados «pendiente de validar».
+- [ ] Último barrido de elementos sosos; fotos repetidas.
