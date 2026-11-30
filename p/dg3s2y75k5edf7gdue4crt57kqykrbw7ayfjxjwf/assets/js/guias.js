@@ -14,6 +14,7 @@ import { vistaJaponesCostumbres } from './japones.js';
 import { vistaDescubre } from './descubre.js';
 import { vistaExperiencias } from './experiencias.js';
 import { vistaGuiaL } from './guias-l.js';
+import { graciaBlog, bloqueFuentes } from './blog-gracia.js';
 
 const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const demoUrl = (a) => href(a.slug + '/');
@@ -73,7 +74,7 @@ function hub() {
   ${FAMILIAS.map((x) => { const L = ARTICULOS.filter((a) => a.fam === x.id); return `<section class="gsec" id="fam-${x.id}" aria-labelledby="h-${x.id}"><h2 id="h-${x.id}">${x.t}</h2><p class="suave">${x.d}</p><ul class="gl">${L.slice(0, 6).map((a) => tarjeta(a)).join('')}</ul>${L.length > 6 ? `<details class="gmas"><summary>Ver las ${L.length - 6} guías restantes de ${x.t.toLowerCase()}</summary><ul class="gl">${L.slice(6).map((a) => tarjeta(a)).join('')}</ul></details>` : ''}</section>`; }).join('')}
   <div class="gfin"><h2>¿Prefieres que te ayudemos a elegir?</h2><p>Cuéntanos tu idea y te proponemos dos caminos posibles. No hay compromiso ni reserva.</p><div class="acciones"><a class="btn" href="${href('encuentra-tu-ruta/')}">Encuentra tu ruta</a><a class="btn sec2" href="${href('blog-viajes-japon/')}">Todos los artículos</a></div></div>
   </div></div></section>`;
-  const post = () => {
+  const post = () => { setTimeout(() => graciaBlog(document.getElementById('main')), 0);
     const form = $('#gform'), cuenta = $('#gcuenta'), res = $('#gres'), base = $('#gbase'), pan = $('#gfiltros'), bf = $('#gfiltrar');
     const estado = () => ({ q: $('#gq').value.trim(), f: (form.querySelector('input[name=f]:checked') || {}).value || '', c: $('#gc').value });
     let ultimo = null;
@@ -130,7 +131,7 @@ function archivo(n) {
   ${aviso('El archivo real se ordena por fecha de publicación. Aquí no hay fechas porque no se inventan: se ordena por la secuencia del programa editorial. Cada página tiene su propia dirección y su propio contenido.')}
   <ul class="gl" style="margin-top:20px">${L.map((a) => tarjeta(a)).join('')}</ul>${pagin}
   <p style="margin-top:28px"><a class="enlace" href="${href('viajar-a-japon/')}">Volver a las guías por tema</a></p></div></section>`;
-  return { titulo: `Todos los artículos${n > 1 ? `, página ${n}` : ''} | Japonal`, html };
+  return { titulo: `Todos los artículos${n > 1 ? `, página ${n}` : ''} | Japonal`, html, post: () => graciaBlog(document.getElementById('main')) };
 }
 
 /* ---------- Plantilla de artículo ---------- */
@@ -164,8 +165,8 @@ function articulo(a) {
   <h2 style="margin-top:36px">Lecturas relacionadas</h2><ul class="gl">${rel.map((x) => tarjeta(x)).join('')}</ul>
   <details class="gficha"><summary>Ficha editorial (interna de la demo)</summary><dl><dt>Pieza</dt><dd>${a.e} · semana ${a.sem} del programa</dd><dt>Estado</dt><dd>${ETQ[a.est]}${a.est === 'condicionada' ? ': no se publica sin confirmar hueco, intención y validación' : ''}</dd><dt>URL</dt><dd><code>${esc(a.u)}</code> (no cambia)</dd></dl></details>
   <p style="margin-top:24px"><a class="enlace" href="${href('viajar-a-japon/')}">Volver a las guías</a></p></div></section>`;
-  const post = () => ligarGuardar();
-  return { titulo: `${a.t} | Japonal`, html, post };
+  const post = () => { ligarGuardar(); graciaBlog(document.getElementById('main')); };
+  return { titulo: `${a.t} | Japonal`, html: html.replace('<div class="gfin"><h2>Siguiente paso', bloqueFuentes(a.fam, a.slug) + '<div class="gfin"><h2>Siguiente paso'), post };
 }
 
 function ligarGuardar(refrescar) {
@@ -204,7 +205,7 @@ function comer() {
   <h2 id="seleccion" style="scroll-margin-top:90px" tabindex="-1"><span id="gsel-t" tabindex="-1">Tu selección</span></h2><p id="gsave-msg" class="sr" role="status" aria-live="polite"></p><div id="gsel"></div>
   <p class="peq suave" style="margin-top:24px">Michelin: cualquier cifra debe citar edición y fuente y no convertirse en disponibilidad actual. En esta demo no se muestra ninguna.</p>
   <details class="gficha"><summary>Ficha editorial (interna de la demo)</summary><dl><dt>Pieza</dt><dd>${a.e} · semana ${a.sem}</dd><dt>URL</dt><dd><code>${esc(a.u)}</code> (no cambia)</dd></dl></details></div></section>`;
-  const post = () => { pintarSel(); ligarGuardar(() => { pintarSel(); refrescarBotones(); }); };
+  const post = () => { pintarSel(); ligarGuardar(() => { pintarSel(); refrescarBotones(); }); graciaBlog(document.getElementById('main')); };
   return { titulo: 'Comer en Japón, sin complicarte el viaje | Japonal', html, post };
 }
 
@@ -254,3 +255,5 @@ export function blogHome() {
     <p class="acciones"><a class="btn" href="${href('viajar-a-japon/')}">Ver todas las guías</a><a class="btn sec2" href="${href('blog-viajes-japon/')}">Todos los artículos</a></p>
   </div></section>`;
 }
+
+export function graciaBlogHome() { graciaBlog(document.getElementById('blog') || document); }

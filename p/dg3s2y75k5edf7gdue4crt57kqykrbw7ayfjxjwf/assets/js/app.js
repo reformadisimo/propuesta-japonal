@@ -502,7 +502,7 @@ function rellenarHome() {
       try {
         const [aux, guias, mu] = await Promise.all([mod('aux'), mod('guias'), mod('muestra')]);
         document.querySelectorAll('[data-lz]').forEach((el) => {
-          const k = el.dataset.lz; el.outerHTML = k === 'opiniones' ? aux.opinionesHome(href) : k === 'blog' ? guias.blogHome() : mu.tarjetaMuestra(href);
+          const k = el.dataset.lz; el.outerHTML = k === 'opiniones' ? aux.opinionesHome(href) : k === 'blog' ? (setTimeout(() => guias.graciaBlogHome && guias.graciaBlogHome(), 0), guias.blogHome()) : mu.tarjetaMuestra(href);
         });
         ligarAcordeones();
         if (h) { try { const t = document.querySelector(h); if (t) t.scrollIntoView(); } catch (e) { /* hash no válido */ } }
