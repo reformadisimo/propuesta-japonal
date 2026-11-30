@@ -6,8 +6,9 @@ import { KANJI, petalos, bloqueFuentes, enlazar, minutosLectura, graciaBlog } fr
 import gx from './gl/11.js';
 import g1 from './gl/1.js'; import g2 from './gl/2.js'; import g3 from './gl/3.js'; import g4 from './gl/4.js'; import g5 from './gl/5.js';
 import g6 from './gl/6.js'; import g7 from './gl/7.js'; import g8 from './gl/8.js'; import g9 from './gl/9.js'; import g10 from './gl/10.js';
+import g12 from './gl/12.js'; import g13 from './gl/13.js';
 
-const DATOS = Object.assign({}, g1, g2, g3, g4, g5, g6, g7, g8, g9, g10);
+const DATOS = Object.assign({}, g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, g12, g13);
 const FT = (k) => new URL('../img/f/' + k + '-640.webp', import.meta.url).href;
 const SIG = { plan: ['Pedir una propuesta con tus fechas', 'disenad-vuestro-viaje/'], cuando: ['Pedir una propuesta con tus fechas', 'disenad-vuestro-viaje/'], comer: ['Seguir al configurador', 'disenad-vuestro-viaje/'], ciudades: ['Encuentra la ruta que encaje', 'encuentra-tu-ruta/'], rutas: ['Encuentra la ruta que encaje', 'encuentra-tu-ruta/'], exp: ['Ver experiencias', 'experiencias-japon/'] };
 

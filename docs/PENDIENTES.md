@@ -341,3 +341,6 @@ Salen con el texto de marcador «Sección de la estructura propuesta» en lugar 
 - J152: l/excursiones-desde-kioto/
 - J154: l/takayama/
 - J155: l/que-ver-en-nara/
+
+## Artículos /l/ en esqueleto: resuelto (30-11)
+Los 28 artículos (J008…J155) tienen ya texto real, con palabras propias a partir de las guías públicas de Japonal (`assets/js/gl/12.js` y `gl/13.js`). Escaneo de las 224 páginas: 0 esqueletos, 0 desbordes, 0 errores. Marcados COMPARADA en la matriz. Las cifras que cambian (precios, horarios, tarifas) van como referencia: validar con Japonal.
