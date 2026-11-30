@@ -175,7 +175,7 @@ function vistaHome() {
       <h1>Tu Japón, a tu manera.</h1>
       <p class="lead">Diseñamos tu ruta contigo. Viajas a tu ritmo, con un equipo en español a tu lado, antes y durante el viaje.</p>
       <p class="precio-hero"><strong>Desde 3.000 € por persona</strong><span>Con vuelos · precio orientativo</span></p>
-      <div class="acciones"><a class="btn" href="${href('disenad-vuestro-viaje/')}">Diseña tu viaje</a><a class="btn ghost" href="${href('asi-preparamos-tu-viaje/')}">Así preparamos tu viaje</a></div>
+      <div class="acciones"><a class="btn" href="${href('disenad-vuestro-viaje/')}">Diseña tu viaje</a><a class="btn ghost" href="${href('asi-preparamos-tu-viaje/')}">Así preparamos tu viaje</a><a class="btn ghost" href="${href('videollamada/')}">Reservar videollamada gratis</a></div>
       ${signoHero()}
       <p class="peq hero-nota" style="margin:0;opacity:.85">El importe final depende de las fechas, los alojamientos y los servicios de tu propuesta.</p>
       <p class="credito">Imagen de archivo, no es de Japonal.</p>
