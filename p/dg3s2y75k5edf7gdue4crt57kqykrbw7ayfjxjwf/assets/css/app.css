@@ -161,7 +161,7 @@ a:hover{color:var(--accion-h)}
 .galeria .img{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;border:1px solid var(--linea)}
 .reserva{background:var(--card);border:1px solid var(--linea);border-radius:var(--r);padding:20px}
 .reserva .ante{margin-bottom:6px}
-.reserva .gran{font:700 38px/1.1 var(--f-tit)}
+.reserva .gran{font:700 34px/1.1 var(--f-tit);padding-right:56px;white-space:nowrap}
 .reserva ul{list-style:none;padding:0;margin:14px 0}
 .reserva li{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--linea)}
 .reserva li .ico{color:var(--ok)}
