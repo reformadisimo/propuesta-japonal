@@ -3,6 +3,7 @@
    Contenido: brief de Casiopea 360 del 29-11-2026 (js/japones-datos.js). Sin revisión nativa ni aprobación del cliente.
    AUDIO: todavía no hay grabaciones (assets/audio/manifest.json las lista como pendientes). Mientras tanto, «Escuchar» usa la voz
    japonesa del dispositivo (Web Speech), identificada como demostración, y avisa si el dispositivo no tiene voz japonesa. */
+import { karaoke, karaokeStop } from './karaoke.js';
 import { esc, href, $, $$, log } from './util.js';
 import { FRASES, RESPUESTAS, SENALES, COSTUMBRES, ESCENAS, FUENTES } from './japones-datos.js';
 
@@ -82,6 +83,7 @@ function progreso(frac) {
 let tok = 0;
 let raf = 0; const finProg = () => { cancelAnimationFrame(raf); clearInterval(raf); progreso(null); };
 function hablarVoz(texto, lento, msg) {
+  karaokeStop();
   if (!('speechSynthesis' in window)) { msg('Este navegador no puede reproducir audio. Lee la frase y su pronunciación escrita.'); return; }
   const v = voces();
   if (!v.length) { msg('No se ha podido reproducir el audio en este dispositivo. Lee la frase y su pronunciación escrita.'); return; }
@@ -111,7 +113,7 @@ function hablar(texto, lento, msg) {
     const pr = reproductor.play(); if (pr && pr.catch) pr.catch(() => msg('No se ha podido reproducir el audio en este dispositivo.'));
   } catch (_) { msg('No se ha podido reproducir el audio en este dispositivo.'); }
 }
-const parar = () => { finProg(); try { if (reproductor) { reproductor.pause(); reproductor = null; } } catch (_) { /* sin audio */ } try { speechSynthesis.cancel(); } catch (_) { /* sin síntesis */ } };
+const parar = () => { karaokeStop(); finProg(); try { if (reproductor) { reproductor.pause(); reproductor = null; } } catch (_) { /* sin audio */ } try { speechSynthesis.cancel(); } catch (_) { /* sin síntesis */ } };
 
 /* ---------- Piezas de pantalla ---------- */
 const jp = (s, c = '') => `<span class="jc-jp ${c}" lang="ja">${esc(s)}</span>`;
@@ -339,7 +341,7 @@ function montar() {
   panel.addEventListener('click', (e) => {
     const t = e.target;
     const v = t.closest('[data-ver]'); if (v) { abrirFicha(v.dataset.ver); return; }
-    const o = t.closest('[data-oir]'); if (o) { const x = POR_ID[o.dataset.oir]; log('jp_audio', { id: x.id, lento: 0 }); hablar(x.loc, false, (m) => { $('#jc-msg').textContent = m; }); return; }
+    const o = t.closest('[data-oir]'); if (o) { const x = POR_ID[o.dataset.oir]; log('jp_audio', { id: x.id, lento: 0 }); hablar(x.loc, false, (m) => { $('#jc-msg').textContent = m; }); const fl = o.closest('.jc-it'); if (fl) karaoke([fl.querySelector('.jc-jp'), fl.querySelector('.jc-ro')], x.loc.length * 170 + 700); return; }
     const c = t.closest('[data-cat]'); if (c) { E.cat = c.dataset.cat; refrescar(); return; }
     const ti = t.closest('[data-tipo]'); if (ti) { E.tipo = ti.dataset.tipo; refrescar(); return; }
     const ej = t.closest('[data-ej]'); if (ej) { E.q = ej.dataset.ej; q.value = E.q; refrescar(); return; }

@@ -65,11 +65,12 @@ const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toL
 
 const voces = () => { try { return (window.speechSynthesis && speechSynthesis.getVoices().filter((v) => /^ja/i.test(v.lang))) || []; } catch (_) { return []; } };
 let lento = false;
-function hablar(jp, aviso) {
+import { karaoke, karaokeStop } from './karaoke.js';
+function hablar(jp, aviso, fila) {
   if (!('speechSynthesis' in window)) { aviso('Tu navegador no puede reproducir voz. Lee la pronunciación escrita.'); return; }
   const v = voces();
   if (!v.length) { aviso('Tu dispositivo no tiene voz en japonés instalada. Lee la pronunciación escrita o muestra la frase en pantalla.'); return; }
-  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(jp); u.lang = 'ja-JP'; u.voice = v[0]; u.rate = lento ? 0.45 : 0.75; speechSynthesis.speak(u); aviso(''); } catch (_) { aviso('No se ha podido reproducir el audio en este dispositivo.'); }
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(jp); u.lang = 'ja-JP'; u.voice = v[0]; u.rate = lento ? 0.45 : 0.75; u.onend = () => karaokeStop(); u.onerror = () => karaokeStop(); speechSynthesis.speak(u); aviso(''); if (fila) karaoke([fila.querySelector('.fr-jp'), fila.querySelector('.fr-ro')], jp.length * (lento ? 340 : 190) + 400); } catch (_) { aviso('No se ha podido reproducir el audio en este dispositivo.'); }
 }
 
 const fila = (f) => `<li class="fr" data-f="${f.id}"><div class="fr-txt"><span class="fr-es">${esc(f.es)}</span><span class="fr-jp" lang="ja">${esc(f.jp)}</span><span class="fr-ro">${esc(f.ro)}</span><span class="fr-pr">Se dice: <b>${esc(f.pr)}</b></span></div>
@@ -95,7 +96,7 @@ export function vistaFrases() {
     const por = (id) => TODAS.find((f) => f.id === id);
     $('#fr-lista').addEventListener('click', (e) => {
       const o = e.target.closest('[data-oir]'); const n = e.target.closest('[data-ensenar]');
-      if (o) { const f = por(o.dataset.oir); log('frase_audio', { id: f.id }); hablar(f.jp, msg); }
+      if (o) { const f = por(o.dataset.oir); log('frase_audio', { id: f.id }); hablar(f.jp, msg, o.closest('.fr')); }
       if (n) { const f = por(n.dataset.ensenar); log('frase_ensenar', { id: f.id }); $('#fr-dlg-es').textContent = f.es; $('#fr-dlg-jp').textContent = f.jp; $('#fr-dlg-ro').textContent = f.ro; const d = $('#fr-dlg'); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
     });
     $('#fr-lento').addEventListener('change', (e) => { lento = e.target.checked; });

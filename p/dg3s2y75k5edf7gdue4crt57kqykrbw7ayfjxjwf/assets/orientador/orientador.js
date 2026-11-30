@@ -2,6 +2,7 @@
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const refs = (fs) => fs.map((f) => `<a class="or-ref" href="#fuente-${f}" aria-label="Fuente ${f.slice(1)}">${f.slice(1)}</a>`).join('');
 
+import { gracia } from './gracia.js';
 export function iniciar(D, raiz, base) {
   const resp = {};
   raiz.innerHTML = `
@@ -51,6 +52,7 @@ export function iniciar(D, raiz, base) {
     <p class="or-cierre">${(D.botones || [{ t: D.guia.t, r: D.guia.r }, { t: 'Encajarlo en mi ruta', r: 'encuentra-tu-ruta/', sec: 1 }]).map((b) => `<a class="or-btn${b.sec ? ' or-sec' : ''}" href="${base}${b.r}">${esc(b.t)}</a>`).join(' ')}</p>`;
   }
   raiz.addEventListener('change', (e) => { if (e.target.name) { resp[e.target.name] = e.target.value; pintar(); } });
+  gracia(raiz);
   /* fuentes */
   const FUENTES = D.fuentes; const usadas = Object.keys(FUENTES);
   raiz.insertAdjacentHTML('afterend', `<section class="or-fuentes" aria-labelledby="or-ft"><h2 id="or-ft">Fuentes y fecha de comprobación</h2><p>Consultadas el 29/11/2026. ${esc(D.oficiales)}; el resto son referencias no oficiales y se indican así.</p><ol>${usadas.map((k) => `<li id="fuente-${k}"><span class="or-n">${k.slice(1)}</span><div><a href="${FUENTES[k].u}">${esc(FUENTES[k].t)}</a><p>${esc(FUENTES[k].n)}</p></div></li>`).join('')}</ol></section>`);

@@ -1684,3 +1684,6 @@ dialog.gpanel{overflow-x:clip}
 .bg-web ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}.bg-web a{display:inline-block;padding:8px 14px;border:1px solid var(--linea);border-radius:99px;text-decoration:none;color:var(--ink);background:var(--paper);transition:background .25s,color .25s,transform .25s}.bg-web a:hover{background:var(--accion);color:#fff;transform:translateY(-2px)}
 @media(max-width:560px){.bg-h{padding-left:48px}.bg-h::before{width:34px;height:34px;margin-top:-19px}.bg-h::after{left:48px}.bg-kj{right:2%}}
 @media(prefers-reduced-motion:reduce){.bg-rv{opacity:1;transform:none;transition:none}.bg-h::before{opacity:1;transform:rotate(-7deg);animation:none!important}.bg-h::after{transform:none;animation:none!important}.fr-h img,.bg-pet i{animation:none}.bg-pet{display:none}}
+/* karaoke (frases del dispositivo) */
+.kc{white-space:pre-wrap;transition:color .14s,opacity .14s,text-shadow .2s}.karing .kc:not(.on){opacity:.4}.karing .kc.on{color:#c4001d}.fr-jp.karing .kc.on{text-shadow:0 0 14px rgba(210,16,42,.35)}.kc.ahora{text-decoration:underline;text-decoration-color:#c4001d}
+@media(prefers-reduced-motion:reduce){.kc{transition:none}}
