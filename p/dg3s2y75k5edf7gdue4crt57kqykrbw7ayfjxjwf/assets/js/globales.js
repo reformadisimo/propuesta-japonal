@@ -53,13 +53,13 @@ export function accionPrincipal(p) {
   if (ctx.accion) return ctx.accion;
   if (p === '' || p === 'japon-viajes') return { t: 'Diseña tu viaje', h: 'disenad-vuestro-viaje/' };
   if (p === 'viajar-a-japon' || p.startsWith('l/') || p.startsWith('viajar-a-japon/') || p === 'blog-viajes-japon' || p.startsWith('blog-viajes-japon/')) return { t: 'Encuentra tu ruta', h: 'encuentra-tu-ruta/' };
-  if (p === 'contacto' || p === 'como-trabajamos') return { t: 'Cuéntanos tu viaje', h: 'disenad-vuestro-viaje/' };
+  if (p === 'contacto' || p === 'como-trabajamos' || p === 'sobre-nosotros') return { t: 'Cuéntanos tu viaje', h: 'disenad-vuestro-viaje/' };
   return { t: 'Diseña tu viaje', h: 'disenad-vuestro-viaje/' };
 }
 
 /* ---------- Dock ---------- */
 const movilMQ = window.matchMedia('(max-width:759px)');
-const SIN_TABS = new Set(['contacto', 'como-trabajamos', 'encuentra-tu-ruta', 'asi-preparamos-tu-viaje']);
+const SIN_TABS = new Set(['contacto', 'como-trabajamos', 'sobre-nosotros', 'encuentra-tu-ruta', 'asi-preparamos-tu-viaje']);
 const usaTabs = (p) => movilMQ.matches && !ctx.accion && !SIN_TABS.has(p);
 const TAB_EXPLORAR = (p) => p === 'japon-viajes' || p.startsWith('japon-viajes/') || p.startsWith('experiencias-japon') || p === 'descubre-japon' || p.startsWith('descubre-japon/') || p.startsWith('viajar-a-japon') || p.startsWith('l/') || p.startsWith('blog-viajes-japon');
 function pintarTabs(d, p) {
@@ -290,12 +290,12 @@ function pildora() { /* iniciarPildora(); */ }
 const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const INFO = [
   ['Así preparamos tu viaje','Una muestra interactiva: alojamiento, ruta y organización de un viaje de ejemplo.','asi-preparamos-tu-viaje/','muestra ejemplo como preparamos viaje alojamiento ruta noches hakone kioto interactivo'],
-  ['Cómo trabajamos', 'Del primer mensaje a la propuesta, paso a paso.', 'como-trabajamos/', 'proceso pasos propuesta asesor'],
+  ['Cómo trabajamos', 'Del primer mensaje a la propuesta, paso a paso.', 'sobre-nosotros/#como-trabajamos', 'proceso pasos propuesta asesor'],
   ['Diseña tu viaje', 'Cuéntanos tu idea; la solicitud te acompaña.', 'disenad-vuestro-viaje/', 'solicitud formulario pedir propuesta presupuesto'],
   ['Encuentra tu ruta', 'Compara dos formas de imaginar tu Japón.', 'encuentra-tu-ruta/', 'configurador elegir ruta ayuda'],
   ['Tu Kit Japonal', 'La guía y la app que acompañan tu viaje.', 'guia-de-japon/', 'kit guia app documentacion'],
   ['Opiniones', 'Puntuaciones de Google y bodas.net de los viajeros.', 'opiniones/', 'opiniones resenas valoraciones google bodas estrellas viajeros'],
-  ['Conócenos', 'Las personas que preparan tu viaje.', 'sobre-nosotros/', 'equipo quienes somos japonal'],
+  ['Sobre nosotros', 'Las personas que preparan tu viaje.', 'sobre-nosotros/', 'equipo quienes somos japonal'],
   ['Contacto', 'Canales y horario.', 'contacto/', 'telefono correo horario whatsapp hablar'],
   ['Japón en familia', 'Rutas pensadas para quienes viajáis con niños.', 'japon-viajes/familia/', 'familia ninos hijos'],
   ['Blog y guías de Japón', 'Todas las guías para preparar el viaje.', 'viajar-a-japon/', 'guias blog articulos informacion practica'],

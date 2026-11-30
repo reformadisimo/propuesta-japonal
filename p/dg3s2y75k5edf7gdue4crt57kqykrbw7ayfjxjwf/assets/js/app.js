@@ -8,7 +8,7 @@ import './dlg-x.js';
 import { aplicarSeo } from './seo.js';
 import { selloH1 } from './sello-h1.js';
 import { cierreContacto } from './cierre-contacto.js';
-const SELLOS = { 'descubre-tu-viaje': '夢', 'encuentra-tu-ruta': '道', 'experiencias-japon': '験', 'como-moverte-por-japon': '車', 'disenad-vuestro-viaje': '旅', 'opiniones': '声', 'como-trabajamos': '導', 'japon-viajes': '旅', 'seleccion/tokio-a-tu-gusto': '東' };
+const SELLOS = { 'descubre-tu-viaje': '夢', 'encuentra-tu-ruta': '道', 'experiencias-japon': '験', 'como-moverte-por-japon': '車', 'disenad-vuestro-viaje': '旅', 'opiniones': '声', 'como-trabajamos': '人', 'sobre-nosotros': '人', 'japon-viajes': '旅', 'seleccion/tokio-a-tu-gusto': '東' };
 import './aparece-jp.js';
 import './efectos-jp.js';
 import './vidilla-jp.js';
@@ -27,9 +27,8 @@ const NAV0 = [
   { t: 'Experiencias', h: 'experiencias-japon/', sub: [['Todas las experiencias', 'experiencias-japon/', 'Actividades que se añaden a tu ruta'], ['Alquiler de kimono', 'experiencias-japon/alquiler-kimono/', 'Con sesión de fotos'], ['Ceremonia del té en Kioto', 'experiencias-japon/ceremonia-te-kioto/', 'Armonía y tranquilidad'], ['Experiencia samurái', 'experiencias-japon/samurai/', 'Katana, té y zen'], ['Entrenamiento de sumo', 'experiencias-japon/entrenamiento-sumo/', 'En un establo de Tokio'], ['Taller de kintsugi', 'experiencias-japon/taller-kintsugi/', 'Tokio y Kioto'], ['Buceo en Okinawa', 'experiencias-japon/buceo-okinawa/', 'Con tortugas marinas'], ['Esquiar en Japón', 'experiencias-japon/esquiar/', 'Todos los niveles'], ['Excursión al monte Fuji', 'experiencias-japon/excursion-monte-fuji/', 'Cinco Lagos o cima'], ['Dormir en un templo budista', 'experiencias-japon/dormir-templo-budista/', 'Shukubō'], ['Kyūdō, tiro con arco', 'experiencias-japon/kyudo-tiro-con-arco/', 'En Tokio'], ['Parques de atracciones', 'experiencias-japon/parques-atracciones-tematicos/', 'Diez parques']] },
   { t: 'Cuaderno y guías', h: 'viajar-a-japon/', sub: [['Cuaderno de viaje', 'blog-viajes-japon/', 'El blog de Japonal: todos los artículos'], ['Todas las guías', 'viajar-a-japon/', 'Por tema: ciudades, rutas, comer, cuándo ir'], ['Qué ver en Tokio', 'l/que-ver-en-tokio/', 'Barrios sin cruzar la ciudad'], ['Comer en Japón', 'l/comer-en-japon/', 'Zonas, presupuesto y reservas'], ['Cuándo viajar', 'viajar-a-japon/cuando-viajar-a-japon/', 'Elegir época'], ['Tokio, a tu gusto', 'seleccion/tokio-a-tu-gusto/', 'Mapa para elegir barrio'], ['Japonés y costumbres', 'japones-y-costumbres/', 'Frases, carteles, costumbres y práctica'], ['Cómo moverte por Japón', 'como-moverte-por-japon/', 'Tarjeta IC, tren, bus, taxi y Shinkansen'], ['Teléfonos útiles en Japón', 'telefonos-utiles-japon/', 'Urgencias, llamar a España y WhatsApp'], ['Preguntas frecuentes', 'viajar-a-japon/preguntas-frecuentes/', 'Dudas habituales con respuesta corta'], ['Idioma en Japón', 'viajar-a-japon/que-idioma-se-habla-en-japon/', 'Se puede viajar sin saber japonés'], ['Dinero en Japón', 'viajar-a-japon/dinero-japon/', 'Efectivo, tarjeta y cajeros'], ['Frases en japonés', 'frases-en-japones/', 'Vocabulario básico por situaciones']] },
   { t: 'Descubre Japón', h: 'descubre-japon/' },
-  { t: 'Cómo trabajamos', h: 'como-trabajamos/' },
   { t: 'Opiniones', h: 'opiniones/' },
-  { t: 'Conócenos', h: 'sobre-nosotros/' },
+  { t: 'Sobre nosotros', h: 'sobre-nosotros/', sub: [['Quiénes somos', 'sobre-nosotros/', 'El equipo y lo que lo guía'], ['Cómo trabajamos', 'sobre-nosotros/#como-trabajamos', 'De tu idea a la ruta, paso a paso'], ['Conoce al equipo', 'sobre-nosotros/#equipo', 'Las personas detrás de tu viaje']] },
 ];
 const NAV = NAV0.map((n) => n.cols ? { ...n, sub: [[n.verTodo[0], n.verTodo[1], 'Compara duración y estilo'], ...n.cols.flatMap((c) => c[1])] } : n);
 const LOGO = (c = '') => `<img class="${c}" src="${href('assets/img/logo-560.webp')}" width="280" height="81" alt="Japonal">`;
@@ -64,7 +63,7 @@ function pintarShell() {
   <footer class="pie-sitio" id="pie"><div class="w"><div class="cols">
     <div>${LOGO()}<p class="peq" style="margin-top:12px">Viajes a Japón a medida, siempre acompañados.</p><p class="peq pie-contacto"><button type="button" class="link-btn" data-g="canal" data-canal="telefono">${CANALES.telefono}</button><br><button type="button" class="link-btn" data-g="canal" data-canal="correo">${CANALES.correo}</button><br>L-J 09-14 y 17-20 · V 09-14 (hora de Madrid)</p><p class="peq">Demo de rediseño de Casiopea 360. Precios y condiciones: referencias públicas de Japonal verificadas el ${VERIFICADO}; se revalidan antes de publicar.</p></div>
     <div><h2>Viajes</h2><ul><li><a href="${href('japon-viajes/')}">Explora las rutas</a></li><li><a href="${href('luna-de-miel-en-japon/')}">Luna de miel</a></li><li><a href="${href('japon-viajes/familia/')}">En familia</a></li><li><a href="${href('encuentra-tu-ruta/')}">Encuentra tu ruta</a></li></ul></div>
-    <div><h2>Japonal</h2><ul><li><a href="${href('como-trabajamos/')}">Cómo trabajamos</a></li><li><a href="${href('opiniones/')}">Opiniones</a></li><li><a href="${href('viajar-a-japon/')}">Blog y guías: guías de Japón</a></li><li><a href="${href('blog-viajes-japon/')}">Cuaderno de viaje</a></li><li><a href="${href('guia-de-japon/')}">Tu Kit Japonal (guía y app)</a></li><li><a href="${href('sobre-nosotros/')}">Conócenos</a></li><li><a href="${href('contacto/')}">Contacto</a></li></ul></div>
+    <div><h2>Japonal</h2><ul><li><a href="${href('sobre-nosotros/')}">Sobre nosotros</a></li><li><a href="${href('sobre-nosotros/#como-trabajamos')}">Cómo trabajamos</a></li><li><a href="${href('opiniones/')}">Opiniones</a></li><li><a href="${href('viajar-a-japon/')}">Blog y guías: guías de Japón</a></li><li><a href="${href('blog-viajes-japon/')}">Cuaderno de viaje</a></li><li><a href="${href('guia-de-japon/')}">Tu Kit Japonal (guía y app)</a></li><li><a href="${href('sobre-nosotros/')}">Conócenos</a></li><li><a href="${href('contacto/')}">Contacto</a></li></ul></div>
     <div><h2>Legal y demo</h2><ul><li><a href="${href('privacidad/')}">Política de privacidad</a></li><li><a href="${href('aviso-legal/')}">Aviso legal</a></li><li><a href="${href('cookies/')}">Cookies</a></li><li><a href="${href('redes/')}">Redes sociales (propuesta)</a></li><li><a data-puente="1" href="${href(CANALES.propuestaUrl)}">Ver propuesta de Casiopea</a></li><li><button type="button" class="link-btn" data-g="indice">Índice de la demo</button></li><li><a href="${href('demo/')}">Acerca de esta demo</a></li><li><button type="button" class="link-btn" id="ver-registro" style="color:#F5EEE4">Registro local de la demo</button></li></ul></div>
   </div><div class="pie-hermanas"><h2>También viajamos a</h2><div class="pie-hermanas-l"><a href="https://www.acorea.com/" target="_blank" rel="noopener" aria-label="A Corea (se abre en una pestaña nueva)"><img src="${new URL('../img/acorea.svg', import.meta.url).href}" alt="A Corea" width="244" height="38"></a><a href="https://www.chinalia.com/" target="_blank" rel="noopener" aria-label="Chinalia (se abre en una pestaña nueva)"><img src="${new URL('../img/chinalia.svg', import.meta.url).href}" alt="Chinalia" width="304" height="38"></a></div></div></div></footer>
   <dialog class="reg" id="dlg-reg" aria-labelledby="dlg-reg-t"><h2 id="dlg-reg-t" style="font-size:22px">Registro local de la demo</h2><p class="peq suave">Solo identificadores y valores enumerados, en memoria. Nada se envía a ningún sitio y se borra al recargar.</p><pre id="reg-pre"></pre><button type="button" class="btn sec2" id="dlg-reg-c">Cerrar</button></dialog>`;
@@ -124,7 +123,7 @@ function ligarMenus() {
 /* ---------- Router ---------- */
 const TITULOS = {
   '': 'Viajes a Japón a medida | Japonal', 'japon-viajes': 'Rutas por Japón: encuentra tu forma de viajar | Japonal',
-  'como-trabajamos': 'Cómo trabajamos: tú imaginas, nosotros preparamos contigo | Japonal', 'disenad-vuestro-viaje': 'Diseña tu viaje a Japón | Japonal',
+  'como-trabajamos': 'Sobre nosotros y cómo trabajamos: el equipo de Japonal | Japonal', 'sobre-nosotros': 'Sobre nosotros: las personas que preparan tu viaje a Japón | Japonal', 'disenad-vuestro-viaje': 'Diseña tu viaje a Japón | Japonal',
   'asi-preparamos-tu-viaje': 'Así daríamos forma a tu viaje a Japón | Japonal',
   'descubre-tu-viaje': 'Descubre tu Japón en 60 segundos | Japonal',
   'encuentra-tu-ruta': 'Encuentra tu ruta: dos formas de imaginar tu Japón | Japonal',
@@ -443,6 +442,51 @@ function vistaProceso() {
     <div class="nota-fuerte"><strong>Empecemos por tu idea.</strong><span>No necesitas tener decidido cada detalle.</span><a class="btn" style="justify-self:start;margin-top:8px" href="${href('disenad-vuestro-viaje/')}">Cuéntanos tu viaje</a></div></div></section>`;
 }
 
+/* Equipo: Japonal publica 37 perfiles con foto. Hasta tener las fotos autorizadas, cada hueco muestra un sello difuminado; al poner un archivo en assets/img/equipo/<id>.webp y su id en FOTOS_EQUIPO, la foto sustituye al sello. */
+const FOTOS_EQUIPO = new Set([]);
+const EQUIPO = [
+  ['direccion', 'Dirección y áreas corporativas', 7, '導', 'Armando Pacheco, fundador y CEO, y las áreas de operaciones, ventas, finanzas, personas y cultura, SEO y crecimiento, y contabilidad.'],
+  ['especialistas', 'Especialistas en viajes', 13, '旅', 'Diseñan la ruta contigo, con dos líderes de equipo.'],
+  ['reservas', 'Reservas, logística y diseño', 7, '宿', 'Reservas, logística, ilustración y contenidos.'],
+  ['atencion', 'Atención al viajero', 7, '話', 'Resuelven tus dudas antes y después de reservar.'],
+  ['japon', 'Asistencia en Japón', 3, '東', 'Te atienden por WhatsApp en español durante el viaje.'],
+];
+function avatarEquipo(id, i) {
+  const k = id + '-' + (i + 1);
+  return FOTOS_EQUIPO.has(k) ? `<img class="eq-foto" src="${BASE}assets/img/equipo/${k}.webp" alt="" width="64" height="64" loading="lazy" decoding="async">` : `<span class="eq-foto eq-hueco" aria-hidden="true"></span>`;
+}
+function vistaNosotros() {
+  const grupos = EQUIPO.map(([id, t, n, kj, d]) => `<article class="eq-grupo" aria-labelledby="eq-${id}"><div class="eq-cab"><span class="eq-kj" aria-hidden="true">${kj}</span><div><h3 id="eq-${id}">${t} <small>${n}</small></h3><p class="suave">${d}</p></div></div><div class="eq-fila" role="img" aria-label="${n} personas del equipo">${Array.from({ length: n }, (_, i) => avatarEquipo(id, i)).join('')}</div></article>`).join('');
+  return `
+  <section class="hero"><div class="w"><div><p class="ante">Sobre nosotros</p><h1>Personas que conocen Japón, a tu lado desde la primera idea.</h1><p class="lead">Un especialista diseña el viaje contigo, el equipo de atención lo prepara y, en Japón, te acompañan por WhatsApp en español.</p>
+    <div class="acciones"><a class="btn" href="${href('disenad-vuestro-viaje/')}">Cuéntanos tu idea</a><a class="enlace" href="#equipo">Conoce al equipo</a></div></div>
+    <div class="hero-img">${art('senso', 'Foto de archivo: templo Senso-ji, Asakusa')}</div></div></section>
+  <section class="sec"><div class="w"><div class="fx-res"><div class="panel"><span>Equipo</span><b>40 personas</b><span>En 2024 eran 26</span></div><div class="panel"><span>Valoración en Google</span><b>4,8 sobre 5</b><span>Más de 500 opiniones</span></div><div class="panel"><span>Viajes a medida en 2025</span><b>Más de 700</b><span>Fundada en 2019</span></div></div>
+    <p class="peq suave">Cifras que Japonal publica en japonal.com/sobre-nosotros (consultada el 29-11-2026). No las hemos verificado de forma independiente.</p></div></section>
+  <section class="sec alt ancla" id="equipo"><div class="w"><h2>El equipo detrás de tu viaje.</h2><p class="lead">Cada área tiene su gente. Cuando preguntas, te contesta una persona que sabe de lo que habla.</p>
+    <div class="eq-rejilla">${grupos}</div>
+    <p class="peq suave">Japonal publica 37 perfiles con foto y biografía. Las fotos del equipo se incorporan con permiso de cada persona; hasta entonces se ven difuminadas.</p></div></section>
+  <section class="sec"><div class="w"><h2>Cómo empezó.</h2>
+    <ol class="fx-dias"><li><b>2019</b><span>Armando Pacheco funda Japonal tras un viaje a Japón que cambió su rumbo.</span></li><li><b>2022</b><span>Japón reabre tras la pandemia y la agencia retoma los viajes.</span></li><li><b>2024</b><span>El equipo llega a 26 personas y nace A Corea.</span></li><li><b>2025</b><span>Más de 700 viajes a medida, con la misma personalización.</span></li><li><b>2026</b><span>Empieza a diseñar viajes para viajeros de México, abre Chinalia y el equipo llega a 40 personas.</span></li></ol>
+    <h2 style="margin-top:32px">Lo que guía al equipo.</h2>
+    <div class="fx-dos"><div class="panel"><h3 style="margin-top:0">Ikigai</h3><p>Japón es lo que impulsa al equipo y da sentido a su trabajo.</p></div><div class="panel"><h3 style="margin-top:0">Omotenashi</h3><p>Atender los detalles antes de que el viajero los pida.</p></div><div class="panel"><h3 style="margin-top:0">Kaizen</h3><p>Mejorar siempre, a partir de lo que cuentan los viajeros al volver.</p></div></div></div></section>
+  <section class="sec alt ancla" id="como-trabajamos"><div class="w"><p class="ante">Cómo trabajamos</p><h2>De lo que te ilusiona a lo que vas a vivir.</h2>
+    <ol class="pasos">${PASOS_PROCESO.map(([e, t, d]) => `<li><div><span class="peq suave">${e}</span><strong>${t}</strong><span class="suave">${d}</span></div></li>`).join('')}</ol>
+    <div class="nota-fuerte"><strong>Cada viaje tiene su ritmo.</strong><span>Si tu itinerario requiere un diseño especial, te explicaremos las condiciones antes de empezar.</span></div></div></section>
+  <section class="sec"><div class="w"><h2>Qué haces tú. Qué prepara Japonal.</h2>
+    <div class="quien"><div><b>Tú</b><p style="margin:4px 0 10px">Nos cuentas cómo quieres viajar.</p><b>Japonal</b><p style="margin:4px 0 0">Te ayudamos a convertir la idea en una ruta.</p></div><div><b>Tú</b><p style="margin:4px 0 10px">Revisas la propuesta y decides.</p><b>Japonal</b><p style="margin:4px 0 0">Organizamos los servicios que has contratado.</p></div><div><b>Tú</b><p style="margin:4px 0 10px">Disfrutas Japón a tu ritmo.</p><b>Japonal</b><p style="margin:4px 0 0">Te acompañamos desde Tokio durante el viaje.</p></div></div>
+    <h3 style="margin-top:28px">La preparación también se puede ver.</h3>
+    <div class="rejilla" style="margin-top:14px"><div class="panel"><h3>Tu propuesta</h3><p class="suave">La ruta y los servicios que vais a acordar.</p></div><div class="panel"><h3>Tu Kit Japonal</h3><p class="suave">Guía y documentación para llevar contigo.</p><p style="margin:8px 0 0"><a class="enlace" href="${href('guia-de-japon/')}">Ver qué es el Kit</a></p></div><div class="panel"><h3>Tu app</h3><p class="suave">El itinerario y la información del recorrido en el móvil.</p></div></div></div></section>
+  ${tarjetaMuestra(href)}
+  <section class="sec alt"><div class="w" style="max-width:860px"><h2>Preguntas frecuentes</h2>${acordeon(FAQ_PROCESO, 'fp')}
+    <div class="nota-fuerte"><strong>Empecemos por tu idea.</strong><span>No necesitas tener decidido cada detalle.</span><span class="btn-fila"><a class="btn" style="margin-top:8px" href="${href('disenad-vuestro-viaje/')}">Cuéntanos tu viaje</a> <a class="btn sec2" style="margin-top:8px" href="${href('opiniones/')}">Opiniones de viajeros</a></span></div></div></section>`;
+}
+function revelarEquipo() {
+  const f = document.querySelectorAll('.eq-fila'); if (!f.length) return;
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { f.forEach((e) => e.classList.add('eq-on')); return; }
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('eq-on'); io.unobserve(e.target); } }), { threshold: .3 }); f.forEach((e) => io.observe(e));
+}
+
 function ligarConversor() {
   const e = $('#cv-eur'), t = $('#cv-tc'), o = $('#cv-out'), ev = $('#cv-eur-v');
   const err = $('#cv-err'), num = (x) => { const s = String(x.value).trim().replace(',', '.'); return s === '' ? NaN : Number(s); };
@@ -520,13 +564,13 @@ function rellenarHome() {
 export async function pintarRuta({ restaurar = false } = {}) {
   limpiarOverlays(); ctx.accion = null;
   const p = rutaActual(); const mi = ++tokenPintar;
-  const necesarios = p === '' ? [] : p === 'disenad-vuestro-viaje' ? ['form'] : p === 'asi-preparamos-tu-viaje' ? ['muestra'] : p === 'descubre-tu-viaje' ? ['test'] : p === 'encuentra-tu-ruta' ? ['config'] : p === 'como-trabajamos' ? ['muestra'] : (p === 'japon-viajes' || FICHAS[p]) ? [] : ['redes', 'guias', 'aux'];
+  const necesarios = p === '' ? [] : p === 'disenad-vuestro-viaje' ? ['form'] : p === 'asi-preparamos-tu-viaje' ? ['muestra'] : p === 'descubre-tu-viaje' ? ['test'] : p === 'encuentra-tu-ruta' ? ['config'] : (p === 'como-trabajamos' || p === 'sobre-nosotros') ? ['muestra'] : (p === 'japon-viajes' || FICHAS[p]) ? [] : ['redes', 'guias', 'aux'];
   if (necesarios.length && !necesarios.every((n) => M[n])) { document.body.classList.add('cargando'); try { await Promise.all(necesarios.map(mod)); } catch (e) { log('error_modulo', { p }); } if (mi !== tokenPintar) return; }
  document.body.classList.toggle('en-muestra', p === 'asi-preparamos-tu-viaje' || p === 'disenad-vuestro-viaje'); const main = $('#main'); let html, titulo = TITULOS[p]; let post = null;
   if (p === '') html = vistaHome(), post = () => { ligarAcordeones(); ligarHome(); rellenarHome(); };
   else if (p === 'japon-viajes') html = vistaExplorador(), post = ligarExplorador;
   else if (FICHAS[p]) { html = vistaFicha(FICHAS[p]); { const F = resolverFicha(FICHAS[p]); titulo = F.desconocida ? 'Variante no encontrada | Japonal' : (F.alpes ? 'Japón por los Alpes, en 15 días' : F.r.titulo) + ' | Japonal'; } post = () => { ligarAcordeones(); ligarTabs(); log('trip_opened', { ruta: FICHAS[p] }); }; }
-  else if (p === 'como-trabajamos') html = vistaProceso(), post = () => ligarAcordeones();
+  else if (p === 'como-trabajamos' || p === 'sobre-nosotros') html = vistaNosotros(), post = () => { ligarAcordeones(); revelarEquipo(); };
   else if (p === 'disenad-vuestro-viaje') { html = M.form.vistaSolicitud(); post = () => { M.form.initForm(); ligarAcordeones(); }; }
   else if (p === 'asi-preparamos-tu-viaje') { const v = M.muestra.vistaMuestra({ href, art }); html = v.html; post = v.post; }
   else if (p === 'descubre-tu-viaje') { const v = M.test.vistaTest(); html = v.html; post = v.post; }
