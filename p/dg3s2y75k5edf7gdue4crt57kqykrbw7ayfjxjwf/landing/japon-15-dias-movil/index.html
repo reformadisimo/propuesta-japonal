@@ -424,6 +424,39 @@ details.q[open] .qk{background:var(--vc);color:#fff}
 .trz path{fill:none;stroke:var(--acento);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:260;stroke-dashoffset:260;transition:stroke-dashoffset 1s cubic-bezier(.4,.1,.2,1) .7s}
 .pr.on .trz path{stroke-dashoffset:0}
 @media(prefers-reduced-motion:reduce){.trz path{stroke-dashoffset:0;transition:none}.regs::before{transform:none;transition:none}}
+
+/* daruma como regalo a la izquierda; buenos dias aparte */
+.drc{position:relative;overflow:hidden;padding:20px;text-align:left}
+.drc>*{position:relative}
+.drc .bgk{position:absolute;right:-6px;top:-14px;font:700 160px/1 var(--jp);color:var(--acento);opacity:.1;pointer-events:none}
+.drc h3{font-size:clamp(1.5rem,6.5vw,1.9rem);line-height:1.2;margin:0 0 12px;font-weight:400}
+.drc .escena{display:flex;align-items:center;justify-content:center;min-height:170px;margin:14px 0}
+.dar2 svg{width:150px;height:auto;overflow:visible}
+.dar2 .fk{font:700 26px/1 var(--jp)}
+.dar2 .ojo{transform-origin:center;transform-box:fill-box}
+.dar2.pinta .ojo{animation:ojo-p .6s cubic-bezier(.3,1.6,.5,1) .35s backwards}
+.dar2.pinta svg{animation:dar-b .8s cubic-bezier(.3,1.4,.5,1) .2s}
+.drc .acc{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+@media(min-width:900px){.regs .drc{padding:32px}}
+@media(max-width:899px){.regs .omk{border-top:1px solid #f0e0da}}
+.jpc{margin-top:22px}
+.drc [hidden],.omk [hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.dar2.pinta .ojo,.dar2.pinta svg{animation:none}}
+
+/* cifras que se despliegan */
+.conf .cf{position:relative;overflow:hidden;transition:opacity .6s ease var(--d,0s),transform .7s cubic-bezier(.2,.9,.3,1.1) var(--d,0s),box-shadow .3s}
+.conf .cf::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--acento);transform-origin:left;transform:scaleX(var(--ln,1));transition:transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--d,0s) + .2s)}
+.conf .cf.cf-pre{opacity:0;transform:translateY(18px)}
+.conf .cf.cf-pre::before{--ln:0}
+.conf .cf .cf-k{position:absolute;right:8px;top:6px;font:700 44px/1 var(--jp);color:var(--acento);opacity:.1;pointer-events:none}
+.conf .cf b>span.cf-n{font-variant-numeric:tabular-nums}
+.conf .cf .cf-l{display:inline-block;opacity:0;transform:translateY(8px) scale(.6)}
+.conf .cf.cf-on .cf-l{animation:cf-l .45s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(var(--d,0s) + var(--i)*.12s + .3s)}
+@keyframes cf-l{to{opacity:1;transform:none}}
+.conf .cf .cf-st{display:inline-block;transform:scale(0) rotate(-90deg)}
+.conf .cf.cf-on .cf-st{animation:cf-s .6s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(var(--d,0s) + 1.1s)}
+@keyframes cf-s{to{transform:none}}
+@media(prefers-reduced-motion:reduce){.conf .cf.cf-pre{opacity:1;transform:none}.conf .cf.cf-pre::before{--ln:1}.conf .cf .cf-l,.conf .cf .cf-st{opacity:1;transform:none;animation:none!important}}
 </style>
 </head>
 <body>
@@ -1044,7 +1077,16 @@ if(jpc){const FOR=[
  '<div class="escena"><svg class="cil" id="om-cil" viewBox="0 0 70 130" aria-hidden="true"><rect x="14" y="30" width="42" height="92" rx="6" fill="#B8892D"/><rect x="14" y="30" width="42" height="10" rx="3" fill="#8f6a1f"/><path d="M14 62H56M14 92H56" stroke="#8f6a1f" stroke-width="2"/><rect x="22" y="6" width="4" height="40" fill="#e9d3a2"/><rect x="31" y="2" width="4" height="44" fill="#e9d3a2"/><rect x="40" y="9" width="4" height="37" fill="#e9d3a2"/><text x="35" y="108" text-anchor="middle" font-size="16" fill="#fff" font-weight="700" lang="ja">籤</text></svg>'+
  '<div class="pap" id="om-pap" role="status" aria-live="polite"><span class="sl" lang="ja" aria-hidden="true">吉</span><small>Tu omikuji</small><p id="om-t"></p></div></div>'+
  '<div class="acc"><button type="button" class="btn" id="om-b">Sacar mi omikuji</button><button type="button" class="btn sec" id="om-u" hidden>Diseñar mi viaje con esta idea</button></div>';
- jpc.after(o);
+ const R=document.createElement('div');R.className='regs';
+ const D=document.createElement('div');D.className='drc';
+ D.innerHTML='<span class="bgk" lang="ja" aria-hidden="true">願</span><span class="ey">Un regalo para tu viaje</span><h3>Pinta el primer ojo de tu viaje</h3><p class="lead" id="dr-p" style="margin-bottom:0">En Japón, el Daruma recibe un ojo al hacer un deseo. Pinta el primero y pide el tuyo.</p>'+
+  '<div class="escena" id="dr-esc"><div class="dar2" id="dr-fig">'+dar(false)+'</div></div>'+
+  '<div class="acc"><button type="button" class="btn" id="dr-b">Pintar el primer ojo</button><button type="button" class="btn sec" id="dr-u" hidden>Diseñar mi viaje con este deseo</button></div>';
+ const regs0=$('.regs');regs0.replaceWith(jpc);
+ jpc.before(R);R.append(D,o);
+ const fig=$('#dr-fig'),db=$('#dr-b'),du=$('#dr-u');
+ db.onclick=()=>{fig.innerHTML=dar(true);fig.classList.remove('pinta');void fig.offsetWidth;fig.classList.add('pinta');$('#dr-p').textContent='Deseo hecho. El otro ojo, cuando vuelvas de Japón.';du.hidden=false;db.hidden=true};
+ du.onclick=()=>{const f=document.getElementById('preferencias');if(f)f.scrollIntoView({behavior:quieto?'auto':'smooth',block:'start'})};
  const cil=$('#om-cil'),pap=$('#om-pap'),b=$('#om-b'),u=$('#om-u');let n=-1,ab=false;
  const sacar=()=>{n=(n+1+Math.floor(Math.random()*(FOR.length-1)))%FOR.length;$('#om-t').textContent=FOR[n][1];cil.style.display='none';pap.classList.remove('on');void pap.offsetWidth;pap.classList.add('on');u.hidden=false;b.textContent='Sacar otro';ab=true};
  b.onclick=()=>{if(quieto){sacar();return}cil.style.display='';cil.classList.remove('sac');void cil.offsetWidth;cil.classList.add('sac');setTimeout(sacar,750)};
@@ -1058,6 +1100,29 @@ const pr=document.querySelector('.pr'),b=pr&&pr.querySelector('b');
 if(b&&!pr.querySelector('.trz')){b.insertAdjacentHTML('afterend','<svg class="trz" viewBox="0 0 250 10" aria-hidden="true"><path d="M3 6C40 1 78 9 120 4S200 2 247 6"/></svg>')}
 const r=document.querySelector('.regs');
 if(r){const q=matchMedia('(prefers-reduced-motion: reduce)').matches;const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){r.classList.add('on');io.unobserve(r)}}),{threshold:.2});q?r.classList.add('on'):io.observe(r)}
+})();
+</script>
+<script>
+(()=>{'use strict';
+const q=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cs=[...document.querySelectorAll('.conf .cf')];if(!cs.length)return;
+const K=['★','人','東','年'],pts=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const mk=(c,i)=>{const b=c.querySelector('b');const t=b.textContent.trim();b.setAttribute('aria-label',t);
+ c.style.setProperty('--d',(i*.12)+'s');
+ const k=document.createElement('span');k.className='cf-k';k.lang='ja';k.setAttribute('aria-hidden','true');k.textContent=['評','旅','東','年'][i]||'和';c.appendChild(k);
+ let run=null;
+ if(i===0){const star=b.querySelector('span');b.innerHTML='<span class="cf-n" aria-hidden="true">0,0</span> ';const sp=document.createElement('span');sp.className='cf-st';sp.setAttribute('aria-hidden','true');sp.textContent='★';b.appendChild(sp);
+  run=()=>cnt(b.querySelector('.cf-n'),4.8,1100,v=>v.toFixed(1).replace('.',','))}
+ else if(i===1){b.innerHTML='<span class="cf-n" aria-hidden="true">+0</span>';run=()=>cnt(b.querySelector('.cf-n'),5000,1500,v=>'+'+pts(Math.round(v)))}
+ else if(i===2){b.innerHTML='<span aria-hidden="true">'+[...t].map((ch,j)=>'<span class="cf-l" style="--i:'+j+'">'+ch+'</span>').join('')+'</span>'}
+ else{b.innerHTML='<span class="cf-n" aria-hidden="true">0</span><span aria-hidden="true"> años</span>';run=()=>cnt(b.querySelector('.cf-n'),7,1000,v=>String(Math.round(v)))}
+ return run};
+const cnt=(el,to,ms,f)=>{const t0=performance.now();const st=n=>{const x=Math.min(1,(n-t0)/ms),e=1-Math.pow(1-x,3);el.textContent=f(to*e);if(x<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+const runs=cs.map(mk);
+if(q)return;
+cs.forEach(c=>c.classList.add('cf-pre'));
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){const i=cs.indexOf(x.target);setTimeout(()=>{x.target.classList.remove('cf-pre');x.target.classList.add('cf-on');if(runs[i])runs[i]()},i*120);io.unobserve(x.target)}}),{threshold:.4});
+cs.forEach(c=>io.observe(c));
 })();
 </script>
 </body>
