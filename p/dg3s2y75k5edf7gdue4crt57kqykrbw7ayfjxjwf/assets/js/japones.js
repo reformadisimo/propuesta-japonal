@@ -63,7 +63,7 @@ function buscar(q, lista) {
 }
 
 /* ---------- Estado (se conserva mientras dure la sesión de la página) ---------- */
-const E = { tab: 'frases', q: '', cat: '', tipo: '', guardados: false, esc: null, paso: 0, ok: 0, intentos: 0 };
+const E = { ab: {}, tab: 'frases', q: '', cat: '', tipo: '', guardados: false, esc: null, paso: 0, ok: 0, intentos: 0 };
 const K_GUARD = 'jp-guardados-v1';
 let memGuard = []; let almacenOk = true;
 const leerGuard = () => { try { const v = JSON.parse(localStorage.getItem(K_GUARD) || '[]'); return Array.isArray(v) ? v : []; } catch (_) { almacenOk = false; return memGuard; } };
@@ -143,6 +143,11 @@ function chips(opciones, actual, nombre) {
   return `<div class="jc-chips" role="group" aria-label="Filtrar">${opciones.map(([v, t]) => `<button type="button" class="jc-chip" data-${nombre}="${esc(v)}" aria-pressed="${actual === v ? 'true' : 'false'}">${esc(t)}</button>`).join('')}</div>`;
 }
 
+const acordeon = (clave, titulo, n, cuerpo, porDefecto) => {
+  const ab = E.ab[clave] === undefined ? porDefecto : E.ab[clave];
+  return `<details class="jc-ac" data-ac="${esc(clave)}"${ab ? ' open' : ''}><summary><span class="jc-ac-t">${esc(titulo)}</span><span class="jc-ac-n">${n}</span></summary><div class="jc-ac-c">${cuerpo}</div></details>`;
+};
+
 function listaTab() {
   const guard = leerGuard();
   const filtraGuard = (l) => (E.guardados ? l.filter((x) => guard.includes(x.id)) : l);
@@ -155,9 +160,12 @@ function listaTab() {
   const catsF = E.tab === 'frases' ? Object.entries(FCAT) : E.tab === 'senales' ? Object.entries(SCAT) : [];
   let l = filtraGuard(E.cat ? base.filter((x) => x.cat === E.cat) : base);
   const filtros = catsF.length ? chips([['', 'Todas'], ...catsF], E.cat, 'cat') : '';
-  const cuerpo = E.tab === 'frases'
-    ? catsF.map(([k, t]) => { const g = l.filter((x) => x.cat === k); return g.length ? `<h3 class="jc-h3">${esc(t)}</h3><ul class="jc-ul">${g.map(fila).join('')}</ul>` : ''; }).join('')
-    : `<ul class="jc-ul ${E.tab === 'senales' ? 'jc-ul-s' : 'jc-ul-c'}">${l.map(fila).join('')}</ul>`;
+  const todos = !!E.cat;
+  const grupos = E.tab === 'frases' ? catsF.map(([k, t]) => [k, t, l.filter((x) => x.cat === k)])
+    : E.tab === 'senales' ? catsF.map(([k, t]) => [k, t, l.filter((x) => x.cat === k)])
+    : [...new Set(l.map((x) => x.cat))].map((k) => [k, k, l.filter((x) => x.cat === k)]);
+  const ulc = E.tab === 'senales' ? 'jc-ul-s' : E.tab === 'costumbres' ? 'jc-ul-c' : '';
+  const cuerpo = grupos.filter(([, , g]) => g.length).map(([k, t, g], i) => acordeon(E.tab + ':' + k, t, g.length, `<ul class="jc-ul ${ulc}">${g.map(fila).join('')}</ul>`, todos || i === 0)).join('');
   return `${filtros}<p class="jc-n" role="status" aria-live="polite">${l.length} ${l.length === 1 ? 'resultado' : 'resultados'}${E.cat ? ` en «${esc(catsF.find(([k]) => k === E.cat)?.[1] || '')}»` : ''}</p>${l.length ? cuerpo : vacio()}`;
 }
 function listaBusqueda() {
@@ -169,7 +177,7 @@ function listaBusqueda() {
   const lf = E.tipo ? l.filter((x) => tipoDe(x) === E.tipo) : l;
   const ch = tipos.map(([v, t]) => [v, `${t} (${cuenta(v)})`]);
   const filtros = chips(ch, E.tipo, 'tipo');
-  const grupos = ['frase', 'senal', 'costumbre'].map((t) => { const g = lf.filter((x) => tipoDe(x) === t); if (!g.length) return ''; return `<h3 class="jc-h3">${t === 'frase' ? 'Frases' : t === 'senal' ? 'Carteles' : 'Costumbres'}</h3><ul class="jc-ul ${t === 'senal' ? 'jc-ul-s' : t === 'costumbre' ? 'jc-ul-c' : ''}">${g.map(fila).join('')}</ul>`; }).join('');
+  const grupos = ['frase', 'senal', 'costumbre'].map((t) => { const g = lf.filter((x) => tipoDe(x) === t); if (!g.length) return ''; return acordeon('b:' + t, t === 'frase' ? 'Frases' : t === 'senal' ? 'Carteles' : 'Costumbres', g.length, `<ul class="jc-ul ${t === 'senal' ? 'jc-ul-s' : t === 'costumbre' ? 'jc-ul-c' : ''}">${g.map(fila).join('')}</ul>`, true); }).join('');
   return `${filtros}<p class="jc-n" role="status" aria-live="polite">${lf.length} ${lf.length === 1 ? 'resultado' : 'resultados'} para «${esc(E.q)}»</p>${lf.length ? grupos : vacio()}`;
 }
 const vacio = () => `<div class="jc-vacio"><p><strong>No hay nada con esa búsqueda${E.guardados ? ' entre tus guardados' : ''}.</strong></p>
@@ -339,6 +347,7 @@ function montar() {
     if (n >= 0) { e.preventDefault(); irTab(TABS[n].id); $(`#jc-t-${TABS[n].id}`).focus(); }
   }); });
 
+  panel.addEventListener('toggle', (e) => { const d = e.target; if (d && d.dataset && d.dataset.ac) E.ab[d.dataset.ac] = d.open; }, true);
   panel.addEventListener('click', (e) => {
     const t = e.target;
     const v = t.closest('[data-ver]'); if (v) { abrirFicha(v.dataset.ver); return; }
