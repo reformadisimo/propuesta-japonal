@@ -74,6 +74,14 @@ export function art(kind, alt = '', cls = '') {
   return `<svg class="art ${cls}" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" ${a}>${f().replace(/id="(\w+)"/g, (m, id) => m).trim()}</svg>`;
 }
 
+/* Fotos de la home que se mueven: clips sacados del vídeo corporativo (imagen de archivo). Si el clip no coincide con la foto, se usa su primer fotograma como base. */
+const CLIP = { kimono: ['idea-luna-de-miel.mp4', 'una mujer en kimono', null], kiyomizu: ['v-kiyomizu.mp4', 'el templo Kiyomizudera', 'v-kiyomizu'], alpes: ['v-fuji.mp4', 'el Fuji y la pagoda de Chureito', 'v-fuji'] };
+export function artV(kind, alt = '', cls = '') {
+  const c = CLIP[kind]; if (!c) return art(kind, alt, cls);
+  let h = c[2] ? `<img class="art foto ${cls}" src="${BASE_IMG}${c[2]}.webp" width="640" height="480" loading="lazy" decoding="async" ${alt ? `alt="${alt.replace(/"/g, '&quot;')}"` : `alt="${(FOTO[kind] || [0, ''])[1] ? 'Foto de archivo: ' + FOTO[kind][1] : ''}"`}>` : art(kind, alt, cls);
+  return h.replace('<img ', `<img data-mp4="${c[0]}" data-et="${c[1]}" `);
+}
+
 /* Icono lineal sencillo para chips y listas */
 export function icono(n) {
   const p = {

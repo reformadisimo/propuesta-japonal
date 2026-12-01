@@ -1,5 +1,5 @@
 import { FILTROS, ORDEN_FILTROS, RUTAS, OPCIONES_CONFIGURADOR, INCLUIDO, NO_INCLUIDO, EXPERIENCIAS, FAQ_FICHA, FAQ_HOME, FAQ_EXPLORADOR, FAQ_PROCESO, FAQ_SOLICITUD, PASOS_PROCESO, FORMATO_EUR, VERIFICADO } from './data.js';
-import { art, icono } from './art.js';
+import { art, artV, icono } from './art.js';
 if (/[?&]qa=1/.test(location.search)) document.documentElement.classList.add('qa');
 import { ctx } from './ctx.js';
 import { iniciarGlobales, alPintarRuta, pintarDock, cerrarCapas, restaurarRetorno, abrirBusqueda, CANALES, ic } from './globales.js';
@@ -211,7 +211,7 @@ function vistaHomeResto(tk) {
   <section class="sec alt" id="experiencias-home"><div class="w">
     <p class="ante">Actividades para tu ruta</p><h2>Experiencias que se añaden a tu viaje.</h2><p class="lead">Kimono, ceremonia del té, sumo, kintsugi, el Fuji y más: actividades que puedes sumar a la ruta.</p>
     <div class="rejilla" style="margin-top:24px">
-      ${[['Alquiler de kimono', 'Con sesión de fotos en lugares conocidos.', 'alquiler-kimono', 'kimono'], ['Excursión al monte Fuji', 'Desde los Cinco Lagos o hasta la cima.', 'excursion-monte-fuji', 'alpes'], ['Dormir en un templo budista', 'Oraciones de la mañana y comida monástica.', 'dormir-templo-budista', 'kiyomizubosque']].map(([t, d, s, f]) => `<article class="tarj"><div class="img">${art(f)}</div><div class="cuerpo"><h3>${t}</h3><p class="suave" style="margin:0">${d}</p><div class="pie"><a class="enlace" href="${href('experiencias-japon/' + s + '/')}">Ver la experiencia<span class="sr">: ${t}</span></a></div></div></article>`).join('')}
+      ${[['Alquiler de kimono', 'Con sesión de fotos en lugares conocidos.', 'alquiler-kimono', 'kimono'], ['Excursión al monte Fuji', 'Desde los Cinco Lagos o hasta la cima.', 'excursion-monte-fuji', 'alpes'], ['Dormir en un templo budista', 'Oraciones de la mañana y comida monástica.', 'dormir-templo-budista', 'kiyomizubosque']].map(([t, d, s, f]) => `<article class="tarj"><div class="img">${artV(f)}</div><div class="cuerpo"><h3>${t}</h3><p class="suave" style="margin:0">${d}</p><div class="pie"><a class="enlace" href="${href('experiencias-japon/' + s + '/')}">Ver la experiencia<span class="sr">: ${t}</span></a></div></div></article>`).join('')}
     </div>
     <p style="margin-top:18px"><a class="btn sec2" href="${href('experiencias-japon/')}">Ver todas las experiencias</a></p>
   </div></section>
@@ -226,7 +226,7 @@ function vistaHomeResto(tk) {
   <section class="sec alt" id="lugares"><div class="w">
     <h2>Los lugares que ya sueñas pisar.</h2><p class="lead">Por aquí empieza casi todo viaje a Japón. Dinos cuáles te llaman y construimos la ruta alrededor.</p>
     <div class="lugares">
-      ${[['kiyomizu', 'Kiyomizudera', 'Kioto, entre templos y arces'], ['shinjuku', 'Tokio desde las alturas', 'Shinjuku al caer la tarde'], ['izakaya', 'Callejones y izakayas', 'Cenar como en Tokio'], ['torre', 'La Torre de Tokio', 'La ciudad de noche'], ['dotonbori', 'Dotonbori', 'Osaka, luces y comida'], ['kimono', 'Kamakura', 'Jardines y templos a una hora de Tokio']].map(([k, t, d]) => `<a class="lug" href="${href('encuentra-tu-ruta/' + ({ kiyomizu: '?desde=kioto&int=cultura', izakaya: '?int=gastronomia', dotonbori: '?int=gastronomia' }[k] || ''))}">${art(k, '')}<span><b>${t}</b><small>${d}</small></span></a>`).join('')}
+      ${[['kiyomizu', 'Kiyomizudera', 'Kioto, entre templos y arces'], ['shinjuku', 'Tokio desde las alturas', 'Shinjuku al caer la tarde'], ['izakaya', 'Callejones y izakayas', 'Cenar como en Tokio'], ['torre', 'La Torre de Tokio', 'La ciudad de noche'], ['dotonbori', 'Dotonbori', 'Osaka, luces y comida'], ['kimono', 'Kamakura', 'Jardines y templos a una hora de Tokio']].map(([k, t, d]) => `<a class="lug" href="${href('encuentra-tu-ruta/' + ({ kiyomizu: '?desde=kioto&int=cultura', izakaya: '?int=gastronomia', dotonbori: '?int=gastronomia' }[k] || ''))}">${artV(k, '')}<span><b>${t}</b><small>${d}</small></span></a>`).join('')}
     </div>
     <p class="credito">Fotos de archivo de Casiopea 360, no son de Japonal.</p>
   </div></section>

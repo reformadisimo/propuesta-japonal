@@ -1855,7 +1855,7 @@ dialog.gpanel{overflow-x:clip}
 
 /* ===== Tarjetas «¿Qué Japón te apetece vivir?» con vídeo (sistema de Pangea) ===== */
 .idea-media{position:relative;overflow:hidden;background:#1b1a17}
-.idea-media .art,.idea-media .dm-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.idea-media .art,.idea-media .dm-video,.tarj .img .dm-video,.lug .dm-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .dm-video{opacity:0;transition:opacity .7s ease}
 .dm-video.on{opacity:1}
 .idea .dm-pausa{position:absolute;z-index:3;right:8px;top:8px;width:44px;height:44px;padding:0;border-radius:50%;border:0;background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center}
@@ -1864,3 +1864,13 @@ dialog.gpanel{overflow-x:clip}
 .dm-pausa:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 @media(prefers-reduced-motion:reduce){.dm-video{display:none}}
 .idea .solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.tarj.vv-host{position:relative}
+.tarj.vv-host .dm-pausa{position:absolute;z-index:3;right:8px;top:8px;width:44px;height:44px;padding:0;border-radius:50%;border:0;background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center}
+.tarj .img{position:relative;overflow:hidden}
+.tarj .img .dm-video,.lug .dm-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.dm-g-fila{margin:10px 0 0;padding-bottom:34px;text-align:left}
+.dm-pausa-g{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--linea);border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.dm-pausa-g .dm-ico{font-size:10px;letter-spacing:-1px}
+.dm-pausa-g:hover{background:var(--beige)}
+.dm-pausa-g:focus-visible{outline:3px solid var(--accion);outline-offset:2px}
