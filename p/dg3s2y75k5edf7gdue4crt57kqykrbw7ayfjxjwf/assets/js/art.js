@@ -75,7 +75,7 @@ export function art(kind, alt = '', cls = '') {
 }
 
 /* Fotos de la home que se mueven: clips sacados del vídeo corporativo (imagen de archivo). Si el clip no coincide con la foto, se usa su primer fotograma como base. */
-const CLIP = { kimono: ['idea-luna-de-miel.mp4', 'una mujer en kimono', null], kiyomizu: ['v-kiyomizu.mp4', 'el templo Kiyomizudera', 'v-kiyomizu'], alpes: ['v-fuji.mp4', 'el Fuji y la pagoda de Chureito', 'v-fuji'] };
+const CLIP = { kimono: ['idea-luna-de-miel.mp4', 'una mujer en kimono', null], kiyomizu: ['v-kiyomizu.mp4', 'la pagoda de Kiyomizudera', 'v-kiyomizu'], alpes: ['v-fuji.mp4', 'el Fuji sobre el lago', 'v-fuji'], senso: ['v-senso.mp4', 'el templo Senso-ji al anochecer', 'v-senso'], garden: ['v-koto.mp4', 'una cocina de tatami con jardín', 'v-koto'], izakaya: ['v-izakaya.mp4', 'un callejón de izakayas', 'v-izakaya'] };
 export function artV(kind, alt = '', cls = '') {
   const c = CLIP[kind]; if (!c) return art(kind, alt, cls);
   let h = c[2] ? `<img class="art foto ${cls}" src="${BASE_IMG}${c[2]}.webp" width="640" height="480" loading="lazy" decoding="async" ${alt ? `alt="${alt.replace(/"/g, '&quot;')}"` : `alt="${(FOTO[kind] || [0, ''])[1] ? 'Foto de archivo: ' + FOTO[kind][1] : ''}"`}>` : art(kind, alt, cls);
