@@ -13,6 +13,7 @@ import './aparece-jp.js';
 import './efectos-jp.js';
 import './vidilla-jp.js';
 import './vidilla-paneles.js';
+import './tarjetas-video.js';
 import { homeJapones, homeJaponesPost, signoHero } from './home-japones.js';
 import { BASE, esc, href, $, $$, REGISTRO, log , numJp, kjCiudad, kjExp } from './util.js';
 export { BASE, esc, href, $, $$, REGISTRO, log };
@@ -203,7 +204,7 @@ function vistaHomeResto(tk) {
   <section class="sec"><div class="w">
     <h2>¿Qué Japón te apetece vivir?</h2><p class="lead">Elige una idea de partida. Después la hacemos tuya.</p>
     <div class="rejilla" style="margin-top:24px">
-      ${[['Tu primer Japón', 'Ciudades, templos y tiempo para descubrir lo que te gusta.', 'Explorar rutas', 'japon-viajes/', 'kyoto'], ['Luna de miel', 'Un viaje para compartir a vuestro ritmo.', 'Ver luna de miel', 'luna-de-miel-en-japon/', 'garden'], ['Japón en familia', 'Una ruta que tenga en cuenta a quienes viajáis.', 'Ver viajes en familia', 'japon-viajes/familia/', 'temple']].map(([t, d, c, h, a]) => `<article class="tarj idea"><a href="${href(h)}"><div class="img">${art(a)}</div><div class="cuerpo"><h3>${t}${icono('flecha')}</h3><p class="suave" style="margin:0">${d}</p><span class="enlace">${c}</span></div></a></article>`).join('')}
+      ${[['Tu primer Japón', 'Ciudades, templos y tiempo para descubrir lo que te gusta.', 'Explorar rutas', 'japon-viajes/', 'idea-primer-japon', 'El Pabellón Dorado de Kioto', 'Kinkaku-ji, en Kioto'], ['Luna de miel', 'Un viaje para compartir a vuestro ritmo.', 'Ver luna de miel', 'luna-de-miel-en-japon/', 'idea-luna-de-miel', 'Mujer en kimono en un jardín de Japón', 'una mujer en kimono'], ['Japón en familia', 'Una ruta que tenga en cuenta a quienes viajáis.', 'Ver viajes en familia', 'japon-viajes/familia/', 'idea-familia', 'Túnel de torii de Fushimi Inari, Kioto', 'los torii de Fushimi Inari']].map(([t, d, c, h, a, alt, et]) => `<article class="tarj idea idea-v"><a href="${href(h)}"><div class="img idea-media" data-mp4="${a}.mp4" data-et="${et}"><img class="art foto" src="${BASE}assets/img/f/${a}.webp" width="640" height="480" loading="lazy" decoding="async" alt="Foto de archivo: ${alt}"></div><div class="cuerpo"><h3>${t}${icono('flecha')}</h3><p class="suave" style="margin:0">${d}</p><span class="enlace">${c}</span></div></a></article>`).join('')}
     </div>
     <p style="margin-top:20px">¿Todavía no lo tienes claro? <a class="enlace" href="${href('descubre-tu-viaje/')}">Descubre tu Japón en 60 segundos</a> o <a class="enlace" href="${href('encuentra-tu-ruta/')}">encuentra tu ruta</a></p>
   </div></section>
