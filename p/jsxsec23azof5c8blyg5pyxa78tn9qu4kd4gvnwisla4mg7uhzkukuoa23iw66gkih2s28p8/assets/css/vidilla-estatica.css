@@ -1,0 +1,70 @@
+/* Vidilla para las páginas estáticas (propuesta y enlaces): kanji gigante, trazo de pincel, sellos, líneas que se dibujan, pétalos y signos que flotan. Todo decorativo y aria-hidden. */
+.ve-h{position:relative;isolation:isolate;overflow:clip}
+.ve-gk{position:absolute;right:-1%;top:50%;translate:0 -50%;z-index:-1;font:700 min(46vw,430px)/1 "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color:#A83A2A;opacity:.055;pointer-events:none;user-select:none;transition:opacity 1.2s ease,transform 1.4s cubic-bezier(.2,.9,.3,1.1)}
+.ve-gk.ve-izq{right:auto;left:-1%}
+.ve-pre .ve-gk{opacity:0;transform:translateY(-40px) rotate(-12deg) scale(.8)}
+@media(max-width:700px){.ve-gk{font-size:min(70vw,300px);right:-10%}.ve-gk.ve-izq{left:-10%}}
+.ve-tr{display:block;width:min(100%,230px);height:12px;margin:.15rem 0 .9rem;overflow:visible;pointer-events:none}
+.ve-tr path{fill:none;stroke:#A83A2A;stroke-width:3;stroke-linecap:round;stroke-dasharray:260;stroke-dashoffset:0;transition:stroke-dashoffset 1.1s cubic-bezier(.4,.1,.2,1) .35s}
+.ve-pre .ve-tr path{stroke-dashoffset:260}
+.ve-sl{display:inline-grid;place-items:center;width:1.7em;height:1.7em;margin-right:.55rem;vertical-align:middle;border-radius:.3em;background:#A83A2A;color:#fff;font:700 1em/1 "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:0;text-transform:none;transform:rotate(-6deg);box-shadow:0 2px 5px rgba(167,58,41,.35)}
+.ve-pre .ve-sl{opacity:0;transform:rotate(-6deg) scale(2.2)}
+.ve-on .ve-sl{transition:opacity .25s,transform .5s cubic-bezier(.3,1.6,.5,1) .3s}
+.ve-c{position:relative}
+.ve-c>.ve-ln{position:absolute;inset:0;border-radius:inherit;background:var(--vc,#A83A2A);clip-path:inset(0 0 calc(100% - 4px) 0);pointer-events:none;transform-origin:left;transition:transform .9s cubic-bezier(.2,.8,.2,1) var(--vd,0s);z-index:2}
+.ve-c>.ve-k{position:absolute;right:.7rem;top:.6rem;font:700 var(--ks,54px)/1 "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color:var(--vc,#A83A2A);opacity:.09;pointer-events:none;user-select:none;transition:opacity .9s ease calc(var(--vd,0s) + .2s),transform .9s cubic-bezier(.2,.9,.3,1.3) calc(var(--vd,0s) + .2s);z-index:0}
+.ve-c.ve-pre>.ve-ln{transform:scaleX(0)}
+.ve-c.ve-pre>.ve-k{opacity:0;transform:translateY(-14px) rotate(-12deg) scale(.7)}
+.ve-c.ve-pre{opacity:0;transform:translateY(16px)}
+.ve-c.ve-on{opacity:1;transform:none;transition:opacity .7s ease var(--vd,0s),transform .8s cubic-bezier(.2,.9,.3,1.1) var(--vd,0s)}
+.ve-c.ve-pre.ve-on{opacity:1;transform:none}
+@media(hover:hover){.ve-c:hover>.ve-k{opacity:.2;transform:rotate(-6deg) scale(1.1)}}
+.ve-pet{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.ve-p{position:absolute;top:-18px;left:var(--x);width:var(--s);height:calc(var(--s)*1.25);background:#f7b9c8;border-radius:80% 0 80% 0;opacity:.85;animation:ve-cae var(--t) linear var(--d) infinite}
+@keyframes ve-cae{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(28px,180px) rotate(200deg)}100%{transform:translate(-14px,380px) rotate(380deg);opacity:0}}
+.ve-sg{position:absolute;z-index:1;font:700 var(--sz,50px)/1 "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color:#ffb199;opacity:.34;pointer-events:none;user-select:none;animation:ve-flota var(--t,7s) ease-in-out infinite}
+@keyframes ve-flota{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+.ve-sg.s1{right:5%;top:8%;--sz:60px}.ve-sg.s2{right:30%;bottom:10%;--sz:38px;--t:8.5s;animation-delay:-2s;color:#ffc2cf}.ve-sg.s3{right:12%;bottom:22%;--sz:46px;--t:9s;animation-delay:-4s}
+@media(max-width:900px){.ve-sg{display:none}}
+.ve-b{position:fixed;width:12px;height:15px;background:#f7b9c8;border-radius:80% 0 80% 0;pointer-events:none;z-index:9999;animation:ve-b .9s ease-out forwards}
+@keyframes ve-b{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.ve-quieto .ve-p,.ve-quieto .ve-sg{animation:none}.ve-quieto .ve-p{display:none}
+.ve-quieto .ve-gk,.ve-quieto .ve-tr path,.ve-quieto .ve-c,.ve-quieto .ve-c>*{transition:none!important}
+/* diagrama Casiopea 360: el logo aparece y los frentes se despliegan uno a uno */
+.ve-hub .ve-l{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset .5s ease calc(var(--i)*.28s + .7s)}
+.ve-hub .ve-nd{transform-box:fill-box;transform-origin:center;transition:opacity .35s ease calc(var(--i)*.28s + 1s),transform .55s cubic-bezier(.3,1.6,.5,1) calc(var(--i)*.28s + 1s)}
+.ve-hub .ve-hubg{transform-box:fill-box;transform-origin:center;transition:opacity .4s ease,transform .8s cubic-bezier(.3,1.5,.5,1)}
+.ve-hub.ve-pre .ve-l{stroke-dashoffset:1}
+.ve-hub.ve-pre .ve-nd{opacity:0;transform:scale(.3)}
+.ve-hub.ve-pre .ve-hubg{opacity:0;transform:scale(.4) rotate(-20deg)}
+.ve-hub .ve-ring{transform-box:fill-box;transform-origin:center;opacity:0}
+.ve-hub.ve-on .ve-ring{animation:ve-ring 2.6s ease-out 2.8s infinite}
+@keyframes ve-ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.45);opacity:0}}
+.ve-quieto .ve-hub .ve-l,.ve-quieto .ve-hub .ve-nd,.ve-quieto .ve-hub .ve-hubg{transition:none}
+.ve-quieto .ve-hub .ve-ring{display:none}
+/* titulos con sello, listas con petalo, preguntas con sello, desplegables con sello */
+.ve-hs{display:inline-grid;place-items:center;width:1.55em;height:1.55em;margin-right:.5rem;vertical-align:.1em;border-radius:.3em;background:var(--vc,#A83A2A);color:#fff;font:700 .8em/1 "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;transform:rotate(-6deg);box-shadow:0 2px 4px rgba(0,0,0,.18);flex:none}
+.ve-pre .ve-hs,.ve-hs.ve-pre{opacity:0;transform:rotate(-6deg) scale(2)}
+.ve-hs.ve-on{transition:opacity .25s,transform .55s cubic-bezier(.3,1.6,.5,1) var(--vd,0s)}
+.ve-ul{list-style:none!important;padding-left:0!important}
+.ve-li{position:relative;padding-left:1.45em;margin:.35em 0}
+.ve-li::before{content:"";position:absolute;left:.1em;top:.5em;width:.62em;height:.78em;background:#f29bb0;border-radius:80% 0 80% 0;transform:rotate(-12deg)}
+.ve-li.ve-pre{opacity:0;transform:translateX(-12px)}
+.ve-li.ve-on{transition:opacity .5s ease var(--vd,0s),transform .6s cubic-bezier(.2,.9,.3,1.1) var(--vd,0s)}
+.ve-li.ve-pre.ve-on{opacity:1;transform:none}
+summary .ve-hs{margin-right:.7rem}
+.ve-sum{display:flex;align-items:center}
+.ve-quieto .ve-hs,.ve-quieto .ve-li{transition:none!important}
+
+/* Losas: los siete proveedores caen de golpe, uno tras otro, con peso */
+.ve-ls{transform-box:fill-box;transform-origin:50% 100%}
+.ve-ls-pre .ve-ls{opacity:0;transform:translateY(-230px)}
+.ve-ls-on .ve-ls{animation:ve-losa .62s cubic-bezier(.55,0,.9,.45) both;animation-delay:calc(var(--i)*.52s + .5s)}
+@keyframes ve-losa{0%{opacity:0;transform:translateY(-230px)}12%{opacity:1}58%{opacity:1;transform:translateY(0) scale(1.06,.86)}72%{transform:translateY(-9px) scale(.99,1.02)}86%{transform:translateY(0) scale(1.015,.975)}100%{opacity:1;transform:none}}
+.ve-ls-on .ve-ls rect{animation:ve-losa-b .62s linear both;animation-delay:calc(var(--i)*.52s + .5s)}
+@keyframes ve-losa-b{0%,55%{stroke:#D5D9DD;fill:#fff}62%{stroke:#B33A2A;fill:#f6e3de}100%{stroke:#D5D9DD;fill:#fff}}
+.vs .a{position:relative}
+.ve-tiembla{animation:ve-tbl .3s linear}
+@keyframes ve-tbl{0%{transform:translate(0,0)}15%{transform:translate(-3px,4px)}35%{transform:translate(3px,-3px)}55%{transform:translate(-2px,2px)}80%{transform:translate(1px,-1px)}100%{transform:none}}
+.ve-ls-pre .ve-br{opacity:0}.ve-ls-on .ve-br{animation:ve-fadein .5s ease both;animation-delay:calc(7*.52s + .5s)}@keyframes ve-fadein{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ve-ls-pre .ve-br{opacity:1}.ve-ls-on .ve-br{animation:none}.ve-ls-pre .ve-ls{opacity:1;transform:none}.ve-ls-on .ve-ls,.ve-ls-on .ve-ls rect,.ve-tiembla{animation:none}}

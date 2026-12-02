@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="../../assets/img/favicon-japonal.svg"><link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-japonal-32.png"><link rel="apple-touch-icon" href="../../assets/img/favicon-japonal-180.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<title>Ya tengo vuelos · muestra de landing para Japonal</title>
+<style>
+:root{--tinta:#1a2b32;--sec:#5a6970;--acento:#a73a29;--acento-h:#852e21;--hielo:#edf3f6;--borde:#dce4e8;--blanco:#fff;--foco:#1b7398;--serif:Georgia,'Times New Roman',serif;--sans:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--blanco);color:var(--tinta);font:400 16px/1.6 var(--sans);-webkit-text-size-adjust:100%}
+:focus-visible{outline:3px solid var(--foco);outline-offset:2px;border-radius:4px}
+.w{width:min(calc(100% - 96px),1220px);margin:0 auto}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.045em;margin:0}
+em{color:var(--acento);font-style:italic}
+p{margin:0}
+.franja{background:var(--tinta);color:#fff;font-size:12.5px;letter-spacing:.04em}
+.franja .w{display:flex;justify-content:space-between;gap:16px;padding:10px 0;flex-wrap:wrap}
+.franja b{letter-spacing:.14em;font-weight:700}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--borde);height:98px}
+header .w{display:flex;align-items:center;justify-content:space-between;height:100%}
+header img{height:58px;width:auto;display:block}
+nav{display:flex;align-items:center;gap:32px}
+nav a.l{color:var(--tinta);text-decoration:none;font-size:15px;padding:12px 0}
+nav a.l:hover{color:var(--acento)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:16px 27px;border-radius:7px;border:0;background:var(--acento);color:#fff;font:600 1rem/1.1 var(--sans);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--acento-h)}
+header .btn{min-height:46px;padding:12px 20px;font-size:15px}
+.enlace{color:var(--tinta);font-size:14.5px;text-decoration:none;border-bottom:1px solid var(--sec);padding:6px 0}
+.enlace:hover{color:var(--acento);border-color:var(--acento)}
+.ey{display:block;font:700 12px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--sec);margin-bottom:22px}
+.hero{padding:62px 0 66px}
+.hero .w{display:grid;grid-template-columns:1.08fr 1fr;gap:66px;align-items:center}
+.hero .ey:before{content:"";display:inline-block;width:28px;height:1px;background:var(--acento);vertical-align:middle;margin-right:18px}
+h1{font-size:clamp(3.1rem,4.65vw,4.35rem);line-height:1.055}
+.hero .cuerpo{font-size:1.1rem;line-height:1.75;color:var(--sec);max-width:34em;margin:34px 0 36px}
+.precio{display:flex;align-items:baseline;gap:8px;color:var(--sec)}
+.precio b{font:700 2.2rem/1 var(--serif);letter-spacing:-.04em;color:var(--tinta)}
+.precio-n{font-size:14px;color:var(--sec);margin:8px 0 34px}
+.acc{display:flex;align-items:center;gap:30px;flex-wrap:wrap}
+.hero .mini{font-size:13.5px;color:var(--sec);margin-top:18px}
+.pie-h{border-top:1px solid var(--borde);margin-top:40px;padding-top:22px;display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.pie-h span+span:before{content:"\00b7";margin-right:14px;color:var(--sec)}
+.hf{position:relative}
+.hf .im{border-radius:16px;overflow:hidden;position:relative;aspect-ratio:1/1.19;background:#22343b}
+.hf img.m{width:100%;height:100%;object-fit:cover;object-position:50% 65%;display:block}
+.hf .im:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55))}
+.hf .tx{position:absolute;left:32px;bottom:34px;z-index:2;color:#fff}
+.hf .tx small{display:block;letter-spacing:.16em;font-size:11.5px;margin-bottom:10px}
+.hf .tx p{font:400 1.8rem/1.25 var(--serif);letter-spacing:-.02em}
+.sello{position:absolute;right:-18px;top:22px;width:112px;height:112px;border-radius:50%;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:3;text-align:center}
+.sello b{font:400 2.5rem/1 var(--serif);color:var(--tinta)}
+.sello span{font-size:9.5px;letter-spacing:.14em;color:var(--sec);margin-top:6px;line-height:1.35}
+.cred{font-size:12px;color:var(--sec);text-align:right;margin-top:14px}
+.tres{background:var(--hielo)}
+.tres .w{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:34px 0}
+.tres div{display:flex;gap:14px;align-items:flex-start}
+.tres svg{width:30px;height:30px;flex:0 0 30px;color:var(--acento)}
+.tres b{display:block;font-size:15.5px;margin-bottom:4px}
+.tres span{font-size:14.5px;color:var(--sec)}
+section.s{padding:94px 0}
+h2{font-size:clamp(2.2rem,3.5vw,3rem);line-height:1.16}
+.cab{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:end;margin-bottom:46px}
+.cab p{color:var(--sec);max-width:24em;font-size:15.5px;line-height:1.7}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--borde)}
+.tab{background:transparent;border:0;border-bottom:3px solid transparent;text-align:left;padding:22px 16px 20px;cursor:pointer;color:var(--sec);font:inherit;position:relative;min-height:56px}
+.tab b{display:block;font-size:17px;color:inherit;margin-bottom:3px}
+.tab small{font-size:13px}
+.tab+.tab:before{content:"";position:absolute;left:0;top:26px;height:26px;border-left:1px solid var(--borde)}
+.tab[aria-selected=true]{background:#f9f2f1;color:var(--acento);border-bottom-color:var(--acento)}
+.tab[aria-selected=true]:before,.tab[aria-selected=true]+.tab:before{display:none}
+.panel{display:grid;grid-template-columns:1.1fr 1fr;border-radius:12px;overflow:hidden;background:#f7f9fa;margin-top:26px;min-height:380px}
+.panel img{width:100%;height:100%;object-fit:cover;display:block;min-height:300px}
+.panel .t{padding:44px 44px 36px}
+.panel .ey{margin-bottom:18px}
+.panel h3{font-size:1.9rem;line-height:1.25;margin-bottom:18px}
+.panel .d{color:var(--sec);font-size:15.5px;line-height:1.7;margin-bottom:22px}
+.panel ul{list-style:none;margin:0 0 22px;padding:0}
+.panel li{padding:5px 0;font-size:15px}
+.panel li:before{content:"\2014";color:var(--acento);margin-right:12px}
+.panel .n{border-top:1px solid var(--borde);padding-top:16px;font-size:13px;color:var(--sec)}
+.notaR{font-size:13.5px;color:var(--sec);margin-top:18px}
+.inc{background:var(--hielo)}
+.inc .w{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:start}
+.inc .iz p.lead{color:var(--sec);font-size:16.5px;line-height:1.75;max-width:26em;margin:26px 0 30px}
+.inc .ref{border-top:1px solid #cfd9de;padding-top:26px}
+.inc .ref small{display:block;font-size:11.5px;letter-spacing:.14em;color:var(--sec);margin-bottom:12px;text-transform:uppercase}
+.inc .ref .p{font-size:1rem;color:var(--tinta)}
+.inc .ref .p b{font:700 2.1rem/1 var(--serif);letter-spacing:-.04em}
+.inc .ref p.n{font-size:13px;color:var(--sec);margin-top:14px;max-width:28em}
+.inc h3{font:700 1.15rem/1.3 var(--sans);letter-spacing:0;margin-bottom:22px}
+.inc ul{list-style:none;margin:0 0 30px;padding:0}
+.inc li{display:flex;gap:14px;padding:11px 0;font-size:15.5px}
+.inc li:before{content:"\2713";color:var(--acento);flex:0 0 auto}
+.inc .conc{border-top:1px solid #cfd9de;padding-top:26px}
+.inc .conc h3{font-size:1.05rem;margin-bottom:10px}
+.inc .conc p{color:var(--sec);font-size:15.5px;line-height:1.7}
+.pers .w{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:start}
+.pers .iz p.lead{color:var(--sec);font-size:16.5px;line-height:1.75;max-width:23em;margin:26px 0 34px}
+.pers .fu{display:flex;align-items:center;gap:22px}
+.pers .fu img{width:150px;height:112px;object-fit:cover;border-radius:10px;display:block}
+.pers .fu p{font:italic 1.2rem/1.5 var(--serif)}
+.card{border:1px solid var(--borde);border-radius:15px;padding:29px 35px 26px;min-height:583px;box-shadow:0 12px 40px rgba(26,43,50,.07);background:#fff;display:flex;flex-direction:column}
+.card .top{display:flex;justify-content:space-between;font-size:11.5px;letter-spacing:.14em;font-weight:700;text-transform:uppercase;margin-bottom:12px}
+.card .top span:last-child{letter-spacing:0;font-weight:400;font-size:13px;color:var(--sec);text-transform:none}
+.prog{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:22px}
+.prog i{height:3px;background:#e5e9ec;display:block}
+.prog i.on{background:var(--acento)}
+.ctx{background:var(--hielo);padding:11px 14px;border-radius:5px;font-size:13px;color:var(--sec);margin-bottom:26px}
+.ctx b{color:var(--tinta)}
+.card h3{font-size:1.5rem;line-height:1.3;letter-spacing:-.03em;margin-bottom:24px;font-weight:400}
+.card label,.card .lb{display:block;font:700 14.5px/1.4 var(--sans);margin-bottom:8px}
+.card .g{margin-bottom:20px}
+.card select{width:100%;min-height:50px;border:1px solid var(--borde);border-radius:7px;padding:0 14px;font:400 15px var(--sans);color:var(--tinta);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%231a2b32' stroke-width='1.6'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center;appearance:none}
+.cont{display:inline-flex;border:1px solid var(--borde);border-radius:6px;overflow:hidden}
+.cont button{width:48px;min-height:48px;border:0;background:#f5f8f9;font-size:20px;cursor:pointer;color:var(--tinta)}
+.cont output{width:62px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.ayuda{font-size:13px;color:var(--sec);margin-top:12px}
+.opc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px;border:0;padding:0}
+.opc legend{font-size:13.5px;color:var(--sec);margin-bottom:12px;padding:0}
+.opc label{margin:0}
+.opc input{position:absolute;opacity:0;pointer-events:none}
+.opc span{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border:1px solid var(--borde);border-radius:7px;font:400 14.5px var(--sans);cursor:pointer;padding:8px;text-align:center}
+.opc input:checked+span{background:#fbefed;border-color:var(--acento);color:var(--acento)}
+.opc input:checked+span:before{content:"\2713";font-weight:700}
+.opc input:focus-visible+span{outline:3px solid var(--foco);outline-offset:2px}
+.nota{background:var(--hielo);border-radius:8px;padding:18px 20px;margin:22px 0}
+.nota b{display:block;font-size:14.5px;margin-bottom:6px}
+.nota p{font-size:14px;color:var(--sec);line-height:1.6}
+.aj{background:#fff6e0;color:#6b4300;border-radius:8px;padding:12px 14px;font-size:13.5px;margin-top:12px}
+.pie-f{margin-top:auto;padding-top:20px}
+.row{display:flex;align-items:center;gap:30px}
+.row .btn{flex:1;min-height:50px;padding:12px}
+.volver{background:none;border:0;border-bottom:1px solid var(--sec);font:400 14px var(--sans);color:var(--tinta);cursor:pointer;padding:4px 0}
+.sinenv{text-align:center;font-size:12.5px;color:var(--sec);margin-top:16px}
+.acomp{background:#f7f9fa}
+.acomp .w{display:grid;grid-template-columns:.9fr 1.2fr;gap:88px;align-items:center;padding:70px 0}
+.acomp .ph{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:1.16/1}
+.acomp .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.acomp .ph span{position:absolute;left:24px;bottom:24px;background:#f4f4f4;padding:11px 14px;font:700 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border-radius:3px}
+.acomp p.lead{color:var(--sec);font-size:16.5px;line-height:1.8;max-width:32em;margin:26px 0 30px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.dos div{border-left:2px solid #dcb7b0;padding-left:18px}
+.dos b{display:block;font-size:15px;margin-bottom:6px}
+.dos span{font-size:14px;color:var(--sec)}
+.acomp .n{font-size:13px;color:var(--sec);margin-top:24px}
+.faq .w{display:grid;grid-template-columns:1fr 1.3fr;gap:100px;align-items:start}
+details{border-bottom:1px solid var(--borde)}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:18px;align-items:center;padding:22px 0;min-height:56px;font:700 16px/1.4 var(--sans)}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--acento);font:300 1.7rem/1 var(--sans)}
+details[open] summary:after{content:"\2212"}
+details p{padding:0 40px 24px 0;color:var(--sec);font-size:15px;line-height:1.75}
+.cierre{padding:0 0 80px}
+.cierre .w>div{background:var(--hielo);border-radius:16px;text-align:center;padding:80px 24px}
+.cierre h2{margin:0 auto 34px;max-width:15em}
+.cierre p{color:var(--sec);margin-top:24px;font-size:15px}
+footer{padding:0 0 40px}
+footer .a{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid var(--borde);font-size:13px;color:var(--sec)}
+footer img{height:46px;width:auto}
+footer p.l{font-size:12px;color:var(--sec);max-width:62em;margin-top:22px;line-height:1.7}
+.fijo{display:none}
+.modal{position:fixed;inset:0;background:rgba(26,43,50,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
+.modal.on{display:flex}
+.mb{background:#fff;border-radius:16px;max-width:570px;width:100%;padding:39px;max-height:85vh;overflow:auto;position:relative}
+.mb .x{position:sticky;float:right;margin:-26px -26px 0 0;top:0;z-index:5;background:#fff;border-radius:50%;width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer;color:var(--tinta)}
+.mb h2{font-size:2.1rem;margin-bottom:14px}
+.mb .lead{color:var(--sec);font-size:15px;margin-bottom:22px}
+.mb dl{background:var(--hielo);border-radius:10px;padding:20px 22px;margin:0 0 20px;display:grid;grid-template-columns:100px 1fr;gap:12px 20px;font-size:14.5px}
+.mb dt{color:var(--sec)}.mb dd{margin:0;font-weight:700}
+.mb .dm{color:var(--acento);font-size:13.5px;margin-bottom:22px}
+.mb .ac{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.mb .ac .btn{min-height:48px;padding:12px 22px}
+#cp-msg{font-size:13.5px;color:var(--sec)}
+@media(max-width:1100px){.w{width:calc(100% - 64px)}.hero .w,.inc .w,.pers .w,.faq .w,.acomp .w{gap:48px}}
+@media(max-width:800px){header{height:80px}nav a.l{display:none}header img{height:48px}.hero .w,.inc .w,.pers .w,.faq .w,.acomp .w,.cab{grid-template-columns:1fr}.tres .w{grid-template-columns:1fr;gap:18px}.panel{grid-template-columns:1fr}.panel .t{padding:28px 24px}section.s{padding:64px 0}.sello{right:12px}}
+@media(max-width:600px){.w{width:calc(100% - 40px)}header{height:73px}header img{height:40px}h1{font-size:clamp(2.8rem,9.9vw,3.5rem)}.hf .im{aspect-ratio:auto;height:424px}.tabs{grid-template-columns:1fr 1fr}.tab+.tab:before{display:none}.panel img{min-height:245px;height:245px}.pers .fu img{display:none}.card{min-height:0;padding:24px 22px}.opc{grid-template-columns:1fr 1fr}.dos{grid-template-columns:1fr}.pie-h{gap:8px 12px}.mb{padding:28px 22px}.mb dl{grid-template-columns:90px 1fr}body{padding-bottom:84px}.fijo{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--borde);padding:12px 20px}.fijo .btn{width:100%;min-height:52px}.fijo.off{display:none}.acc{gap:16px}.cred{text-align:left}}
+.dos2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+.via{display:block;border:1px solid var(--borde);border-radius:12px;padding:26px;background:#fff;cursor:pointer;position:relative}
+.via input{position:absolute;opacity:0;pointer-events:none}
+.via b{display:block;font:400 1.35rem/1.3 var(--serif);letter-spacing:-.02em;margin-bottom:8px}
+.via span{color:var(--sec);font-size:15px}
+.via:has(input:checked){border-color:var(--acento);background:#fbefed}
+.via:has(input:focus-visible){outline:3px solid var(--foco);outline-offset:2px}
+.via em{display:inline-block;font:700 11.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:var(--acento);margin-bottom:12px}
+.doc{border:1px solid var(--borde);border-radius:12px;background:#fff;padding:26px 28px}
+.doc h3{font:700 1.05rem/1.3 var(--sans);letter-spacing:0;margin-bottom:6px}
+.doc table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0}
+.doc th,.doc td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--borde);vertical-align:top}
+.doc th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--sec)}
+.est{display:inline-block;font:700 12px/1 var(--sans);padding:5px 8px;border-radius:4px}
+.est.s{background:#e3f1e7;color:#1d5a30}.est.p{background:#fff6e0;color:#6b4300}
+.pasos{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;font-size:14px;color:var(--sec)}
+.pasos b{color:var(--tinta)}
+@media(max-width:800px){.dos2{grid-template-columns:1fr}}
+</style>
+<meta name="description" content="Primero lo ya reservado, después lo que necesitas. Con eso, un especialista puede preparar una propuesta sobre lo que realmente falta, sin repetir lo que">
+<link rel="canonical" href="https://www.japonal.com/landing/ya-tengo-vuelos/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Japonal">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Ya tengo vuelos · muestra de landing para Japonal">
+<meta property="og:description" content="Primero lo ya reservado, después lo que necesitas. Con eso, un especialista puede preparar una propuesta sobre lo que realmente falta, sin repetir lo que">
+<meta property="og:url" content="https://www.japonal.com/landing/ya-tengo-vuelos/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TravelAgency", "name": "Japonal", "url": "https://www.japonal.com", "areaServed": "ES"}, {"@type": "WebPage", "name": "Ya tengo vuelos · muestra de landing para Japonal", "description": "Primero lo ya reservado, después lo que necesitas. Con eso, un especialista puede preparar una propuesta sobre lo que realmente falta, sin repetir lo que", "url": "https://www.japonal.com/landing/ya-tengo-vuelos/", "inLanguage": "es"}]}</script>
+</head>
+<body>
+<a class="vp-vuelta" href="../../propuesta/#captacion" style="display:block;background:#1F2F44;color:#fff;font:600 14px/1.3 system-ui,-apple-system,Segoe UI,sans-serif;padding:11px 16px;text-align:center;text-decoration:none">&larr; Volver a la propuesta</a>
+<div class="franja"><div class="w"><span><b>CASIOPEA 360</b> &nbsp;×&nbsp; <b>JAPONAL</b></span><span>Boceto interactivo · No envía solicitudes</span></div></div>
+<header><div class="w">
+<a href="#inicio" aria-label="Japonal, inicio"><img src="../../assets/img/logo.png" alt="Japonal" width="200" height="58"></a>
+<nav aria-label="Principal"><a class="l" href="#caminos">Dos caminos</a><a class="l" href="#recibes">Qué recibes</a><a class="l" href="#dudas">Tus dudas</a><a class="btn" href="#personaliza">Quiero completar mi viaje</a></nav>
+</div></header>
+
+<main id="inicio">
+<section class="hero"><div class="w">
+<div>
+<span class="ey">Ya tengo vuelos</span>
+<h1>Tienes los vuelos.<br><em>Demos forma al resto.</em></h1>
+<p class="cuerpo">Cuéntanos qué has reservado. Te ayudamos a encajar la ruta, los hoteles, los trenes y las experiencias.</p>
+<div class="acc"><a class="btn" href="#personaliza">Quiero completar mi viaje</a><a class="enlace" href="#caminos">Primero, quiero ver las dos formas de viajar</a></div>
+<p class="mini">Presupuesto adaptado a lo que te falta.</p>
+<div class="pasos" aria-label="Pasos"><span><b>1.</b> Lo que tienes</span><span><b>2.</b> Lo que necesitas</span><span><b>3.</b> Lo vemos contigo</span></div>
+<div class="pie-h"><span>Sin grupo cerrado</span><span>Apoyo en español</span><span>Demo sin envío</span></div>
+</div>
+<div class="hf">
+<div class="im"><img class="m" src="../../assets/img/f/fushimi-640.webp" alt="Pasillo de torii naranjas en Fushimi Inari, Kioto" width="640" height="360" fetchpriority="high"><div class="tx"><small>KIOTO, JAPÓN</small><p>Los vuelos son el principio.<br>El viaje, lo que viene después.</p></div></div>
+<p class="cred">Foto de archivo de Casiopea 360, no de Japonal · Fushimi Inari</p>
+</div>
+</div></section>
+
+<section class="s" id="caminos" style="padding-top:30px"><div class="w">
+<div class="cab"><div><span class="ey">Dos caminos visibles</span><h2>Organizarlo todo.<br><em>O completar lo que falta.</em></h2></div><p>Japonal ya ofrece las dos formas de viajar. Esta página hace visible la segunda para quien llega con los vuelos reservados.</p></div>
+<div class="dos2" role="radiogroup" aria-label="Cómo quieres viajar">
+<label class="via"><input type="radio" name="cam" value="todo"><em>Camino 1</em><b>Organizadme todo el viaje</b><span>Vuelos, alojamientos, trenes y experiencias, preparados por un especialista.</span></label>
+<label class="via"><input type="radio" name="cam" value="falta" checked><em>Camino 2</em><b>Ya tengo vuelos, completadme el resto</b><span>Tú traes lo reservado. Encajamos ruta, hoteles, trenes y experiencias con tus fechas.</span></label>
+</div>
+<p class="notaR">Tu elección se conserva si vuelves atrás en el formulario. El presupuesto de cada camino se concreta al diseñar el viaje: esta muestra no calcula precios.</p>
+</div></section>
+
+<section class="s pers" id="personaliza" style="background:var(--hielo)"><div class="w">
+<div class="iz"><span class="ey">Antes de pedir presupuesto</span><h2>Cuéntanos qué tienes.<br><em>Y qué te falta.</em></h2>
+<p class="lead">Primero lo ya reservado, después lo que necesitas. Con eso, un especialista puede preparar una propuesta sobre lo que realmente falta, sin repetir lo que ya has pagado.</p>
+<div class="fu"><img src="../../assets/img/f/fuji-lago-640.webp" alt="" width="150" height="112"><p>Lo que ya tienes.<br>Lo que te falta.</p></div></div>
+<div class="card" id="card" aria-labelledby="c-tit">
+<div class="top"><span id="c-tit">Completar mi viaje</span><span id="c-paso" aria-live="polite">Paso 1 de 3</span></div>
+<div class="prog" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+<div class="ctx" id="ctx"><b>Ya tengo vuelos</b> · completar lo que falta</div>
+
+<div id="st1" class="st">
+<h3>Lo que tienes ya reservado</h3>
+<fieldset class="opc"><legend>Marca lo que ya está cerrado. Puedes elegir varias opciones.</legend>
+<label><input type="checkbox" name="tengo" value="Vuelos de ida y vuelta" checked><span>Vuelos de ida y vuelta</span></label>
+<label><input type="checkbox" name="tengo" value="Alguna noche de alojamiento"><span>Alguna noche de alojamiento</span></label>
+<label><input type="checkbox" name="tengo" value="Trenes o pase de tren"><span>Trenes o pase de tren</span></label>
+<label><input type="checkbox" name="tengo" value="Seguro de viaje"><span>Seguro de viaje</span></label></fieldset>
+<div class="g"><label for="f-fe">Fechas de los vuelos</label><select id="f-fe"></select></div>
+<div class="g"><span class="lb" id="lb-n">Número de viajeros</span><div class="cont" role="group" aria-labelledby="lb-n"><button type="button" id="n-m" aria-label="Menos viajeros">&minus;</button><output id="n-v" aria-live="polite">2</output><button type="button" id="n-p" aria-label="Más viajeros">+</button></div><p class="ayuda">Los vuelos fijan las fechas, y las fechas condicionan la ruta posible.</p></div>
+</div>
+
+<div id="st2" class="st" hidden>
+<h3>Lo que necesitas que organicemos</h3>
+<fieldset class="opc"><legend>Puedes elegir varias opciones.</legend>
+<label><input type="checkbox" name="nec" value="Alojamientos" checked><span>Alojamientos</span></label>
+<label><input type="checkbox" name="nec" value="Trenes y traslados" checked><span>Trenes y traslados</span></label>
+<label><input type="checkbox" name="nec" value="Experiencias y visitas"><span>Experiencias y visitas</span></label>
+<label><input type="checkbox" name="nec" value="Documentación y seguro"><span>Documentación y seguro</span></label></fieldset>
+<div class="g"><label for="f-rit">El ritmo que te apetece</label><select id="f-rit"><option>Equilibrado, con tiempo libre</option><option>Tranquilo, con pocas visitas al día</option><option>Activo, con muchas visitas</option></select></div>
+<div class="g"><label for="f-ru">Ruta de partida</label><select id="f-ru"><option>Aún no lo sé</option><option>Osaka, Kioto, Hakone y Tokio</option><option>Variante por los Alpes</option><option>Solo Kioto y Tokio</option></select></div>
+</div>
+
+<div id="st3" class="st" hidden>
+<h3>Lo vemos contigo</h3>
+<div class="g"><label for="f-pre">Presupuesto orientativo para lo que falta, por persona</label><select id="f-pre"><option>Aún no lo sé</option><option>Menos de 2.000 €</option><option selected>Entre 2.000 y 3.000 €</option><option>Entre 3.000 y 4.000 €</option><option>Más de 4.000 €</option></select></div>
+<p class="ayuda">Los tramos son orientativos y no equivalen a un precio ni a disponibilidad. El presupuesto real se calcula sobre lo que falte tras conocer lo ya reservado.</p>
+<div class="nota"><b>Así continuaría el proceso</b><p>Un especialista revisaría lo que has reservado, comprobaría que la ruta encaja con tus fechas y prepararía una propuesta solo con lo que falta.</p></div>
+</div>
+
+<div class="pie-f"><div class="row"><button type="button" class="volver" id="vol" hidden>Volver</button><button type="button" class="btn" id="sig">Continuar</button></div>
+<p class="sinenv">Demostración sin envío. No te pediremos datos de contacto.</p></div>
+</div>
+</div></section>
+
+<section class="s" id="recibes"><div class="w">
+<div class="cab"><div><span class="ey">Qué recibirías</span><h2>Un documento claro.<br><em>Con lo reservado y lo pendiente.</em></h2></div><p>Un ejemplo ilustrativo de cómo podría presentarse tu viaje cuando ya hay vuelos. Los datos son ficticios; el formato y el alcance del soporte se concretarían con Japonal.</p></div>
+<div class="doc" role="group" aria-label="Ejemplo ilustrativo de documentación">
+<h3>Tu viaje a Japón · ejemplo ilustrativo</h3>
+<table><thead><tr><th>Pieza</th><th>Estado</th><th>Quién se ocupa</th></tr></thead><tbody>
+<tr><td>Vuelos de ida y vuelta</td><td><span class="est s">Ya reservado</span></td><td>Tú</td></tr>
+<tr><td>Alojamientos en Osaka, Kioto y Tokio</td><td><span class="est p">Por proponer</span></td><td>Japonal</td></tr>
+<tr><td>Trenes y traslados entre ciudades</td><td><span class="est p">Por proponer</span></td><td>Japonal</td></tr>
+<tr><td>Experiencias elegidas</td><td><span class="est p">Por confirmar contigo</span></td><td>Japonal y tú</td></tr></tbody></table>
+<p class="fuente" style="font-size:13.5px;color:var(--sec)">Ejemplo con datos ficticios. El alcance real del soporte durante el viaje, y el canal por el que se presta, se confirmarían con Japonal antes de prometer nada.</p>
+</div>
+</div></section>
+
+<section class="s faq" id="dudas"><div class="w">
+<div><span class="ey">Antes de completar el viaje</span><h2>Lo que querrías<br><em>tener claro.</em></h2></div>
+<div>
+<details><summary>¿Puedo reservar los vuelos por mi cuenta?</summary><p>Sí. Japonal ya admite viajar con los vuelos reservados por el viajero. Esta página hace visible esa modalidad y pregunta qué tienes antes de hablar de presupuesto.</p></details>
+<details><summary>¿Esto significa viajar sin agencia?</summary><p>No. Contratar los vuelos por separado no equivale a prescindir de asesoramiento. El especialista prepara contigo el resto del viaje.</p></details>
+<details><summary>¿Cuánto cuesta completar el viaje?</summary><p>Depende de tus fechas, de lo que ya tengas y de lo que necesites. Esta muestra no calcula precios: el presupuesto se prepara sobre lo que falte.</p></details>
+<details><summary>¿Qué pasa con lo que ya he reservado?</summary><p>Se tiene en cuenta para que la ruta encaje con tus fechas y no se repita. Cuéntalo en el primer paso del formulario.</p></details>
+<details><summary>¿Qué ocurre al completar esta muestra?</summary><p>Verás un resumen de tus elecciones que puedes editar o copiar. No se envía ninguna solicitud ni se piden datos personales. En una versión real, la solicitud llegaría al equipo de Japonal con tu selección y se mediría por esta entrada.</p></details>
+</div></div></section>
+
+<section class="cierre"><div class="w"><div>
+<span class="ey">Lo que ya has reservado cuenta</span>
+<h2>Los vuelos son el principio.<br><em>Completemos el resto.</em></h2>
+<a class="btn" href="#personaliza">Quiero completar mi viaje</a>
+<p>Lo que tienes, lo que necesitas y lo vemos contigo.</p>
+</div></div></section>
+</main>
+
+<footer><div class="w">
+<div class="a"><img src="../../assets/img/logo.png" alt="Japonal" width="160" height="46"><span>Boceto de landing · Casiopea 360 · Noviembre 2026</span><a class="enlace" href="../../propuesta/#captacion">Volver a la propuesta</a></div>
+<p class="l">Diseño de muestra para revisión privada. Textos creativos propuestos por Casiopea 360 a partir de una modalidad que Japonal ya ofrece. Fotografías de archivo de Casiopea 360, no de Japonal. Los datos del ejemplo son ficticios. Esta página no usa cookies ni guarda datos.</p>
+</div></footer>
+
+<div class="fijo" id="fijo"><a class="btn" href="#personaliza">Quiero completar mi viaje</a></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-t"><div class="mb">
+<button type="button" class="x" id="m-x" aria-label="Cerrar el resumen">&times;</button>
+<span class="ey">Tu punto de partida</span><h2 id="m-t">Lo que tienes y lo que falta.</h2>
+<p class="lead">Esta selección acompañaría tu solicitud para que el especialista continuara desde aquí.</p>
+<dl id="m-d"></dl>
+<p class="dm">Demostración: no se ha enviado ninguna solicitud.</p>
+<div class="ac"><button type="button" class="btn" id="m-e">Volver a editar</button><button type="button" class="volver" id="m-c">Copiar resumen</button><span id="cp-msg" role="status" aria-live="polite"></span></div>
+</div></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+$('#f-fe').innerHTML='<option>Por decidir</option>'+MESES.map(m=>'<option>'+m.charAt(0).toUpperCase()+m.slice(1)+' de 2027</option>').join('');
+let n=2,paso=1;
+const setN=v=>{n=Math.max(1,Math.min(12,v));$('#n-v').textContent=n};
+$('#n-m').onclick=()=>setN(n-1);$('#n-p').onclick=()=>setN(n+1);
+const cam=()=>($('input[name=cam]:checked')||{}).value||'falta';
+function ctx(){$('#ctx').innerHTML=cam()==='falta'?'<b>Ya tengo vuelos</b> · completar lo que falta':'<b>Organizadme todo</b> · el viaje completo'}
+$$('input[name=cam]').forEach(r=>r.addEventListener('change',()=>{ctx();if(cam()==='todo'){$$('input[name=tengo]').forEach(x=>x.checked=false)}else{$$('input[name=tengo]')[0].checked=true}}));
+function ver(){for(let i=1;i<=3;i++)$('#st'+i).hidden=i!==paso;$$('.prog i').forEach((x,i)=>x.classList.toggle('on',i<paso));$('#c-paso').textContent='Paso '+paso+' de 3';$('#vol').hidden=paso===1;$('#sig').textContent=paso===3?'Ver mi resumen':'Continuar';$('#st'+paso+' h3').setAttribute('tabindex','-1')}
+$('#sig').onclick=()=>{if(paso<3){paso++;ver();$('#st'+paso+' h3').focus({preventScroll:true})}else resumen()};
+$('#vol').onclick=()=>{if(paso>1){paso--;ver();$('#st'+paso+' h3').focus({preventScroll:true})}};
+const vals=nm=>$$('input[name='+nm+']:checked').map(x=>x.value);
+function datos(){const t=vals('tengo'),c=vals('nec');return[['Camino',cam()==='falta'?'Ya tengo vuelos, completadme el resto':'Organizadme todo el viaje'],['Ya reservado',t.length?t.join(', '):'Nada todavía'],['Fechas',$('#f-fe').value],['Viajeros',String(n)],['Necesita',c.length?c.join(', '):'Sin elegir'],['Ritmo',$('#f-rit').value],['Ruta',$('#f-ru').value],['Presupuesto',$('#f-pre').value]]}
+let ret=null;
+function resumen(){ret=document.activeElement;$('#m-d').innerHTML=datos().map(r=>'<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>').join('');$('#cp-msg').textContent='';$('#modal').classList.add('on');document.body.style.overflow='hidden';$('#m-x').focus()}
+function cerrar(){$('#modal').classList.remove('on');document.body.style.overflow='';if(ret)ret.focus()}
+$('#m-x').onclick=cerrar;$('#m-e').onclick=cerrar;
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')cerrar()});
+document.addEventListener('keydown',e=>{if(!$('#modal').classList.contains('on'))return;if(e.key==='Escape'){cerrar();return}if(e.key==='Tab'){const f=$$('#modal button').filter(b=>b.offsetParent!==null);const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+$('#m-c').onclick=()=>{const t='Lo que tienes y lo que falta (resumen de demostración, sin envío)\n'+datos().map(r=>r[0]+': '+r[1]).join('\n');const ok=()=>{$('#cp-msg').textContent='Resumen copiado.'},ko=()=>{$('#cp-msg').textContent='No se ha podido copiar. Selecciona el texto del resumen.'};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,ko);else ko()};
+const fijo=$('#fijo');if('IntersectionObserver' in window){new IntersectionObserver(es=>{fijo.classList.toggle('off',es[0].isIntersecting)},{threshold:.12}).observe($('#card'))}
+ctx();
+</script>
+<script>window.SX_CFG={id:'ya-tengo-vuelos',form:'card',mes:'f-fe',destinos:{precio:'#recibes',fiar:'#dudas',fechas:'#personaliza',persona:'#personaliza',mirar:'#personaliza'},sinPersona:true,r:{precio:['Precio claro antes de decidir','El presupuesto se prepara sobre lo que te falte, no sobre lo que ya tienes.','Ver qué recibes'],fiar:['Resolvemos tus dudas primero','Mira las preguntas habituales, por ejemplo qué pasa con lo que ya has reservado.','Ver las dudas']},ex:{precio:'<ul class="sx-li"><li>Solo pagas por lo que falta: lo que ya tienes se tiene en cuenta.</li><li>Pedir la propuesta no te compromete a nada.</li></ul>',fiar:'<ul class="sx-li"><li>Viajar con vuelos por tu cuenta no es viajar sin asesoramiento.</li><li>Si no encajamos, te lo decimos nosotros.</li></ul>'}};</script><script src="../salida.js" defer></script>
+<script type="module" src="../../assets/js/sello-h1.js" data-k="便"></script>
+<script src="../recibido.js" defer></script>
+<script src="../../assets/js/ver-propuesta.js" defer></script>
+<script src="/p/jsxsec23azof5c8blyg5pyxa78tn9qu4kd4gvnwisla4mg7uhzkukuoa23iw66gkih2s28p8/assets/js/aviso-visita.js" defer></script></body>
+</html>

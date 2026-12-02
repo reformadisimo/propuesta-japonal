@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Japón a la carta · Japonal (muestra)</title>
+<meta name="description" content="Encuentra dónde comer en Japón según gustos, zona y presupuesto. Muestra con datos de ejemplo.">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon-japonal.svg"><link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-japonal-32.png"><link rel="apple-touch-icon" href="../assets/img/favicon-japonal-180.png">
+<link rel="stylesheet" href="../assets/css/app.css">
+<style>
+body{background:var(--paper,#FAF6EF);color:var(--ink,#2A2422);font-family:Mulish,system-ui,sans-serif;margin:0;line-height:1.55}
+.or-top-bar{background:#2A2422;color:#fff;font-size:12px;text-align:center;padding:8px 14px}
+.or-hd{max-width:1040px;margin:0 auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.or-hd img{height:38px}.or-hd a{color:var(--ink,#2A2422);font-size:14px}
+.or-nav{max-width:1040px;margin:0 auto;padding:0 24px 6px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.or-nav a{color:var(--ink,#2A2422);text-decoration:underline;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
+.gc-w{max-width:1040px;margin:0 auto;padding:12px 24px 60px}
+.gc-ey{font:700 12px Outfit,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accion,#A83A2A);margin:20px 0 6px}
+.gc-w h1{font-family:Outfit,sans-serif;font-size:clamp(32px,5.5vw,52px);line-height:1.06;margin:0 0 12px;letter-spacing:-.01em}
+.gc-w h2{font-family:Outfit,sans-serif;font-size:clamp(24px,3.4vw,32px);margin:34px 0 10px}.gc-w h3{font-family:Outfit,sans-serif;font-size:21px;margin:22px 0 8px}
+.gc-in{font-size:18px;color:var(--suave,#5E524C);max-width:62ch}
+.gc-hero{background:#1F2D45;color:#fff;border-radius:22px;padding:34px clamp(20px,4vw,48px);margin:14px 0 8px}
+.gc-hero h1{color:#fff}.gc-hero .gc-in{color:#E4EAF0}
+.gc-bus{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin-top:22px;align-items:end}
+.gc-bus label{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+.gc-bus select,.gc-bus input,.gc-w select,.gc-w input[type=text]{box-sizing:border-box}
+.gc-bus select,.gc-bus input,.gc-f select,.gc-f input[type=text]{width:100%;min-height:48px;border-radius:12px;border:1.5px solid #CBBFAF;padding:0 14px;font:inherit;background:#fff;color:#2A2422}
+.gc-b,.gc-b2{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:700 15px Mulish,sans-serif;text-decoration:none;cursor:pointer;border:2px solid var(--accion,#A83A2A)}
+.gc-b{background:var(--accion,#A83A2A);color:#fff}.gc-b:hover{background:var(--accion-h,#8C3022)}
+.gc-b2{background:transparent;color:var(--accion,#A83A2A)}.gc-b2:hover{background:#F3EADD}.gc-b2[disabled]{opacity:.5;cursor:not-allowed}
+.gc-hero .gc-b2{color:#fff;border-color:#fff}.gc-hero .gc-b2:hover{background:rgba(255,255,255,.12)}
+.gc-b:focus-visible,.gc-b2:focus-visible,.gc-c input:focus-visible+span,.gc-pt:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #FFB07A;outline-offset:3px}
+.gc-w :not(.gc-hero) .gc-b:focus-visible{outline-color:#2A2422}
+.gc-ac{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+.gc-gr{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin:12px 0}
+.gc-k{display:block;background:#FFFDF8;border:1px solid var(--linea,#E3D5C3);border-radius:16px;padding:18px 20px;color:inherit;text-decoration:none}
+a.gc-k:hover{border-color:var(--accion,#A83A2A)}.gc-k b{display:block;font:700 19px Outfit,sans-serif;margin-bottom:4px}.gc-k span{color:var(--suave,#5E524C);font-size:15px}
+.gc-aviso{background:#FFF4D6;border:1px solid #E8CE86;border-radius:12px;padding:14px 18px;margin:14px 0;font-size:15px}.gc-aviso a{color:inherit;font-weight:700}
+.gc-n{font-size:14.5px;color:var(--suave,#5E524C);margin:8px 0}
+.gc-lay{display:grid;gap:26px;grid-template-columns:1fr}@media(min-width:900px){.gc-lay{grid-template-columns:320px 1fr}}
+.gc-p{border:0;margin:0 0 20px;padding:0}.gc-p legend{font:700 18px Outfit,sans-serif;margin-bottom:8px;padding:0}
+.gc-f{margin:0 0 10px}.gc-f label{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+.gc-ch{display:flex;flex-wrap:wrap;gap:8px}.gc-c{position:relative;cursor:pointer}.gc-c input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.gc-c span{display:block;min-height:44px;padding:10px 16px;border:1.5px solid var(--linea,#E3D5C3);border-radius:999px;background:#FFFDF8;font-weight:600;line-height:1.25}
+.gc-c input:checked+span{background:var(--accion,#A83A2A);border-color:var(--accion,#A83A2A);color:#fff}
+.gc-t{background:#FFFDF8;border:1px solid var(--linea,#E3D5C3);border-radius:18px;padding:20px 22px;box-shadow:0 8px 22px rgba(60,40,20,.06)}.gc-t.gc-sel{border:2px solid #2A2422}
+.gc-t h3{margin:2px 0 6px}.gc-et{font:700 11px Outfit,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--accion,#A83A2A);margin:0}
+.gc-pq{font-size:14.5px;margin:8px 0}.gc-ls{display:grid;gap:14px;margin:8px 0 18px}
+.gc-t summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.gc-dos{display:grid;gap:22px;grid-template-columns:1fr}@media(min-width:1100px){.gc-dos{grid-template-columns:1.2fr .8fr}}
+.gc-mapas{display:grid;gap:12px}.gc-m{margin:0}.gc-m svg{width:100%;height:auto;display:block}.gc-m figcaption{font-size:13.5px;color:var(--suave,#5E524C)}
+.gc-pt{cursor:pointer;outline:none}.gc-pt:focus-visible circle{stroke:#2A2422;stroke-width:3}
+.gc-fl{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:8px}.gc-fl li{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;background:#FFFDF8;border:1px solid var(--linea,#E3D5C3);border-radius:12px;padding:8px 14px}
+.gc-ficha dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:12px 0}.gc-ficha dt{font-weight:700}.gc-ficha dd{margin:0}
+.gc-alg{border:2px solid #A83A2A;border-radius:14px;padding:14px 18px;background:#FDEFEA;margin:18px 0}
+progress#g-prog{width:100%;height:10px;accent-color:#A83A2A;margin:0 0 12px}
+.or-seguir{max-width:1040px;margin:30px auto 48px;padding:24px;border-top:1px solid var(--linea,#E3D5C3)}.or-seguir h2{font:700 22px Outfit,sans-serif;margin:0 0 6px}.or-seguir p{margin:0 0 14px;color:#5b524d}.or-seguir ul{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.or-seguir li a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--linea,#E3D5C3);border-radius:999px;background:#fff;color:var(--ink,#2A2422);font:600 14px Mulish,sans-serif;text-decoration:none}.or-seguir li a.prin{background:var(--accion,#A83A2A);border-color:var(--accion,#A83A2A);color:#fff}
+.or-seguir li a:focus-visible,.or-nav a:focus-visible{outline:3px solid #2A2422;outline-offset:3px}
+</style>
+<link rel="stylesheet" href="../assets/css/vidilla-estatica.css">
+<script defer src="../assets/js/vidilla-estatica.js"></script>
+</head>
+<body>
+<div class="or-top-bar">Muestra editorial · Casiopea 360 para Japonal · Demo privada con datos de ejemplo, sin envío ni conexión con ninguna API</div>
+<header class="or-hd"><a href="../"><img src="../assets/img/logo.png" alt="Ir a la web de muestra de Japonal"></a><a href="../propuesta/">Volver a la propuesta</a></header>
+<nav class="or-nav" aria-label="Seguir en la web"><a href="../">Inicio</a><a href="../gastronomia-japon/">Japón a la carta</a><a href="../japon-viajes/">Viajes</a><a href="../encuentra-tu-ruta/">Encuentra tu ruta</a><a href="../viajar-a-japon/">Guías</a><a href="../propuesta/">Propuesta</a></nav>
+<main class="gc-w" id="main">
+<div class="gc-hero"><p class="gc-ey" style="color:#FFB07A">Japón a la carta</p>
+<h1>¿Qué te apetece comer hoy?</h1><p class="gc-in">Encuentra dónde comer según gustos, zona y presupuesto, antes de viajar o cuando ya estás en Japón. Empieza buscando; el test es opcional.</p>
+<form class="gc-bus" action="restaurantes/" method="get" aria-label="Buscar dónde comer">
+<div><label for="b-ciudad">Ciudad</label><select id="b-ciudad" name="ciudad"><option value="">Todas</option><option>Tokio</option><option>Osaka</option><option>Kioto</option><option>Kanazawa</option></select></div>
+<div><label for="b-cocina">Tipo de cocina</label><select id="b-cocina" name="cocina"><option value="">Cualquiera</option><option value="sushi">Sushi</option><option value="okonomiyaki">Okonomiyaki</option><option value="takoyaki">Takoyaki</option><option value="carne">Carne</option><option value="regional">Cocina regional</option></select></div>
+<div><label for="b-pre">Presupuesto por persona</label><select id="b-pre" name="presu"><option value="flex">Flexible</option><option value="1500">Hasta ¥1.500</option><option value="1500-3000">¥1.500–3.000</option><option value="3000-6000">¥3.000–6.000</option><option value="6000-15000">¥6.000–15.000</option><option value="mas">Más de ¥15.000</option></select></div>
+<div><button class="gc-b" type="submit" style="width:100%">Buscar</button></div></form>
+<p class="gc-ac"><a class="gc-b2" href="restaurantes/#test">Hacer el test de seis preguntas</a></p></div>
+<div class="gc-aviso" role="note"><strong>Qué es esta muestra.</strong> Treinta y cinco candidatos de ejemplo (veintisiete fichas de restaurante y ocho zonas o conjuntos) con datos de oficinas de turismo oficiales, consultados el 29-11-2026 y sin comprobar con los locales. No es un directorio completo, ni un ranking, ni tiene reservas, reseñas ni fotos de terceros. Una alergia concreta no recomienda ninguno.</div>
+<h2>Explora por sabor</h2><div class="gc-gr"><a class="gc-k" href="restaurantes/?cocina=okonomiyaki"><b>Okonomiyaki</b><span>Tortillas a la plancha de Osaka.</span></a><a class="gc-k" href="restaurantes/?cocina=sushi"><b>Sushi</b><span>Sushi y sukiyaki en Kanazawa.</span></a><a class="gc-k" href="restaurantes/?cocina=takoyaki"><b>Takoyaki</b><span>Seis tiendas en un solo espacio de Osaka.</span></a><a class="gc-k" href="restaurantes/?cocina=regional"><b>Cocina regional</b><span>Pescado, verduras y carne de la zona de Kanazawa.</span></a></div>
+<h2>Descubre los barrios</h2><div class="gc-gr"><a class="gc-k" href="restaurantes/?ciudad=Tokio"><b>Tokio · Akabane</b><span>Una calle de izakayas con ambiente de barrio.</span></a><a class="gc-k" href="restaurantes/?ciudad=Kanazawa&barrio=Katamachi"><b>Kanazawa · Katamachi</b><span>Pequeños bares y cocina local.</span></a><a class="gc-k" href="restaurantes/?ciudad=Osaka"><b>Osaka · Namba y Universal City</b><span>Okonomiyaki clásico y takoyaki.</span></a></div>
+<h2>Comer con necesidades especiales</h2><p class="gc-in">Alergias y dietas no se resuelven con una etiqueta. Aquí no marcamos ningún local como «seguro»: te ayudamos a prepararte y a confirmarlo con el personal.</p>
+<p class="gc-ac"><a class="gc-b2" href="https://www.japan.travel/es/es/story/alergias-medicacion-y-dietas/" target="_blank" rel="noopener">Tarjetas y consejos de JNTO<span class="sr"> (se abre en otra pestaña)</span></a><a class="gc-b2" href="../japones-y-costumbres/">Japonés y costumbres</a><a class="gc-b2" href="../japon-en-el-bolsillo/">Japón en el bolsillo</a></p>
+<h2>Siguen existiendo</h2><p class="gc-in">Esta sección convive con la guía <a href="../l/comer-en-japon/">comer en Japón</a>, con <a href="../viajar-a-japon/comida-japon/">Qué comer en Japón</a> y con el <a href="../explorador-comida/">explorador de comida por barrio</a>. No sustituye ninguna página.</p>
+</main>
+<footer class="or-seguir" aria-labelledby="seg-t"><h2 id="seg-t">Seguir explorando</h2><p>Japón a la carta es una muestra. Desde aquí puedes volver a la web o seguir con otra herramienta.</p><ul><li><a class="prin" href="../gastronomia-japon/restaurantes/">Encontrar dónde comer</a></li><li><a href="../encuentra-tu-ruta/">Encuentra tu ruta</a></li><li><a href="../disenad-vuestro-viaje/">Diseñad vuestro viaje</a></li><li><a href="../explorador-comida/">Explorador de comida por barrio</a></li><li><a href="../japon-en-el-bolsillo/">Japón en el bolsillo</a></li><li><a href="../l/comer-en-japon/">Guía: comer en Japón</a></li><li><a href="../viajar-a-japon/comida-japon/">Qué comer en Japón: platos y experiencias</a></li><li><a href="../">Ir al inicio</a></li><li><a href="../propuesta/">Volver a la propuesta</a></li></ul></footer>
+
+<script src="/p/jsxsec23azof5c8blyg5pyxa78tn9qu4kd4gvnwisla4mg7uhzkukuoa23iw66gkih2s28p8/assets/js/aviso-visita.js" defer></script></body>
+</html>

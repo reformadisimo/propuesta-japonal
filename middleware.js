@@ -14,7 +14,12 @@ function pedir() {
   });
 }
 
+/* Dirección larga y secreta sin clave (para una IA invitada): solo ella pasa sin usuario. */
+const RUTA_ABIERTA = '/p/jsxsec23azof5c8blyg5pyxa78tn9qu4kd4gvnwisla4mg7uhzkukuoa23iw66gkih2s28p8';
+
 export default function middleware(request) {
+  const ruta = new URL(request.url).pathname;
+  if (ruta === RUTA_ABIERTA || ruta.indexOf(RUTA_ABIERTA + '/') === 0) return;
   const usuario = process.env.PROTEGER_USUARIO || '';
   const clave = process.env.PROTEGER_CLAVE || '';
   if (!usuario || !clave) return pedir();

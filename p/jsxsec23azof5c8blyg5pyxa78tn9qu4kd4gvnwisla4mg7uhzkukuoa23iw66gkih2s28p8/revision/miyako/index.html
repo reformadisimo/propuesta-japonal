@@ -1,0 +1,77 @@
+<!doctype html><meta charset=utf-8><meta name=robots content="noindex,nofollow"><meta name=viewport content="width=device-width,initial-scale=1"><title>Miyako, rediseño</title>
+<style>
+body{font:16px system-ui;margin:0;background:#fbf6ee;color:#2a2420;padding:18px}h1{font-size:1.35rem;margin:0 0 6px}p{max-width:62ch;line-height:1.5}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;max-width:900px}
+figure{margin:0;background:#fff;border:1px solid #eadfcd;border-radius:16px;padding:12px;text-align:center}
+figure img,figure svg{width:100%;max-width:330px;height:auto;display:block;margin:auto}
+figcaption{font-size:14px;margin-top:8px}b{color:#c4361f}
+.m{background:radial-gradient(circle at 50% 40%,#fde4dc,#fff6f2 70%);border-radius:12px}
+.arm{transform-origin:118px 300px;animation:onda 2.6s ease-in-out infinite}
+.hand{transform-origin:150px 215px;animation:mano 1.3s ease-in-out infinite}
+.rib{transform-origin:262px 182px;animation:lazo 3.2s ease-in-out infinite}
+.ojo{transform-origin:232px 160px;animation:parp 4.5s infinite}
+.p{animation:cae 7s linear infinite;opacity:0}
+.p:nth-of-type(2){animation-delay:-2s}.p:nth-of-type(3){animation-delay:-4s}.p:nth-of-type(4){animation-delay:-5.5s}.p:nth-of-type(5){animation-delay:-1s}.p:nth-of-type(6){animation-delay:-3.2s}
+@keyframes onda{0%,100%{transform:rotate(0)}50%{transform:rotate(-3deg)}}
+@keyframes mano{0%,100%{transform:rotate(0)}50%{transform:rotate(9deg)}}
+@keyframes lazo{0%,100%{transform:rotate(0)}50%{transform:rotate(7deg)}}
+@keyframes parp{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes cae{0%{opacity:0;transform:translate(0,-20px) rotate(0)}10%{opacity:.9}90%{opacity:.9}100%{opacity:0;transform:translate(-40px,470px) rotate(300deg)}}
+@media(prefers-reduced-motion:reduce){.arm,.hand,.rib,.ojo,.p{animation:none}.p{opacity:.8}}
+</style>
+<h1>Miyako, la mascota de Japonal</h1>
+<p>A la izquierda, la de Japonal (de su ilustradora, Iko). A la derecha, mi propuesta: mismo personaje (guiño, flequillo, lazo rojo, yukata de hojas de loto), pero hecho en vector, ligero y <b>con vida</b>: saluda, parpadea, el lazo se mueve y caen pétalos. Su versión estática no puede hacer eso.</p>
+<div class=g>
+<figure><img src="https://d0626f1e44.clvaw-cdnwnd.com/efd82a4c10d67d793c62b322158b9943/200007732-8f67b8f67d/miyako-japonal-os-invitamos.png" alt="Miyako de Japonal"><figcaption>La de Japonal (cargada desde su web)</figcaption></figure>
+<figure><div class=m><svg viewBox="0 0 400 480" role="img" aria-label="Miyako rediseñada, saludando con un guiño" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<filter id="gr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .15  0 0 0 0 .1  0 0 0 .55 0"/></filter>
+<clipPath id="cl"><rect width="400" height="480" rx="14"/></clipPath>
+<g id="hoja"><circle r="26" fill="#6fb7b5" opacity=".8"/><g stroke="#e8f6f4" stroke-width="2" stroke-linecap="round"><path d="M0 0V-22M0 0L21 -7M0 0L13 18M0 0L-13 18M0 0L-21 -7"/></g><circle r="3" fill="#e8f6f4"/></g>
+</defs>
+<g clip-path="url(#cl)">
+<g fill="#f4a9b8"><ellipse class="p" cx="330" cy="0" rx="7" ry="4"/><ellipse class="p" cx="90" cy="0" rx="6" ry="3.5"/><ellipse class="p" cx="370" cy="0" rx="6" ry="4"/><ellipse class="p" cx="200" cy="0" rx="7" ry="4"/><ellipse class="p" cx="40" cy="0" rx="6" ry="3.5"/><ellipse class="p" cx="290" cy="0" rx="5" ry="3"/></g>
+<!-- pelo atrás -->
+<path d="M132 150Q128 70 205 66Q284 70 278 150Q282 210 262 238L150 238Q128 210 132 150Z" fill="#3b2218"/>
+<!-- cuerpo yukata -->
+<path d="M78 480L90 340Q98 288 152 262L258 262Q312 288 320 340L332 480Z" fill="#fbfaf5"/>
+<use href="#hoja" x="128" y="352"/><use href="#hoja" x="272" y="358"/><use href="#hoja" x="150" y="440"/><use href="#hoja" x="258" y="446"/><use href="#hoja" x="205" y="300" transform="translate(0,0) scale(.8)" opacity="0"/>
+<!-- cuello -->
+<path d="M186 214L186 266L226 266L226 214Z" fill="#eebba2"/>
+<path d="M168 262L206 346M244 262L206 346" stroke="#5aa6a6" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M168 262L206 346L190 262Z" fill="#fbfaf5" stroke="#5aa6a6" stroke-width="2"/>
+<!-- obi -->
+<path d="M100 398Q205 384 306 398L312 462Q205 478 96 462Z" fill="#1f4a6e"/>
+<path d="M112 420Q205 410 296 420M110 440Q205 432 298 440" stroke="#163754" stroke-width="3" fill="none" stroke-linecap="round"/>
+<!-- manga derecha caída -->
+<path d="M306 296Q372 330 366 430L328 436Q326 366 298 330Z" fill="#fbfaf5" stroke="#d8e9e6" stroke-width="2"/>
+<use href="#hoja" x="344" y="392" transform="scale(1)" opacity=".9"/>
+<!-- cabeza -->
+<ellipse cx="205" cy="166" rx="62" ry="70" fill="#f8d6c2"/>
+<!-- lazo rojo -->
+<g class="rib"><path d="M262 182Q300 150 306 188Q300 214 262 186Z" fill="#e0405a"/><path d="M262 182Q290 226 270 238Q252 214 262 184Z" fill="#c92f49"/></g>
+<!-- flequillo -->
+<path d="M140 156Q146 86 205 82Q266 86 270 156Q252 120 205 122Q162 122 140 156Z" fill="#3b2218"/>
+<path d="M170 100Q178 112 176 126M196 92Q200 108 198 124M226 94Q222 110 224 124M248 104Q244 114 244 126" stroke="#5a3a2a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<!-- cejas -->
+<path d="M166 144Q180 134 194 142M218 142Q232 134 246 142" stroke="#3b2218" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<!-- ojo guiño -->
+<path d="M166 162Q180 150 194 162" stroke="#2a1812" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M168 160L162 154M174 156L170 148" stroke="#2a1812" stroke-width="2.5" stroke-linecap="round"/>
+<!-- ojo abierto -->
+<g class="ojo"><ellipse cx="232" cy="162" rx="11" ry="9" fill="#fff"/><circle cx="234" cy="162" r="6" fill="#2a1812"/><circle cx="236" cy="159.5" r="2" fill="#fff"/><path d="M219 158Q232 148 246 158" stroke="#2a1812" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>
+<!-- nariz y boca -->
+<path d="M208 174Q205 186 211 188" stroke="#d99b80" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M186 196Q208 212 230 196Q208 226 186 196Z" fill="#c63a4e"/><ellipse cx="208" cy="210" rx="9" ry="4" fill="#ee8a98"/>
+<circle cx="172" cy="190" r="9" fill="#f09a8a" opacity=".5"/><circle cx="244" cy="190" r="9" fill="#f09a8a" opacity=".5"/>
+<!-- brazo y mano llamando -->
+<g class="arm"><path d="M88 312Q60 252 96 208Q132 196 156 226Q158 280 144 316Z" fill="#fbfaf5" stroke="#d8e9e6" stroke-width="2"/><use href="#hoja" x="108" y="272" opacity=".9"/>
+<g class="hand"><ellipse cx="150" cy="212" rx="16" ry="22" transform="rotate(-14 150 212)" fill="#f8d6c2"/>
+<g stroke="#f8d6c2" stroke-width="9" stroke-linecap="round"><path d="M141 196L133 154M151 192L148 146M161 194L163 150M170 202L180 164"/></g>
+<g stroke="#e9ae98" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M133 168L134 160M148 160L149 152M163 164L163 156"/></g>
+<path d="M136 226Q128 214 132 204" stroke="#f8d6c2" stroke-width="9" stroke-linecap="round" fill="none"/></g></g>
+<!-- grano -->
+<rect width="400" height="480" filter="url(#gr)" opacity=".22" style="mix-blend-mode:multiply"/>
+</g></svg></div><figcaption>Miyako, rediseño animado (propuesta)</figcaption></figure>
+</div>
+<p>Dime qué cambiar: la cara, el peinado, la ropa, el gesto o el estilo (más plano, más con textura, más realista). Si te gusta el camino, la pongo en Recomienda, en el 404 y en «Gracias».</p>

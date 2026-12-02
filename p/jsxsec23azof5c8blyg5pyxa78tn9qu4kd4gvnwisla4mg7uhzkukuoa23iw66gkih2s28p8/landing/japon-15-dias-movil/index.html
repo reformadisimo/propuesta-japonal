@@ -1,0 +1,1410 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1a2b32">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon-japonal.svg"><link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-japonal-32.png"><link rel="apple-touch-icon" href="../../assets/img/favicon-japonal-180.png">
+<title>Japón en 15 días, a tu ritmo · landing móvil (demo para Japonal)</title>
+<meta name="description" content="Viaje a Japón de 15 días a medida, independiente y sin grupo cerrado. Demostración privada de landing mobile-first de Casiopea 360 para Japonal.">
+<link rel="preload" as="image" href="../../assets/img/f/kiyomizu-640.webp" imagesrcset="../../assets/img/f/kiyomizu-640.webp 640w, ../../assets/img/f/kiyomizu.webp 1280w" imagesizes="(min-width:900px) 50vw, 100vw">
+<style>
+:root{--tinta:#1a2b32;--sec:#56656c;--acento:#a73a29;--acento-h:#852e21;--hielo:#edf3f6;--borde:#dce4e8;--crema:#faf6f2;--foco:#1b7398;--ok:#2d6a4f;
+--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+--jp:'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif;--m:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:68px;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:#fff;color:var(--tinta);font:400 1rem/1.55 var(--sans);overflow-x:hidden;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+:focus-visible{outline:3px solid var(--foco);outline-offset:2px;border-radius:4px}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.03em;margin:0;overflow-wrap:break-word}
+p{margin:0}
+em{font-style:italic;color:var(--acento)}
+.w{width:100%;max-width:1160px;margin:0 auto;padding:0 var(--m)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* botones */
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:14px 22px;border-radius:8px;border:0;background:var(--acento);color:#fff;font:600 1.0625rem/1.15 var(--sans);text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{background:var(--acento-h)}
+.btn.sec{background:#fff;color:var(--tinta);border:1.5px solid var(--tinta)}
+.btn.sec:hover{background:var(--hielo)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.lnk{display:inline-flex;align-items:center;min-height:44px;color:var(--tinta);font-size:1rem;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--sec);background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
+.lnk:hover{color:var(--acento)}
+.ey{display:block;font:700 .75rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sec);margin-bottom:12px}
+/* cabecera de demo y header */
+.vp{display:block;background:#1F2F44;color:#fff;font:600 .8125rem/1.3 var(--sans);padding:9px var(--m);text-align:center;text-decoration:none;min-height:44px;display:flex;align-items:center;justify-content:center}
+.demo{background:#fff4d6;color:#4a3a05;font-size:.8125rem;padding:8px var(--m);text-align:center;line-height:1.4}
+header.h{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--borde)}
+header.h .w{display:flex;align-items:center;justify-content:space-between;height:60px}
+header.h img{height:34px;width:auto}
+header.h a.c{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:var(--acento);font-weight:600;font-size:.9375rem;text-decoration:none}
+/* hero */
+.hero{background:var(--crema)}
+.hero .im{position:relative;aspect-ratio:2/1;background:#22343b;overflow:hidden}
+.hero .im img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.hero .im:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.35))}
+.sal.sonando .sal-jp{animation:sal-late 1.1s ease-in-out infinite}.sal.sonando .sal-b svg{animation:sal-onda .8s ease-in-out infinite;transform-origin:left center}
+@keyframes sal-late{0%,100%{text-shadow:0 0 0 rgba(255,255,255,0)}50%{text-shadow:0 0 18px rgba(255,255,255,.85),0 0 4px rgba(255,255,255,.6)}}
+@keyframes sal-onda{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.es-e{display:inline-block;opacity:0}.st.st-on .es-e{animation:es-pop .5s cubic-bezier(.3,1.6,.5,1) var(--d,0s) forwards}
+@keyframes es-pop{0%{opacity:0;transform:scale(0) rotate(-40deg)}100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.es-e{opacity:1}}
+.hanko.hk-pre{opacity:0}.hanko.hk-go{animation:hk-cae 2.6s cubic-bezier(.2,1.1,.3,1) both}
+@keyframes hk-cae{0%{opacity:0;transform:translate(-70px,-230px) rotate(-48deg) scale(.45);filter:blur(5px)}55%{opacity:1;transform:translate(-12px,-20px) rotate(-18deg) scale(1);filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}80%{transform:translate(0,3px) rotate(-6deg) scale(1.15)}100%{opacity:1;transform:rotate(-6deg);filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}}
+.hanko{position:absolute;right:14px;bottom:14px;width:48px;height:48px;z-index:2;transform:rotate(-6deg);filter:drop-shadow(0 1px 2px rgba(0,0,0,.35));pointer-events:none}
+.sal{position:absolute;left:14px;right:72px;bottom:10px;z-index:2;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.65),0 0 2px rgba(0,0,0,.5);display:flex;flex-wrap:wrap;align-items:flex-end;gap:0 14px;pointer-events:none}
+.sal>*{pointer-events:auto}
+.sal-jp{font:700 clamp(30px,9.5vw,44px)/1.1 'Hiragino Sans','Noto Sans JP','Yu Gothic','Meiryo',sans-serif;letter-spacing:.04em;min-height:1.1em}
+.sal-t{display:flex;flex-direction:column;line-height:1.2;opacity:0;transform:translateY(6px);transition:opacity .9s ease,transform .9s ease}
+.sal-t.on{opacity:1;transform:none}
+.sal-es{font-weight:700;font-size:.9375rem}.sal-ro{font-weight:800;font-size:clamp(1.25rem,5.2vw,1.75rem)}
+.sal-b{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;border:0;background:none;color:#fff;font:700 .9375rem/1 inherit;font-family:inherit;text-decoration:underline;text-underline-offset:4px;text-shadow:inherit;cursor:pointer;opacity:0;transition:opacity .9s ease}
+.sal-b:not(.on){pointer-events:none}.sal-b.on{opacity:1}.sal-b:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sal.cae .sal-jp,.sal.cae .sal-t{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.sal-c{display:inline-block;animation:sal-vuela 2.4s cubic-bezier(.2,1.1,.3,1) var(--d,0s) both}
+@keyframes sal-vuela{0%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.4);filter:blur(5px)}55%{opacity:1;filter:blur(0)}80%{transform:translate(0,4px) rotate(0) scale(1.1)}100%{opacity:1;transform:none;filter:none}}
+html:not(.mov) .sal.quieto .sal-c{animation:none}
+@media (min-width:760px){.sal{left:24px;bottom:22px}.sal-jp{font-size:clamp(40px,4.4vw,60px)}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero .cred{position:absolute;right:8px;bottom:8px;z-index:2;font-size:.6875rem;line-height:1.3;color:#fff;background:rgba(0,0,0,.58);padding:3px 9px;border-radius:99px}
+.hero .cu{padding:18px var(--m) 28px}
+.hero h1{font-size:clamp(1.85rem,8.6vw,2.3rem);line-height:1.1;margin-bottom:12px}
+.hero .sub{font-size:1rem;line-height:1.5;color:var(--sec);margin-bottom:14px}
+.ben{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.ben li{display:flex;gap:10px;align-items:flex-start;font-size:.9375rem;line-height:1.4}
+.ben svg{flex:0 0 22px;width:22px;height:22px;color:var(--acento);margin-top:1px}
+.pr{border:1px solid var(--borde);background:#fff;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:.9375rem}
+.pr b{font-family:var(--serif);font-weight:400;font-size:1.15rem}
+.pr small{display:block;color:var(--sec);font-size:.8125rem;margin-top:4px}
+.acc{display:grid;gap:8px}
+.mc{font-size:.875rem;color:var(--sec);margin-top:12px;text-align:center}
+/* secciones */
+section.s{padding:44px 0}
+section.s.g{background:var(--hielo)}
+h2{font-size:clamp(1.65rem,7vw,2.1rem);line-height:1.15;margin-bottom:12px}
+.lead{color:var(--sec);font-size:1.0625rem;line-height:1.6;margin-bottom:22px}
+.nota{font-size:.875rem;color:var(--sec);line-height:1.5}
+/* confianza */
+.conf{display:grid;gap:10px;grid-template-columns:1fr 1fr;list-style:none;padding:0;margin:0}
+.cf{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:14px}
+.cf b{display:block;font-size:1.6rem;line-height:1.1;color:var(--acento);margin-bottom:4px}
+.cf p{font-size:.875rem;color:var(--sec);line-height:1.4}
+.eq{margin:22px 0 0}.eq img{width:100%;height:auto;border-radius:14px;display:block}
+.eq figcaption{font-size:.9375rem;color:var(--sec);margin-top:8px}.eq figcaption b{color:var(--tinta)}
+.vals{display:grid;gap:10px;margin-top:18px}
+.vl{background:var(--tinta);color:#fff;border-radius:14px;padding:16px}
+.vl span{display:block;font-family:'Hiragino Sans','Noto Sans JP','Yu Gothic','Meiryo',sans-serif;font-size:2rem;line-height:1.2;color:#f1c9c0;margin-bottom:6px}
+.vl span.vl-c{display:inline-block;margin:0;font-size:inherit;color:inherit;animation:sal-vuela 2.4s cubic-bezier(.2,1.1,.3,1) var(--d,0s) both;animation-play-state:paused}.vl-go span.vl-c{animation-play-state:running}
+html:not(.mov) .vl.quieto span.vl-c{animation:none}
+.vl b{display:block;margin-bottom:2px}.vl p{font-size:.9375rem;color:#d6e0e4;line-height:1.45}
+.ops{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.op{margin:0;background:#fff;border:1px solid var(--borde);border-radius:14px;padding:16px}
+.op .st{color:#8a5a00;font-size:.9375rem;margin-bottom:8px}.op .st b{color:var(--tinta);margin-left:4px}
+.op blockquote{margin:0 0 10px;line-height:1.55;font-size:1rem}
+.op figcaption{font-size:.875rem;color:var(--sec);line-height:1.4}.op figcaption b{color:var(--tinta)}
+.opm{margin-top:12px}.opm summary{display:flex;align-items:center;min-height:44px;cursor:pointer;color:var(--acento);font-weight:600}
+.op-f{padding:0;overflow:hidden}.op-f>*:not(img){margin-left:16px;margin-right:16px}.op-f .st{margin-top:14px}.op-f figcaption{margin-bottom:16px}.opi{display:block;width:100%;height:auto;aspect-ratio:446/335;object-fit:cover}
+.opm .ops{margin-top:12px}.opf{margin-top:10px}
+.kitw{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}.kf{margin:0}.kf img{width:100%;height:auto;border-radius:14px;display:block}
+.kl{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.kl li{padding-left:26px;position:relative;line-height:1.5}
+.kl li::before{content:"✓";position:absolute;left:0;color:var(--acento);font-weight:700}
+/* ruta */
+.base{border:1px solid var(--borde);border-radius:14px;margin-bottom:12px;background:#fff;overflow:hidden}
+.base>.bh{display:grid;grid-template-columns:104px 1fr;gap:0}
+.base .bh img{width:104px;height:100%;min-height:104px;object-fit:cover}
+.base .bt{padding:12px 14px}
+.base .bt small{display:block;font:700 .6875rem/1.3 var(--sans);letter-spacing:.12em;color:var(--acento);text-transform:uppercase;margin-bottom:4px}
+.base .bt h3{font-size:1.2rem;line-height:1.2;margin-bottom:4px}
+.base .bt p{font-size:.9375rem;color:var(--sec);line-height:1.45}
+.base details{border-top:1px solid var(--borde)}
+.base summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:0 14px;cursor:pointer;font-weight:600;color:var(--acento);font-size:.9375rem}
+.base summary::-webkit-details-marker{display:none}
+.base summary:after{content:"+";font-size:1.4rem;line-height:1;font-weight:400}
+.base details[open] summary:after{content:"\2212"}
+.dias{padding:4px 14px 14px;display:grid;gap:12px}
+.dia{border-left:3px solid var(--acento);padding:2px 0 2px 12px}
+.dia b{display:block;font-size:.9375rem}
+.dia span{display:block;font-size:.9375rem;color:var(--sec);line-height:1.5}
+.sumas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.sumas li{background:#fff;border:1px solid var(--borde);border-radius:99px;padding:6px 12px;font-size:.875rem}
+.ruta-btn{margin-top:18px}
+/* incluye */
+.inc{display:grid;gap:18px}
+.inc h3{font-size:1.2rem;margin-bottom:10px}
+.inc ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.inc li{position:relative;padding-left:26px;font-size:1rem}
+.inc li:before{content:"";position:absolute;left:0;top:.35em;width:14px;height:8px;border-left:2.5px solid var(--ok);border-bottom:2.5px solid var(--ok);transform:rotate(-45deg)}
+.inc .no li:before{border:0;transform:none;width:12px;height:2.5px;background:var(--sec);top:.7em}
+.inc .caja{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:16px}
+/* como trabaja */
+.tres{display:grid;gap:12px}
+.tres div{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:16px}
+.tres small{display:block;font:700 .6875rem/1.3 var(--sans);letter-spacing:.12em;color:var(--acento);text-transform:uppercase;margin-bottom:4px}
+.tres p{font-size:.9375rem;color:var(--sec)}
+/* japones */
+.jp{background:linear-gradient(180deg,#fdf3ef,#fff)}
+.jpc{background:#fff;border:1px solid #ecd5cd;border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(167,58,41,.08)}
+.jpc h2{font-size:clamp(1.5rem,6.5vw,1.9rem)}
+.jpl{display:none;margin-top:18px;border-top:1px solid var(--borde);padding-top:18px}
+.jpl.on{display:block}
+.jpn{font-size:.8125rem;color:var(--sec);margin-bottom:6px}
+.kana{font:400 clamp(2.6rem,16vw,3.6rem)/1.15 var(--jp);color:var(--tinta);overflow-wrap:anywhere}
+.leer{font:700 1.15rem/1.3 var(--sans);color:var(--acento);margin-top:6px}
+.sig{font-size:1.0625rem;margin-top:2px}
+.ctx{font-size:.9375rem;color:var(--sec);margin:8px 0 14px;line-height:1.5}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ctl .btn{font-size:1rem;min-height:48px;padding:10px 12px}
+.ctl .esc{grid-column:1/-1}
+.est{min-height:1.5em;font-size:.875rem;margin-top:10px;color:var(--sec)}
+.est.err{color:#8a2a1b;font-weight:600}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}
+.nav button{min-height:44px;min-width:44px}
+.puntos{display:flex;gap:6px;justify-content:center}
+.puntos i{width:8px;height:8px;border-radius:50%;background:var(--borde);display:block}
+.puntos i.on{background:var(--acento)}
+.jpf{margin-top:16px;padding-top:16px;border-top:1px solid var(--borde);display:grid;gap:4px}
+.jpf p{font-weight:600}
+/* formulario */
+.card{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:18px;box-shadow:0 4px 18px rgba(26,43,50,.06)}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:.875rem;color:var(--sec);margin-bottom:8px}
+.prog{display:flex;gap:6px;margin-bottom:14px}
+.prog i{flex:1;height:4px;border-radius:2px;background:var(--borde)}
+.prog i.on{background:var(--acento)}
+.ctxf{background:var(--hielo);border-radius:8px;padding:10px 12px;font-size:.875rem;margin-bottom:16px}
+.card h3{font-size:1.35rem;line-height:1.2;margin-bottom:14px}
+.g{margin-bottom:16px}
+.g label,.g .lb,legend{display:block;font-weight:600;font-size:.9375rem;margin-bottom:6px;padding:0}
+select,input[type=text],input[type=email],input[type=tel],textarea{width:100%;min-height:48px;padding:12px;border:1.5px solid #9fb0b7;border-radius:8px;font:inherit;font-size:1rem;background:#fff;color:var(--tinta)}
+textarea{min-height:92px;resize:vertical}
+.cont{display:flex;align-items:center;gap:12px}
+.cont button{width:48px;height:48px;border-radius:8px;border:1.5px solid #9fb0b7;background:#fff;font-size:1.5rem;cursor:pointer;color:var(--tinta)}
+.cont output{min-width:32px;text-align:center;font-weight:700;font-size:1.2rem}
+.opc{border:0;padding:0;margin:0 0 16px;display:grid;gap:8px}
+.opc label{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px;border:1.5px solid #9fb0b7;border-radius:10px;cursor:pointer;font-weight:500;font-size:1rem;margin:0}
+.opc label:has(input:checked){border-color:var(--acento);background:#fbefec}
+.opc input{width:22px;height:22px;accent-color:var(--acento);flex:0 0 22px;margin:0}
+.ayuda{font-size:.875rem;color:var(--sec);margin-top:6px;line-height:1.45}
+.err-m{color:#8a2a1b;font-size:.875rem;font-weight:600;margin-top:6px}
+.fil{display:grid;gap:8px;margin-top:6px}
+.pie-f{margin-top:18px;display:grid;gap:8px}
+.pie-f .row{display:grid;grid-template-columns:1fr;gap:8px}
+.sinenv{font-size:.8125rem;color:var(--sec);text-align:center}
+.ck{display:flex;gap:12px;align-items:flex-start;font-size:.9375rem;margin:0 0 12px}
+.ck input{width:22px;height:22px;accent-color:var(--acento);flex:0 0 22px;margin-top:2px}
+.priv{background:var(--hielo);border-radius:10px;padding:12px 14px;font-size:.8125rem;color:var(--sec);margin-bottom:14px;line-height:1.5}
+/* resumen */
+.res dl{display:grid;gap:10px;margin:12px 0 16px}
+.res dt{font:700 .6875rem/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--sec)}
+.res dd{margin:2px 0 0;font-size:1rem;overflow-wrap:anywhere}
+.res .dm{background:#fff4d6;color:#4a3a05;border-radius:8px;padding:10px 12px;font-size:.875rem;margin-bottom:14px}
+.res .tf{display:grid;gap:10px;margin-bottom:12px}
+.res .tf div{border-radius:10px;padding:12px 14px;font-size:.9375rem}
+.res .tf .t1{background:#e8f3ec}.res .tf .t2{background:#fbefec}.res .tf .t3{background:var(--hielo)}
+.res .tf b{display:block;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+/* FAQ */
+details.q{border-bottom:1px solid var(--borde)}
+details.q summary{list-style:none;cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;font-size:1.0625rem;padding:8px 0}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary:after{content:"+";font-size:1.5rem;font-weight:400;color:var(--acento);flex:0 0 auto}
+details.q[open] summary:after{content:"\2212"}
+details.q p{padding:0 0 16px;color:var(--sec);font-size:1rem;line-height:1.6}
+/* cierre y pie */
+.cierre{background:var(--tinta);color:#fff;text-align:center;padding:48px 0}
+.cierre h2{color:#fff}.cierre em{color:#f2b8a9}
+.cierre .btn{background:#fff;color:var(--tinta);margin-top:18px}
+.cierre .nota{color:#c9d4d8;margin-top:12px}
+.puente{text-align:center;padding:22px var(--m);font-size:.9375rem;background:#fff}
+footer{padding:26px 0;background:#f4f6f7;font-size:.8125rem;color:var(--sec);line-height:1.6}
+footer img{height:30px;width:auto;margin-bottom:10px}
+footer a{color:var(--tinta)}
+/* sticky */
+.fijo{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px var(--m) calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--borde);transform:translateY(110%);transition:transform .2s}
+.fijo.on{transform:none}
+.fijo{display:flex;gap:10px;align-items:center}.fijo .btn{min-height:52px;flex:1}.llam{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:56px;min-height:52px;border:1.5px solid var(--tinta);border-radius:8px;color:var(--tinta);text-decoration:none;font-size:.75rem;font-weight:600;gap:2px}
+header.h a.tl{display:none}@media(min-width:760px){header.h a.tl{display:inline-flex;color:var(--tinta)}header.h .w>a.c+a.c{margin-left:20px}}
+/* escritorio */
+@media(min-width:760px){
+ :root{--m:32px}
+ body{padding-bottom:0}
+ .fijo{display:none}
+ .hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:stretch;min-height:560px}
+ .hero .cu{order:-1;padding:56px max(var(--m),calc((100vw - 1160px)/2)) 56px var(--m);display:flex;flex-direction:column;justify-content:center;max-width:620px;margin-left:auto}
+ .hero .im{aspect-ratio:auto;min-height:100%}
+ .hero .im img{position:absolute;inset:0}
+ .hero h1{font-size:clamp(2.6rem,4.4vw,3.8rem)}
+ .acc{grid-template-columns:auto auto;justify-content:start;align-items:center}
+ .acc .btn{width:auto;min-width:240px}
+ .mc{text-align:left}
+ section.s{padding:72px 0}
+ h2{font-size:clamp(2rem,3.2vw,2.7rem)}
+ .conf{grid-template-columns:repeat(4,1fr)}
+ .vals{grid-template-columns:repeat(3,1fr)}
+ .ops{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .kitw{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:40px}
+ .base{margin-bottom:16px}
+ .base>.bh{grid-template-columns:260px 1fr}
+ .base .bh img{width:260px}
+ .base .bt{padding:20px 24px}
+ .inc{grid-template-columns:1.2fr 1fr;gap:40px}
+ .tres{grid-template-columns:repeat(3,1fr)}
+ .jpc{padding:32px;max-width:760px;margin:0 auto}
+ .ctl{grid-template-columns:repeat(3,1fr)}
+ .ctl .esc{grid-column:auto}
+ .formw{display:grid;grid-template-columns:.8fr 1fr;gap:48px;align-items:start}
+ .card{padding:28px}
+ .pie-f .row{grid-template-columns:auto 1fr;}
+ .faqw{max-width:780px;margin:0 auto}
+}
+@media(min-width:1000px){ .cierre .btn{width:auto;min-width:300px} }
+/* remate final */
+.sub3{font-size:1.3rem;line-height:1.2;margin:32px 0 12px}
+.pers{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--borde);border-radius:14px;padding:12px;margin-top:14px}
+.pers img{width:76px;height:76px;border-radius:50%;object-fit:cover;flex:0 0 76px}
+.pers b{display:block;font-size:1.05rem}.pers small{display:block;color:var(--acento);font-weight:600;font-size:.8125rem;margin:2px 0 4px}.pers p{font-size:.9375rem;color:var(--sec);line-height:1.45}
+.pend-n{margin-top:8px}
+.rating li b{color:var(--acento);font-weight:700}
+.rev.pend{border:1.5px dashed #c8a99f;background:#fff9f6;border-radius:12px;padding:14px;font-size:.9375rem;line-height:1.5;margin-top:10px}
+.asis{display:grid;gap:10px}.asis div{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:14px 16px}
+.asis small{display:block;font:700 .6875rem/1.3 var(--sans);letter-spacing:.12em;color:var(--acento);text-transform:uppercase;margin-bottom:4px}.asis b{display:block;margin-bottom:2px}.asis p{font-size:.9375rem;color:var(--sec)}
+.asis .no{background:#fff9f6;border-style:dashed}
+.visita{display:flex;align-items:center;justify-content:center;background:var(--tinta);color:#f1c9c0;font:700 .75rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;min-height:104px}
+.alt{margin-top:18px;font-size:.9375rem;line-height:1.5}
+.pasos{display:flex;gap:6px;list-style:none;padding:0;margin:0 0 8px;font-size:.8125rem;color:var(--sec)}.pasos li{flex:1}.pasos li.on{color:var(--tinta);font-weight:700}
+[aria-invalid=true]{border-color:#8a2a1b!important}
+.cierre .cl{color:#d6e0e4;max-width:560px;margin:0 auto 6px;line-height:1.55}.cierre .lc{color:#fff;display:inline-block;min-height:44px;line-height:44px}
+@media(min-width:760px){.asis{grid-template-columns:repeat(3,1fr)}.pers{max-width:520px}}
+.fl{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:4px}.fl a,header.h .w>a:first-child{display:inline-flex;align-items:center;min-height:44px}
+
+/* vidilla (30-nov): kanji, sellos y apariciones */
+.s,.hero .cu{position:relative}
+.s{overflow:clip}
+.s[data-k]::before{content:attr(data-k);position:absolute;right:-.08em;top:-.12em;font:700 clamp(190px,58vw,360px)/1 var(--jp);color:var(--acento);opacity:.05;pointer-events:none;z-index:0;translate:0 var(--gy,0px)}
+.s.g[data-k]::before{opacity:.06}
+.s>.w{position:relative;z-index:1}
+.hero .cu{overflow:clip}
+.hero .cu::before{content:"旅";position:absolute;right:-.06em;top:-.1em;font:700 clamp(200px,62vw,380px)/1 var(--jp);color:var(--acento);opacity:.07;pointer-events:none;z-index:0;translate:0 var(--gy,0px)}
+.hero .cu>*{position:relative;z-index:1}
+.n15{font-variant-numeric:tabular-nums}
+.base{position:relative}
+.base::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--vc,var(--acento));transform-origin:left;transform:scaleX(0);transition:transform .8s cubic-bezier(.2,.8,.2,1) .1s;z-index:2}
+.base.on::before{transform:none}
+.base .bt{position:relative}
+.base .kj{position:absolute;right:10px;top:4px;font:700 40px/1 var(--jp);color:var(--vc,var(--acento));opacity:.28;pointer-events:none}
+.base .bt{padding-right:56px}
+.inc .caja{position:relative;overflow:hidden;border-top:4px solid var(--ok)}
+.inc .caja.no{border-top-color:var(--sec)}
+.inc .caja::after{content:"含";position:absolute;right:8px;top:2px;font:700 64px/1 var(--jp);color:var(--ok);opacity:.12;pointer-events:none}
+.inc .caja.no::after{content:"選";color:var(--sec)}
+.inc li{transition:opacity .5s ease,transform .5s ease;transition-delay:calc(var(--i,0) * 70ms)}
+.inc .caja:not(.on) li{opacity:0;transform:translateX(-10px)}
+details.q{position:relative}
+details.q summary .qk{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;margin-right:10px;background:color-mix(in srgb,var(--vc) 14%,#fff);color:var(--vc);font:700 16px/1 var(--jp);flex:none}
+details.q summary{justify-content:flex-start}
+details.q summary:after{margin-left:auto}
+details.q[open] .qk{background:var(--vc);color:#fff}
+.opc label span .ck{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;margin-right:8px;background:#f3e6dc;color:var(--acento);font:700 15px/1 var(--jp);vertical-align:middle;transition:transform .25s,background .25s,color .25s}
+.opc label input:checked+span .ck{background:var(--acento);color:#fff;animation:ok-pop .35s ease}
+@keyframes ok-pop{50%{transform:scale(1.25) rotate(-8deg)}}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.rv.on{opacity:1;transform:none}
+.cierre{position:relative;overflow:clip}
+@media(prefers-reduced-motion:reduce){.base::before{transform:none;transition:none}.inc .caja:not(.on) li{opacity:1;transform:none}.rv{opacity:1;transform:none}.s[data-k]::before,.hero .cu::before{translate:none}}
+.visita{flex-direction:column;gap:8px;background:radial-gradient(circle at 30% 20%,#2f4a3d,var(--tinta) 70%);position:relative;overflow:hidden}
+.visita b{font:700 2.6rem/1 var(--jp);letter-spacing:.04em;color:#f6e3dd;text-transform:none}
+.visita i{font:700 .6875rem/1 var(--sans);font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:#bfd6c4}
+.visita::after{content:"";position:absolute;left:12%;right:12%;bottom:14px;height:3px;border-radius:3px;background:#c2563f;opacity:.8}
+
+
+/* signos y pétalos sobre el vídeo */
+.vid{position:relative}
+.vsg{position:absolute;inset:0 0 56px 0;pointer-events:none;overflow:hidden;transition:opacity .6s}
+.vid.on-play .vsg{opacity:.4}
+.sg{position:absolute;font:700 var(--sz,54px)/1 'Hiragino Sans','Noto Sans JP','Yu Gothic','Meiryo',sans-serif;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55);opacity:.85;animation:sg-flota var(--t,7s) ease-in-out infinite}
+.sg.g1{left:6%;top:20%;--sz:64px;--t:7s;color:#ff8a76}
+.sg.g2{right:9%;top:14%;--sz:48px;--t:8.5s;animation-delay:-2s;color:#ffc2cf}
+.sg.g3{right:30%;top:46%;--sz:40px;--t:9s;animation-delay:-4s}
+.sg.g4{right:7%;bottom:30%;white-space:nowrap;--sz:34px;--t:6.5s;animation-delay:-1s;letter-spacing:.06em}
+@keyframes sg-flota{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+.pt{position:absolute;top:-16px;left:var(--x);width:var(--s);height:calc(var(--s)*1.25);background:#f7b9c8;border-radius:80% 0 80% 0;opacity:.9;animation:pt-cae var(--t) linear var(--d) infinite}
+@keyframes pt-cae{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(30px,170px) rotate(200deg)}100%{transform:translate(-20px,360px) rotate(420deg);opacity:0}}
+.pt-b{position:absolute;width:12px;height:15px;background:#f7b9c8;border-radius:80% 0 80% 0;pointer-events:none;z-index:3;transition:transform 1.3s cubic-bezier(.15,.7,.3,1),opacity 1.3s}
+@media(prefers-reduced-motion:reduce){.sg,.pt{animation:none}.pt{display:none}}
+.vidw{max-width:900px}.vid{border-radius:18px;overflow:hidden;background:#141a2b;max-width:340px;margin:18px auto 0}.vid video{display:block;width:100%;height:auto}.vid .v-h{display:none}.vid .v-v{background:#000}
+@media(min-width:760px){.vid{max-width:none}.vid .v-v{display:none}.vid .v-h{display:block}}
+.hanko{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}.hanko.sello{animation:hk-sello .45s ease}
+@keyframes hk-sello{40%{transform:rotate(-6deg) scale(.82)}70%{transform:rotate(-2deg) scale(1.12)}}
+.g label .lk,.g .lb .lk{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 6px;margin-right:8px;border-radius:8px;background:#f3e6dc;color:var(--acento);font:700 14px/1 var(--jp);vertical-align:middle}
+.pop{animation:ok-pop .3s ease}
+.btn .sk{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:10px;border-radius:6px;background:#fff;color:var(--acento);font:700 17px/1 var(--jp);box-shadow:0 1px 3px rgba(0,0,0,.25);transform:rotate(-6deg);animation:sk-late 4.5s ease-in-out infinite;flex:none}
+.cierre .btn .sk,.btn.sec .sk{background:var(--acento);color:#fff}
+@keyframes sk-late{0%,86%,100%{transform:rotate(-6deg) scale(1)}90%{transform:rotate(-2deg) scale(.82)}95%{transform:rotate(-8deg) scale(1.14)}}
+.pet{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.cierre .w,.hero .cu>*{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.btn .sk{animation:none}}
+
+/* gracia: precio y regalo de japonés (línea que se dibuja, kanji, sello) */
+.pr,.jpc{position:relative;overflow:hidden}
+.pr::before,.jpc::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--acento),#e0634d,var(--acento));transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1) .1s;z-index:2}
+.pr.on::before,.jpc.on::before{transform:none}
+.pr{padding-right:74px}
+.pr .kj2{position:absolute;right:8px;top:50%;translate:0 -50%;font:700 60px/1 var(--jp);color:var(--acento);opacity:.16;pointer-events:none;transition:transform .6s cubic-bezier(.2,.9,.3,1.3),opacity .4s}
+.pr:not(.on) .kj2{opacity:0;transform:rotate(-14deg) scale(.6)}
+.pr .hk{position:absolute;right:14px;bottom:10px;display:grid;place-items:center;width:30px;height:30px;border-radius:6px;background:var(--acento);color:#fff;font:700 17px/1 var(--jp);transform:rotate(7deg);box-shadow:0 2px 6px rgba(167,58,41,.35);pointer-events:none}
+.pr:not(.on) .hk{opacity:0;transform:rotate(7deg) scale(2.2)}
+.pr.on .hk{animation:hk-sello .55s cubic-bezier(.3,1.5,.5,1) .5s backwards}
+@keyframes hk-sello{from{opacity:0;transform:rotate(7deg) scale(2.2)}}
+.jpc .kj3{position:absolute;right:-6px;top:-10px;font:700 150px/1 var(--jp);color:var(--acento);opacity:.07;pointer-events:none;transition:transform 1.2s cubic-bezier(.2,.9,.3,1.1)}
+.jpc:not(.on) .kj3{transform:translateY(-30px) rotate(-14deg) scale(.7);opacity:0}
+.jpc>*{position:relative;z-index:1}
+.jpc>.pet{position:absolute;z-index:0}
+.jpc .gl{position:absolute;right:20px;top:62px;z-index:1;padding:7px 12px;border-radius:14px 14px 14px 3px;background:var(--acento);color:#fff;font:700 15px/1.2 var(--jp);box-shadow:0 4px 12px rgba(167,58,41,.3);animation:gl-bob 3.6s ease-in-out infinite;pointer-events:none}
+.jpc .gl+.gl{top:12px;right:30px;background:#fff;color:var(--acento);border:1.5px solid var(--acento);border-radius:14px 14px 3px 14px;animation-delay:-1.8s}
+@keyframes gl-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+@media(max-width:759px){.jpc .gl{display:none}}
+.jpc .ey{display:flex;align-items:center;gap:10px}
+.jpc .ey .hk{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:6px;background:var(--acento);color:#fff;font:700 16px/1 var(--jp);letter-spacing:0;transform:rotate(-7deg);box-shadow:0 2px 5px rgba(167,58,41,.3);flex:none}
+#jp-abrir{position:relative}
+#jp-abrir::after{content:"";position:absolute;inset:-3px;border-radius:inherit;border:2px solid var(--acento);opacity:0;animation:jp-onda 2.6s ease-out infinite;pointer-events:none}
+@keyframes jp-onda{0%{opacity:.55;transform:scale(1)}100%{opacity:0;transform:scale(1.12,1.5)}}
+#jp-abrir[aria-expanded="true"]::after{animation:none}
+.kana span{display:inline-block}
+@media(prefers-reduced-motion:reduce){.pr::before,.jpc::before{transform:none;transition:none}.pr .kj2,.jpc .kj3{transition:none}.pr:not(.on) .kj2,.pr:not(.on) .hk,.jpc:not(.on) .kj3{opacity:inherit;transform:none}.pr.on .hk,.jpc .gl,#jp-abrir::after{animation:none}}
+
+/* daruma y omikuji */
+.dar{display:flex;align-items:center;gap:14px;margin:6px 0 14px;padding:12px 14px;border:1px solid #ecd5cd;border-radius:14px;background:#fdf3ef;position:relative;overflow:hidden}
+.dar::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--acento);transform-origin:left;animation:ln-d .9s cubic-bezier(.2,.8,.2,1) .1s backwards}
+@keyframes ln-d{from{transform:scaleX(0)}}
+.dar svg{flex:none;width:92px;height:auto;overflow:visible}
+.dar .bg{position:absolute;right:-4px;top:-10px;font:700 110px/1 var(--jp);color:var(--acento);opacity:.1;pointer-events:none}
+.dar b{display:block;font-family:var(--serif);font-weight:400;font-size:1.1rem;color:var(--tinta);margin-bottom:2px}
+.dar small{font-size:.8125rem;color:var(--sec);line-height:1.45}
+.dar .ojo{transform-origin:center;transform-box:fill-box}
+.dar.pinta .ojo{animation:ojo-p .6s cubic-bezier(.3,1.6,.5,1) .35s backwards}
+@keyframes ojo-p{from{transform:scale(0)}}
+.dar.pinta svg{animation:dar-b .8s cubic-bezier(.3,1.4,.5,1) .2s}
+@keyframes dar-b{0%{transform:translateY(0)}30%{transform:translateY(-16px) rotate(-5deg)}60%{transform:translateY(0) rotate(4deg)}100%{transform:none}}
+.dar .fk{font:700 26px/1 var(--jp)}
+.omk{position:relative;overflow:hidden;margin:18px auto 0;max-width:760px;background:#fff;border:1px solid #ecd5cd;border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(167,58,41,.08)}
+@media(min-width:760px){.omk{padding:28px 32px}}
+.omk::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--acento),#e0634d,var(--acento));transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1) .1s}
+.omk.on::before{transform:none}
+.omk .bgk{position:absolute;right:-6px;top:-14px;font:700 160px/1 var(--jp);color:var(--acento);opacity:.1;pointer-events:none}
+.omk>*{position:relative}
+.omk h3{font-size:1.35rem;margin:0 0 4px}
+.omk .escena{display:flex;align-items:center;justify-content:center;min-height:170px;margin:14px 0}
+.omk .cil{width:86px;height:auto}
+.omk .cil.sac{animation:om-sac .75s ease-in-out}
+@keyframes om-sac{0%,100%{transform:rotate(0)}20%{transform:rotate(-16deg)}40%{transform:rotate(13deg)}60%{transform:rotate(-10deg)}80%{transform:rotate(6deg)}}
+.omk .pap{display:none;width:100%;max-width:420px;position:relative;padding:18px 20px 18px 96px;border:1.5px solid #d9c9c0;border-radius:6px;background:#fffdf8;text-align:left;box-shadow:0 4px 14px rgba(0,0,0,.08);overflow:hidden}
+.omk .pap.on{display:block;animation:om-sale .7s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes om-sale{from{opacity:0;transform:translateY(46px) rotate(-3deg) scale(.9)}}
+.omk .pap .sl{position:absolute;left:14px;top:50%;translate:0 -50%;display:grid;place-items:center;width:68px;height:68px;border-radius:10px;background:var(--acento);color:#fff;font:700 46px/1 var(--jp);transform:rotate(-6deg);box-shadow:0 3px 8px rgba(167,58,41,.4)}
+.omk .pap.on .sl{animation:om-sello .5s cubic-bezier(.3,1.6,.5,1) .55s backwards}
+@keyframes om-sello{from{opacity:0;transform:rotate(-6deg) scale(2.4)}}
+.omk .pap small{display:block;font:700 .6875rem/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--acento);margin-bottom:4px}
+.omk .pap p{margin:0;font-size:1rem;line-height:1.5;color:var(--tinta)}
+.omk .acc{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+@media(prefers-reduced-motion:reduce){.dar::before,.dar.pinta .ojo,.dar.pinta svg,.omk .cil.sac,.omk .pap.on,.omk .pap.on .sl{animation:none}.omk::before{transform:none;transition:none}}
+
+/* los dos regalos en un solo cajón */
+.regs{position:relative;overflow:hidden;max-width:1040px;margin:0 auto;background:#fff;border:1px solid #ecd5cd;border-radius:16px;box-shadow:0 6px 24px rgba(167,58,41,.08);display:grid;grid-template-columns:minmax(0,1fr)}
+.regs::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;z-index:3;background:linear-gradient(90deg,var(--acento),#e0634d,var(--acento));transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1) .1s}
+.regs.on::before{transform:none}
+.regs .jpc,.regs .omk{border:0;box-shadow:none;border-radius:0;max-width:none;margin:0;background:transparent}
+.regs .jpc::before,.regs .omk::before,.regs .jpc .gl{display:none}
+.regs .omk{border-top:1px solid #f0e0da}
+@media(min-width:900px){.regs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.regs .omk{border-top:0;border-left:1px solid #f0e0da}.regs .jpc,.regs .omk{padding:32px}}
+.regs .jpc{align-self:start}
+.regs .omk h3{font-size:clamp(1.5rem,6.5vw,1.9rem);line-height:1.2;margin-bottom:12px;font-weight:400}
+.trz{display:block;width:min(100%,250px);height:10px;margin:4px 0 0;overflow:visible}
+.trz path{fill:none;stroke:var(--acento);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:260;stroke-dashoffset:260;transition:stroke-dashoffset 1s cubic-bezier(.4,.1,.2,1) .7s}
+.pr.on .trz path{stroke-dashoffset:0}
+@media(prefers-reduced-motion:reduce){.trz path{stroke-dashoffset:0;transition:none}.regs::before{transform:none;transition:none}}
+
+/* daruma como regalo a la izquierda; buenos dias aparte */
+.drc{position:relative;overflow:hidden;padding:20px;text-align:left}
+.drc>*{position:relative}
+.drc .bgk{position:absolute;right:-6px;top:-14px;font:700 160px/1 var(--jp);color:var(--acento);opacity:.1;pointer-events:none}
+.drc h3{font-size:clamp(1.5rem,6.5vw,1.9rem);line-height:1.2;margin:0 0 12px;font-weight:400}
+.drc .escena{display:flex;align-items:center;justify-content:center;min-height:170px;margin:14px 0}
+.dar2 svg{width:150px;height:auto;overflow:visible}
+.dar2 .fk{font:700 26px/1 var(--jp)}
+.dar2 .ojo{transform-origin:center;transform-box:fill-box}
+.dar2.pinta .ojo{animation:ojo-p .6s cubic-bezier(.3,1.6,.5,1) .35s backwards}
+.dar2.pinta svg{animation:dar-b .8s cubic-bezier(.3,1.4,.5,1) .2s}
+.drc .acc{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+@media(min-width:900px){.regs .drc{padding:32px}}
+@media(max-width:899px){.regs .omk{border-top:1px solid #f0e0da}}
+.jpc{margin-top:22px}
+.drc [hidden],.omk [hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.dar2.pinta .ojo,.dar2.pinta svg{animation:none}}
+
+/* cifras que se despliegan */
+.conf .cf{position:relative;overflow:hidden;transition:opacity .6s ease var(--d,0s),transform .7s cubic-bezier(.2,.9,.3,1.1) var(--d,0s),box-shadow .3s}
+.conf .cf::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--acento);transform-origin:left;transform:scaleX(var(--ln,1));transition:transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--d,0s) + .2s)}
+.conf .cf.cf-pre{opacity:0;transform:translateY(18px)}
+.conf .cf.cf-pre::before{--ln:0}
+.conf .cf .cf-k{position:absolute;right:8px;top:6px;font:700 44px/1 var(--jp);color:var(--acento);opacity:.1;pointer-events:none}
+.conf .cf b>span.cf-n{font-variant-numeric:tabular-nums}
+.conf .cf .cf-l{display:inline-block;opacity:0;transform:translateY(8px) scale(.6)}
+.conf .cf.cf-on .cf-l{animation:cf-l .45s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(var(--d,0s) + var(--i)*.12s + .3s)}
+@keyframes cf-l{to{opacity:1;transform:none}}
+.conf .cf .cf-st{display:inline-block;transform:scale(0) rotate(-90deg)}
+.conf .cf.cf-on .cf-st{animation:cf-s .6s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(var(--d,0s) + 1.1s)}
+@keyframes cf-s{to{transform:none}}
+@media(prefers-reduced-motion:reduce){.conf .cf.cf-pre{opacity:1;transform:none}.conf .cf.cf-pre::before{--ln:1}.conf .cf .cf-l,.conf .cf .cf-st{opacity:1;transform:none;animation:none!important}}
+
+/* karaoke */
+.kc{white-space:pre-wrap;transition:color .14s,opacity .14s,text-shadow .2s,transform .18s}
+.kana .kc{display:inline-block}
+.karing .kc:not(.on){opacity:.4}
+.kana .kc.on{color:#d2102a;text-shadow:0 0 14px rgba(210,16,42,.35)}
+.leer .kc.on,#sal-ro .kc.on{color:#c4001d}
+.kc.ahora,.sal-c.ahora{transform:translateY(-4px) scale(1.14)}
+#sal-jp .sal-c.on,#sal-ro .kc.on{color:#ff4b5c;text-shadow:0 0 18px rgba(255,50,70,.75)}
+#sal-ro.karing .kc:not(.on){opacity:.55}
+.dias-o{display:none;margin-top:8px}.dias-o.on{display:block}
+
+/* ===== gracias nuevas: mes, ruta con tren, frase de rescate, errores, y si pasa esto ===== */
+.n-esc{--bg:linear-gradient(160deg,#b4532a,#d98a3a);--fg:#fff;position:relative;overflow:hidden;border-radius:18px;padding:26px 20px 22px;min-height:250px;color:var(--fg);background:var(--bg);margin:18px 0 14px;isolation:isolate}
+.n-esc[data-t=sakura]{--bg:linear-gradient(160deg,#fbd3de,#f4a9bf);--fg:#3a1b26}
+.n-esc[data-t=lluvia]{--bg:linear-gradient(160deg,#33505e,#587a8a);--fg:#fff}
+.n-esc[data-t=nieve]{--bg:linear-gradient(160deg,#e3edf3,#bcd0db);--fg:#1a2b32}
+.n-esc[data-t=sol]{--bg:linear-gradient(160deg,#f7c561,#f0914a);--fg:#3a2205}
+.n-esc[data-t=verde]{--bg:linear-gradient(160deg,#3f7a4e,#6fa36a);--fg:#fff}
+.n-esc[data-t=luces]{--bg:linear-gradient(160deg,#1f2a44,#45386b);--fg:#fff}
+.n-esc{transition:color .6s}
+.n-ctx{position:relative;z-index:2;max-width:30rem}
+.n-mn{display:block;font:400 clamp(2rem,9vw,2.8rem)/1.05 var(--serif);letter-spacing:-.03em}
+.n-kj{position:absolute;right:14px;top:6px;z-index:1;font:700 clamp(4.5rem,24vw,8rem)/1 var(--jp);opacity:.22;pointer-events:none}
+.n-ctx p{margin-top:10px;font-size:1.0625rem;line-height:1.5}
+.n-ctx p+p{font-size:.9375rem;opacity:.92}
+.n-part{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.n-p{position:absolute;top:-24px;left:var(--l);opacity:0;animation:n-cae var(--t) linear var(--d) infinite;will-change:transform}
+@keyframes n-cae{0%{opacity:0;transform:translate3d(0,0,0) rotate(0)}8%{opacity:.95}92%{opacity:.9}100%{opacity:0;transform:translate3d(var(--x),340px,0) rotate(var(--r))}}
+.n-esc[data-t=sakura] .n-p{width:11px;height:8px;background:#fff4f7;border-radius:80% 0 80% 0;box-shadow:0 0 0 1px #f08fb0 inset}
+.n-esc[data-t=lluvia] .n-p{width:2px;height:20px;background:rgba(255,255,255,.6);border-radius:2px;--r:0deg;--x:-30px}
+.n-esc[data-t=hoja] .n-p{width:13px;height:13px;background:#c0392b;border-radius:0 85% 0 85%}
+.n-esc[data-t=hoja] .n-p:nth-child(3n){background:#e69a22}.n-esc[data-t=hoja] .n-p:nth-child(3n+1){background:#8e2a1c}
+.n-esc[data-t=nieve] .n-p{width:7px;height:7px;background:#fff;border-radius:50%;box-shadow:0 0 4px #fff}
+.n-esc[data-t=verde] .n-p{width:12px;height:7px;background:#d4efc0;border-radius:90% 0 90% 0}
+.n-esc[data-t=sol] .n-p{width:5px;height:5px;background:#fff6c9;border-radius:50%;animation-name:n-sube;top:auto;bottom:-10px}
+@keyframes n-sube{0%{opacity:0;transform:translate3d(0,0,0)}15%{opacity:.9}100%{opacity:0;transform:translate3d(var(--x),-300px,0)}}
+.n-esc[data-t=luces] .n-p{width:5px;height:5px;background:#ffe9a6;border-radius:50%;box-shadow:0 0 8px #ffd66b;animation-name:n-sube;top:auto;bottom:-10px}
+.n-sol{position:absolute;right:-50px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 68%);z-index:0;opacity:0;transition:opacity .6s}
+.n-esc[data-t=sol] .n-sol{opacity:1;animation:n-late 3s ease-in-out infinite}
+@keyframes n-late{50%{transform:scale(1.15)}}
+.n-rng{width:100%;margin:6px 0 0;accent-color:var(--acento);height:44px}
+.n-marcas{display:grid;grid-template-columns:repeat(12,1fr);font:600 .6875rem/1 var(--sans);color:var(--sec);text-align:center;margin:-6px 0 16px}
+.n-marcas span.on{color:var(--acento)}
+@media(min-width:760px){.n-esc{padding:36px 36px 30px;min-height:290px}.n-marcas{font-size:.8125rem}}
+/* ruta con tren */
+.n-mapa{margin:6px 0 22px;border:1px solid var(--borde);border-radius:16px;background:linear-gradient(180deg,#f4f8fa,#fff);padding:12px 8px 14px;position:relative}
+.n-mapa svg{display:block;width:100%;height:auto;overflow:visible}
+.n-mapa .nd{cursor:pointer;outline-offset:4px}
+.n-mapa .nd circle{fill:#fff;stroke:var(--acento);stroke-width:3;transition:fill .2s,r .2s}
+.n-mapa .nd:hover circle,.n-mapa .nd.on circle{fill:var(--acento)}
+.n-mapa .nd text.n1{font:700 13px var(--sans);fill:var(--tinta)}
+.n-mapa .nd text.n2{font:700 11px var(--jp);fill:var(--acento);opacity:.8}
+.n-mapa .via{fill:none;stroke:#cdd9df;stroke-width:5;stroke-linecap:round}
+.n-mapa .via2{fill:none;stroke:var(--acento);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.n-mapa .tren{pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.n-cap{margin:10px 8px 0;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid var(--borde);font-size:.9375rem;line-height:1.45;min-height:74px}
+.n-cap b{display:block;font:400 1.15rem/1.2 var(--serif);margin-bottom:4px}
+.n-cap .lnk{display:flex;margin-top:6px}
+.n-rel{display:grid;gap:10px;margin:16px 0 0;grid-template-columns:1fr 1fr}
+.n-rel>div{border:1px solid var(--borde);border-radius:14px;padding:12px 14px;background:#fff}
+.n-rel small{display:block;font:700 .6875rem/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--sec)}
+.n-rel b{display:block;font:400 1.9rem/1.1 var(--serif);margin-top:2px;font-variant-numeric:tabular-nums}
+.n-rel .dif{grid-column:1/-1;background:var(--crema);font-size:.9375rem;line-height:1.45}
+/* frase de rescate */
+.n-res{display:grid;gap:10px;margin:18px 0 6px}
+.n-res button{display:flex;align-items:center;gap:12px;min-height:60px;text-align:left;padding:10px 14px;border:1.5px solid var(--borde);border-radius:14px;background:#fff;color:var(--tinta);font:600 1rem/1.25 var(--sans);cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
+.n-res button:hover{border-color:var(--acento);box-shadow:0 6px 18px rgba(167,58,41,.12);transform:translateY(-2px)}
+.n-res .jpx{flex:0 0 auto;font:700 1.0625rem/1 var(--jp);color:var(--acento);background:#f6e3de;border-radius:8px;padding:8px 10px}
+@media(min-width:600px){.n-res{grid-template-columns:1fr 1fr}}
+.n-ov{position:fixed;inset:0;z-index:90;background:#fff;display:flex;flex-direction:column;justify-content:center;padding:22px var(--m);overflow:auto;animation:n-ov .25s ease-out}
+.n-ov[hidden]{display:none}
+@keyframes n-ov{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.n-ov .jpg{font:700 clamp(2.4rem,14vw,5rem)/1.2 var(--jp);color:var(--tinta);overflow-wrap:anywhere;text-align:center}
+.n-ov .jpg .kc.on{color:#d2102a}
+.n-ov .rom{font:700 1.3rem/1.3 var(--sans);color:var(--acento);text-align:center;margin-top:12px}
+.n-ov .esq{text-align:center;color:var(--sec);margin-top:6px;font-size:1.0625rem}
+.n-ov .ac{display:grid;gap:10px;max-width:420px;width:100%;margin:26px auto 0}
+.n-ov .ay{max-width:420px;margin:14px auto 0;text-align:center;font-size:.8125rem;color:var(--sec)}
+.n-ov .enseña{position:absolute;top:14px;left:0;right:0;text-align:center;font:700 .75rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sec)}
+/* errores de turista */
+.n-fl{display:grid;gap:12px;margin:18px 0 8px}
+@media(min-width:700px){.n-fl{grid-template-columns:1fr 1fr 1fr}}
+.n-fl button{perspective:900px;background:none;border:0;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit;min-height:176px}
+.n-fl .in{position:relative;display:block;height:100%;min-height:176px;transition:transform .6s cubic-bezier(.3,1.2,.4,1);transform-style:preserve-3d}
+.n-fl button.on .in{transform:rotateY(180deg)}
+.n-fl .f,.n-fl .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:16px 16px 14px;display:flex;flex-direction:column;justify-content:space-between}
+.n-fl .f{background:#fff;border:1.5px solid var(--borde);box-shadow:0 6px 18px rgba(26,43,50,.06)}
+.n-fl .f q{quotes:none;font:400 1.2rem/1.25 var(--serif);letter-spacing:-.02em}
+.n-fl .f i{font:700 .8125rem/1.2 var(--sans);font-style:normal;color:var(--acento)}
+.n-fl .f .sk{position:absolute;right:12px;top:10px;font:700 2.3rem/1 var(--jp);color:var(--acento);opacity:.13}
+.n-fl .b{background:var(--acento);color:#fff;transform:rotateY(180deg)}
+.n-fl .b b{font:700 .75rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.n-fl .b span{font-size:.9375rem;line-height:1.45}
+@media(prefers-reduced-motion:reduce){.n-fl .in{transition:none}}
+/* y si pasa esto */
+.n-ys{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px}
+.n-ys button{min-height:44px;padding:8px 14px;border-radius:99px;border:1.5px solid var(--borde);background:#fff;color:var(--tinta);font:600 .9375rem/1.2 var(--sans);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.n-ys button[aria-selected=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.n-yp{border:1px solid var(--borde);border-radius:16px;background:#fff;padding:18px 18px 16px;min-height:200px;animation:n-ov .3s ease-out}
+.n-yp h3{font:400 1.35rem/1.2 var(--serif);margin-bottom:10px}
+.n-yp .r{padding:10px 0;border-top:1px solid #eef2f4;font-size:.9375rem;line-height:1.5}
+.n-yp .r b{display:block;font:700 .6875rem/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--sec);margin-bottom:3px}
+.n-yp .r.jp b{color:#8a5a00}
+.n-yp .r.jp{background:#fff7e0;border-radius:10px;border:0;padding:10px 12px;margin-top:6px}
+.n-yp .r a{color:var(--acento)}
+</style>
+<script>
+/* Karaoke: mientras suena el audio, las letras del japonés y de la lectura se encienden en rojo, una a una. */
+(function(){var st=null;
+function envolver(el){if(!el)return[];var ya=el.querySelectorAll('.sal-c');if(ya.length)return[].slice.call(ya);
+ var tx=el.textContent,cola='',i=tx.indexOf(' · ');if(i>0){cola=tx.slice(i);tx=tx.slice(0,i)}
+ el.dataset.kt=el.textContent;el.textContent='';var l=[];[].slice.call(tx).forEach(function(c){var s=document.createElement('span');s.className='kc';s.textContent=c;el.appendChild(s);l.push(s)});
+ if(cola)el.appendChild(document.createTextNode(cola));el.classList.add('karing');return l}
+function limpiar(){if(!st)return;cancelAnimationFrame(st.raf);clearTimeout(st.to);st.t.forEach(function(e){if(e.dataset.kt){e.textContent=e.dataset.kt;delete e.dataset.kt;e.classList.remove('karing')}else{[].slice.call(e.querySelectorAll('.sal-c')).forEach(function(c){c.classList.remove('on','ahora')})}});st=null}
+window.karaokeStop=limpiar;
+window.karaoke=function(a,els,estMs){limpiar();var listas=els.map(envolver),t0=null;st={t:els.filter(Boolean),raf:0,to:0};var s=st;
+ function f(now){if(st!==s)return;if(t0===null)t0=now;var d=a&&isFinite(a.duration)&&a.duration>0?a.duration*1000:(estMs||2000);var cur=a&&a.currentTime>0?a.currentTime*1000:(now-t0);var p=Math.min(1,cur/(d*.92));
+  listas.forEach(function(l){var k=Math.floor(p*l.length+.0001);l.forEach(function(c,i){c.classList.toggle('on',i<k);c.classList.toggle('ahora',i===k-1&&p<1)})});
+  if(p<1&&!(a&&a.ended))s.raf=requestAnimationFrame(f);else{listas.forEach(function(l){l.forEach(function(c){c.classList.add('on');c.classList.remove('ahora')})});s.to=setTimeout(function(){if(st===s)limpiar()},1600)}}
+ s.raf=requestAnimationFrame(f)}})();
+</script>
+<link rel="canonical" href="https://www.japonal.com/landing/japon-15-dias-movil/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Japonal">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Japón en 15 días, a tu ritmo · landing móvil (demo para Japonal)">
+<meta property="og:description" content="Viaje a Japón de 15 días a medida, independiente y sin grupo cerrado. Demostración privada de landing mobile-first de Casiopea 360 para Japonal.">
+<meta property="og:url" content="https://www.japonal.com/landing/japon-15-dias-movil/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TravelAgency", "name": "Japonal", "url": "https://www.japonal.com", "areaServed": "ES"}, {"@type": "WebPage", "name": "Japón en 15 días, a tu ritmo · landing móvil (demo para Japonal)", "description": "Viaje a Japón de 15 días a medida, independiente y sin grupo cerrado. Demostración privada de landing mobile-first de Casiopea 360 para Japonal.", "url": "https://www.japonal.com/landing/japon-15-dias-movil/", "inLanguage": "es"}]}</script>
+</head>
+<body>
+<a class="vp" href="../../propuesta/#preparado">&larr; Volver a la propuesta</a>
+<div class="demo" role="note"><b>Demostración privada</b> de Casiopea 360 para Japonal. No envía datos.</div>
+<header class="h"><div class="w">
+ <a href="#inicio" aria-label="Japonal, inicio"><img src="../../assets/img/logo.png" alt="Japonal" width="117" height="34"></a>
+ <a class="c tl" href="tel:+34604560992" data-ev="llamar">Llamar 604 56 09 92</a><a class="c" href="#preferencias" data-cta="header">Diseñar mi viaje</a>
+</div></header>
+
+<main id="inicio">
+<section class="hero" aria-labelledby="h1">
+ <div class="im"><img src="../../assets/img/f/kiyomizu-640.webp" srcset="../../assets/img/f/kiyomizu-640.webp 640w, ../../assets/img/f/kiyomizu.webp 1280w" sizes="(min-width:760px) 50vw, 100vw" width="640" height="360" alt="Pagoda roja de Kiyomizu-dera en Kioto bajo un cielo claro" fetchpriority="high"><svg class="hanko" viewBox="0 0 54 54" aria-hidden="true" focusable="false"><rect x="3" y="3" width="48" height="48" rx="4" fill="#b8392b"/><rect x="7" y="7" width="40" height="40" rx="2" fill="none" stroke="#f6e3dd" stroke-width="1.5" opacity=".75"/><text x="27" y="38" text-anchor="middle" font-size="30" fill="#fbeee9" lang="ja" font-family="'Hiragino Mincho ProN','Noto Serif JP','Yu Mincho',serif">旅</text></svg><div class="sal" id="sal" lang="es"><span class="sal-jp" id="sal-jp" lang="ja" aria-hidden="true"></span><span class="sal-t" id="sal-t"><span class="sal-es" id="sal-es">Bienvenido</span><span class="sal-ro" id="sal-ro" lang="ja-Latn">Yōkoso</span></span><button type="button" class="sal-b" id="sal-b" aria-label="Escuchar: ようこそ, bienvenido"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 9v6h4l5 4V5L9 9H5z" fill="currentColor"/><path d="M17 8.5a5 5 0 010 7M19.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span>Escuchar</span></button><span class="sr-only" id="sal-st" role="status" aria-live="polite"></span></div></div>
+ <div class="cu">
+  <h1 id="h1">Japón en 15 días. <em>Todo organizado. A tu ritmo.</em></h1>
+  <p class="sub">Descubre Osaka, Nara, Kioto, Hakone y Tokio sin incorporarte a un grupo cerrado. Diseñamos el itinerario contigo y cuentas con el apoyo de nuestro equipo en Japón, en español.</p>
+  <ul class="ben">
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15l18-8-5 14-3.5-5.5L3 15z"/></svg> Vuelos, hoteles y transportes organizados.</li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 9h6"/></svg> 12 noches en Japón, incluida una en ryokan.</li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg> Un viaje a medida, con apoyo en destino.</li>
+  </ul>
+  <div class="pr" id="precio"><b>Desde 3.200&nbsp;€ / persona, con vuelos.</b><small>Precio de partida. La propuesta final depende de fechas, disponibilidad y servicios acordados.</small></div>
+  <div class="acc">
+   <a class="btn" href="#preferencias" data-cta="hero">Diseñar mi viaje a medida</a>
+   <a class="lnk" href="#ruta" data-ev="hero_ruta">Ver los 15 días de ruta</a>
+   <a class="lnk" href="#videollamada">O reserva una videollamada gratis</a>
+  </div>
+ </div>
+</section>
+
+<section class="s g" id="opiniones" aria-labelledby="t-op"><div class="w">
+ <span class="ey">Opiniones reales</span>
+ <h2 id="t-op">Lo que cuentan quienes ya viajaron.</h2>
+ <p class="lead">Fragmentos de opiniones publicadas por viajeros de Japonal en Google y bodas.net.</p>
+ <div class="ops"><figure class="op op-f"><img class="opi" src="../../assets/img/opiniones/iris-hamid.webp" width="446" height="335" loading="lazy" decoding="async" alt="Iris y Hamid, sonrientes en Dotonbori, Osaka, durante su viaje con Japonal"><div class="st" role="img" aria-label="5,0 de 5 estrellas"><span aria-hidden="true">★★★★★</span> <b>5,0</b></div><blockquote>«Todo ha estado perfectamente organizado y nos hemos sentido muy seguros y acompañados durante todo el viaje, pero siempre con la libertad de disfrutar Japón a nuestro ritmo.»</blockquote><figcaption><b>Iris y Hamid</b> · septiembre de 2026 · Google</figcaption></figure><figure class="op"><div class="st" role="img" aria-label="5,0 de 5 estrellas"><span aria-hidden="true">★★★★★</span> <b>5,0</b></div><blockquote>«Viajar a Japón era un gran sueño, pero haberlo hecho de la mano de este increíble equipo ha marcado toda la diferencia (…)»</blockquote><figcaption><b>Héctor</b> · julio de 2026 · Google</figcaption></figure><figure class="op op-f"><img class="opi" src="../../assets/img/opiniones/cristina-adrian.webp" width="446" height="335" loading="lazy" decoding="async" alt="Cristina y Adrián vestidos con yukata en un ryokan durante su luna de miel en Japón"><div class="st" role="img" aria-label="5,0 de 5 estrellas"><span aria-hidden="true">★★★★★</span> <b>5,0</b></div><blockquote>«(…) se nota que conocen Japón a la perfección (…) Todo ha sido increíble e incluso se acordaron de felicitarme el cumpleaños (…)»</blockquote><figcaption><b>Cristina y Adrián</b> · luna de miel en Japón y Maldivas · septiembre de 2026 · Google</figcaption></figure></div>
+ <details class="opm"><summary>Ver más opiniones</summary><div class="ops"><figure class="op"><div class="st" role="img" aria-label="5,0 de 5 estrellas"><span aria-hidden="true">★★★★★</span> <b>5,0</b></div><blockquote>«Repetiremos Japon SEGURO, y será con vosotros.»</blockquote><figcaption><b>Marc</b> · viaje en familia · julio de 2026 · Google</figcaption></figure><figure class="op"><div class="st" role="img" aria-label="5,0 de 5 estrellas"><span aria-hidden="true">★★★★★</span> <b>5,0</b></div><blockquote>«Nos acompañaron en todo el proceso, no solo al inicio. Respondieron a todas nuestras dudas»</blockquote><figcaption><b>Dani y María</b> · septiembre de 2026 · Google</figcaption></figure><figure class="op"><div class="st" role="img" aria-label="5,0 de 5 estrellas"><span aria-hidden="true">★★★★★</span> <b>5,0</b></div><blockquote>«El viaje fue hecho a medida con los lugares que queríamos visitar.»</blockquote><figcaption><b>María</b> · luna de miel · octubre de 2026 · bodas.net</figcaption></figure><figure class="op"><div class="st" role="img" aria-label="5,0 de 5 estrellas"><span aria-hidden="true">★★★★★</span> <b>5,0</b></div><blockquote>«Mirad si nos fue fenomenal que este 2027 vamos a repetir viaje con ellos.»</blockquote><figcaption><b>Sara</b> · octubre de 2026 · bodas.net</figcaption></figure></div></details>
+ <p class="opf"><a class="lnk" href="https://www.japonal.com/opiniones-viajes-japon/" target="_blank" rel="noopener">Ver todas las opiniones en japonal.com</a></p>
+</div></section>
+
+<section class="s" id="confianza" aria-labelledby="t-conf"><div class="w">
+ <span class="ey">Quién está detrás</span>
+ <h2 id="t-conf">Personas que viven Japón, <em>a tu lado.</em></h2>
+ <p class="lead">Japonal solo organiza viajes a Japón. Detrás de tu propuesta hay un equipo, no un formulario.</p>
+ <ul class="conf">
+  <li class="cf"><b>4,8 <span aria-hidden="true">★</span></b><p>Más de 500 opiniones en Google</p></li>
+  <li class="cf"><b>+5.000</b><p>Viajeros que ya han viajado con Japonal</p></li>
+  <li class="cf"><b>Tokio</b><p>Equipo propio por WhatsApp durante todo el viaje</p></li>
+  <li class="cf"><b>7 años</b><p>Organizando viajes a Japón con expertos que viven allí</p></li>
+ </ul>
+ <figure class="eq"><img src="../../assets/img/redes/equipo.webp" width="1200" height="800" loading="lazy" decoding="async" alt="El equipo de Japonal, unas veinte personas con camiseta azul marino, posando en un jardín"><figcaption><b>El equipo de Japonal.</b> Su encuentro anual, en una foto de las redes de la agencia.</figcaption></figure>
+  <div class="vals">
+  <div class="vl"><span lang="ja" aria-hidden="true">おもてなし</span><b>Omotenashi</b><p>Hospitalidad japonesa: atender antes de que lo pidas.</p></div>
+  <div class="vl"><span lang="ja" aria-hidden="true">改善</span><b>Kaizen</b><p>Mejora continua: cada viaje enseña algo al siguiente.</p></div>
+  <div class="vl"><span lang="ja" aria-hidden="true">生き甲斐</span><b>Ikigai</b><p>Una razón para levantarse cada día: hacer que tu viaje salga bien.</p></div>
+ </div>
+ <div class="pers"><img src="../../assets/img/redes/roberto.webp" width="96" height="96" loading="lazy" decoding="async" alt="Roberto Landete, especialista en viajes a Japón de Japonal, sentado sobre el tatami de una habitación japonesa"><div><b>Roberto Landete</b><small>Especialista en viajes a Japón · Japonal</small><p>Una persona como él diseña contigo la ruta antes de salir.</p></div></div>
+
+ <h3 class="sub3">Cómo te ayudamos, antes y durante el viaje</h3>
+ <div class="asis">
+  <div><small>Antes</small><b>Un especialista diseña contigo</b><p>Prepara una propuesta que entiendes y te entrega la documentación del viaje.</p></div>
+  <div><small>Durante</small><b>Apoyo del equipo de Tokio, a distancia</b><p>Atiende tus dudas en español. El canal y el horario los confirma Japonal para tu viaje.</p></div>
+  <div class="no"><small>Qué no es</small><b>No es un guía acompañante</b><p>Viajas por tu cuenta. El apoyo en destino no equivale a un guía privado durante todo el recorrido.</p></div>
+ </div>
+</div></section>
+
+<style>.fj{position:relative;margin:26px 0 0;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(26,43,50,.5)}.fj img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}.fj::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,42,68,0) 40%,rgba(31,42,68,.72))}.fj-k{position:absolute;z-index:1;right:16px;top:10px;font-size:64px;line-height:1;color:#fff;opacity:.92;font-family:"Noto Serif JP",serif;text-shadow:0 2px 14px rgba(0,0,0,.35)}.fj-s{position:absolute;z-index:1;left:14px;bottom:10px;font-size:12px;color:#fff;opacity:.9}.fj-l{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}.fj-l li{display:grid;gap:2px;padding:12px 14px 12px 18px;border-left:4px solid #b3262a;background:#fff;border-radius:0 14px 14px 0}.fj-l b{font-size:15px}.fj-l span{font-size:14px;color:#5a6a70}@media(max-width:759px){.fj-l{display:none}}</style>
+<section class="s g" id="preferencias" aria-labelledby="t-pref"><div class="w"><div class="formw">
+ <div>
+  <span class="ey">Empecemos por lo que te gusta</span>
+  <h2 id="t-pref">Cuéntanos tu idea. <em>Tú decides cuánto.</em></h2>
+  <p class="lead">Primero tus preferencias, sin datos de contacto. Al final, si quieres, nos dejas cómo responderte.</p>
+  <figure class="fj" aria-hidden="true"><img src="../../assets/img/f/fushimi-640.webp" alt="" width="640" height="427" loading="lazy"><span class="fj-k">旅</span><span class="fj-s">Foto de archivo: Fushimi Inari, Kioto</span></figure>
+  <ul class="fj-l"><li><b>Sin datos hasta el final</b><span>Primero eliges, después decides si nos escribes.</span></li><li><b>Tú marcas el ritmo</b><span>Puedes dejarlo a medias y volver cuando quieras.</span></li><li><b>Una persona lo lee</b><span>Tu idea la mira alguien que conoce Japón.</span></li></ul>
+ </div>
+ <div class="card" id="card" aria-labelledby="c-tit">
+  <div class="top"><span id="c-tit">Tu viaje a Japón</span><span id="c-paso" aria-live="polite">Paso 1 de 3</span></div>
+  <ol class="pasos" aria-label="Pasos del formulario"><li class="on" aria-current="step">Tu viaje</li><li>Preferencias</li><li>Contacto</li></ol>
+  <div class="prog" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+  <div class="ctxf" id="ctxf"></div>
+
+  <form id="frm" novalidate>
+   <div id="st1" class="st">
+    <h3 tabindex="-1">¿Cuándo y con quién?</h3>
+    <div class="g"><label for="f-dias">¿Cuántos días te gustaría viajar?</label><select id="f-dias"><option value="10">10 días</option><option value="12">12 días</option><option value="15" selected>15 días</option><option value="otra">Otra duración</option></select><div class="dias-o" id="dias-o"><label for="f-dias-n">¿Cuántos días en total? (de 5 a 60)</label><input type="number" id="f-dias-n" min="5" max="60" value="15" inputmode="numeric"></div><p class="ayuda">Rutas habituales de Japonal: 10, 12 y 15 días. Si buscas otra, la adaptamos.</p></div>
+    <div class="g"><label for="f-mes">¿Cuándo te gustaría viajar?</label><select id="f-mes"></select></div>
+    <div class="g"><label for="f-con">¿Con quién viajarías?</label><select id="f-con"><option value="pareja">En pareja</option><option value="familia">En familia</option><option value="amigos">Con amigos</option><option value="solo">Por mi cuenta</option></select></div>
+    <div class="g"><span class="lb" id="lb-ad">Adultos</span><div class="cont" role="group" aria-labelledby="lb-ad"><button type="button" id="ad-m" aria-label="Un adulto menos">&minus;</button><output id="ad-v" aria-live="polite">2</output><button type="button" id="ad-p" aria-label="Un adulto más">+</button></div></div>
+    <div class="g"><span class="lb" id="lb-mn">Menores</span><div class="cont" role="group" aria-labelledby="lb-mn"><button type="button" id="mn-m" aria-label="Un menor menos">&minus;</button><output id="mn-v" aria-live="polite">0</output><button type="button" id="mn-p" aria-label="Un menor más">+</button></div><p class="ayuda">Solo el número. No hace falta decir edades ni nombres.</p></div>
+   </div>
+
+   <div id="st2" class="st" hidden>
+    <h3 tabindex="-1">¿Qué te mueve a ir a Japón?</h3>
+    <fieldset class="opc"><legend>Puedes elegir varias opciones.</legend>
+     <label><input type="checkbox" name="int" value="Cultura y templos" checked><span>Cultura y templos</span></label>
+     <label><input type="checkbox" name="int" value="Gastronomía"><span>Gastronomía</span></label>
+     <label><input type="checkbox" name="int" value="Naturaleza"><span>Naturaleza</span></label>
+     <label><input type="checkbox" name="int" value="Anime y ocio"><span>Anime y ocio</span></label>
+    </fieldset>
+    <div class="g"><label for="f-ori">¿Desde qué ciudad saldrías?</label><select id="f-ori"><option>Madrid</option><option>Barcelona</option><option>Otra ciudad de España</option><option>Aún no lo sé</option></select></div>
+   </div>
+
+   <div id="st3" class="st" hidden>
+    <h3 tabindex="-1">¿Cómo te respondemos?</h3>
+    <div class="g"><label for="f-nom">Tu nombre</label><input type="text" id="f-nom" autocomplete="given-name" aria-describedby="e-nom" required><p class="err-m" id="e-nom" hidden></p></div>
+    <div class="g"><label for="f-mail">Correo electrónico</label><input type="email" id="f-mail" autocomplete="email" inputmode="email" aria-describedby="e-mail" required><p class="err-m" id="e-mail" hidden></p></div>
+    <div class="g"><label for="f-tel">Teléfono (opcional)</label><input type="tel" id="f-tel" autocomplete="tel" inputmode="tel" aria-describedby="e-tel"><p class="ayuda" id="a-tel">Con prefijo si no es de España. Solo si prefieres que te llamemos.</p><p class="err-m" id="e-tel" hidden></p></div>
+    <div class="g"><label for="f-nota">¿Algo más que quieras contarnos? (opcional)</label><textarea id="f-nota" maxlength="500"></textarea></div>
+    <div class="priv"><b>Tus datos.</b> Japonal usaría tu nombre y tu forma de contacto solo para responder a esta solicitud. En esta demostración no se guarda ni se envía nada. El texto legal definitivo lo aporta Japonal.</div>
+    <label class="ck"><input type="checkbox" id="f-priv" aria-describedby="e-priv"><span>He leído la información sobre el uso de mis datos para recibir esta propuesta.</span></label>
+    <p class="err-m" id="e-priv" hidden></p>
+    <label class="ck"><input type="checkbox" id="f-com"><span>Quiero recibir ideas y novedades de viajes a Japón por correo. <small class="nota">(Opcional y aparte. Puedes no marcarlo.)</small></span></label>
+   </div>
+
+   <div class="pie-f">
+    <div class="row"><button type="button" class="btn sec" id="vol" hidden>Volver</button><button type="button" class="btn" id="sig">Continuar</button></div>
+    <p class="sinenv">Demostración sin envío. Puedes volver atrás sin perder lo elegido.</p>
+   </div>
+  </form>
+
+  <div class="res" id="res" hidden tabindex="-1" aria-labelledby="r-t">
+   <span class="ey">Tu punto de partida</span>
+   <h3 id="r-t">Japón, con tu mirada.</h3>
+   <p class="dm" role="note">Esto es una demostración. No se ha enviado ninguna solicitud ni se ha contactado con ningún sistema.</p>
+   <div class="tf" id="r-tf"></div>
+   <dl id="r-d"></dl>
+   <div class="pie-f">
+    <button type="button" class="btn" id="r-ed">Volver a editar</button>
+    <button type="button" class="btn sec" id="r-cp">Copiar resumen</button>
+    <p class="sinenv" id="cp-msg" role="status" aria-live="polite"></p>
+   </div>
+  </div>
+ </div>
+</div></div></section>
+
+<section class="s" id="videollamada" style="padding:clamp(28px,5vw,56px) 16px"><style>.vcl{background:#fff;border:1px solid #e3d5c3;border-radius:22px;padding:clamp(20px,3.4vw,34px);display:grid;gap:18px;grid-template-columns:1fr;align-items:center;box-shadow:0 14px 36px -22px rgba(26,43,50,.35);font-family:inherit;color:#1a2b32;max-width:1040px;margin:0 auto;text-align:left}
+@media(min-width:760px){.vcl{grid-template-columns:auto 1fr}}
+.vcl-f{display:flex}.vcl-f img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff;margin-left:-14px;box-shadow:0 4px 12px -4px rgba(0,0,0,.3)}.vcl-f img:first-child{margin-left:0}
+.vcl small.k{display:block;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:#a73a29;margin:0 0 6px}
+.vcl h2{font-size:clamp(22px,3vw,30px);line-height:1.15;margin:0 0 8px}.vcl p{margin:0 0 12px;line-height:1.5;color:#4b5a61}
+.vcl ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 16px;padding:0}.vcl li{background:#f6efe6;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600;color:#1a2b32}
+.vcl a.vcl-b{display:inline-block;background:#a73a29;color:#fff;font-weight:700;border-radius:999px;padding:13px 24px;text-decoration:none}.vcl{position:relative;overflow:hidden;background:linear-gradient(135deg,#fffdf9 55%,#f7ece0)!important;border-left:6px solid #a73a29!important}.vcl::before{content:"話";position:absolute;right:-6px;top:-34px;font-size:190px;line-height:1;color:#a73a29;opacity:.07;font-family:"Noto Serif JP","Yu Mincho",serif;pointer-events:none}.vcl::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:repeating-linear-gradient(90deg,#a73a29 0 14px,transparent 14px 22px);opacity:.25}.vcl>*{position:relative;z-index:1}.vcl small.k{display:flex!important;align-items:center;gap:10px}.vcl small.k::before{content:"話";display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:6px;background:#a73a29;color:#fff;font-size:17px;letter-spacing:0;font-family:"Noto Serif JP","Yu Mincho",serif;transform:rotate(-4deg);box-shadow:0 2px 6px -2px rgba(167,58,41,.6)}.vcl a.vcl-b::after{content:" →"}.vcl a.vcl-b:hover{background:#852e21}
+.vcl .vcl-n{font-size:13px;margin:10px 0 0;color:#6b777d}</style><div class="vcl"><div class="vcl-f" aria-hidden="true"><img src="../../assets/img/equipo-difuminado/alba-puig.webp" alt="" width="64" height="64" loading="lazy"><img src="../../assets/img/equipo-difuminado/jaume-capilla.webp" alt="" width="64" height="64" loading="lazy"><img src="../../assets/img/equipo-difuminado/carla-diaz.webp" alt="" width="64" height="64" loading="lazy"><img src="../../assets/img/equipo-difuminado/roberto-landete.webp" alt="" width="64" height="64" loading="lazy"></div><div><small class="k">Prefiero hablarlo</small><h2>Reserva media hora con un especialista en Japón.</h2><p>Elige con quién hablar, un día y una hora, y recibes el enlace por correo. Te enseña la ruta en pantalla y sale de ahí con tu propuesta.</p><ul><li>30 minutos</li><li>Gratis y sin compromiso</li><li>Desde el móvil</li></ul><a class="vcl-b" href="../../videollamada/?desde=configurador">Reservar mi videollamada</a><p class="vcl-n">Demostración de la propuesta: no crea citas ni envía correos.</p></div></div></section>
+<section class="s" id="incluye" aria-labelledby="t-inc"><div class="w">
+ <span class="ey">Claridad desde el principio</span>
+ <h2 id="t-inc">Qué incluye. <em>Y qué decides tú.</em></h2>
+ <div class="inc">
+  <div class="caja"><h3>Incluido en la propuesta de referencia</h3>
+   <ul>
+    <li>Vuelos de ida y regreso</li>
+    <li>Alojamiento con desayuno, con una noche en ryokan en Hakone</li>
+    <li>Traslados de llegada y salida previstos</li>
+    <li>Billetes y pases para el recorrido entre ciudades</li>
+    <li>SIM y seguro con cobertura de cancelación, según póliza</li>
+    <li>Diseño de ruta, materiales del viaje y apoyo del equipo de Tokio</li>
+   </ul>
+   <p class="nota" style="margin-top:12px">Según la ficha pública de Japonal (29-11-2026). Coberturas y condiciones se detallan en tu presupuesto.</p></div>
+  <div class="caja no"><h3>A personalizar o confirmar</h3>
+   <ul>
+    <li>Comidas, salvo las que indique tu propuesta</li>
+    <li>Entradas y actividades opcionales: teamLab, Universal Studios Japan, ceremonia del té, kimono</li>
+    <li>Excursión al monte Fuji</li>
+    <li>Tipo de habitación en el ryokan, por ejemplo con onsen privado</li>
+    <li>Servicios adicionales de vuelo que no se indiquen</li>
+   </ul>
+   <p class="nota" style="margin-top:12px">Lo que no aparezca en tu presupuesto, no está incluido.</p></div>
+ </div>
+</div></section>
+
+<section class="s g" id="ruta" aria-labelledby="t-ruta"><div class="w">
+ <span class="ey">La ruta de referencia</span>
+ <h2 id="t-ruta">Cinco paradas. <em>Quince días.</em></h2>
+ <p class="lead">Osaka, Nara, Kioto, Hakone y Tokio. Es el punto de partida: después lo ajustamos contigo.</p>
+ <ul class="sumas" aria-label="Resumen de la ruta">
+  <li>15 días con vuelos</li><li>12 noches en Japón</li><li>Osaka 2 · Kioto 4 · Hakone 1 · Tokio 5</li><li>Nara: visita, sin dormir</li>
+ </ul>
+
+ <div class="n-mapa" id="n-mapa">
+  <svg viewBox="0 0 360 210" role="group" aria-label="Esquema de la ruta, no a escala: Osaka, Nara, Kioto, Hakone y Tokio. Pulsa una parada para ver su resumen.">
+   <path class="via" id="n-via" d="M62 150 C 84 168, 96 172, 106 170 C 112 150, 114 132, 124 118 C 160 100, 200 118, 236 120 C 262 112, 276 92, 300 78"/>
+   <path class="via2" id="n-via2" pathLength="1" d="M62 150 C 84 168, 96 172, 106 170 C 112 150, 114 132, 124 118 C 160 100, 200 118, 236 120 C 262 112, 276 92, 300 78"/>
+   <g class="nd" data-e="osaka" tabindex="0" role="button" aria-label="Osaka, 2 noches"><circle cx="62" cy="150" r="9"/><text class="n1" x="62" y="180" text-anchor="middle">Osaka</text><text class="n2" x="62" y="194" text-anchor="middle" lang="ja">大阪</text></g>
+   <g class="nd" data-e="nara" tabindex="0" role="button" aria-label="Nara, visita"><circle cx="106" cy="170" r="7"/><text class="n1" x="106" y="200" text-anchor="middle">Nara</text><text class="n2" x="138" y="198" text-anchor="middle" lang="ja">奈良</text></g>
+   <g class="nd" data-e="kioto" tabindex="0" role="button" aria-label="Kioto, 4 noches"><circle cx="124" cy="118" r="9"/><text class="n1" x="124" y="98" text-anchor="middle">Kioto</text><text class="n2" x="124" y="86" text-anchor="middle" lang="ja">京都</text></g>
+   <g class="nd" data-e="hakone" tabindex="0" role="button" aria-label="Hakone, 1 noche"><circle cx="236" cy="120" r="9"/><text class="n1" x="236" y="148" text-anchor="middle">Hakone</text><text class="n2" x="236" y="162" text-anchor="middle" lang="ja">箱根</text></g>
+   <g class="nd" data-e="tokio" tabindex="0" role="button" aria-label="Tokio, 5 noches"><circle cx="300" cy="78" r="9"/><text class="n1" x="300" y="58" text-anchor="middle">Tokio</text><text class="n2" x="300" y="46" text-anchor="middle" lang="ja">東京</text></g>
+   <g class="tren" id="n-tren" aria-hidden="true"><rect x="-13" y="-7" width="26" height="14" rx="7" fill="#fff" stroke="#1a2b32" stroke-width="2"/><rect x="-9" y="-3.5" width="9" height="4" rx="2" fill="#1b7398"/><path d="M13 0 q5 0 8 3" stroke="#1a2b32" stroke-width="2" fill="none"/><rect x="-13" y="2" width="26" height="2.5" fill="#a73a29"/></g>
+  </svg>
+  <div class="n-cap" id="n-cap" aria-live="polite"><b>Pulsa una parada</b>El tren bala te lleva de ciudad en ciudad. Esquema de la ruta, no a escala.</div>
+  <div class="n-rel" id="n-rel" aria-label="Hora en España y en Japón"><div><small>En España</small><b id="n-hes">--:--</b></div><div><small>En Japón</small><b id="n-hjp">--:--</b></div><div class="dif" id="n-dif"></div></div>
+ </div>
+ <article class="base">
+  <div class="bh"><img src="../../assets/img/f/dotonbori-640.webp" width="640" height="360" loading="lazy" alt="Calle fluvial de Dotonbori en Osaka con carteles luminosos"><div class="bt"><small>Osaka · 2 noches</small><h3>El primer encuentro</h3><p>Llegada, canales iluminados y cocina de calle.</p></div></div>
+  <details data-ev="route_expand" data-etapa="osaka"><summary>Ver qué haremos</summary>
+   <div class="dias">
+    <div class="dia"><b>Día 1 · Vuelo a Japón</b><span>Salida desde España.</span></div>
+    <div class="dia"><b>Día 2 · Osaka · noche 1</b><span>Llegada, traslado privado al hotel y tarde en Dotonbori y Namba: el canal, el cartel de Glico y los puestos de takoyaki y okonomiyaki.</span></div>
+    <div class="dia"><b>Día 3 · Osaka · noche 2</b><span>Castillo de Osaka por la mañana, Shinsekai a mediodía y mirador del Umeda Sky Building al atardecer. Opcional: Universal Studios Japan y Super Nintendo World, con entradas gestionadas por el equipo.</span></div>
+   </div>
+  </details>
+ </article>
+ <article class="base nara">
+  <div class="bh"><span class="visita" aria-hidden="true"><b lang="ja">奈良</b><i>Visita</i></span><div class="bt"><small>Nara · visita</small><h3>De camino a Kioto</h3><p>Una mañana entre ciervos y templos, sin dormir allí.</p></div></div>
+  <details data-ev="route_expand" data-etapa="nara"><summary>Ver qué haremos</summary>
+   <div class="dias">
+    <div class="dia"><b>Día 4 · Nara, de paso</b><span>Parque de los ciervos, Todai-ji con su Gran Buda y santuario Kasuga Taisha. De camino a Kioto, parada en Fushimi Inari.</span></div>
+   </div>
+  </details>
+ </article>
+ <article class="base">
+  <div class="bh"><img src="../../assets/img/f/bambu-640.webp" width="640" height="360" loading="lazy" alt="Camino a través de un bosque de bambú en Arashiyama, Kioto"><div class="bt"><small>Kioto · 4 noches</small><h3>El Japón que imaginabas</h3><p>Templos, barrios y paseos, con tiempo para ti.</p></div></div>
+  <details data-ev="route_expand" data-etapa="kioto"><summary>Ver qué haremos</summary>
+   <div class="dias">
+    <div class="dia"><b>Día 4 · Kioto · noche 1</b><span>Por la tarde, paseo junto al río Kamo y cena en Pontocho.</span></div>
+    <div class="dia"><b>Día 5 · Kioto · noche 2</b><span>Kiyomizu-dera y bajada por Higashiyama, con la pagoda Yasaka. Por la tarde, Gion.</span></div>
+    <div class="dia"><b>Día 6 · Kioto · noche 3</b><span>Mañana en Arashiyama: bosque de bambú, Tenryu-ji y puente Togetsukyo. Tarde en Kinkaku-ji y el jardín zen de Ryoan-ji.</span></div>
+    <div class="dia"><b>Día 7 · Kioto · noche 4</b><span>Día libre. Propuestas: ceremonia del té, paseo en kimono o mercado de Nishiki, como experiencias opcionales.</span></div>
+   </div>
+  </details>
+ </article>
+ <article class="base">
+  <div class="bh"><img src="../../assets/img/f/onsen-640.webp" width="640" height="360" loading="lazy" alt="Baño termal al aire libre en un entorno de montaña"><div class="bt"><small>Hakone · 1 noche</small><h3>Un cambio de ritmo</h3><p>Ryokan y baño termal, según las condiciones de tu propuesta.</p></div></div>
+  <details data-ev="route_expand" data-etapa="hakone"><summary>Ver qué haremos</summary>
+   <div class="dias">
+    <div class="dia"><b>Día 8 · Hakone · noche 1</b><span>Tren bala desde Kioto. Alojamiento en ryokan con yukata, cena kaiseki y baño termal.</span></div>
+    <div class="dia"><b>Día 9 · Hakone, por la mañana</b><span>Valle volcánico de Owakudani y torii rojo del lago Ashi; con el día despejado se ve el Fuji. Por la tarde, tren a Tokio.</span></div><p class="nota" style="padding:0 0 4px">El tipo de habitación, por ejemplo con onsen privado, se confirma al preparar tu presupuesto.</p>
+   </div>
+  </details>
+ </article>
+ <article class="base">
+  <div class="bh"><img src="../../assets/img/f/torre-640.webp" width="640" height="360" loading="lazy" alt="Torre de Tokio iluminada de noche entre edificios"><div class="bt"><small>Tokio · 5 noches</small><h3>Todos los Tokios</h3><p>Barrios, gastronomía, cultura y tiempo libre.</p></div></div>
+  <details data-ev="route_expand" data-etapa="tokio"><summary>Ver qué haremos</summary>
+   <div class="dias">
+    <div class="dia"><b>Día 9 · Tokio · noche 1</b><span>Llegada a Tokio y primera toma de contacto.</span></div>
+    <div class="dia"><b>Día 10 · Tokio · noche 2</b><span>Asakusa y Senso-ji, y parque de Ueno por la mañana. Akihabara por la tarde.</span></div>
+    <div class="dia"><b>Día 11 · Tokio · noche 3</b><span>Harajuku, con la calle Takeshita y el santuario Meiji; cruce de Shibuya y, de noche, izakayas de Shinjuku.</span></div>
+    <div class="dia"><b>Día 12 · Tokio · noche 4</b><span>Día para lo que más te interese. Opcional: museo de arte digital teamLab.</span></div>
+    <div class="dia"><b>Día 13 · Tokio · noche 5</b><span>Día libre o excursión al monte Fuji.</span></div>
+    <div class="dia"><b>Día 14 · Regreso</b><span>Últimas compras y traslado privado al aeropuerto.</span></div>
+    <div class="dia"><b>Día 15 · Llegada a España</b><span>Fin del viaje.</span></div>
+   </div>
+  </details>
+ </article>
+ <p class="nota">Las noches suman 12 (2 + 4 + 1 + 5) y los días, 15 contando los vuelos de ida y vuelta. Nara es una visita, no una base. Itinerario de referencia, redactado con palabras propias a partir de la ficha pública de Japonal (29-11-2026); el detalle de cada día lo ajusta tu especialista.</p>
+ <div class="ruta-btn"><button type="button" class="btn" id="usar-ruta">Quiero esta ruta como punto de partida</button></div>
+ <p class="alt">¿Prefieres conocer los Alpes japoneses? <a class="lnk" href="../../japon-viajes/japon-al-completo/?variante=alpes">Descubre la alternativa desde 3.500&nbsp;€</a>. <span class="nota">Precio de la ficha pública, por confirmar con Japonal.</span></p>
+</div></section>
+
+<section class="s" id="cuando" aria-labelledby="t-mes"><div class="w">
+ <span class="ey">Cuándo ir</span>
+ <h2 id="t-mes">Elige tu mes. <em>Mira cómo cambia Japón.</em></h2>
+ <p class="lead">Mueve el deslizador y descubre qué esperar cada mes del año.</p>
+ <div class="n-esc" id="n-esc" data-t="hoja"><div class="n-sol" aria-hidden="true"></div><div class="n-part" id="n-part" aria-hidden="true"></div>
+  <span class="n-kj" id="n-kj" lang="ja" aria-hidden="true">紅葉</span>
+  <div class="n-ctx" aria-live="polite"><span class="n-mn" id="n-mn">Noviembre</span><p id="n-t1"></p><p id="n-t2"></p></div></div>
+ <label for="n-rng" class="sr">Mes del viaje</label>
+ <input type="range" class="n-rng" id="n-rng" min="1" max="12" step="1" value="11">
+ <div class="n-marcas" id="n-marcas" aria-hidden="true"></div>
+ <button type="button" class="btn" id="n-usar">Quiero viajar en <span id="n-bm" style="margin-left:.3em">noviembre</span></button>
+ <p class="nota" style="margin-top:10px">Orientativo, no es una previsión: las fechas de floración, hojas rojas y lluvias cambian cada año. El especialista de Japonal confirma la mejor época para tu ruta.</p>
+</div></section>
+
+<section class="s g" id="kit" aria-labelledby="t-kit"><div class="w kitw">
+ <figure class="kf"><img src="../../assets/img/redes/kit.webp" width="640" height="480" loading="lazy" decoding="async" alt="Caja roja del Kit Japonal con la guía de viaje abierta y un manga"></figure>
+ <div>
+  <span class="ey">Te lo mandamos a casa</span>
+  <h2 id="t-kit">Qué lleva tu Kit Japonal</h2>
+  <ul class="kl">
+   <li><b>Guía de unas 200 páginas</b> con lo que ver y hacer, ciudad a ciudad.</li>
+   <li><b>Documentación del viaje, día a día</b>, ordenada y lista para llevar.</li>
+   <li><b>Listas de Google Maps con más de 500 sitios para comer.</b></li>
+   <li><b>Itinerario en la app</b>, con horarios y billetes.</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="s" id="video" aria-labelledby="t-vid"><div class="w vidw">
+ <span class="ey">Así es viajar con Japonal</span>
+ <h2 id="t-vid">Tu viaje, <em>hecho a tu medida.</em></h2>
+ <p class="lead">Cultura, sabores y sorpresas, con tu ruta diseñada contigo y un equipo a tu lado. Míralo en menos de medio minuto.</p>
+ <div class="vid">
+  <video class="v-v" controls playsinline preload="none" poster="../../assets/video/poster-vertical.webp?v=2" aria-label="Vídeo de 23 segundos: así es viajar a Japón con Japonal"><source src="../../assets/video/japonal-vertical.mp4?v=2" type="video/mp4"></video>
+  <video class="v-h" controls playsinline preload="none" poster="../../assets/video/poster-horizontal.webp?v=2" aria-label="Vídeo de 23 segundos: así es viajar a Japón con Japonal"><source src="../../assets/video/japonal-horizontal.mp4?v=2" type="video/mp4"></video>
+  <div class="vsg" aria-hidden="true"><span class="sg g1" lang="ja">旅</span><span class="sg g2" lang="ja">桜</span><span class="sg g3" lang="ja">夢</span><span class="sg g4" lang="ja">日本</span><i class="pt" style="--x:8%;--d:0s;--t:9s;--s:11px"></i><i class="pt" style="--x:22%;--d:3s;--t:11s;--s:9px"></i><i class="pt" style="--x:36%;--d:6s;--t:10s;--s:12px"></i><i class="pt" style="--x:51%;--d:1.5s;--t:12s;--s:8px"></i><i class="pt" style="--x:64%;--d:4.5s;--t:9.5s;--s:11px"></i><i class="pt" style="--x:78%;--d:7.5s;--t:11.5s;--s:10px"></i><i class="pt" style="--x:90%;--d:2.5s;--t:10.5s;--s:9px"></i><i class="pt" style="--x:15%;--d:8.5s;--t:12s;--s:8px"></i></div>
+ </div>
+ <p class="nota" style="margin-top:12px">Vídeo de demostración de Casiopea 360 con imágenes de archivo, que no son de Japonal, y música provisional.</p>
+</div></section>
+
+<section class="s g" id="dudas" aria-labelledby="t-faq"><div class="w"><div class="faqw">
+ <span class="ey">Antes de imaginar la maleta</span>
+ <h2 id="t-faq">Lo que querrías <em>tener claro.</em></h2>
+ <details class="q"><summary>¿Cuánto cuesta?</summary><p>El precio de partida de Japonal para Japón en 15 días es desde 3.200 € por persona, con vuelos. El importe final depende de fechas, disponibilidad y servicios acordados, y se detalla en tu propuesta.</p></details>
+ <details class="q"><summary>¿Viajaremos en grupo?</summary><p>No. Es un viaje independiente organizado a tu medida, no un grupo cerrado, salvo que contrataras expresamente una modalidad grupal.</p></details>
+ <details class="q"><summary>¿Qué significa «15 días»?</summary><p>Son 15 días de viaje contando los vuelos de ida y vuelta. En la ruta hay 12 noches en Japón: 2 en Osaka, 4 en Kioto, 1 en Hakone y 5 en Tokio. Nara es una visita de paso, sin dormir allí.</p></details>
+ <details class="q"><summary>¿Incluye vuelos?</summary><p>Sí: el precio de partida es con vuelos. El alcance exacto se concreta en tu propuesta. Si ya los tienes comprados, tenemos <a class="lnk" href="../ya-tengo-vuelos/">una página para ti</a>.</p></details>
+ <details class="q"><summary>¿Qué no incluye?</summary><p>Salvo que tu presupuesto diga lo contrario, no se dan por incluidas las comidas, las entradas ni las actividades opcionales. Se concretan contigo y quedan por escrito.</p></details>
+ <details class="q"><summary>¿Se puede cambiar el recorrido?</summary><p>Sí. La ruta es un punto de partida: puedes ajustar ritmo, visitas y fechas con tu especialista. También existe una alternativa por los Alpes japoneses, con su propio precio de partida.</p></details>
+ <details class="q"><summary>¿Cómo funciona la asistencia en Japón?</summary><p>El equipo de Japonal en Tokio atiende tus dudas en español, a distancia, por el canal y horario que la agencia confirme. No equivale a un guía acompañante durante todo el viaje.</p></details>
+</div></div></section>
+
+<section class="s" id="errores" aria-labelledby="t-err"><div class="w">
+ <span class="ey">Antes de aterrizar</span>
+ <h2 id="t-err">¿Qué harías tú? <em>Gira la tarjeta.</em></h2>
+ <p class="lead">Seis situaciones en las que casi todos los viajeros fallan la primera vez. Piensa tu respuesta y descúbrela.</p>
+ <div class="n-fl" id="n-fl"></div>
+ <p class="nota">Costumbres de uso general. Japonal debe validar cada una con fuente oficial (por ejemplo, JNTO) antes de publicarlas.</p>
+</div></section>
+
+<section class="s g" id="ysi" aria-labelledby="t-ysi"><div class="w">
+ <span class="ey">Lo que más preocupa</span>
+ <h2 id="t-ysi">¿Y si pasa esto? <em>Tenlo claro antes de ir.</em></h2>
+ <p class="lead">Cuatro apuros típicos de viaje y qué hacer en el momento. Sin dramas: casi todo tiene arreglo.</p>
+ <div class="n-ys" id="n-ys" role="tablist" aria-label="Situaciones"></div>
+ <div class="n-yp" id="n-yp" role="tabpanel" aria-live="polite"></div>
+ <p class="nota" style="margin-top:12px">Consejos de uso general y orientativos. La asistencia concreta en destino (canal, horario y alcance) está por confirmar con Japonal y esta demo no promete nada.</p>
+</div></section>
+
+<section class="s" id="rescate" aria-labelledby="t-res"><div class="w">
+ <span class="ey">Para cuando no entiendas nada</span>
+ <h2 id="t-res">Tu frase de rescate. <em>Enséñala, o que suene.</em></h2>
+ <p class="lead">Pulsa una frase: sale en pantalla completa, bien grande, para enseñársela a quien tengas delante. También puedes escucharla.</p>
+ <div class="n-res" id="n-res" role="list"></div>
+ <p class="nota">Voz sintética de demostración. Si no suena, tienes la frase escrita en japonés y su lectura.</p>
+</div></section>
+<div class="n-ov" id="n-ov" role="dialog" aria-modal="true" aria-labelledby="n-ov-es" hidden>
+ <span class="enseña" aria-hidden="true">Enseña esta pantalla</span>
+ <p class="jpg" id="n-ov-jp" lang="ja"></p><p class="rom" id="n-ov-ro"></p><p class="esq" id="n-ov-es"></p>
+ <div class="ac"><button type="button" class="btn" id="n-ov-esc">Escuchar</button><button type="button" class="btn sec" id="n-ov-len">Más despacio</button><button type="button" class="btn sec" id="n-ov-x">Cerrar</button></div>
+ <p class="ay" id="n-ov-st" role="status" aria-live="polite"></p>
+</div>
+
+<section class="s g jp" id="japones" aria-labelledby="t-jp"><div class="w">
+ <div class="regs"><div class="jpc">
+  <span class="ey">Un pequeño regalo para tu viaje</span>
+  <h2 id="t-jp">¿Sabrías decir «buenos días» en Japón?</h2>
+  <p class="lead" style="margin-bottom:14px">Escucha dos saludos y aprende a reconocer cuatro señales que verás en estaciones y edificios.</p>
+  <button type="button" class="btn" id="jp-abrir" aria-expanded="false" aria-controls="jp-lec">Escuchar mi primera frase</button>
+  <p class="nota" style="margin-top:10px;text-align:center">Seis expresiones útiles · Sin registro · A tu ritmo</p>
+
+  <div class="jpl" id="jp-lec" role="region" aria-label="Mini lección de japonés">
+   <p class="jpn" id="jp-cont" aria-live="polite"></p>
+   <div class="kana" id="jp-kana" lang="ja"></div>
+   <p class="leer" id="jp-leer"></p>
+   <p class="sig" id="jp-sig"></p>
+   <p class="ctx" id="jp-ctx"></p>
+   <div class="ctl">
+    <button type="button" class="btn esc" id="jp-esc" aria-label="Escuchar">Escuchar</button>
+    <button type="button" class="btn sec" id="jp-len" aria-label="Escuchar más despacio">Más despacio</button>
+    <button type="button" class="btn sec" id="jp-rep" aria-label="Repetir">Repetir</button>
+   </div>
+   <p class="est" id="jp-est" role="status" aria-live="polite"></p>
+   <div class="nav">
+    <button type="button" class="lnk" id="jp-ant">&larr; Anterior</button>
+    <span class="puntos" id="jp-pts" aria-hidden="true"></span>
+    <button type="button" class="lnk" id="jp-sg">Siguiente &rarr;</button>
+   </div>
+   <div class="jpf">
+    <p>¿Te imaginas allí?</p>
+    <a class="btn" href="#preferencias" data-cta="japones">Diseñemos tu viaje</a>
+    <button type="button" class="lnk" id="jp-cerrar">Seguir viendo el itinerario</button>
+   </div>
+  </div>
+ </div></div>
+</div></section>
+
+<section class="cierre" aria-labelledby="t-cie"><div class="w">
+ <h2 id="t-cie">Cuéntanos cómo imaginas <em>tu Japón.</em></h2>
+ <p class="cl">Un especialista de Japonal prepara contigo una propuesta de 15 días a tu medida. Empiezas por lo que te gusta; los datos de contacto, al final.</p>
+ <a class="btn" href="#preferencias" data-cta="cierre">Diseñar mi viaje a medida</a>
+ <p class="nota">Sin reservar ni pagar en este paso. ¿Prefieres hablar? <a class="lc" href="tel:+34604560992" data-ev="llamar">604 56 09 92</a></p>
+</div></section>
+<p class="puente">¿Ya has comprado los vuelos? <a class="lnk" href="../ya-tengo-vuelos/">Mira esta otra página</a>.</p>
+</main>
+
+<footer><div class="w">
+ <img src="../../assets/img/logo.png" alt="Japonal" width="104" height="30">
+ <p>Japonal es la agencia. Atención telefónica según su web: lunes a jueves de 9 a 14 y de 17 a 20; viernes de 9 a 14, hora de Madrid.</p>
+ <p class="fl"><a href="https://www.japonal.com/" rel="noopener">japonal.com</a><a href="tel:+34604560992">+34 604 56 09 92</a><a href="mailto:info@japonal.com">info@japonal.com</a></p>
+ <p style="margin-top:8px">Diseño de muestra para revisión privada. Textos creativos propuestos por Casiopea 360. Fotografías de archivo de Casiopea 360, no de Japonal. Ruta, incluido y precio de partida (desde 3.200 € por persona, con vuelos) a partir de la ficha pública de Japonal consultada el 29-11-2026; pendientes de validación por Japonal antes de cualquier uso comercial. Esta página no usa cookies ni envía datos; las preferencias del formulario se guardan solo en esta pestaña.</p>
+</div></footer>
+
+<div class="fijo" id="fijo"><a class="llam" href="tel:+34604560992" data-ev="llamar" aria-label="Llamar a Japonal, 604 56 09 92"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Llamar</a><a class="btn" href="#preferencias" data-cta="sticky">Diseñar mi viaje a medida</a></div>
+
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const CFG={landing_id:'japon-15-dias-movil',variant:'demo-completo-osaka-nara-kioto-hakone-tokio',already_has_flights:false};
+/* analítica: solo en memoria y dataLayer si existiera; nada de red */
+window.dataLayer=window.dataLayer||[];window.__ev=[];
+const ev=(n,p)=>{const o=Object.assign({event:n,landing_id:CFG.landing_id,demo:true},p||{});window.__ev.push(o);try{window.dataLayer.push(o)}catch(_){}};
+const store={get(){try{return JSON.parse(sessionStorage.getItem('jpm.prefs')||'{}')}catch(_){return{}}},set(o){try{sessionStorage.setItem('jpm.prefs',JSON.stringify(o))}catch(_){}}};
+/* origen del visitante a partir de la URL, sin mostrar texto técnico */
+const qs=new URLSearchParams(location.search);
+const UTM={};['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(k=>{if(qs.get(k))UTM[k]=qs.get(k).slice(0,80)});
+ev('landing_view',{variant:CFG.variant});
+/* CTA: lleva al mismo formulario y enfoca el primer campo */
+function irForm(origen){ev('hero_cta_click',{origen});const f=$('#preferencias');f.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});setTimeout(()=>{const el=$('#st'+paso+':not([hidden]) select, #st'+paso+':not([hidden]) input');(el||$('#f-mes')).focus({preventScroll:true})},350)}
+$$('[data-cta]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();irForm(a.dataset.cta)}));
+$$('[data-ev=llamar]').forEach(a=>a.addEventListener('click',()=>ev('phone_click')));
+$$('[data-ev=hero_ruta]').forEach(a=>a.addEventListener('click',()=>ev('hero_secondary_click')));
+$$('details[data-ev=route_expand]').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)ev('route_expand',{etapa:d.dataset.etapa})}));
+/* sticky tras el hero; se oculta con el formulario a la vista, con teclado abierto o con la lección abierta en pantalla */
+const fijo=$('#fijo');let hero=true,forma=false,tecl=false,jpv=false;
+const act=()=>fijo.classList.toggle('on',!hero&&!forma&&!tecl&&!jpv);
+if('IntersectionObserver' in window){
+ new IntersectionObserver(e=>{hero=e[0].isIntersecting;act()}).observe($('.hero'));
+ new IntersectionObserver(e=>{forma=e[0].isIntersecting;act()},{rootMargin:'0px 0px -20% 0px'}).observe($('#preferencias'));
+ new IntersectionObserver(e=>{if(e[0].isIntersecting&&!window.__jpv){window.__jpv=1;ev('audio_teaser_view')}}).observe($('#japones'));
+}
+if(window.visualViewport){const vv=visualViewport;const f=()=>{tecl=vv.height<innerHeight*0.75;act()};vv.addEventListener('resize',f)}
+/* ===== formulario progresivo ===== */
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+$('#f-mes').innerHTML='<option>Por decidir</option>'+MESES.map(m=>'<option>'+m[0].toUpperCase()+m.slice(1)+' de 2027</option>').join('')+'<option>Más adelante</option>';
+let ad=2,mn=0,paso=1,ruta=CFG.variant;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const setAd=v=>{ad=clamp(v,1,12);$('#ad-v').textContent=ad};
+const setMn=v=>{mn=clamp(v,0,10);$('#mn-v').textContent=mn};
+$('#ad-m').onclick=()=>setAd(ad-1);$('#ad-p').onclick=()=>setAd(ad+1);
+$('#mn-m').onclick=()=>setMn(mn-1);$('#mn-p').onclick=()=>setMn(mn+1);
+$('#f-con').onchange=e=>{const v=e.target.value;if(v==='solo')setAd(1);else if(ad<2)setAd(2);guardar()};
+let dias=15;
+const setDias=()=>{const v=$('#f-dias').value;$('#dias-o').classList.toggle('on',v==='otra');dias=v==='otra'?clamp(parseInt($('#f-dias-n').value,10)||15,5,60):parseInt(v,10);ctx()};
+$('#f-dias').onchange=()=>{setDias();guardar()};$('#f-dias-n').oninput=()=>{setDias();guardar()};
+function ctx(){$('#ctxf').innerHTML='';const b=document.createElement('b');b.textContent='Japón en '+dias+' días';$('#ctxf').append(b,document.createTextNode(ruta?' · ruta de partida: Osaka, Nara, Kioto, Hakone y Tokio · adaptable':' · sin ruta de partida'))}
+function ints(){return $$('input[name=int]:checked').map(x=>x.value)}
+function guardar(){store.set({dias:$('#f-dias').value,diasn:$('#f-dias-n').value,mes:$('#f-mes').value,con:$('#f-con').value,ad,mn,ints:ints(),ori:$('#f-ori').value,ruta,paso})}
+function restaurar(){const s=store.get();if(!s||!s.con)return;if(s.dias){$('#f-dias').value=s.dias;$('#f-dias-n').value=s.diasn||15;setDias()}$('#f-mes').value=s.mes||'Por decidir';$('#f-con').value=s.con;if(s.ad)setAd(s.ad);setMn(s.mn||0);$$('input[name=int]').forEach(c=>c.checked=(s.ints||[]).includes(c.value));if(s.ori)$('#f-ori').value=s.ori;ruta=s.ruta===undefined?CFG.variant:s.ruta}
+['#f-mes','#f-ori'].forEach(s=>$(s).addEventListener('change',guardar));$$('input[name=int]').forEach(c=>c.addEventListener('change',guardar));
+$('#usar-ruta').onclick=()=>{ruta=CFG.variant;ctx();guardar();ev('route_as_start',{variant:ruta});irForm('ruta')};
+function ver(){for(let i=1;i<=3;i++)$('#st'+i).hidden=i!==paso;$$('.prog i').forEach((x,i)=>x.classList.toggle('on',i<paso));$$('.pasos li').forEach((x,i)=>{x.classList.toggle('on',i<paso);if(i===paso-1)x.setAttribute('aria-current','step');else x.removeAttribute('aria-current')});$('#c-paso').textContent='Paso '+paso+' de 3';$('#vol').hidden=paso===1;$('#sig').textContent=paso===3?'Ver mi resumen':'Continuar'}
+const foco=()=>{const h=$('#st'+paso+' h3');h.focus({preventScroll:true});$('#card').scrollIntoView({block:'nearest'})};
+function err(id,msg){const e=$(id);e.hidden=!msg;e.textContent=msg||''}
+function validar(){let ok=true,primero=null;['#e-nom','#e-mail','#e-tel','#e-priv'].forEach(i=>err(i,''));
+ const n=$('#f-nom').value.trim(),m=$('#f-mail').value.trim(),t=$('#f-tel').value.trim();
+ const mark=(el,id,msg)=>{err(id,msg);el.setAttribute('aria-invalid','true');ok=false;if(!primero)primero=el};
+ ['#f-nom','#f-mail','#f-tel'].forEach(i=>$(i).removeAttribute('aria-invalid'));
+ if(!n)mark($('#f-nom'),'#e-nom','Escribe cómo te llamas.');
+ if(!m)mark($('#f-mail'),'#e-mail','Escribe tu correo electrónico para que podamos responderte.');
+ else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m))mark($('#f-mail'),'#e-mail','Revisa el correo: debería parecerse a nombre@dominio.com.');
+ if(t){const d=t.replace(/[\s().-]/g,'');if(!/^\+?\d{9,15}$/.test(d))mark($('#f-tel'),'#e-tel','Revisa el teléfono: solo números, con prefijo si no es de España (entre 9 y 15 cifras).');}
+ if(!$('#f-priv').checked)mark($('#f-priv'),'#e-priv','Para continuar, marca que has leído la información sobre tus datos.');
+ if(primero)primero.focus();
+ return ok}
+['#f-nom','#f-mail','#f-tel'].forEach(i=>$(i).addEventListener('input',()=>{const id={'#f-nom':'#e-nom','#f-mail':'#e-mail','#f-tel':'#e-tel'}[i];err(id,'');$(i).removeAttribute('aria-invalid')}));
+$('#f-priv').addEventListener('change',()=>err('#e-priv',''));
+$('#sig').onclick=()=>{
+ if(paso===1){paso=2;guardar();ver();foco();return}
+ if(paso===2){ev('form_step_1_complete',{variant:ruta});paso=3;guardar();ver();foco();return}
+ if(!validar())return;ev('contact_step_complete',{form_status:'completed_demo',variant:ruta});resumen()};
+$('#vol').onclick=()=>{if(paso>1){paso--;guardar();ver();foco()}};
+$('#frm').addEventListener('submit',e=>e.preventDefault());
+/* resumen: sin red, con opción de copiar */
+let lineas=[];
+function resumen(){
+ const con={pareja:'en pareja',familia:'en familia',amigos:'con amigos',solo:'por mi cuenta'}[$('#f-con').value];
+ const I=ints(),n=ad+mn;
+ $('#r-tf').innerHTML='';
+ [['t1','Lo que tienes','Una idea de viaje y tus preferencias.'],['t2','Lo que quieres','Japón en '+dias+' días'+(ruta?', con la ruta Osaka, Nara, Kioto, Hakone y Tokio como punto de partida':'')+', '+con+'.'],['t3','Lo que falta','Que un especialista de Japonal confirme ruta, servicios y precio contigo.']].forEach(x=>{const d=document.createElement('div');d.className=x[0];const b=document.createElement('b');b.textContent=x[1];d.append(b,document.createTextNode(x[2]));$('#r-tf').append(d)});
+ lineas=[['Producto','Japón en '+dias+' días · '+(dias===15?'desde 3.200 € por persona, con vuelos (precio de partida; demostración)':'precio a confirmar por el especialista (demostración)')],['Ruta de partida',ruta?'Osaka (2 noches), Nara (visita), Kioto (4), Hakone (1, ryokan) y Tokio (5)'+(dias===15?'':' · ruta de 15 días, adaptada a '+dias):'Sin ruta de partida'],['Cuándo',$('#f-mes').value],['Viajeros',n+' ('+ad+' adulto'+(ad>1?'s':'')+(mn?' y '+mn+' menor'+(mn>1?'es':''):'')+') '+con],['Intereses',I.length?I.join(', '):'Sin elegir'],['Salida desde',$('#f-ori').value],['Nombre',$('#f-nom').value.trim()],['Contacto',[$('#f-mail').value.trim(),$('#f-tel').value.trim()].filter(Boolean).join(' · ')],['Novedades por correo',$('#f-com').checked?'Sí, aceptado aparte':'No']];
+ if(UTM.utm_campaign||UTM.utm_source)lineas.push(['Llegaste desde',(UTM.utm_campaign||UTM.utm_source)]);
+ if($('#f-nota').value.trim())lineas.push(['Notas',$('#f-nota').value.trim()]);
+ $('#r-d').innerHTML='';lineas.forEach(l=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=l[0];dd.textContent=l[1];$('#r-d').append(dt,dd)});
+ $('#frm').hidden=true;$('#res').hidden=false;$('.prog').hidden=true;$('#c-paso').textContent='Resumen';$('#c-tit').textContent='Tu viaje a Japón';$('#ctxf').hidden=true;$('#cp-msg').textContent='';$('#res').focus({preventScroll:true});$('#card').scrollIntoView({block:'start'})}
+$('#r-ed').onclick=()=>{$('#res').hidden=true;$('#frm').hidden=false;$('.prog').hidden=false;$('#ctxf').hidden=false;paso=3;ver();foco()};
+$('#r-cp').onclick=async()=>{const t=lineas.map(l=>l[0]+': '+l[1]).join('\n');let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(_){try{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove()}catch(_){}}$('#cp-msg').textContent=ok?'Resumen copiado.':'No se ha podido copiar en este dispositivo. Puedes seleccionarlo y copiarlo a mano.'};
+restaurar();ctx();ver();
+
+/* ===== microexperiencia de japonés ===== */
+/* Se pronuncia la lectura en kana de cada palabra: es la misma palabra y evita que una voz lea mal un kanji suelto. */
+const FR=[
+ {a:'p01',t:'Buenos días',jp:'おはようございます',say:'おはようございます',r:'Ohayō gozaimasu',c:'Saludo cortés por la mañana.'},
+ {a:'p02',t:'Hola / buenas tardes',jp:'こんにちは',say:'こんにちは',r:'Konnichiwa',c:'Saludo habitual durante el día. La última は suena «wa». No es una despedida.'},
+ {a:'S01',t:'Entrada',jp:'入口',say:'いりぐち',k:'いりぐち',r:'Iriguchi',c:'Busca este símbolo en accesos a estaciones, edificios y comercios. La flecha contigua, si existe, indica el camino.'},
+ {a:'S02',t:'Salida',jp:'出口',say:'でぐち',k:'でぐち',r:'Deguchi',c:'Salida habitual; la señal de evacuación de emergencia es diferente.'},
+ {a:'s-migi',t:'Derecha',jp:'右',say:'みぎ',k:'みぎ',r:'Migi',c:'Indicación de dirección.'},
+ {a:'s-hidari',t:'Izquierda',jp:'左',say:'ひだり',k:'ひだり',r:'Hidari',c:'Indicación de dirección.'}];
+let fi=0,abierto=false,boton=null,hablando=false;
+const synth=window.speechSynthesis,hay=!!(synth&&window.SpeechSynthesisUtterance);
+const voz=()=>{try{return (synth.getVoices()||[]).find(v=>/^ja(-|_|$)/i.test(v.lang))||null}catch(_){return null}};
+const est=(m,e)=>{const o=$('#jp-est');o.textContent=m||'';o.classList.toggle('err',!!e)};
+function estadoAudio(){est('Voz sintética de demostración. Si no suena, tienes el texto y la lectura.');return true}
+function pintar(){const f=FR[fi];$('#jp-cont').textContent='Expresión '+(fi+1)+' de '+FR.length+(fi<2?' · saludo':' · señal');$('#jp-kana').textContent=f.jp;$('#jp-leer').textContent=f.k?f.r+' · '+f.k:f.r;$('#jp-sig').textContent=f.t;$('#jp-ctx').textContent=f.c;
+ ['#jp-esc','#jp-len','#jp-rep'].forEach(s=>{const b=$(s),n={'#jp-esc':'Escuchar','#jp-len':'Escuchar más despacio','#jp-rep':'Repetir'}[s];b.setAttribute('aria-label',n+': '+f.t+', '+f.r)});
+ $('#jp-pts').innerHTML=FR.map((_,i)=>'<i class="'+(i===fi?'on':'')+'"></i>').join('');$('#jp-ant').disabled=fi===0;$('#jp-sg').disabled=fi===FR.length-1;$('#jp-ant').style.opacity=fi===0?.4:1;$('#jp-sg').style.opacity=fi===FR.length-1?.4:1}
+let au=null,ultLento=false;
+function parar(){try{window.karaokeStop&&window.karaokeStop()}catch(_){}try{if(au){au.onended=au.onerror=au.onplaying=null;au.pause();au=null}}catch(_){}try{synth&&synth.cancel()}catch(_){}hablando=false}
+const MSG_FALLO='No se ha podido reproducir el audio en este dispositivo. Tienes el texto y la lectura.';
+function conVoz(f,lento){/* respaldo: voz japonesa del dispositivo, si existe */
+ const v=hay&&voz();if(!v){est(MSG_FALLO,true);ev('audio_error',{motivo:hay?'sin_voz_ja':'sin_api'});return}
+ try{const u=new SpeechSynthesisUtterance(f.say);u.lang='ja-JP';u.voice=v;u.rate=lento?.75:.95;u.onstart=()=>{hablando=true;est('Reproduciendo con la voz del dispositivo…');window.karaoke&&window.karaoke(null,[$('#jp-kana'),$('#jp-leer')],(lento?2600:1800)+f.say.length*(lento?260:150))};u.onend=()=>{hablando=false;estadoAudio()};u.onerror=e=>{hablando=false;if(e&&(e.error==='canceled'||e.error==='interrupted'))return;est(MSG_FALLO,true);ev('audio_error',{motivo:(e&&e.error)||'desconocido'})};synth.speak(u);ev('audio_play',{expresion:f.r,lento:!!lento,via:'voz_dispositivo'})}catch(_){est(MSG_FALLO,true)}}
+function hablar(lento){
+ const f=FR[fi];ultLento=!!lento;parar();
+ const a=new Audio('../../assets/audio/mp3/'+f.a+(lento?'-lento':'-normal')+'.mp3?v=3');au=a;a.preload='auto';
+ a.onplaying=()=>{hablando=true;est('Reproduciendo… Voz sintética de demostración.');window.karaoke&&window.karaoke(a,[$('#jp-kana'),$('#jp-leer')])};
+ a.onended=()=>{hablando=false;estadoAudio()};
+ a.onerror=()=>{if(au!==a)return;au=null;conVoz(f,lento)};
+ const p=a.play();if(p&&p.catch)p.catch(e=>{if(au!==a)return;au=null;if(e&&e.name==='AbortError')return;conVoz(f,lento)});
+ ev('audio_play',{expresion:f.r,lento:!!lento,via:'mp3'})}
+$('#jp-esc').onclick=()=>hablar(false);
+$('#jp-len').onclick=()=>hablar(true);
+$('#jp-rep').onclick=()=>hablar(ultLento); /* parar() previo evita voces superpuestas */
+$('#jp-ant').onclick=()=>{if(fi>0){parar();fi--;pintar();estadoAudio()}};
+$('#jp-sg').onclick=()=>{if(fi<FR.length-1){parar();fi++;pintar();estadoAudio()}};
+function abrir(){boton=$('#jp-abrir');abierto=true;$('#jp-lec').classList.add('on');boton.setAttribute('aria-expanded','true');pintar();estadoAudio();jpv=true;act();$('#jp-esc').focus({preventScroll:true});ev('audio_open')}
+function cerrar(){parar();abierto=false;$('#jp-lec').classList.remove('on');boton.setAttribute('aria-expanded','false');jpv=false;act();boton.focus({preventScroll:true})}
+$('#jp-abrir').onclick=()=>{abierto?cerrar():abrir()};
+$('#jp-cerrar').onclick=()=>{cerrar();$('#ruta').scrollIntoView({block:'start'})};
+$('#jp-lec').addEventListener('keydown',e=>{if(e.key==='Escape'&&abierto){e.preventDefault();cerrar()}});
+if(hay){try{synth.getVoices()}catch(_){}}
+addEventListener('pagehide',parar);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)parar()});
+/* CTA tras la lección lleva al formulario sin dejar audio sonando */
+$('#jp-lec [data-cta]').addEventListener('click',parar);
+/* enlaces del formulario no deben tapar el teclado */
+})();
+</script>
+<script>
+/* Saludo de la portada: foto limpia; a los 2 s las letras de ようこそ bajan y se juntan, sale «Bienvenido» y «Escuchar», y a los 3 s cambia al saludo de la hora (España). Sin caja. */
+(()=>{'use strict';
+const sal=document.getElementById('sal');if(!sal)return;
+const $=id=>document.getElementById(id);
+let mov=false;try{mov=!!sessionStorage.getItem('jp-mov')||/[?&]mov=1/.test(location.search);if(/[?&]mov=1/.test(location.search))sessionStorage.setItem('jp-mov','1')}catch(_){}
+const quieto=!mov&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(quieto)sal.classList.add('quieto');
+const HORA=[{id:'p01',es:'Buenos días',jp:'おはようございます',ro:'Ohayō gozaimasu'},{id:'p02',es:'Buenas tardes',jp:'こんにちは',ro:'Konnichiwa'},{id:'p03',es:'Buenas noches',jp:'こんばんは',ro:'Konbanwa'}];
+const saludo=()=>{let h=12;try{h=Number(new Intl.DateTimeFormat('es-ES',{hour:'numeric',hourCycle:'h23',timeZone:'Europe/Madrid'}).format(new Date()))}catch(_){h=new Date().getHours()}return h>=6&&h<12?HORA[0]:h>=12&&h<21?HORA[1]:HORA[2]};
+const letras=t=>{const l=[...t],p=l.length<=4?.42:.2;return l.map((c,i)=>{const d=i%2?1:-1;return '<span class="sal-c" style="--x:'+d*(60+(i*47)%110)+'px;--y:'+-(150+(i*53)%90)+'px;--r:'+d*(20+(i*17)%25)+'deg;--d:'+(i*p).toFixed(2)+'s">'+c+'</span>'}).join('')};
+const dur=t=>{const n=[...t].length,p=n<=4?.42:.2;return ((n-1)*p+2.4)*1000};
+let cur={id:'yokoso',jp:'ようこそ',es:'Bienvenido',ro:'Yōkoso'},au=null;
+const b=$('sal-b');
+b.addEventListener('click',()=>{try{window.karaokeStop&&window.karaokeStop()}catch(_){}try{if(au){au.pause();au=null}}catch(_){}
+ const a=new Audio('../../assets/audio/mp3/'+cur.id+'-normal.mp3?v=3');au=a;
+ a.onplaying=()=>{window.karaoke&&window.karaoke(a,[$('sal-jp'),$('sal-ro')]);sal.classList.add('sonando');$('sal-st').textContent='Reproduciendo. Voz sintética de demostración.'};a.onended=a.onpause=()=>sal.classList.remove('sonando');
+ a.onerror=()=>{sal.classList.remove('sonando');$('sal-st').textContent='No se ha podido reproducir el audio en este dispositivo.'};
+ const p=a.play();if(p&&p.catch)p.catch(()=>{$('sal-st').textContent='No se ha podido reproducir el audio en este dispositivo.'});
+ try{window.dataLayer&&window.dataLayer.push({event:'audio_play',landing_id:'japon-15-dias-movil',expresion:cur.ro,via:'saludo_portada'})}catch(_){}});
+const poner=g=>{cur=g;const j=$('sal-jp');j.innerHTML=quieto?g.jp:letras(g.jp);$('sal-es').textContent=g.es;$('sal-ro').textContent=g.ro;b.dataset.id=g.id;b.setAttribute('aria-label','Escuchar: '+g.jp+', '+g.es.toLowerCase());$('sal-jp').setAttribute('aria-label',g.jp)};
+const aterrizado=g=>{setTimeout(()=>{$('sal-t').classList.add('on');b.classList.add('on')},quieto?0:Math.max(dur(g.jp)-900,0))};
+const hk=document.querySelector('.hero .hanko');if(hk&&!quieto)hk.classList.add('hk-pre');
+const arrancar=()=>{
+ if(hk&&!quieto){hk.classList.remove('hk-pre');hk.classList.add('hk-go')}
+ poner(cur);aterrizado(cur);
+ const g=saludo();
+ setTimeout(()=>{
+  if(quieto){poner(g);return}
+  sal.classList.add('cae');
+  setTimeout(()=>{$('sal-t').classList.remove('on');poner(g);sal.classList.remove('cae');setTimeout(()=>$('sal-t').classList.add('on'),Math.max(dur(g.jp)-900,0))},700)
+ },dur(cur.jp)+3000)};
+setTimeout(arrancar,2000);
+})();
+</script>
+<script>
+/* Valores (おもてなし, 改善, 生き甲斐): al llegar a la pantalla, sus letras caen desde arriba y los lados y se juntan, igual que el saludo de la portada. */
+(()=>{'use strict';
+const l=document.querySelectorAll('.vl span[lang="ja"]');if(!l.length)return;
+let mov=false;try{mov=!!sessionStorage.getItem('jp-mov')||/[?&]mov=1/.test(location.search)}catch(_){}
+const quieto=!mov&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(quieto||!('IntersectionObserver' in window))return;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.closest('.vl').classList.add('vl-go');io.unobserve(e.target)}}),{threshold:.6});
+l.forEach(el=>{const t=el.textContent,a=[...t];el.setAttribute('aria-label',t);
+ el.innerHTML=a.map((c,i)=>{const d=i%2?1:-1;return '<span class="vl-c" aria-hidden="true" style="--x:'+d*(50+(i*47)%100)+'px;--y:'+-(120+(i*53)%80)+'px;--r:'+d*(20+(i*17)%25)+'deg;--d:'+(i*.3).toFixed(2)+'s">'+c+'</span>'}).join('');io.observe(el)});
+})();
+</script>
+<script>
+/* Estrellas de las opiniones: se encienden una a una al verse. */
+(()=>{'use strict';
+let mov=false;try{mov=!!sessionStorage.getItem('jp-mov')||/[?&]mov=1/.test(location.search)}catch(_){}
+if(!mov&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+if(!('IntersectionObserver' in window))return;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('st-on');io.unobserve(e.target)}}),{threshold:.8});
+document.querySelectorAll('.st > span[aria-hidden="true"]').forEach(sp=>{const t=sp.textContent;if(!/^★+$/.test(t.trim()))return;
+ sp.innerHTML=[...t.trim()].map((c,i)=>'<span class="es-e" style="--d:'+(i*.22).toFixed(2)+'s">'+c+'</span>').join('');io.observe(sp.parentNode)});
+})();
+</script>
+
+
+
+<script>
+(()=>{'use strict';
+const q=(s,r=document)=>[...r.querySelectorAll(s)];
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const COL=['#a73a29','#2f4a6b','#5f7f4f','#b8892d'];
+const K={video:'映',confianza:'人',ruta:'道',incluye:'含',opiniones:'声',kit:'旅',japones:'話',preferencias:'縁',dudas:'問'};
+q('section.s').forEach(e=>{const k=K[e.id];if(k&&!e.dataset.k)e.dataset.k=k});
+/* ruta: sello por parada */
+const CIU={osaka:'阪',nara:'奈',kioto:'京',hakone:'箱',tokio:'東'};
+q('article.base').forEach((a,i)=>{a.style.setProperty('--vc',COL[i%4]);const d=a.querySelector('details[data-etapa]'),bt=a.querySelector('.bt');
+ if(d&&bt&&CIU[d.dataset.etapa]){const s=document.createElement('span');s.className='kj';s.lang='ja';s.setAttribute('aria-hidden','true');s.textContent=CIU[d.dataset.etapa];bt.appendChild(s)}});
+/* incluye: puntos escalonados */
+q('.inc .caja').forEach(c=>q('li',c).forEach((li,i)=>li.style.setProperty('--i',i)));
+/* preguntas */
+q('details.q').forEach((d,i)=>{d.style.setProperty('--vc',COL[i%4]);const s=d.querySelector('summary'),b=document.createElement('span');b.className='qk';b.lang='ja';b.setAttribute('aria-hidden','true');b.textContent='問';s.insertBefore(b,s.firstChild)});
+/* intereses del formulario */
+const IK={'Cultura y templos':'寺','Gastronomía':'食','Naturaleza':'山','Anime y ocio':'漫'};
+q('.opc label').forEach(l=>{const i=l.querySelector('input'),sp=l.querySelector('span'),k=i&&IK[i.value];if(k&&sp){const c=document.createElement('span');c.className='ck';c.lang='ja';c.setAttribute('aria-hidden','true');c.textContent=k;sp.insertBefore(c,sp.firstChild)}});
+/* 15 que cuenta */
+const h=document.getElementById('h1');
+if(h&&h.firstChild&&/15/.test(h.firstChild.textContent)){const t=h.firstChild;const m=t.textContent.split('15');const sp=document.createElement('span');sp.className='n15';sp.textContent='15';t.textContent=m[0];t.after(sp);sp.after(document.createTextNode(m.slice(1).join('15')));
+}
+/* aparición al verse */
+const rv=q('.s .lead, .s .ey, .sumas, .ops, .kitw>*');rv.forEach(e=>{if(!quieto)e.classList.add('rv')});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.2});
+q('.rv, article.base, .inc .caja').forEach(e=>io.observe(e));
+if(quieto)q('article.base, .inc .caja').forEach(e=>e.classList.add('on'));
+/* parallax suave de los kanji de fondo */
+if(!quieto){const ks=[...q('.s[data-k]'),...q('.hero .cu')];let tk=0;
+ const mv=()=>{tk=0;const vh=innerHeight;ks.forEach(e=>{const r=e.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;e.style.setProperty('--gy',((r.top+r.height/2-vh/2)*-.1).toFixed(1)+'px')})};
+ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(mv)},{passive:true});mv()}
+})();
+</script>
+<script>
+(()=>{'use strict';
+const q=(s,r=document)=>[...r.querySelectorAll(s)];const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* 15 que corre por los packs: 10, 12 y 15 */
+const n=document.querySelector('.n15');
+if(n&&!quieto){n.textContent='10';const T=[[10,12,1500],[12,15,1900]];let i=0;
+ const paso=()=>{if(i>=T.length)return;const[a,b,d]=T[i],t0=performance.now();
+  const f=now=>{const p=Math.min(1,(now-t0)/d),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;n.textContent=Math.round(a+(b-a)*e);if(p<1)requestAnimationFrame(f);else{i++;setTimeout(paso,650)}};requestAnimationFrame(f)};
+ setTimeout(paso,900)}
+/* vídeo: signos más suaves al reproducir */
+q('.vid video').forEach(v=>{const b=v.closest('.vid');v.addEventListener('play',()=>b.classList.add('on-play'));v.addEventListener('pause',()=>b.classList.remove('on-play'))});
+/* hanko: pétalos al tocar y una vez al caer */
+const hk=document.querySelector('.hanko'),im=hk&&hk.closest('.im');
+const burst=()=>{if(!hk||!im||quieto)return;const a=hk.getBoundingClientRect(),r=im.getBoundingClientRect();hk.classList.remove('sello');void hk.getBoundingClientRect();hk.classList.add('sello');
+ for(let i=0;i<16;i++){const p=document.createElement('i');p.className='pt-b';p.style.left=(a.left-r.left+a.width/2-6)+'px';p.style.top=(a.top-r.top+a.height/2-7)+'px';im.appendChild(p);
+  const ang=Math.PI*(1+Math.random()*.9),d=60+Math.random()*120;requestAnimationFrame(()=>{p.style.transform=`translate(${Math.cos(ang)*d}px,${Math.sin(ang)*d-20+Math.random()*60}px) rotate(${Math.random()*540}deg)`;p.style.opacity='0'});setTimeout(()=>p.remove(),1500)}};
+if(hk){hk.addEventListener('click',burst);if(!quieto)setTimeout(burst,3400)}
+/* formulario: sellos y saltos */
+const LK={'f-mes':'季','f-con':'友','lb-ad':'大人','lb-mn':'子','f-ori':'発'};
+Object.entries(LK).forEach(([id,k])=>{const e=document.getElementById(id)?(document.querySelector(`label[for="${id}"]`)||document.getElementById(id)):null;
+ const t=document.querySelector(`label[for="${id}"]`)||document.getElementById(id);if(!t||t.tagName==='SELECT')return;const s=document.createElement('span');s.className='lk';s.lang='ja';s.setAttribute('aria-hidden','true');s.textContent=k;t.insertBefore(s,t.firstChild)});
+q('.cont output').forEach(o=>new MutationObserver(()=>{o.classList.remove('pop');void o.offsetWidth;o.classList.add('pop')}).observe(o,{childList:true,characterData:true,subtree:true}));
+})();
+</script>
+<script>
+(()=>{'use strict';
+const q=(s,r=document)=>[...r.querySelectorAll(s)];
+/* sello 旅 junto a los botones de diseñar el viaje */
+q('a.btn[href="#preferencias"], #usar-ruta, .cierre .btn, .fijo .btn').forEach(b=>{if(b.querySelector('.sk'))return;const s=document.createElement('span');s.className='sk';s.lang='ja';s.setAttribute('aria-hidden','true');s.textContent='旅';b.insertBefore(s,b.firstChild)});
+/* pétalos en portada, incluye, formulario y cierre */
+const R=(a,b)=>a+Math.random()*(b-a);
+['.hero .cu','#incluye','#preferencias','.cierre'].forEach(sel=>{const h=document.querySelector(sel);if(!h)return;const d=document.createElement('div');d.className='pet';d.setAttribute('aria-hidden','true');
+ for(let i=0;i<7;i++){const p=document.createElement('i');p.className='pt';p.style.cssText=`--x:${R(4,94).toFixed(0)}%;--d:${R(0,9).toFixed(1)}s;--t:${R(9,13).toFixed(1)}s;--s:${R(8,13).toFixed(0)}px`;d.appendChild(p)}
+ h.insertBefore(d,h.firstChild)});
+})();
+</script>
+<script>
+(()=>{'use strict';
+const q=(s,r=document)=>[...r.querySelectorAll(s)];
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mk=(t,c,x)=>{const e=document.createElement(t);e.className=c;e.lang='ja';e.setAttribute('aria-hidden','true');e.textContent=x;return e};
+const pr=document.querySelector('.pr'),jc=document.querySelector('.jpc');
+if(pr){pr.appendChild(mk('span','kj2','円'));pr.appendChild(mk('span','hk','旅'));
+ const b=pr.querySelector('b');if(b&&!quieto){b.innerHTML=b.innerHTML.replace('3.200','<span class="cnt">3.200</span>')}}
+if(jc){jc.insertBefore(mk('span','kj3','話'),jc.firstChild);
+ const ey=jc.querySelector('.ey');if(ey)ey.insertBefore(mk('span','hk','話'),ey.firstChild);
+ jc.appendChild(mk('span','gl','おはよう'));jc.appendChild(mk('span','gl','ありがとう'));
+ const d=document.createElement('div');d.className='pet';d.setAttribute('aria-hidden','true');
+ for(let i=0;i<6;i++){const p=document.createElement('i');p.className='pt';p.style.cssText='--x:'+(6+i*16)+'%;--d:'+(i*1.3).toFixed(1)+'s;--t:'+(9+i%3)+'s;--s:'+(9+i%4*2)+'px';d.appendChild(p)}
+ jc.insertBefore(d,jc.firstChild)}
+const cuenta=(el)=>{const fin=3200,t0=performance.now(),D=1300;const f=(t)=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=String(Math.round(fin*e)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');const c=x.target.querySelector('.cnt');if(c&&!quieto)cuenta(c);io.unobserve(x.target)}}),{threshold:.35});
+[pr,jc].forEach(e=>e&&(quieto?e.classList.add('on'):io.observe(e)));
+/* sello 話 en el botón del regalo */
+const ab=document.getElementById('jp-abrir');if(ab&&!ab.querySelector('.sk')){const s=mk('span','sk','話');ab.insertBefore(s,ab.firstChild)}
+/* letras del kana que entran una a una al abrir la lección */
+const kana=document.getElementById('jp-kana');
+if(kana&&!quieto){const mo=new MutationObserver(()=>{if(kana.dataset.sp===kana.textContent)return;const t=kana.textContent;kana.dataset.sp=t;if(!t)return;kana.setAttribute('aria-label',t);kana.innerHTML=[...t].map((c,i)=>'<span aria-hidden="true" style="animation:kn-in .5s cubic-bezier(.2,.9,.3,1.4) '+(i*.06)+'s backwards">'+c+'</span>').join('');kana.dataset.sp=kana.textContent});mo.observe(kana,{childList:true,characterData:true,subtree:true})}
+const st=document.createElement('style');st.textContent='@keyframes kn-in{from{opacity:0;transform:translateY(-14px) rotate(-8deg) scale(.7)}}';document.head.appendChild(st);
+})();
+</script>
+<script>
+(()=>{'use strict';
+const $=(x,r=document)=>r.querySelector(x);
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* omikuji */
+const jpc=$('.jpc');
+if(jpc){const FOR=[
+ ['Cultura y templos','Kioto en otoño, una noche en ryokan y un paseo sin prisa por Nara. Una idea para empezar a diseñar tu viaje.'],
+ ['Gastronomía','Una cena en un callejón de Osaka y un desayuno japonés tranquilo en Kioto. Una idea para empezar.'],
+ ['Naturaleza','Una noche en un ryokan con vistas a la montaña en Hakone y un paseo lento al amanecer. Una idea para empezar.'],
+ ['Anime y ocio','Una tarde por Akihabara y una noche de neones en Tokio, con tiempo para perderte. Una idea para empezar.'],
+ ['Cultura y templos','Un amanecer entre torii en Kioto y una mañana con los ciervos de Nara. Una idea para empezar.'],
+ ['Gastronomía','Un mercado por la mañana, una clase de cocina y una cena sin carta en Tokio. Una idea para empezar.']];
+ const o=document.createElement('div');o.className='omk';
+ o.innerHTML='<span class="bgk" lang="ja" aria-hidden="true">運</span><span class="ey">Otro regalo</span><h3>¿Qué te depara Japón?</h3><p class="lead" style="margin-bottom:0">Agita el cilindro y saca tu omikuji, la fortuna de papel de los templos. Es una idea para empezar, no una promesa.</p>'+
+ '<div class="escena"><svg class="cil" id="om-cil" viewBox="0 0 70 130" aria-hidden="true"><rect x="14" y="30" width="42" height="92" rx="6" fill="#B8892D"/><rect x="14" y="30" width="42" height="10" rx="3" fill="#8f6a1f"/><path d="M14 62H56M14 92H56" stroke="#8f6a1f" stroke-width="2"/><rect x="22" y="6" width="4" height="40" fill="#e9d3a2"/><rect x="31" y="2" width="4" height="44" fill="#e9d3a2"/><rect x="40" y="9" width="4" height="37" fill="#e9d3a2"/><text x="35" y="108" text-anchor="middle" font-size="16" fill="#fff" font-weight="700" lang="ja">籤</text></svg>'+
+ '<div class="pap" id="om-pap" role="status" aria-live="polite"><span class="sl" lang="ja" aria-hidden="true">吉</span><small>Tu omikuji</small><p id="om-t"></p></div></div>'+
+ '<div class="acc"><button type="button" class="btn" id="om-b">Sacar mi omikuji</button><button type="button" class="btn sec" id="om-u" hidden>Diseñar mi viaje con esta idea</button></div>';
+ jpc.after(o);
+ const cil=$('#om-cil'),pap=$('#om-pap'),b=$('#om-b'),u=$('#om-u');let n=-1,ab=false;
+ const sacar=()=>{n=(n+1+Math.floor(Math.random()*(FOR.length-1)))%FOR.length;$('#om-t').textContent=FOR[n][1];cil.style.display='none';pap.classList.remove('on');void pap.offsetWidth;pap.classList.add('on');u.hidden=false;b.textContent='Sacar otro';ab=true};
+ b.onclick=()=>{if(quieto){sacar();return}cil.style.display='';cil.classList.remove('sac');void cil.offsetWidth;cil.classList.add('sac');setTimeout(sacar,750)};
+ u.onclick=()=>{const v=FOR[n][0];document.querySelectorAll('input[name="int"]').forEach(i=>{const want=i.value===v;if(i.checked!==want){i.checked=want;i.dispatchEvent(new Event('change',{bubbles:true}))}});const f=document.getElementById('preferencias');if(f)f.scrollIntoView({behavior:quieto?'auto':'smooth',block:'start'})};
+ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){o.classList.add('on');io.unobserve(o)}}),{threshold:.3});quieto?o.classList.add('on'):io.observe(o)}
+})();
+</script>
+<script>
+(()=>{'use strict';
+const pr=document.querySelector('.pr'),b=pr&&pr.querySelector('b');
+if(b&&!pr.querySelector('.trz')){b.insertAdjacentHTML('afterend','<svg class="trz" viewBox="0 0 250 10" aria-hidden="true"><path d="M3 6C40 1 78 9 120 4S200 2 247 6"/></svg>')}
+const r=document.querySelector('.regs');
+if(r){const q=matchMedia('(prefers-reduced-motion: reduce)').matches;const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){r.classList.add('on');io.unobserve(r)}}),{threshold:.2});q?r.classList.add('on'):io.observe(r)}
+})();
+</script>
+<script>
+(()=>{'use strict';
+const q=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cs=[...document.querySelectorAll('.conf .cf')];if(!cs.length)return;
+const K=['★','人','東','年'],pts=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const mk=(c,i)=>{const b=c.querySelector('b');const t=b.textContent.trim();b.setAttribute('aria-label',t);
+ c.style.setProperty('--d',(i*.12)+'s');
+ const k=document.createElement('span');k.className='cf-k';k.lang='ja';k.setAttribute('aria-hidden','true');k.textContent=['評','旅','東','年'][i]||'和';c.appendChild(k);
+ let run=null;
+ if(i===0){const star=b.querySelector('span');b.innerHTML='<span class="cf-n" aria-hidden="true">0,0</span> ';const sp=document.createElement('span');sp.className='cf-st';sp.setAttribute('aria-hidden','true');sp.textContent='★';b.appendChild(sp);
+  run=()=>cnt(b.querySelector('.cf-n'),4.8,1100,v=>v.toFixed(1).replace('.',','))}
+ else if(i===1){b.innerHTML='<span class="cf-n" aria-hidden="true">+0</span>';run=()=>cnt(b.querySelector('.cf-n'),5000,1500,v=>'+'+pts(Math.round(v)))}
+ else if(i===2){b.innerHTML='<span aria-hidden="true">'+[...t].map((ch,j)=>'<span class="cf-l" style="--i:'+j+'">'+ch+'</span>').join('')+'</span>'}
+ else{b.innerHTML='<span class="cf-n" aria-hidden="true">0</span><span aria-hidden="true"> años</span>';run=()=>cnt(b.querySelector('.cf-n'),7,1000,v=>String(Math.round(v)))}
+ return run};
+const cnt=(el,to,ms,f)=>{const t0=performance.now();const st=n=>{const x=Math.min(1,(n-t0)/ms),e=1-Math.pow(1-x,3);el.textContent=f(to*e);if(x<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+const runs=cs.map(mk);
+if(q)return;
+cs.forEach(c=>c.classList.add('cf-pre'));
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){const i=cs.indexOf(x.target);setTimeout(()=>{x.target.classList.remove('cf-pre');x.target.classList.add('cf-on');if(runs[i])runs[i]()},i*120);io.unobserve(x.target)}}),{threshold:.4});
+cs.forEach(c=>io.observe(c));
+})();
+</script>
+<script>
+(function(){'use strict';
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+var quieto=!(/[?&]mov=1/.test(location.search))&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function ev(n,p){try{window.dataLayer&&window.dataLayer.push(Object.assign({event:n,landing_id:'japon-15-dias-movil',demo:true},p||{}))}catch(e){}}
+/* 1 · mes */
+var M=[['Enero','雪','nieve','Frío seco y cielos claros. Buen mes para ver el Fuji y para un onsen.','En los primeros días del año muchos negocios cierran por las fiestas.'],
+['Febrero','梅','nieve','Sigue el frío y empiezan a florecer los ciruelos.','Hay poca gente en los sitios famosos; abrígate bien.'],
+['Marzo','桜','sakura','A finales de mes pueden abrir los primeros cerezos.','La fecha de floración cambia cada año y no se puede fijar con meses de antelación.'],
+['Abril','桜','sakura','Cerezos en flor y parques llenos de picnics bajo los árboles (hanami).','Es una temporada muy demandada: conviene reservar con tiempo.'],
+['Mayo','新緑','verde','Verde intenso y temperaturas suaves.','La Golden Week, entre finales de abril y principios de mayo, llena trenes y hoteles.'],
+['Junio','雨','lluvia','Temporada de lluvias (tsuyu) y de hortensias en los templos.','Lleva un impermeable ligero: los templos bajo la lluvia tienen su encanto.'],
+['Julio','祭','sol','Calor húmedo y festivales de verano; en Kioto, el Gion Matsuri.','Mejor visitar por la mañana y descansar a mediodía.'],
+['Agosto','花火','sol','El mes más caluroso, con fuegos artificiales en muchas ciudades.','Planifica pausas a la sombra y mucha agua.'],
+['Septiembre','月','lluvia','Sigue el calor, que baja hacia finales de mes.','Puede haber tifones: conviene un plan flexible.'],
+['Octubre','秋','hoja','Clima agradable y cielos limpios.','Buen equilibrio entre buen tiempo y afluencia.'],
+['Noviembre','紅葉','hoja','Hojas rojas (momiji), sobre todo en Kioto hacia finales de mes.','Los mejores días de color cambian cada año.'],
+['Diciembre','灯','luces','Frío y luces de invierno en las ciudades.','Hacia fin de año, muchos negocios cierran unos días.']];
+var rng=$('#n-rng');
+if(rng){var esc=$('#n-esc'),part=$('#n-part'),mk=$('#n-marcas'),temaAct='';
+ mk.innerHTML=M.map(function(m){return'<span>'+m[0].slice(0,3).toLowerCase()+'</span>'}).join('');
+ function particulas(t){part.innerHTML='';if(quieto)return;var n=t==='lluvia'?34:t==='nieve'?30:t==='sol'||t==='luces'?14:22;
+  for(var i=0;i<n;i++){var s=document.createElement('i');s.className='n-p';var sw=(Math.random()*90-45).toFixed(0);
+   s.style.cssText='--l:'+(Math.random()*100).toFixed(1)+'%;--d:'+(-Math.random()*8).toFixed(2)+'s;--t:'+((t==='lluvia'?.9:t==='nieve'?7:5)+Math.random()*(t==='lluvia'?.5:4)).toFixed(2)+'s;--x:'+sw+'px;--r:'+(Math.random()*540-180).toFixed(0)+'deg';part.appendChild(s)}}
+ function mes(i,desdeUsuario){var m=M[i-1];esc.dataset.t=m[2];$('#n-mn').textContent=m[0];$('#n-kj').textContent=m[1];$('#n-t1').textContent=m[3];$('#n-t2').textContent=m[4];
+  $('#n-bm').textContent=m[0].toLowerCase();rng.setAttribute('aria-valuetext',m[0]);$$('span',mk).forEach(function(x,k){x.classList.toggle('on',k===i-1)});
+  if(temaAct!==m[2]){temaAct=m[2];particulas(m[2])}if(desdeUsuario)ev('mes_elegido',{mes:m[0]})}
+ rng.value=(new Date().getMonth()+1);mes(+rng.value);
+ rng.addEventListener('input',function(){mes(+rng.value,true)});
+ $('#n-usar').onclick=function(){var f=$('#f-mes');if(!f)return;var nom=M[+rng.value-1][0]+' de 2027';var op=$$('option',f).filter(function(o){return o.value===nom||o.textContent===nom})[0];if(op){f.value=op.value;f.dispatchEvent(new Event('change',{bubbles:true}))}ev('mes_usar',{mes:nom});var t=document.getElementById('preferencias');t&&t.scrollIntoView({behavior:quieto?'auto':'smooth',block:'start'})}}
+/* 3 · ruta con tren y reloj */
+var mp=$('#n-mapa');
+if(mp){var via=$('#n-via'),via2=$('#n-via2'),tren=$('#n-tren'),L=via.getTotalLength(),cap=$('#n-cap');
+ var STOPS={osaka:0,nara:0,kioto:0,hakone:0,tokio:0};
+ var INFO={osaka:['Osaka · 2 noches','Llegada, canales iluminados y cocina de calle.'],nara:['Nara · una mañana de visita','Ciervos y templos de camino a Kioto, sin dormir allí.'],kioto:['Kioto · 4 noches','Templos, bosque de bambú y barrios con siglos de historia.'],hakone:['Hakone · 1 noche','Una noche en ryokan, con aguas termales y vistas al monte Fuji si el día acompaña.'],tokio:['Tokio · 5 noches','Barrios de luz y calma, y la ciudad entera por descubrir.']};
+ $$('.nd',mp).forEach(function(g){var c=g.querySelector('circle'),cx=+c.getAttribute('cx'),cy=+c.getAttribute('cy'),best=0,bd=1e9;for(var k=0;k<=200;k++){var pt=via.getPointAtLength(L*k/200),d=Math.hypot(pt.x-cx,pt.y-cy);if(d<bd){bd=d;best=k/200}}STOPS[g.dataset.e]=best});
+ var pos=0,raf=0;function poner(f){pos=f;var pt=via.getPointAtLength(L*f),pt2=via.getPointAtLength(Math.min(L,L*f+2)),a=Math.atan2(pt2.y-pt.y,pt2.x-pt.x)*180/Math.PI;tren.setAttribute('transform','translate('+pt.x.toFixed(1)+' '+(pt.y-12).toFixed(1)+') rotate('+(a/3).toFixed(1)+')');via2.style.strokeDashoffset=(1-f).toFixed(3)}
+ function ir(f,dur,fin){cancelAnimationFrame(raf);if(quieto){poner(f);fin&&fin();return}var a=pos,t0=null;function p(t){if(t0===null)t0=t;var x=Math.min(1,(t-t0)/dur),e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;poner(a+(f-a)*e);if(x<1)raf=requestAnimationFrame(p);else fin&&fin()}raf=requestAnimationFrame(p)}
+ poner(0);var arr=false;
+ if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){if(arr||!es[0].isIntersecting)return;arr=true;o.disconnect();ir(1,4200)},{threshold:.5}).observe(mp)}else poner(1);
+ function parada(e,abrir){$$('.nd',mp).forEach(function(g){g.classList.toggle('on',g.dataset.e===e)});var i=INFO[e];cap.innerHTML='';var b=document.createElement('b');b.textContent=i[0];cap.append(b,document.createTextNode(i[1]));
+  var bt=document.createElement('button');bt.type='button';bt.className='lnk';bt.textContent='Ver qué haremos →';bt.onclick=function(){var d=document.querySelector('details[data-etapa='+e+']');if(d){d.open=true;d.scrollIntoView({behavior:quieto?'auto':'smooth',block:'center'})}};cap.appendChild(bt);ir(STOPS[e],1100);ev('ruta_parada',{etapa:e})}
+ $$('.nd',mp).forEach(function(g){g.addEventListener('click',function(){parada(g.dataset.e)});g.addEventListener('keydown',function(k){if(k.key==='Enter'||k.key===' '){k.preventDefault();parada(g.dataset.e)}})});
+ function hora(z){return new Intl.DateTimeFormat('es-ES',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:z}).format(new Date())}
+ function off(z){var d=new Date(),a=new Date(d.toLocaleString('en-US',{timeZone:z}));return Math.round((a-new Date(d.toLocaleString('en-US',{timeZone:'UTC'})))/36e5)}
+ function reloj(){try{var es=hora('Europe/Madrid'),jp=hora('Asia/Tokyo'),df=off('Asia/Tokyo')-off('Europe/Madrid'),h=+jp.slice(0,2);
+  $('#n-hes').textContent=es;$('#n-hjp').textContent=jp;
+  var q=h<5?'es de madrugada y la ciudad está casi en silencio':h<9?'arranca el día: desayuno y trenes llenos de gente que va a trabajar':h<17?'es pleno día de visitas, con templos y barrios abiertos':h<21?'empieza la cena: izakayas y calles con luces':'es de noche y los barrios de ocio siguen despiertos';
+  $('#n-dif').textContent='Japón va '+df+' horas por delante de España ahora mismo. Ahora allí '+q+'. Al llegar se nota el cambio de hora; unos días de calma ayudan.'}catch(e){}}
+ reloj();setInterval(reloj,20000)}
+/* 2 · frase de rescate */
+var F=[['p05','Disculpe','すみません。','Sumimasen.'],['p35','No lo entiendo bien','よくわかりません。','Yoku wakarimasen.'],['p37','Un poco más despacio, por favor','もう少し、ゆっくり言ってください。','Mō sukoshi, yukkuri itte kudasai.'],['p38','Escríbalo aquí, por favor','ここに書いてください。','Koko ni kaite kudasai.'],['p16','¿Dónde está el baño?','トイレはどこですか。','Toire wa doko desu ka.'],['p15','¿Dónde está la estación?','駅はどこですか。','Eki wa doko desu ka.'],['p28','¿Podéis llamar a un taxi?','タクシーを呼んでもらえますか。','Takushī o yonde moraemasu ka.'],['p40','¿Hay alguien que hable español?','スペイン語を話す人はいますか。','Supeingo o hanasu hito wa imasu ka.']];
+var lr=$('#n-res'),ov=$('#n-ov');
+if(lr&&ov){var cur=null,au=null,ret=null;
+ F.forEach(function(f,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','listitem');var j=document.createElement('span');j.className='jpx';j.lang='ja';j.textContent=f[2].slice(0,2);var t=document.createElement('span');t.textContent=f[1];b.append(j,t);b.onclick=function(){abrir(i,b)};lr.appendChild(b)});
+ function parar(){try{window.karaokeStop&&window.karaokeStop()}catch(e){}try{if(au){au.pause();au=null}}catch(e){}}
+ function abrir(i,b){cur=F[i];ret=b;$('#n-ov-jp').textContent=cur[2];$('#n-ov-ro').textContent=cur[3];$('#n-ov-es').textContent=cur[1];$('#n-ov-st').textContent='';ov.hidden=false;document.body.style.overflow='hidden';$('#n-ov-x').focus({preventScroll:true});ev('rescate_abrir',{frase:cur[3]})}
+ function cerrar(){parar();ov.hidden=true;document.body.style.overflow='';ret&&ret.focus({preventScroll:true})}
+ function dec(lento){if(!cur)return;parar();var a=new Audio('../../assets/audio/mp3/'+cur[0]+(lento?'-lento':'-normal')+'.mp3?v=3');au=a;
+  a.onplaying=function(){window.karaoke&&window.karaoke(a,[$('#n-ov-jp'),$('#n-ov-ro')]);$('#n-ov-st').textContent='Reproduciendo. Voz sintética de demostración.'};
+  a.onerror=function(){$('#n-ov-st').textContent='No se ha podido reproducir el audio. Tienes la frase escrita.'};
+  var pr=a.play();if(pr&&pr.catch)pr.catch(function(){$('#n-ov-st').textContent='No se ha podido reproducir el audio. Tienes la frase escrita.'});ev('rescate_audio',{frase:cur[3],lento:!!lento})}
+ $('#n-ov-esc').onclick=function(){dec(false)};$('#n-ov-len').onclick=function(){dec(true)};$('#n-ov-x').onclick=cerrar;
+ ov.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar()});
+ document.addEventListener('visibilitychange',function(){if(document.hidden)parar()})}
+/* 4 · error de turista */
+var E=[['Te traen la cuenta. ¿Dejas propina?','チップ','Normalmente no. No es costumbre en Japón y puede causar confusión. Un «gracias» al salir basta.'],
+['Entras en un ryokan. ¿Dónde dejas los zapatos?','靴','En la entrada. Se descalza al entrar en casas, ryokan y muchos locales con tatami; suele haber zapatillas.'],
+['Terminas el arroz. ¿Clavas los palillos en el cuenco?','箸','No. Clavarlos recuerda a un ritual funerario. Déjalos sobre el soporte o apoyados en el borde.'],
+['Suena tu móvil en el tren. ¿Contestas?','電車','Mejor no. En trenes y metros se evita hablar por teléfono y en voz alta. Pon el móvil en silencio.'],
+['Compras un dulce en la calle. ¿Lo comes andando?','食','Mejor junto al puesto. Comer caminando está mal visto en muchos sitios.'],
+['Vas al onsen. ¿Te metes directo al agua?','湯','No. Primero te duchas y te lavas sentado; la toalla pequeña no entra en el agua. Algunos onsen limitan los tatuajes: pregunta antes.']];
+var fl=$('#n-fl');
+if(fl){E.forEach(function(e,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');
+  b.innerHTML='<span class="in"><span class="f"><span class="sk" lang="ja" aria-hidden="true"></span><q></q><i>Pulsa y descúbrelo</i></span><span class="b"><b>La respuesta</b><span></span></span></span>';
+  b.querySelector('.sk').textContent=e[1];b.querySelector('q').textContent=e[0];b.querySelector('.b span').textContent=e[2];
+  b.onclick=function(){var on=b.classList.toggle('on');b.setAttribute('aria-pressed',on);ev('error_turista',{n:i+1,abierta:on})};fl.appendChild(b)})}
+/* 5 · y si pasa esto */
+var Y=[['Se pierde mi maleta','Antes de salir del aeropuerto, ve al mostrador de la aerolínea y rellena el parte; guarda la etiqueta de la maleta. Pide que, cuando aparezca, la envíen a tu hotel y deja la dirección escrita.'],
+['No encuentro mi hotel','Enseña en el móvil el nombre y la dirección del hotel escritos en japonés (te los damos en tu documentación) y pregunta en un kōban, la pequeña comisaría de barrio: es habitual que te acompañen o te dibujen el camino.'],
+['Me encuentro mal','Para una urgencia, el 119 (ambulancias y bomberos). Si no es urgente, pregunta en recepción por una clínica cercana. Lleva contigo el seguro de viaje y su teléfono de asistencia.'],
+['Me pierdo y no entiendo nada','Abre «Tu frase de rescate»: «Disculpe», «No lo entiendo bien» y «Escríbalo aquí, por favor» te sacan de casi todo. Las estaciones grandes tienen mapas con letras latinas.']];
+var ys=$('#n-ys'),yp=$('#n-yp');
+if(ys&&yp){function pon(i){$$('button',ys).forEach(function(b,k){b.setAttribute('aria-selected',k===i)});yp.innerHTML='';var h3=document.createElement('h3');h3.textContent=Y[i][0];var r1=document.createElement('div');r1.className='r';var b1=document.createElement('b');b1.textContent='Qué hacer en el momento';r1.append(b1,document.createTextNode(Y[i][1]));
+  var r2=document.createElement('div');r2.className='r jp';var b2=document.createElement('b');b2.textContent='Con Japonal · por confirmar';r2.append(b2,document.createTextNode('Canal, horario y alcance de la asistencia durante el viaje: Japonal debe confirmarlo antes de publicarlo.'));
+  yp.append(h3,r1,r2);if(i===3){var a=document.createElement('a');a.href='#rescate';a.textContent=' Ir a la frase de rescate.';r1.appendChild(a)}ev('ysi_tab',{n:i+1})}
+ Y.forEach(function(y,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=y[0];b.onclick=function(){pon(i)};ys.appendChild(b)});pon(0)}
+})();
+</script>
+
+<script>window.SX_CFG={id:'japon-15-dias-movil',form:'frm',mes:'f-mes',destinos:{precio:'#incluye',fiar:'#opiniones',fechas:'#preferencias',persona:'tel:+34604560992',mirar:'#preferencias'}};</script><script src="../salida.js" defer></script>
+<script src="../recibido.js" defer></script>
+<script src="/p/jsxsec23azof5c8blyg5pyxa78tn9qu4kd4gvnwisla4mg7uhzkukuoa23iw66gkih2s28p8/assets/js/aviso-visita.js" defer></script></body>
+</html>

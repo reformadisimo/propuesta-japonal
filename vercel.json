@@ -26,6 +26,15 @@
           "value": "public, max-age=0, must-revalidate"
         }
       ]
+    },
+    {
+      "source": "/p/jsxsec23azof5c8blyg5pyxa78tn9qu4kd4gvnwisla4mg7uhzkukuoa23iw66gkih2s28p8/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
     }
   ],
   "rewrites": [
@@ -38,12 +47,28 @@
       "destination": "/api/chat"
     },
     {
+      "source": "/p/jsxsec23azof5c8blyg5pyxa78tn9qu4kd4gvnwisla4mg7uhzkukuoa23iw66gkih2s28p8/api/t",
+      "destination": "/api/t"
+    },
+    {
+      "source": "/p/jsxsec23azof5c8blyg5pyxa78tn9qu4kd4gvnwisla4mg7uhzkukuoa23iw66gkih2s28p8/api/chat",
+      "destination": "/api/chat"
+    },
+    {
       "source": "/p/dg3s2y75k5edf7gdue4crt57kqykrbw7ayfjxjwf",
       "destination": "/p/dg3s2y75k5edf7gdue4crt57kqykrbw7ayfjxjwf/app"
     },
     {
       "source": "/p/dg3s2y75k5edf7gdue4crt57kqykrbw7ayfjxjwf/(.*)",
       "destination": "/p/dg3s2y75k5edf7gdue4crt57kqykrbw7ayfjxjwf/app"
+    },
+    {
+      "source": "/p/jsxsec23azof5c8blyg5pyxa78tn9qu4kd4gvnwisla4mg7uhzkukuoa23iw66gkih2s28p8",
+      "destination": "/p/jsxsec23azof5c8blyg5pyxa78tn9qu4kd4gvnwisla4mg7uhzkukuoa23iw66gkih2s28p8/app"
+    },
+    {
+      "source": "/p/jsxsec23azof5c8blyg5pyxa78tn9qu4kd4gvnwisla4mg7uhzkukuoa23iw66gkih2s28p8/(.*)",
+      "destination": "/p/jsxsec23azof5c8blyg5pyxa78tn9qu4kd4gvnwisla4mg7uhzkukuoa23iw66gkih2s28p8/app"
     }
   ]
 }
